@@ -10,10 +10,16 @@ import argparse
 import csv
 import hashlib
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
 
+from sim_swim.analysis.distal_bundle import (
+    DistalBundleLimits,
+    add_cycle_geometry,
+    distal_bundle_geometry,
+)
 from sim_swim.analysis.multi_run_campaign import load_yaml
 from sim_swim.dynamics.forces import _principal_axis_or_none
 from sim_swim.model.builder import ModelBuilder
@@ -333,6 +339,7 @@ def analyze(
     additional_windows: tuple[tuple[float, float], ...] = (),
     *,
     material_turns: bool = False,
+    distal_bundle: DistalBundleLimits | None = None,
 ):
     # Compact summaries and common QC precede archives.
     manifest = json.loads((run_dir / "run_manifest.json").read_text())
@@ -444,6 +451,16 @@ def analyze(
                 else np.nan,
                 **section_spreads(p, model.flagella_indices),
             }
+            if distal_bundle is not None:
+                row.update(
+                    distal_bundle_geometry(
+                        p,
+                        model.flagella_indices,
+                        body.rear_direction,
+                        distal_bundle,
+                        body_indices=model.body_indices,
+                    )
+                )
             for i in range(cfg.flagella.n_flagella):
                 row[f"flag{i}_motor_root_lateral_arm_um"] = float(root_arms[i])
                 row[f"flag{i}_phase_rad"] = float(phases[j, i])
@@ -479,6 +496,16 @@ def analyze(
                     for i in range(cfg.flagella.n_flagella)
                 ),
             }
+            if distal_bundle is not None:
+                item["distal_geometry_valid_samples"] = sum(
+                    r["distal_geometry_valid"] for r in window
+                )
+                item["distal_joint_pass_samples"] = sum(
+                    r["distal_within_limits"] for r in window
+                )
+                item["distal_joint_pass_fraction_saved"] = item[
+                    "distal_joint_pass_samples"
+                ] / len(window)
             for key in [
                 "bundle_radius_mean_um",
                 "bundle_rear_angle_deg",
@@ -534,6 +561,8 @@ def analyze(
                 forward_um,
                 dt_s=cfg.tau_s * cfg.dt_star,
             )
+            if distal_bundle is not None:
+                add_cycle_geometry(turn_reports[cid], times, rows)
         provenance.append(
             {
                 "condition_id": cid,
@@ -586,6 +615,16 @@ def analyze(
                 "forward_displacement_definition": "Center increments projected onto mean endpoint forward axes; cumulative displacement interpolated at window and cycle boundaries.",
                 "phase_definition": "integrated internal-step best-fit axial spin relative to body; accumulated phase drift, not fitted absolute initial phase",
                 **({"material_turns_file": turn_path.name} if material_turns else {}),
+                **(
+                    {
+                        "distal_bundle_limits": asdict(distal_bundle),
+                        "distal_geometry_source_sha256": hashlib.sha256(
+                            Path(__file__).with_name("distal_bundle.py").read_bytes()
+                        ).hexdigest(),
+                    }
+                    if distal_bundle is not None
+                    else {}
+                ),
                 "conditions": provenance,
             },
             indent=2,
@@ -647,13 +686,29 @@ def main(argv=None):
         action="store_true",
         help="Report each flag's positive turns and axial displacement after all flags finish two turns.",
     )
+    parser.add_argument(
+        "--distal-bundle",
+        nargs=4,
+        metavar=("START_BEAD", "WIDTH_UM", "PAIR_DEG", "REAR_DEG"),
+        help="Measure distal axes and the saved-frame fraction meeting all three limits.",
+    )
     args = parser.parse_args(argv)
+    limits = None
+    if args.distal_bundle is not None:
+        start, width, pair, rear = args.distal_bundle
+        try:
+            limits = DistalBundleLimits(
+                int(start), float(width), float(pair), float(rear)
+            )
+        except ValueError as error:
+            parser.error(str(error))
     analyze(
         args.run_dir,
         args.evaluation_dir,
         args.output_dir,
         tuple((lo, hi) for lo, hi in args.window_s),
         material_turns=args.material_turns,
+        distal_bundle=limits,
     )
 
 

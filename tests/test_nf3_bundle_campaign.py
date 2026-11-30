@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from sim_swim.analysis.bundle_rotation import analyze
+from sim_swim.analysis.distal_bundle import DistalBundleLimits
 from sim_swim.analysis.multi_run_campaign import (
     build_campaign_conditions,
     load_yaml,
@@ -87,7 +88,23 @@ def test_internal_step_recorder_and_reusable_analysis(tmp_path):
     (evaluation / "summary.csv").write_text(
         "condition_id,screen_status\n" + record["condition_id"] + ",pass\n"
     )
-    analyze(run, evaluation, tmp_path / "analysis", material_turns=True)
+    limits = DistalBundleLimits(3, 0.286543, 20, 15)
+    analyze(
+        run,
+        evaluation,
+        tmp_path / "analysis",
+        material_turns=True,
+        distal_bundle=limits,
+    )
+    window_path = tmp_path / "analysis/bundle_rotation_windows.csv"
+    with window_path.open() as stream:
+        window = next(csv.DictReader(stream))
+    with (tmp_path / "analysis/bundle_rotation_timeseries.csv").open() as stream:
+        frames = list(csv.DictReader(stream))
+    assert len(frames) == int(window["samples"])
+    passing = sum(r["distal_within_limits"] == "True" for r in frames)
+    assert int(window["distal_joint_pass_samples"]) == passing
+    assert float(window["distal_joint_pass_fraction_saved"]) == passing / len(frames)
     turns = json.loads((tmp_path / "analysis/material_turns.json").read_text())
     entry = turns[record["condition_id"]]
     assert entry["common_start_s"] is None
