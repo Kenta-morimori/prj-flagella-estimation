@@ -27,14 +27,17 @@
     "The joint transverse shift plus a freely relaxed chain-0 junction reached 174 sampled degrees. The first negative cumulative work margin occurred at 105 degrees. In the matched three-junction branch it occurred at 109 degrees. Neither branch supplies the required work to sustain a cycle.",
     "Matched original motor phases alone reversed two of three labelled spins during an elastic relaxation. Holding the measured spin as well yields a 98 to 105 degree seven-interval clearance-certified witness. A zero-load path with omitted proximal terms was constructed through 84.25 degrees; imposed force/torque-free body motion on that prefix has negative net axial translation.",
     "Small rigid rotations about the fixed attachments establish 2 and 5 nm initial clearance with unchanged natural rest and negligible prestress. Eight independent variant/step cells reached 512 microseconds with positive labelled material spin. All four 5 nm extensions then reached a discrete endpoint impulse rejection between 2.163 and 3.268 ms. None met the 0.12 s campaign gate.",
-    "From both 5 nm, 4 us last saved contact states, two DOP853 event/sliding tolerances traversed the next 32 us with maximum common-frame difference below 8.5e-22 m. A local midpoint update with the observed single face, explicit hit-time localization and tangential motion produced endpoint discrepancies below 2e-7 of the reference displacement at 4 us; halving the step reduced errors approximately fourfold."
+    "From both 5 nm, 4 us last saved contact states, two DOP853 event/sliding tolerances traversed the next 32 us with maximum common-frame difference below 8.5e-22 m. A local midpoint update with the observed single face, explicit hit-time localization and tangential motion produced endpoint discrepancies below 2e-7 of the reference displacement at 4 us; halving the step reduced errors approximately fourfold.",
+    "Four short free trajectories reach 8.192 ms with both step sizes from the same saved coordinates. All three chains rotate positively while cumulative translation is negative in every case. Independent tolerance and contact-entry comparisons pass. At 16 times distal stretch, bend and torsion stiffness both proximal variants give negative cumulative displacement at 5.120 ms with the 4 us update."
   ],
   "user_review_required": false,
   "user_review_command": null,
   "user_review_outputs": [
     "docs/phase2/phase2_263_time_update_short47.md",
     "outputs/2026-11-30/212320/issue263_reservation47_checkpoint/completed_euler_index.json",
-    "outputs/2026-11-30/223604/issue263_matched_elastic/manifest.json"
+    "outputs/2026-11-30/223604/issue263_matched_elastic/manifest.json",
+    "docs/phase2/phase2_263_g1_axial_response.md",
+    "outputs/2026-11-30/230615/issue263_axial_response/manifest.json"
   ],
   "user_review_points": [
     "Numerical QC is delegated. Cancelling a running reservation and adopting a canonical model are separate operator decisions."
@@ -46,6 +49,7 @@
   "push_status": "not_pushed",
   "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
   "next_actions": [
+    "Constrain distal stiffness against a comparable force-extension observable and test full-turn geometry with mobile proximal beads before promoting any swimming candidate.",
     "Select active faces from eligible segment geometry without using the reference label, compare entries and releases including simultaneous contacts, and verify actual body response and work. Keep early positive labelled spin separate from sustained forward cycles."
   ]
 }
