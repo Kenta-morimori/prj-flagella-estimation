@@ -15,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
+from sim_swim.analysis.body_turns import body_material_turns
 from sim_swim.analysis.distal_bundle import (
     DistalBundleLimits,
     add_cycle_geometry,
@@ -410,9 +411,24 @@ def analyze(
             estimate_body_axis(p, model.body_layer_indices, model.body_indices)
             for p in positions
         ]
-        forward_um = cumulative_axial_displacement_um(
-            centers, np.array([body.axis for body in bodies])
-        )
+        forward_axes = np.array([body.axis for body in bodies])
+        forward_um = cumulative_axial_displacement_um(centers, forward_axes)
+        if material_turns:
+            turn_report = post_relaxation_turns(
+                rotation,
+                cfg.flagella.n_flagella,
+                times,
+                forward_um,
+                dt_s=cfg.tau_s * cfg.dt_star,
+            )
+            body_phase, turn_report["body"] = body_material_turns(
+                positions[:, model.body_indices],
+                forward_axes,
+                times,
+                forward_um,
+                turn_report.get("common_start_s"),
+            )
+            turn_reports[cid] = turn_report
         velocity = np.gradient(centers, times, axis=0)
         speed = np.linalg.norm(velocity, axis=1) * 1e6
         floor = max(float(speed.max()) * 1e-8, 1e-12)
@@ -451,6 +467,8 @@ def analyze(
                 else np.nan,
                 **section_spreads(p, model.flagella_indices),
             }
+            if material_turns:
+                row["body_material_phase_rad"] = float(body_phase[j])
             if distal_bundle is not None:
                 row.update(
                     distal_bundle_geometry(
@@ -548,21 +566,18 @@ def analyze(
                         [r[f"flag{i}_minus_flag0_phase_drift_rad"] for r in window]
                     )
                     item[f"flag{i}_phase_drift_range_rad"] = float(np.ptp(relative))
+            if material_turns:
+                p0, p1 = np.interp([lo, hi], times, body_phase)
+                item["body_net_turns"] = (
+                    float((p1 - p0) / (2 * np.pi)) if lo >= times[0] - 1e-9 else np.nan
+                )
             windows.append(item)
         condition_cycles, cycle_status = completed_rotation_cycles(
             rows, cfg.flagella.n_flagella
         )
         cycles.extend(condition_cycles)
-        if material_turns:
-            turn_reports[cid] = post_relaxation_turns(
-                rotation,
-                cfg.flagella.n_flagella,
-                times,
-                forward_um,
-                dt_s=cfg.tau_s * cfg.dt_star,
-            )
-            if distal_bundle is not None:
-                add_cycle_geometry(turn_reports[cid], times, rows)
+        if material_turns and distal_bundle is not None:
+            add_cycle_geometry(turn_reports[cid], times, rows)
         provenance.append(
             {
                 "condition_id": cid,
@@ -614,7 +629,17 @@ def analyze(
                 "acceptance_gate": False,
                 "forward_displacement_definition": "Center increments projected onto mean endpoint forward axes; cumulative displacement interpolated at window and cycle boundaries.",
                 "phase_definition": "integrated internal-step best-fit axial spin relative to body; accumulated phase drift, not fitted absolute initial phase",
-                **({"material_turns_file": turn_path.name} if material_turns else {}),
+                **(
+                    {
+                        "material_turns_file": turn_path.name,
+                        "body_phase_definition": "Labelled rigid fit between saved poses, projected onto the previous forward axis. Body cycles start at common flag relaxation and advance by a signed full turn from the previous boundary.",
+                        "body_turns_source_sha256": hashlib.sha256(
+                            Path(__file__).with_name("body_turns.py").read_bytes()
+                        ).hexdigest(),
+                    }
+                    if material_turns
+                    else {}
+                ),
                 **(
                     {
                         "distal_bundle_limits": asdict(distal_bundle),
@@ -684,7 +709,7 @@ def main(argv=None):
     parser.add_argument(
         "--material-turns",
         action="store_true",
-        help="Report each flag's positive turns and axial displacement after all flags finish two turns.",
+        help="Report flag and body turns with axial displacement after all flags finish two positive turns.",
     )
     parser.add_argument(
         "--distal-bundle",

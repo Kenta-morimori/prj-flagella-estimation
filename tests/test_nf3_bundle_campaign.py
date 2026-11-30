@@ -4,6 +4,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from sim_swim.analysis.bundle_rotation import analyze
 from sim_swim.analysis.distal_bundle import DistalBundleLimits
@@ -107,6 +108,12 @@ def test_internal_step_recorder_and_reusable_analysis(tmp_path):
     assert float(window["distal_joint_pass_fraction_saved"]) == passing / len(frames)
     turns = json.loads((tmp_path / "analysis/material_turns.json").read_text())
     entry = turns[record["condition_id"]]
+    body = entry["body"]
+    assert body["cycles"] == [] and body["whole_net_turns"] is not None
+    assert float(frames[-1]["body_material_phase_rad"]) / (2 * np.pi) == pytest.approx(
+        body["whole_net_turns"]
+    )
+    assert float(window["body_net_turns"]) == pytest.approx(body["whole_net_turns"])
     assert entry["common_start_s"] is None
     assert len(entry["flags"]) == cfg.flagella.n_flagella
     assert entry["status"].startswith("insufficient coverage")

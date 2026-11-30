@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "共通の保存座標解析に菌体材料点の自転位相、緩和後の正負完全周期、各周期の菌体軸変位を追加。旧3条件では3.5秒でも菌体完全周期は0だった。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": ["保存間隔内に隠れた回転は検出できない。G1の長期軌道は未判定。"],
+  "tests_reviewed": [
+    "回転方向の反転、緩和時刻の補間、並進、座標系の回転、純粋なピッチ、直線状の菌体、粗い保存間隔を含むtargeted 25 tests PASS。",
+    "予約42の共通QC通過3条件を通常CLIで再解析。入力のSHA-256を照合し、10,503姿勢の角度を過去の独立集計、出力された窓変位を独立補間と照合。保存間隔2 msでも完全周期数が一致。",
+    "同軸G1の3位相、計771保存姿勢の入力SHAを照合。各条件の8.192 msの自転角を独立集計と照合。",
+    "全1218 testsと15 subtests PASS。ruff format、ruff check、git diff --check PASS。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/phase2/phase2_263_g1_pivot_screen.md", "docs/codex-runs/20261201_044951_phase2_issue263_body_cycles/validation.json"],
+  "user_review_points": ["菌体自転の符号と周期境界。1秒後半の短い窓からの見積りと3.5秒の実測差。"],
+  "adr_required": false,
+  "adr_reason": "既存の材料点と判定方針を使う任意の後処理。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["0.12秒から1秒への昇格条件を満たすG1の菌体位相も報告し、3.5秒以降の観測長は各鎖と菌体の両方の実測から検討する。"]
+}
