@@ -20,7 +20,9 @@
     "Integration with main preserved the fixed simulation sources for reservation 47. Before the new diagnostic guard, all 16 archived Euler/discrete steps matched the original forces, displacements and work. After integration the repository test suite passed (1175 tests).",
     "The completed Euler arm matches reservation 46 on all 121 shared regular archive frames and all 121 work and labelled phase records. Fixed-camera 3D and 2D Euler replays have 41 frames each; frames 0, 20 and 40 were inspected.",
     "Five archived near-cutoff interpolants each crossed exactly once by independent outward-rounded derivative bounds. Interpolated normals and closest-point witnesses certify these in 37-47 subdivisions. Seven archived trajectories previously rejected by the sweep certificate complete 32 microseconds; the shared accepted frames match bitwise. Tests include both directions of a rotating separating plane, same-side re-entry and centerline overlap.",
-    "Matched 32-microsecond probes compared two phase drives with and without nine proximal positional dihedrals. Independent continuous solves and timestep refinement support the local eliminated cases. Neither drive supplies the potential increment along any of six tested finite-angle G1 paths even when the nine terms are removed."
+    "Matched 32-microsecond probes compared two phase drives with and without nine proximal positional dihedrals. Independent continuous solves and timestep refinement support the local eliminated cases. Neither drive supplies the potential increment along any of six tested finite-angle G1 paths even when the nine terms are removed.",
+    "Native cs10 records through 64 ms are identical across two reads (65 rows). Cumulative frozen dissipation 539.364 T and absolute input work 5.638 T imply a work defect of at least 94.67 times the input, for any defined, nonnegative passive endpoint energy.",
+    "Full repository test directory on the final rotating-normal implementation: 1178 passed. Repository hook: 405 light tests passed."
   ],
   "user_review_required": false,
   "user_review_command": null,
