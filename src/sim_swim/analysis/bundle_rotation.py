@@ -104,7 +104,9 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def observation_windows(end_s: float) -> list[tuple[float, float]]:
+def observation_windows(
+    end_s: float, additional: tuple[tuple[float, float], ...] = ()
+) -> list[tuple[float, float]]:
     """Keep historical windows and cover the actual end of a longer archive."""
     end = round(end_s, 9)
     candidates = [
@@ -116,7 +118,22 @@ def observation_windows(end_s: float) -> list[tuple[float, float]]:
         (max(0.0, end - 0.5), end),
         (max(0.0, end - 0.25), end),
     ]
+    for lo, hi in additional:
+        if not 0 <= lo < hi <= end:
+            raise ValueError(
+                f"Window {lo} to {hi} s is outside the 0 to {end} s archive"
+            )
+        candidates.append((lo, hi))
     return list(dict.fromkeys((lo, hi) for lo, hi in candidates if 0 <= lo < hi <= end))
+
+
+def cumulative_axial_displacement_um(
+    centers_m: np.ndarray, body_axes: np.ndarray
+) -> np.ndarray:
+    """Integrate center displacement along the changing forward axis at saved frames."""
+    mean_axes = 0.5 * (body_axes[:-1] + body_axes[1:])
+    steps_um = np.sum(np.diff(centers_m, axis=0) * mean_axes, axis=1) * 1e6
+    return np.r_[0.0, np.cumsum(steps_um)]
 
 
 def completed_rotation_cycles(rows: list[dict], n_flags: int) -> tuple[list[dict], str]:
@@ -187,7 +204,14 @@ def completed_rotation_cycles(rows: list[dict], n_flags: int) -> tuple[list[dict
             record[key + "_mean"] = (
                 float(np.mean([r[key] for r in selected])) if selected else float("nan")
             )
-        if all("forward_speed_um_s" in row for row in rows):
+        if all("cumulative_forward_displacement_um" in row for row in rows):
+            first, last = np.interp(
+                [start, end],
+                times,
+                [r["cumulative_forward_displacement_um"] for r in rows],
+            )
+            record["forward_displacement_um"] = float(last - first)
+        elif all("forward_speed_um_s" in row for row in rows):
             sample_times = np.r_[start, times[(times > start) & (times < end)], end]
             forward_speed = np.interp(
                 sample_times,
@@ -209,7 +233,12 @@ def completed_rotation_cycles(rows: list[dict], n_flags: int) -> tuple[list[dict
     return records, "available: complete best-fit-spin turns; no stationarity gate"
 
 
-def analyze(run_dir: Path, evaluation_dir: Path, output_dir: Path):
+def analyze(
+    run_dir: Path,
+    evaluation_dir: Path,
+    output_dir: Path,
+    additional_windows: tuple[tuple[float, float], ...] = (),
+):
     # Compact summaries and common QC precede archives.
     manifest = json.loads((run_dir / "run_manifest.json").read_text())
     qc = {
@@ -274,12 +303,19 @@ def analyze(run_dir: Path, evaluation_dir: Path, output_dir: Path):
         phases[~valid] = np.nan
         angular_speed = np.gradient(phases, times, axis=0)
         centers = positions[:, model.body_indices].mean(1)
+        bodies = [
+            estimate_body_axis(p, model.body_layer_indices, model.body_indices)
+            for p in positions
+        ]
+        forward_um = cumulative_axial_displacement_um(
+            centers, np.array([body.axis for body in bodies])
+        )
         velocity = np.gradient(centers, times, axis=0)
         speed = np.linalg.norm(velocity, axis=1) * 1e6
         floor = max(float(speed.max()) * 1e-8, 1e-12)
         rows = []
         for j, (t, p) in enumerate(zip(times, positions)):
-            body = estimate_body_axis(p, model.body_layer_indices, model.body_indices)
+            body = bodies[j]
             helix = [
                 estimate_flag_helix_axis(p, ids, i)
                 for i, ids in enumerate(model.flagella_indices)
@@ -303,6 +339,7 @@ def analyze(run_dir: Path, evaluation_dir: Path, output_dir: Path):
                 "helix_pair_angle_max_deg": alignment.pair_angle_deg_max,
                 "speed_um_s": float(speed[j]),
                 "forward_speed_um_s": float(np.dot(velocity[j], body.axis) * 1e6),
+                "cumulative_forward_displacement_um": float(forward_um[j]),
                 "motor_root_min_lateral_arm_um": (
                     float(finite_root_arms.min()) if finite_root_arms.size else np.nan
                 ),
@@ -325,12 +362,20 @@ def analyze(run_dir: Path, evaluation_dir: Path, output_dir: Path):
                     )
             rows.append(row)
         all_rows.extend(rows)
-        for lo, hi in observation_windows(float(times[-1])):
+        for lo, hi in observation_windows(float(times[-1]), additional_windows):
+            if (lo, hi) in additional_windows and lo < times[0] - 1e-9:
+                raise ValueError(
+                    f"Window starts before the first archive time {times[0]}"
+                )
             window = [r for r in rows if lo - 1e-9 <= r["t_s"] <= hi + 1e-9]
+            if not window:
+                raise ValueError(f"Window {lo} to {hi} s contains no archived frames")
+            first, last = np.interp([lo, hi], times, forward_um)
             item = {
                 "condition_id": cid,
                 "start_s": lo,
                 "end_s": hi,
+                "forward_displacement_um": float(last - first),
                 "samples": len(window),
                 "rotation_valid": all(
                     r[f"flag{i}_valid"]
@@ -364,9 +409,15 @@ def analyze(run_dir: Path, evaluation_dir: Path, output_dir: Path):
                 float(np.median(finite_root_arms)) if finite_root_arms.size else np.nan
             )
             for i in range(cfg.flagella.n_flagella):
-                phase = np.array([r[f"flag{i}_phase_rad"] for r in window])
+                first_phase, last_phase = np.interp([lo, hi], times, phases[:, i])
                 omega = np.array([r[f"flag{i}_omega_rad_s"] for r in window])
-                item[f"flag{i}_net_turns"] = float((phase[-1] - phase[0]) / (2 * np.pi))
+                item["rotation_valid"] = bool(
+                    item["rotation_valid"]
+                    and np.isfinite([first_phase, last_phase]).all()
+                )
+                item[f"flag{i}_net_turns"] = float(
+                    (last_phase - first_phase) / (2 * np.pi)
+                )
                 item[f"flag{i}_omega_mean_rad_s"] = float(np.mean(omega))
                 item[f"flag{i}_omega_std_rad_s"] = float(np.std(omega))
                 if i:
@@ -423,6 +474,7 @@ def analyze(run_dir: Path, evaluation_dir: Path, output_dir: Path):
                 "source_run": str(run_dir.resolve()),
                 "qc_source": str(evaluation_dir.resolve()),
                 "acceptance_gate": False,
+                "forward_displacement_definition": "Center increments projected onto mean endpoint forward axes; cumulative displacement interpolated at window and cycle boundaries.",
                 "phase_definition": "integrated internal-step best-fit axial spin relative to body; accumulated phase drift, not fitted absolute initial phase",
                 "conditions": provenance,
             },
@@ -471,8 +523,22 @@ def main(argv=None):
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--evaluation-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument(
+        "--window-s",
+        type=float,
+        nargs=2,
+        metavar=("START", "END"),
+        action="append",
+        default=[],
+        help="Also report this interval in seconds (repeatable).",
+    )
     args = parser.parse_args(argv)
-    analyze(args.run_dir, args.evaluation_dir, args.output_dir)
+    analyze(
+        args.run_dir,
+        args.evaluation_dir,
+        args.output_dir,
+        tuple((lo, hi) for lo, hi in args.window_s),
+    )
 
 
 if __name__ == "__main__":

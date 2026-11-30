@@ -6,6 +6,7 @@ import pytest
 from sim_swim.analysis.bundle_rotation import (
     archive_sample_indices,
     completed_rotation_cycles,
+    cumulative_axial_displacement_um,
     motor_root_lateral_arms_um,
     observation_windows,
     write_csv,
@@ -46,6 +47,29 @@ def test_inconsistent_coincident_archive_states_are_rejected():
     times[-1] = 0.0009
     with pytest.raises(ValueError, match="backwards"):
         archive_sample_indices(times, positions, dt_s=4e-6, position_tolerance_m=1e-12)
+
+
+def test_projected_center_increments_keep_sign_through_a_short_terminal_interval():
+    times = np.array([0.0, 0.001, 0.002, 0.0022])
+    centers_um = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [1, 0.9, 0]])
+    axes = np.array([[1, 0, 0], [1, 0, 0], [0, 1, 0], [0, 1, 0]])
+    displacement = cumulative_axial_displacement_um(centers_um * 1e-6, axes)
+    np.testing.assert_allclose(displacement, [0, 1, 1.5, 1.4])
+    projected_speed = np.sum(np.gradient(centers_um, times, axis=0) * axes, axis=1)
+    assert abs(np.trapezoid(projected_speed, times) - displacement[-1]) > 0.1
+
+
+def test_cycle_interpolates_signed_center_displacement_at_phase_crossings():
+    r = rows()
+    for record in r:
+        t = record["t_s"]
+        record["flag0_phase_rad"] = 2 * np.pi * t / 0.505
+        record["cumulative_forward_displacement_um"] = -t * t
+    cycles, _ = completed_rotation_cycles(r, 1)
+    assert len(cycles) == 2
+    first = -(0.50**2 + 0.51**2) / 2
+    assert cycles[0]["forward_displacement_um"] == pytest.approx(first)
+    assert cycles[1]["forward_displacement_um"] == pytest.approx(-(1.01**2) - first)
 
 
 def test_motor_root_lateral_arm_uses_first_segment_and_flag_axis():
@@ -121,6 +145,14 @@ def test_longer_run_has_actual_terminal_windows_and_no_duplicates():
     assert (1.5, 2.0) in windows and (1.75, 2.0) in windows
     assert len(set(windows)) == len(windows)
     assert observation_windows(0.04) == [(0.0, 0.04)]
+
+
+def test_short_diagnostic_windows_require_coverage_and_preserve_defaults():
+    blocks = ((0.0, 0.04), (0.04, 0.08), (0.08, 0.12))
+    assert observation_windows(0.12 + 1e-14, blocks + blocks) == [(0.0, 0.12), *blocks]
+    for bad in ((0.0, 1.0), (0.1, 0.04), (0.0, np.nan)):
+        with pytest.raises(ValueError, match="outside"):
+            observation_windows(0.12, (bad,))
 
 
 def test_accumulated_turns_do_not_imply_resolved_cycle_geometry():

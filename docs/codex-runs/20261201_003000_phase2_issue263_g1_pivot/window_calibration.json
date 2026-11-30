@@ -1,0 +1,88 @@
+{
+  "source_run_commit": "cc4a373c2c6514d3765f93642797c08077113497",
+  "formal_short_pending": true,
+  "calibration_reservations": [
+    {
+      "reservation": 42,
+      "cycles": 11,
+      "unchanged_cycle_preconditions": true,
+      "retrospective_max_cycle_displacement_shift_nm": 0.0017096367911917376
+    },
+    {
+      "reservation": 46,
+      "cycles": 0,
+      "unchanged_cycle_preconditions": true,
+      "retrospective_max_cycle_displacement_shift_nm": null
+    }
+  ],
+  "short_winner_44": "nf03__slots024__MK_combined",
+  "late_winner_44": "nf03__slots024__M_phase",
+  "stored_rate_ms": 1,
+  "intervals_s": [
+    [
+      0,
+      0.04
+    ],
+    [
+      0.04,
+      0.08
+    ],
+    [
+      0.08,
+      0.12
+    ]
+  ],
+  "long_window_s": [
+    0.65,
+    1
+  ],
+  "max_forward_error_vs_internal_nm": {
+    "coordinate_increments": 4.574434046999976e-06,
+    "integrated_gradient": 0.0015048218256437096
+  },
+  "local_inputs": {
+    "cadence.json": "38cef0d104536a983a52be82120feec0e0887d16dcaac90acf9e5a2641417a07",
+    "historical.json": "fd7471d2adc422c0ce33f1a8139b0f074cb6ff4782e02f911289f52e297f52c8",
+    "compare.py": "ee596850f50cf25165bc29cb4d97d2049fae164dc722977c0cc1232b0ed586d8",
+    "cadence.py": "c50c590d5277b52baec3c4f36c6a7cd16b9704845d877eb4fc96a4361e04ee69",
+    "verify.py": "ddf69282bf5eafdb2caa1e2a5d2638eaf843810e46dc1b58946947d55c8170e1",
+    "check_short.py": "62f6afa3e60594237318ac0deeb2db7995d17ffeb53359b19245cdb1638fbdba"
+  },
+  "campaigns": {
+    "44": {
+      "connector_timeseries_sha256": "a4cd4094231b97906f9aeb9814e8258cde1aff91f1104213d63e1500b3adae09",
+      "qc_summary_sha256": "a8d4386e2dc2b22a2da6ba11d01ac4bf1d6195409bc3f99394c5666dfaa6d4ca",
+      "source_commit": "e32c4ad033411c4bbdfb3fcc6583eab10b93e08e"
+    },
+    "46": {
+      "connector_timeseries_sha256": "fdc1c41ad340d55a0943e06467bb43037bbf1fc368ebd081b5b66fa2009eddf8",
+      "qc_summary_sha256": "5f6be9c2d3bf854af6eac7334afeb98e5731c0060fed8d559c63bee055b458c6",
+      "source_commit": "823f81873aa601e7a12ad026c80234db16f7fc2d"
+    }
+  },
+  "control47_max_three_window_error_against_matched_46_nm": 6.604352481565101e-11,
+  "control47_qc_scope": "completed Euler child only",
+  "short44_late44_nm": [
+    {
+      "id": "nf03__slots024__MK_combined",
+      "first_012s_nm": 5.664029269190823,
+      "late_065_1s_nm": 24.23774940460989
+    },
+    {
+      "id": "nf03__slots024__M_phase",
+      "first_012s_nm": 5.256194294281436,
+      "late_065_1s_nm": 40.85118851298177
+    },
+    {
+      "id": "nf03__slots024__DJ_control",
+      "first_012s_nm": 5.126118548919615,
+      "late_065_1s_nm": 35.78664110957563
+    },
+    {
+      "id": "nf03__slots024__K_internal",
+      "first_012s_nm": 5.064330478791259,
+      "late_065_1s_nm": 31.65422039288405
+    }
+  ],
+  "local_artifacts": "outputs/2026-12-01/004641/issue263_window_calibration"
+}
