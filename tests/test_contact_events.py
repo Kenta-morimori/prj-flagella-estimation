@@ -1,0 +1,205 @@
+"""Fixed-clock finite-segment contact events and the whole-interval checks."""
+
+from pathlib import Path
+
+import numpy as np
+import pytest
+from scipy.optimize import brentq
+
+from sim_swim.analysis.multi_run_campaign import (
+    build_campaign_conditions,
+    load_yaml,
+    normalize_campaign_config,
+)
+from sim_swim.dynamics.contact_event_bounds import _verify_separation
+from sim_swim.dynamics.contact_events import _FrozenContacts
+from sim_swim.dynamics.engine import DynamicsEngine
+from sim_swim.model.builder import ModelBuilder
+from sim_swim.sim.params import SimulationConfig
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_contact_and_release_with_separated_endpoints():
+    cutoff, decay, fc, mobility, dt = 1e-7, 5e-8, 1e-12, 1e9, 4e-4
+    q = cutoff * np.array([[-2, 0, 0], [2, 0, 0], [0, -2, 1.04], [0, 2, 1.04]])
+    normal = np.array([-0.5, -0.5, 0.5, 0.5])[:, None] * np.array([0, 0, 1])
+    tangent = np.tile([0.5, 0.0, 0.0], (4, 1))
+    a, b, stiffness = -0.4, -1.0, 4.0
+    force = fc * (a * normal + b * tangent)
+    system = _FrozenContacts(
+        q,
+        mobility * np.eye(q.size),
+        (normal + tangent).reshape(1, -1) * np.sqrt(stiffness / (mobility * dt)),
+        force.ravel(),
+        cutoff,
+        decay,
+        fc,
+        dt,
+        np.array([[0, 1, 2, 3]]),
+        np.full(4, 1e-6),
+        64 * np.finfo(float).eps * abs(q).max(),
+    )
+    displacement, loss = system.solve(0.0, max_step=0.25)
+
+    # In units of dt and M*Fc*dt, before contact the sum of the two modal
+    # displacements obeys S'=a+b-2*k*S; their difference obeys D'=a-b.
+    scale = mobility * fc * dt
+    gap = 0.04 * cutoff / scale
+
+    def free_gap(t):
+        return (
+            gap
+            + (a - b) * t / 2
+            + (a + b) * (-np.expm1(-2 * stiffness * t)) / (4 * stiffness)
+        )
+
+    closest = np.log(-(a + b) / (a - b)) / (2 * stiffness)
+    enter = brentq(free_gap, 0, closest, xtol=1e-15)
+    at_entry = (a + b) / (2 * stiffness) * (-np.expm1(-2 * stiffness * enter))
+    # On the sliding face S'=b-k*S, until the required reaction k*S-a reaches zero.
+    leave = enter - np.log((a - b) / (stiffness * at_entry - b)) / stiffness
+    end_sum = (a + b) / (2 * stiffness) + (
+        a / stiffness - (a + b) / (2 * stiffness)
+    ) * np.exp(-2 * stiffness * (1 - leave))
+    end_diff = -2 * gap - a / stiffness + (a - b) * (1 - leave)
+    expected = (
+        scale * ((end_sum + end_diff) * normal + (end_sum - end_diff) * tangent) / 2
+    )
+    np.testing.assert_allclose(displacement, expected, rtol=1e-8, atol=1e-17)
+    assert loss == pytest.approx(
+        np.sum(force * expected)
+        - 0.5 * np.linalg.norm(system.basis @ expected.ravel()) ** 2,
+        rel=1e-8,
+        abs=0,
+    )
+
+    # A polynomial with the same outside/outside classification can enter the potential.
+    path = np.repeat(q[None], 3, axis=0)
+    path[1, 2:, 2] -= 0.3 * cutoff
+    with pytest.raises(RuntimeError, match="cutoff"):
+        _verify_separation(path[None], np.array([1]), cutoff, system.eps)
+
+
+@pytest.mark.parametrize(
+    "pose, time_s, legacy_reference",
+    [
+        (
+            "docs/codex-runs/20261201_065741_phase2_issue263_phase_contact_replay/minus5_21468.csv",
+            0.021468,
+            True,
+        ),
+        ("tests/fixtures/g1_contact_release_m.csv", 0.010404, False),
+    ],
+    ids=["three-coupled-contacts", "one-contact-releases-as-another-enters"],
+)
+def test_g1_event_step_matches_refined_reference(pose, time_s, legacy_reference):
+    campaign = normalize_campaign_config(
+        load_yaml(
+            ROOT
+            / "conf/phase2_multi_run/2010_hex_nf3_g1_coaxial_event_contact_012s_issue263.yaml"
+        )
+    )
+    condition = next(
+        c
+        for c in build_campaign_conditions(campaign)
+        if c["condition_id"].endswith("minus5")
+    )
+    cfg = SimulationConfig.from_dict(
+        load_yaml(ROOT / campaign["base_config"])
+    ).with_overrides(condition["config_overrides"])
+    assert cfg.time.integration_method == "torsion_event_contact"
+    start = np.loadtxt(ROOT / pose, delimiter=",", skiprows=1)
+
+    def integrate(config, substeps):
+        model = ModelBuilder(config).build()
+        engine = DynamicsEngine(model, config)
+        model.positions_m = start.copy()
+        engine.t_star = time_s / config.tau_s
+        work = loss = 0.0
+        for _ in range(substeps):
+            step = engine.step(config.dt_star / substeps)
+            work += float(
+                np.sum(
+                    step.motor_forces
+                    * (step.positions_after_m - step.positions_before_m)
+                )
+            )
+            loss += step.frozen_discrete_contact_dissipation_J
+        return model.positions_m - start, work, loss
+
+    coarse, work, loss = integrate(cfg, 1)
+    if legacy_reference:
+        fine_cfg = cfg.with_overrides(
+            {
+                "time": {
+                    "integration": {"method": "torsion_exponential_discrete_contact"}
+                }
+            }
+        )
+        with pytest.raises(RuntimeError, match="re-entered"):
+            integrate(fine_cfg, 1)
+        fine, fine_work, fine_loss = integrate(fine_cfg, 64)
+    else:
+        fine, fine_work, fine_loss = integrate(cfg, 4)
+    assert np.linalg.norm(coarse - fine) < 1e-4 * np.linalg.norm(fine)
+    assert work > 0 and loss > 0
+    assert work == pytest.approx(fine_work, rel=1e-4, abs=0)
+    assert loss == pytest.approx(fine_loss, rel=1e-4, abs=0)
+
+
+def test_zero_external_load_relaxes_an_inside_pair_to_the_cutoff():
+    from sim_swim.dynamics.contact_events import _resolve_event_step
+
+    cutoff, decay, scale, mobility, dt = 1e-7, 5e-8, 1e-12, 1e9, 4e-4
+    gap = -0.25 * cutoff
+    q = cutoff * np.array([[-2.0, 0, 0], [2.0, 0, 0], [0, -2, 0.75], [0, 2, 0.75]])
+    normal = np.array([-0.5, -0.5, 0.5, 0.5])[:, None] * np.array([0, 0, 1])
+    repulsion = scale * np.exp(-gap / decay) * normal
+    dx, loss = _resolve_event_step(
+        q,
+        np.empty((0, 4), int),
+        np.empty(0),
+        mobility * np.eye(q.size),
+        repulsion,
+        repulsion,
+        np.array([[0, 1], [2, 3]]),
+        np.array([[0, 1]]),
+        scale * decay * np.exp(cutoff / decay),
+        decay,
+        cutoff,
+        dt,
+    )
+    np.testing.assert_allclose(dx, -gap * normal, rtol=1e-8, atol=1e-17)
+    assert loss == pytest.approx(
+        scale * decay * np.expm1(-gap / decay), rel=1e-8, abs=0
+    )
+
+
+def test_bernstein_curve_matches_scipy_dense_output_between_ode_nodes():
+    from math import comb
+
+    from scipy.integrate import solve_ivp
+
+    from sim_swim.dynamics.contact_event_bounds import _control_points
+
+    initial = np.linspace(-0.3, 0.4, 13)
+    solved = solve_ivp(
+        lambda t, y: np.cos(t + np.arange(len(y))) * y + np.sin(3 * t),
+        (0, 1),
+        initial,
+        method="DOP853",
+        dense_output=True,
+        rtol=1e-10,
+        atol=1e-13,
+    )
+    for arc in solved.sol.interpolants:
+        controls = _control_points(arc, (4, 3), 2e-9)
+        n = len(controls) - 1
+        for fraction in np.linspace(0, 1, 11):
+            expected = arc(arc.t_old + arc.h * fraction)[:-1].reshape(4, 3) * 2e-9
+            obtained = sum(
+                p * comb(n, j) * fraction**j * (1 - fraction) ** (n - j)
+                for j, p in enumerate(controls)
+            )
+            np.testing.assert_allclose(obtained, expected, atol=5e-24, rtol=1e-12)

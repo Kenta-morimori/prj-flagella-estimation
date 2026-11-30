@@ -5,8 +5,10 @@ import pytest
 from scipy.spatial.transform import Rotation
 
 from sim_swim.dynamics.contact_integration import (
+    ContactEventRequired,
     _distance,
     _distance_gradient,
+    _prox_gap,
     _relative_secant,
     discrete_contact_step,
 )
@@ -421,3 +423,11 @@ def test_unresolved_impulse_residual_is_rejected_after_both_methods(monkeypatch)
     with pytest.raises(RuntimeError, match="impulse did not converge"):
         update(q, force)
     assert calls == ["hybr", "lm"]
+
+
+def test_unrepresentable_trial_gap_requests_contact_resolution():
+    # Finite measured gap and mobility from a shared-vertex trial. The
+    # nonlinear solver's provisional gap lies thousands of decay lengths away.
+    with np.errstate(over="raise", invalid="raise"):
+        with pytest.raises(ContactEventRequired, match="exponential range"):
+            _prox_gap(-5.3e-23, -7.45e-4, 4.3e-11, 2e-7, 7.2e-20)

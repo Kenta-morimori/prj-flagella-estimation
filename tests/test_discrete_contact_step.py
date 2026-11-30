@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from sim_swim.analysis.multi_run_campaign import load_yaml
-from sim_swim.dynamics import contact_integration
+from sim_swim.dynamics import contact_events, contact_integration
 from sim_swim.dynamics.time_integration import verify_frozen_dihedral_increment
 from sim_swim.sim.core import Simulator
 from sim_swim.sim.params import SimulationConfig
@@ -16,11 +16,11 @@ ROOT = Path(__file__).resolve().parents[1]
 METHOD = "torsion_exponential_discrete_contact"
 
 
-def simulation_config():
+def simulation_config(method=METHOD):
     raw = load_yaml(ROOT / "conf/sim_swim_2010_hex.yaml")
     return SimulationConfig.from_dict(raw).with_overrides(
         {
-            "time": {"integration": {"method": METHOD}},
+            "time": {"integration": {"method": method}},
             "output": {
                 "rotation_diagnostics": True,
                 "segment_contact_diagnostics": True,
@@ -44,8 +44,17 @@ def test_nearly_straight_torsion_plane_cannot_reverse_unobserved():
     verify_frozen_dihedral_increment(before, after, quads)
 
 
-def test_discrete_contact_rejected_step_can_be_retried(monkeypatch):
-    config = simulation_config()
+@pytest.mark.parametrize(
+    "method,module,kernel",
+    [
+        (METHOD, contact_integration, "discrete_contact_step"),
+        ("torsion_event_contact", contact_events, "event_contact_step"),
+    ],
+)
+def test_discrete_contact_rejected_step_can_be_retried(
+    monkeypatch, method, module, kernel
+):
+    config = simulation_config(method)
     candidate = Simulator(config).engine
     reference = Simulator(config).engine
     before = candidate.model.positions_m.copy()
@@ -57,7 +66,7 @@ def test_discrete_contact_rejected_step_can_be_retried(monkeypatch):
         raise RuntimeError("unresolved contact")
 
     with monkeypatch.context() as patch:
-        patch.setattr(contact_integration, "discrete_contact_step", reject)
+        patch.setattr(module, kernel, reject)
         with pytest.raises(RuntimeError, match="unresolved contact"):
             candidate.step(config.dt_star)
     assert candidate.t_star == candidate.segment_contact_tracker.steps == 0
@@ -73,8 +82,9 @@ def test_discrete_contact_rejected_step_can_be_retried(monkeypatch):
     np.testing.assert_array_equal(actual.positions_after_m, control.positions_after_m)
 
 
-def test_discrete_contact_work_is_recorded_separately(tmp_path):
-    config = simulation_config()
+@pytest.mark.parametrize("method", [METHOD, "torsion_event_contact"])
+def test_discrete_contact_work_is_recorded_separately(tmp_path, method):
+    config = simulation_config(method)
     sim = Simulator(config)
     initial = sim.engine.step(0)
     assert initial.frozen_discrete_contact_dissipation_J == 0

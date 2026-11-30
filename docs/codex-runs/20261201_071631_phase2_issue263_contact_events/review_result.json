@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "接触イベントを固定刻み内で解く実験候補の実装と、局所再生・刻み比較・3条件の並列実行計画を確認した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "0.12秒の共通QCと固定カメラ再生、周期平均前進と摂動再現は未判定。",
+    "共有頂点の反力を決められない姿勢では保守的に停止する。"
+  ],
+  "tests_reviewed": [
+    "接触の回帰テスト29件、全pytest 1,229件とsubtest 15件が通過。ruff check、ruff format --check、git diff --checkを実施。",
+    "3位相の各705保存姿勢を取得し、旧固定コミットの保存軌道と重なる2,065姿勢が完全一致。−5°では4・2 µsで束幅超過の同一区間を確認した。",
+    "停止直前の1ステップをMac・cs10と256分割参照で比較した。両環境のdry-runでworker数・条件・入出力分離・入力SHA・初期離隔を照合した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/phase2/phase2_263_fixed_step_update.md",
+    "docs/codex-runs/20261201_071631_phase2_issue263_contact_events/evidence.json"
+  ],
+  "user_review_points": [
+    "0.12秒での幅の回復、仕事収支、回転・前進を見て1秒への昇格を判断する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既定の積分法・力学則・出力契約を維持したpending候補。採択とcanonicalの判断は後続の長期検証を要する。",
+  "commit_type": "implementation",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "固定コミットの並列計画と既知停止姿勢をcs10で再照合し、0.12秒を新規予約する。"
+  ]
+}

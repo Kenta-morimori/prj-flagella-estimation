@@ -858,7 +858,7 @@ class DynamicsEngine:
             dt_star: 無次元時間刻み（dt/tau）。
         """
 
-        if self.cfg.time.integration_method != "torsion_exponential_discrete_contact":
+        if not self.cfg.time.uses_contact_integration:
             return self._step(dt_star)
 
         # The contact solve may reject an unresolved crossing. A retry must
@@ -1279,10 +1279,17 @@ class DynamicsEngine:
         brownian_disp = xi.reshape((-1, 3))
         frozen_dissipation = None
         contact_dissipation = None
-        if self.cfg.time.integration_method == "torsion_exponential_discrete_contact":
-            from sim_swim.dynamics.contact_integration import discrete_contact_step
+        if self.cfg.time.uses_contact_integration:
+            if self.cfg.time.integration_method == "torsion_event_contact":
+                from sim_swim.dynamics.contact_events import (
+                    event_contact_step as integrate_contact,
+                )
+            else:
+                from sim_swim.dynamics.contact_integration import (
+                    discrete_contact_step as integrate_contact,
+                )
 
-            delta, contact_dissipation = discrete_contact_step(
+            delta, contact_dissipation = integrate_contact(
                 pos_before,
                 self.integration_torsion_quads,
                 self.integration_torsion_stiffness,

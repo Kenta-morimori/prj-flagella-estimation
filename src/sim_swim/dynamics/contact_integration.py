@@ -28,7 +28,11 @@ def _distance(points: np.ndarray) -> float:
     return _closest_points_on_segments(*points)[-1]
 
 
-class _EndpointImpulseError(RuntimeError):
+class ContactEventRequired(RuntimeError):
+    """An endpoint contact solve could not resolve the trial at the given timestep."""
+
+
+class _EndpointImpulseError(ContactEventRequired):
     """The force secant is inconsistent with the measured endpoint."""
 
 
@@ -261,7 +265,7 @@ def _verify_sweep(path, ids, cutoff, eps):
         nonlocal examined
         examined += 1
         if examined > 4096 or depth > 54:
-            raise RuntimeError(
+            raise ContactEventRequired(
                 f"Discrete contact could not resolve a swept cutoff at beads "
                 f"{ids.tolist()} ({depth=}, {examined=}, "
                 f"glo={left[-1] - cutoff:.4g}, ghi={right[-1] - cutoff:.4g})"
@@ -295,7 +299,9 @@ def _verify_sweep(path, ids, cutoff, eps):
         middle = _sweep_endpoint(path.at(midtime)[ids])
         g0, gm, g1 = d0 - cutoff, middle[-1] - cutoff, d1 - cutoff
         if (min(g0, g1) > eps and gm < -eps) or (max(g0, g1) < -eps and gm > eps):
-            raise RuntimeError("Discrete contact swept path re-entered the cutoff")
+            raise ContactEventRequired(
+                "Discrete contact swept path re-entered the cutoff"
+            )
         return classify(lo, midtime, left, middle, depth + 1) + classify(
             midtime, hi, middle, right, depth + 1
         )
@@ -312,7 +318,10 @@ def _verify_sweep(path, ids, cutoff, eps):
     # endpoint energy difference even though it has a resolved interior force.
     observed = set(sequence)
     if (observed - {start, end}) or transitions > int(start * end < 0):
-        raise RuntimeError("Discrete contact swept path re-entered the cutoff")
+        raise ContactEventRequired("Discrete contact swept path re-entered the cutoff")
+
+
+_MAX_EXPONENT = np.log(np.finfo(float).max)
 
 
 def _prox_gap(g0, y, compliance, decay, eps):
@@ -325,10 +334,19 @@ def _prox_gap(g0, y, compliance, decay, eps):
     def equation(x):
         return x - y - compliance * _relative_secant(g0, x, decay)
 
+    # The coupled root finder can propose an unphysical gap far beyond the
+    # actual segment separation. Its scalar bracket must be representable.
+    if y < min(g0, -decay * _MAX_EXPONENT):
+        raise ContactEventRequired("Trial contact gap exceeds the exponential range")
     upper = y + compliance * max(1.0, np.exp(-min(g0, y, 0.0) / decay)) * 1.1
     if equation(y) >= 0:
         return 0.0
-    x = brentq(equation, y, upper, xtol=1e-27, rtol=1e-14)
+    try:
+        x = brentq(equation, y, upper, xtol=1e-27, rtol=1e-14)
+    except RuntimeError as exc:
+        raise ContactEventRequired(
+            "Discrete contact scalar impulse did not converge"
+        ) from exc
     return (x - y) / compliance
 
 
@@ -407,7 +425,7 @@ def _solve(
                 alpha = trial
                 break
         else:
-            raise RuntimeError("Discrete contact impulse did not converge")
+            raise ContactEventRequired("Discrete contact impulse did not converge")
         average_force = other_forces + cutoff_force * (gradients.T @ alpha)
         proposed = (response @ average_force).reshape(positions.shape)
         if np.max(np.abs(proposed - delta)) <= length_roundoff:
@@ -427,7 +445,7 @@ def _solve(
                 break
         delta = proposed
     else:
-        raise RuntimeError("Discrete contact geometry did not converge")
+        raise ContactEventRequired("Discrete contact geometry did not converge")
     # Validate against actual endpoint distances independently of the linearized
     # constraints. Preserve the solved interior impulse on a stationary face.
     for ids, g0, magnitude, gradient_row in zip(

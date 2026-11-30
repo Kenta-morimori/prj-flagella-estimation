@@ -566,10 +566,18 @@ class TimeParams:
             "euler",
             "torsion_exponential",
             "torsion_exponential_discrete_contact",
+            "torsion_event_contact",
         ):
             raise ValueError(
                 f"Unsupported time.integration.method: {self.integration_method!r}"
             )
+
+    @property
+    def uses_contact_integration(self) -> bool:
+        return self.integration_method in (
+            "torsion_exponential_discrete_contact",
+            "torsion_event_contact",
+        )
 
 
 @dataclass(frozen=True)
@@ -874,7 +882,7 @@ class SimulationConfig:
                 f"{self.time.integration_method} requires deterministic dynamics (Brownian off)"
             )
         if (
-            self.time.integration_method == "torsion_exponential_discrete_contact"
+            self.time.uses_contact_integration
             and self.potentials.spring_spring_repulsion.force_curve
             != "exponential_cutoff"
         ):
