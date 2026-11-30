@@ -550,28 +550,71 @@ def _closest_points_on_segments(
     return p1 + s * u_m, p2 + t * v_m, s, t, distance
 
 
+def _segment_distance_bounds(points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Conservative lower and upper distances for batches of finite segment pairs."""
+    # Work at unit scale so projections also work for very short or long segments.
+    # The guard covers rounding in the feasible points, the unit normal and its projections.
+    dtype = points.dtype if np.issubdtype(points.dtype, np.floating) else np.float64
+    points = np.asarray(points, dtype=np.float64)
+    scale = np.max(np.abs(points), axis=(1, 2))
+    normalized = points / np.where(scale > 0.0, scale, 1.0)[:, None, None]
+    a0, a1, b0, b1 = normalized.transpose(1, 0, 2)
+    u, v, w = a1 - a0, b1 - b0, a0 - b0
+
+    def project(offset, direction, squared_length):
+        numerator = np.vecdot(offset, direction)
+        t = np.divide(
+            numerator,
+            squared_length,
+            out=np.zeros_like(numerator),
+            where=squared_length > 0,
+        )
+        return np.clip(t, 0.0, 1.0)[:, None]
+
+    uu = np.vecdot(u, u)
+    vv = np.vecdot(v, v)
+    s = project(0.5 * v - w, u, uu)
+    t = project(w + s * u, v, vv)
+    s = project(t * v - w, u, uu)
+    separation = w + s * u - t * v
+    # Any two feasible points bound the minimum from above. Any unit direction
+    # separating the endpoint projection intervals bounds it from below, even
+    # when the alternating projections have not found the closest points.
+    upper = np.linalg.norm(separation, axis=1)
+    normal = np.divide(
+        separation,
+        upper[:, None],
+        out=np.zeros_like(separation),
+        where=upper[:, None] > 0,
+    )
+    center_gap = np.vecdot(w + 0.5 * (u - v), normal)
+    reach_a = np.abs(np.vecdot(u, normal))
+    reach_b = np.abs(np.vecdot(v, normal))
+    lower = center_gap - 0.5 * (reach_a + reach_b)
+    padding = 128 * np.finfo(dtype).eps
+    return (lower - padding) * scale, (upper + padding) * scale
+
+
 def _possible_contact_indices(positions, springs, pairs, cutoff, observer):
     """Keep every potential contact and every potential closest-pair witness."""
-    if observer is not None and not hasattr(observer, "distance_search_radii"):
-        # Arbitrary observers may consume the individual distances of all pairs.
-        return range(len(pairs))
+    if observer is not None:
+        if not hasattr(observer, "distance_search_radii"):
+            # Arbitrary observers may consume the individual distances of all pairs.
+            return range(len(pairs))
+        ends = springs[pairs].reshape(-1, 4)
+        lower, upper = _segment_distance_bounds(positions[ends])
+        radius = np.maximum(cutoff, observer.distance_search_radii(upper))
+        return np.flatnonzero(~(lower > radius))
     starts = positions[springs[:, 0]]
     ends = positions[springs[:, 1]]
     lower = np.minimum(starts, ends)
     upper = np.maximum(starts, ends)
     a, b = pairs.T
-    # Each projected bounding-box gap is a lower bound on segment distance.
     gap = np.maximum(lower[a] - upper[b], lower[b] - upper[a]).max(axis=1)
-    radius = cutoff
-    if observer is not None:
-        middle = 0.5 * starts + 0.5 * ends
-        possible_distance = np.linalg.norm(middle[a] - middle[b], axis=1)
-        radius = np.maximum(cutoff, observer.distance_search_radii(possible_distance))
-    # Keep borderline pairs for the original scalar solver, including ties.
     scale = float(np.max(np.abs(positions)))
     dtype = positions.dtype if np.issubdtype(positions.dtype, np.inexact) else float
     padding = 64 * np.finfo(dtype).eps * scale
-    return np.flatnonzero(~(gap > radius + padding))
+    return np.flatnonzero(~(gap > cutoff + padding))
 
 
 def compute_segment_repulsion_forces(

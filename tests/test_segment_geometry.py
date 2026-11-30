@@ -9,6 +9,7 @@ import pytest
 
 from sim_swim.dynamics.forces import (
     _closest_points_on_segments,
+    _segment_distance_bounds,
     compute_segment_repulsion_forces,
 )
 
@@ -39,6 +40,8 @@ def test_closed_segment_closest_points_across_length_scales(
 ) -> None:
     p = np.array(points, dtype=float) * scale
     a, b, s, t, distance = _closest_points_on_segments(*p)
+    lower, upper = _segment_distance_bounds(p[None])
+    assert lower[0] <= distance <= upper[0]
     np.testing.assert_allclose(a / scale, expected_a, atol=1e-12)
     np.testing.assert_allclose(b / scale, expected_b, atol=1e-12)
     assert 0 <= s <= 1 and 0 <= t <= 1
@@ -51,6 +54,8 @@ def test_closed_segment_closest_points_across_length_scales(
 def test_nearly_parallel_interior_closest_points(scale: float) -> None:
     points = np.array([[-1, 0, 0], [1, 0, 0], [-1, -1e-8, 0.1], [1, 1e-8, 0.1]]) * scale
     a, b, s, t, distance = _closest_points_on_segments(*points)
+    lower, upper = _segment_distance_bounds(points[None])
+    assert lower[0] <= distance <= upper[0]
     np.testing.assert_allclose(a / scale, [0, 0, 0], atol=1e-10)
     np.testing.assert_allclose(b / scale, [0, 0, 0.1], atol=1e-10)
     assert s == pytest.approx(0.5)

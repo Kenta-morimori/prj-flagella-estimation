@@ -15,6 +15,7 @@ from scipy.optimize import brentq, root
 
 from sim_swim.dynamics.forces import (
     _closest_points_on_segments,
+    _segment_distance_bounds,
 )
 from sim_swim.dynamics.time_integration import (
     phi2_negative,
@@ -216,10 +217,15 @@ class _Path:
 def _candidate_indices(q, ends, bead_travel, cutoff, eps, *, first_only=False):
     """Lower bound on each eligible pair's distance over the entire trial path."""
     geom = q[ends].reshape(-1, 2, 2, 3)
-    low, high = geom.min(axis=2), geom.max(axis=2)
+    low = np.minimum(geom[:, :, 0], geom[:, :, 1])
+    high = np.maximum(geom[:, :, 0], geom[:, :, 1])
     sep = np.maximum(0.0, np.maximum(low[:, 0] - high[:, 1], low[:, 1] - high[:, 0]))
     travel = bead_travel[ends].reshape(-1, 2, 2).max(axis=2).sum(axis=1)
-    nearby = np.flatnonzero(np.linalg.norm(sep, axis=1) <= cutoff + travel + eps)
+    radius = cutoff + travel + eps
+    nearby = np.flatnonzero(np.linalg.norm(sep, axis=1) <= radius)
+    if nearby.size:
+        lower, _ = _segment_distance_bounds(geom[nearby].reshape(-1, 4, 3))
+        nearby = nearby[~(lower > radius[nearby])]
     selected = []
     for i in nearby:
         if _distance(q[ends[i]]) <= cutoff + travel[i] + eps:
