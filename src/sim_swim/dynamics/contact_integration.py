@@ -395,12 +395,18 @@ def _solve(
             )
             return magnitudes - contact
 
-        solution = root(residual, alpha, method="hybr", options={"xtol": 1e-10})
-        alpha = solution.x
-        # Dimensionless impulse residual in units of the inside cutoff force.
-        # The actual endpoint displacement and pair work are checked below.
-        scaled_residual = np.max(np.abs(residual(alpha)))
-        if not np.isfinite(scaled_residual) or scaled_residual > 2e-7:
+        # Different segment pairs can touch the same body vertex. Keep every
+        # pair's work and, if the hybrid iteration stalls, solve the same
+        # residual by damped least squares from the original impulse estimate.
+        for method, options in (
+            ("hybr", {"xtol": 1e-10}),
+            ("lm", {"xtol": 1e-10, "ftol": 1e-10}),
+        ):
+            trial = root(residual, alpha, method=method, options=options).x
+            if np.isfinite(trial).all() and np.max(np.abs(residual(trial))) <= 2e-7:
+                alpha = trial
+                break
+        else:
             raise RuntimeError("Discrete contact impulse did not converge")
         average_force = other_forces + cutoff_force * (gradients.T @ alpha)
         proposed = (response @ average_force).reshape(positions.shape)

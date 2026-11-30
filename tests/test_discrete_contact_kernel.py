@@ -345,3 +345,79 @@ def test_subpicometer_cutoff_crossing_matches_scalar_force_balance():
         displacement, DT * mobility * expected, rtol=2e-10, atol=1e-24
     )
     np.testing.assert_allclose(loss, np.sum(expected * displacement), rtol=2e-10)
+
+
+def test_two_coupled_shared_vertex_contacts_agree_with_refined_step():
+    from pathlib import Path
+
+    from sim_swim.analysis.multi_run_campaign import (
+        build_campaign_conditions,
+        load_yaml,
+        normalize_campaign_config,
+    )
+    from sim_swim.dynamics.engine import DynamicsEngine
+    from sim_swim.model.builder import ModelBuilder
+    from sim_swim.sim.params import SimulationConfig
+
+    # 20.152 ms, baseline phase of the archived G1 run. Five spring pairs
+    # meet at each of two body vertices. The ten pair impulses are coupled.
+    tests = Path(__file__).resolve().parent
+    campaign = normalize_campaign_config(
+        load_yaml(
+            tests.parent
+            / "conf/phase2_multi_run/2010_hex_nf3_g1_coaxial_slot2_012s_issue263.yaml"
+        )
+    )
+    condition = next(
+        c
+        for c in build_campaign_conditions(campaign)
+        if c["condition_id"] == "nf03__slots024__D_coaxial_zero"
+    )
+    cfg = SimulationConfig.from_dict(
+        load_yaml(tests.parent / campaign["base_config"])
+    ).with_overrides(condition["config_overrides"])
+    start = np.loadtxt(
+        tests / "fixtures/g1_two_site_contact_m.csv", delimiter=",", skiprows=1
+    )
+
+    def integrate(substeps):
+        model = ModelBuilder(cfg).build()
+        engine = DynamicsEngine(model, cfg)
+        model.positions_m = start.copy()
+        engine.t_star = 0.020152 / cfg.tau_s
+        loss = work = 0.0
+        for _ in range(substeps):
+            step = engine.step(cfg.dt_star / substeps)
+            loss += step.frozen_discrete_contact_dissipation_J
+            work += np.sum(
+                step.motor_forces * (step.positions_after_m - step.positions_before_m)
+            )
+        return model.positions_m - start, loss, work
+
+    coarse, loss, work = integrate(1)
+    fine, fine_loss, fine_work = integrate(8)
+    assert np.linalg.norm(fine) > 0
+    assert np.linalg.norm(coarse - fine) < 1e-4 * np.linalg.norm(fine)
+    assert loss > 0 and work > 0
+    assert loss == pytest.approx(fine_loss, rel=1e-4, abs=0)
+    assert work == pytest.approx(fine_work, rel=1e-4, abs=0)
+
+
+def test_unresolved_impulse_residual_is_rejected_after_both_methods(monkeypatch):
+    from types import SimpleNamespace
+
+    from sim_swim.dynamics import contact_integration as contact
+
+    calls = []
+
+    def stalled(fun, guess, *, method, options):
+        calls.append(method)
+        return SimpleNamespace(success=True, x=np.zeros_like(guess))
+
+    monkeypatch.setattr(contact, "root", stalled)
+    q = pair(0.0)
+    normal = _distance_gradient(q, q, 0.0)
+    force = -0.37 * AMPLITUDE / DECAY * np.exp(-CUTOFF / DECAY) * normal
+    with pytest.raises(RuntimeError, match="impulse did not converge"):
+        update(q, force)
+    assert calls == ["hybr", "lm"]
