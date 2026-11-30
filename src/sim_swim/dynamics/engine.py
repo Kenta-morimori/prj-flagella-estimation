@@ -31,7 +31,10 @@ from sim_swim.dynamics.frame_potential import attachment_frame_energy_forces
 from sim_swim.dynamics.hydro_rpy import compute_rpy_mobility
 from sim_swim.dynamics.phase_drive import PhaseWorkDrive
 from sim_swim.dynamics.segment_contact_diagnostics import SegmentContactTracker
-from sim_swim.dynamics.time_integration import torsion_exponential_step
+from sim_swim.dynamics.time_integration import (
+    torsion_exponential_step,
+    verify_frozen_dihedral_increment,
+)
 from sim_swim.model.types import PolymorphState, SimModel
 from sim_swim.sim.hook_frame import (
     hook_attach_frame,
@@ -1295,6 +1298,10 @@ class DynamicsEngine:
                 dt_s,
             )
             pos_after = pos_before + delta
+            if dt_s:
+                verify_frozen_dihedral_increment(
+                    pos_before, pos_after, self.integration_torsion_quads
+                )
         elif self.cfg.time.integration_method == "torsion_exponential":
             delta, stiffness_work = torsion_exponential_step(
                 pos_before,

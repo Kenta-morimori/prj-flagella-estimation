@@ -8,6 +8,7 @@ import pytest
 
 from sim_swim.analysis.multi_run_campaign import load_yaml
 from sim_swim.dynamics import contact_integration
+from sim_swim.dynamics.time_integration import verify_frozen_dihedral_increment
 from sim_swim.sim.core import Simulator
 from sim_swim.sim.params import SimulationConfig
 
@@ -26,6 +27,21 @@ def simulation_config():
             },
         }
     )
+
+
+def test_nearly_straight_torsion_plane_cannot_reverse_unobserved():
+    before = 1e-6 * np.array([[-1, 1e-6, 0], [0, 0, 0], [1, 0, 0], [2, 1, 0.1]])
+    after = before.copy()
+    after[0, 1] *= -1
+    quads = np.array([[0, 1, 2, 3]])
+    with pytest.raises(RuntimeError, match="Unresolved frozen torsion update"):
+        verify_frozen_dihedral_increment(before, after, quads)
+
+    # Crossing the angular reporting cut by a small increment is resolved.
+    before[3] = [2e-6, -1e-6, 1e-11]
+    after = before.copy()
+    after[3, 2] *= -1
+    verify_frozen_dihedral_increment(before, after, quads)
 
 
 def test_discrete_contact_rejected_step_can_be_retried(monkeypatch):

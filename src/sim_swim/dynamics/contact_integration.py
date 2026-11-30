@@ -103,7 +103,7 @@ class _Response:
 class _Path:
     """The interpolated frozen step, including conservative bounds on its motion."""
 
-    def __init__(self, response, q, force, dt):
+    def __init__(self, response, q, force, dt, endpoint_delta):
         self.response = response
         self.start = q
         self.dt = dt
@@ -111,15 +111,33 @@ class _Path:
         self.accel_modes = (response.modes * (response.modes.T @ force)).reshape(
             len(q), 3, len(response.rates)
         )
-        # exp(-lambda t) <= 1. This integral upper bound is valid even when
-        # endpoint displacements cancel; no candidate is excluded by endpoints alone.
-        rate = response.rates
-        integ = np.full_like(rate, dt)
-        positive = rate > 0
-        integ[positive] = -np.expm1(-rate[positive] * dt) / rate[positive]
-        upper = np.abs(self.v0) + np.abs(self.accel_modes) @ integ
-        self.travel = dt * np.linalg.norm(upper, axis=1)
         self.cache = {0.0: q}
+        # Each mode has acceleration -a exp(-lambda t). Its deviation from
+        # the endpoint chord is bounded by |a| dt²/8 (bounded acceleration)
+        # and by |a|/lambda² (the exponential is between zero and one).
+        # This remains conservative when a stiff transient reverses direction.
+        rates = response.rates
+        weights = np.full_like(rates, dt**2 / 8)
+        fast = rates * dt > np.sqrt(8)
+        weights[fast] = (1 / rates[fast]) ** 2
+        deviation = np.abs(self.accel_modes) @ weights
+        # Account for cancellation in the evaluated chord, including its
+        # independently accumulated operator endpoint. Each coordinate is in m.
+        drift_scale = dt * (np.abs(response.mobility) @ np.abs(force))
+        mode_scale = np.abs(response.modes) @ (
+            phi2_negative(dt * rates) * (np.abs(response.modes).T @ np.abs(force))
+        )
+        arithmetic_scale = np.abs(q) + (drift_scale + dt**2 * mode_scale).reshape(
+            q.shape
+        )
+        pad = 64 * np.finfo(float).eps * (q.size + len(rates)) * arithmetic_scale
+        chord = np.maximum(
+            np.linalg.norm(self.at(dt) - q, axis=1),
+            np.linalg.norm(endpoint_delta, axis=1),
+        )
+        self.travel = chord + np.linalg.norm(deviation + pad, axis=1)
+        if not np.isfinite(self.travel).all():
+            raise RuntimeError("Unresolved discrete contact travel bound")
 
     def at(self, t):
         if t not in self.cache:
@@ -128,14 +146,20 @@ class _Path:
         return self.cache[t]
 
 
-def _candidate_indices(q, ends, bead_travel, cutoff, eps):
+def _candidate_indices(q, ends, bead_travel, cutoff, eps, *, first_only=False):
     """Lower bound on each eligible pair's distance over the entire trial path."""
     geom = q[ends].reshape(-1, 2, 2, 3)
     low, high = geom.min(axis=2), geom.max(axis=2)
     sep = np.maximum(0.0, np.maximum(low[:, 0] - high[:, 1], low[:, 1] - high[:, 0]))
     travel = bead_travel[ends].reshape(-1, 2, 2).max(axis=2).sum(axis=1)
     nearby = np.flatnonzero(np.linalg.norm(sep, axis=1) <= cutoff + travel + eps)
-    return [int(i) for i in nearby if _distance(q[ends[i]]) <= cutoff + travel[i] + eps]
+    selected = []
+    for i in nearby:
+        if _distance(q[ends[i]]) <= cutoff + travel[i] + eps:
+            selected.append(int(i))
+            if first_only:
+                break
+    return selected
 
 
 def _verify_sweep(path, ids, cutoff, eps):
@@ -381,12 +405,9 @@ def discrete_contact_step(
             "Discrete contact requires nonnegative instantaneous dissipation"
         )
     travel_bound = dt_s * np.sqrt(block_bounds * power)
-    selected = set(
-        _candidate_indices(
-            positions, pair_beads, travel_bound, cutoff_m, length_roundoff
-        )
-    )
-    if not selected:
+    if not _candidate_indices(
+        positions, pair_beads, travel_bound, cutoff_m, length_roundoff, first_only=True
+    ):
         if np.any(initial_repulsion):
             raise RuntimeError("Initial force disagrees with discrete contact coverage")
         delta, stiffness_work = torsion_exponential_step(
@@ -397,11 +418,28 @@ def discrete_contact_step(
     step_operator = response.operator(dt_s)
     delta = (step_operator @ force).reshape(positions.shape)
     other_forces = force - initial_repulsion.ravel()
+    selected: set[int] = set()
     while True:
-        active = pair_beads[sorted(selected)]
+        # The scalar SPD bound above only proves the inexpensive empty case.
+        # For the actual trial force, certify all eligible pairs using their
+        # bead-specific path envelopes. Recheck after every contact solve,
+        # since one active reaction can bring an initially remote pair closer.
+        path = _Path(response, positions, force, dt_s, delta)
+        reachable = set(
+            _candidate_indices(
+                positions, pair_beads, path.travel, cutoff_m, length_roundoff
+            )
+        )
+        if reachable <= selected:
+            if not selected and np.any(initial_repulsion):
+                raise RuntimeError(
+                    "Initial force disagrees with discrete contact coverage"
+                )
+            break
+        selected.update(reachable)
         delta, force = _solve(
             positions,
-            active,
+            pair_beads[sorted(selected)],
             cutoff_m,
             decay_m,
             cutoff_force,
@@ -410,17 +448,8 @@ def discrete_contact_step(
             step_operator,
             length_roundoff,
         )
-        path = _Path(response, positions, force, dt_s)
-        expanded = set(
-            _candidate_indices(
-                positions, pair_beads, path.travel, cutoff_m, length_roundoff
-            )
-        )
-        if expanded <= selected:
-            break
-        selected.update(expanded)
-    for beads in active:
-        _verify_sweep(path, beads, cutoff_m, length_roundoff)
+    for index in sorted(selected):
+        _verify_sweep(path, pair_beads[index], cutoff_m, length_roundoff)
     dissipation = float(force @ delta.ravel()) - 0.5 * float(
         np.sum((response.basis @ delta.ravel()) ** 2)
     )

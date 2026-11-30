@@ -33,6 +33,36 @@ def phi2_negative(rates_dt: np.ndarray) -> np.ndarray:
     return phi2
 
 
+def verify_frozen_dihedral_increment(
+    before_m: np.ndarray, after_m: np.ndarray, quads: np.ndarray
+) -> None:
+    """Reject a grossly unresolved torsion update before publishing the new state.
+
+    A nearly straight triplet can reverse its bending plane during a tiny bead
+    displacement. Its endpoint dihedral can then point into the opposite
+    half-plane from the frozen tangent prediction. This check diagnoses that
+    loss of resolution; it does not choose a continuation at zero curvature.
+    """
+    if not len(quads):
+        return
+    initial = before_m[quads]
+    final = after_m[quads]
+    phi0, gradient = dihedral_angles_and_gradients(initial)
+    phi1, _ = dihedral_angles_and_gradients(final)
+    actual = np.arctan2(np.sin(phi1 - phi0), np.cos(phi1 - phi0))
+    predicted = np.sum(gradient * (final - initial), axis=(1, 2))
+    mismatch = np.abs(actual - predicted)
+    if not np.isfinite(mismatch).all():
+        raise RuntimeError("Nonfinite dihedral increment in frozen torsion update")
+    index = int(np.argmax(mismatch))
+    if mismatch[index] >= np.pi / 2:
+        raise RuntimeError(
+            f"Unresolved frozen torsion update at beads {quads[index].tolist()}: "
+            f"endpoint increment {actual[index]:.6g} rad, "
+            f"linearized increment {predicted[index]:.6g} rad"
+        )
+
+
 def torsion_exponential_step(
     positions_m: np.ndarray,
     quads: np.ndarray,

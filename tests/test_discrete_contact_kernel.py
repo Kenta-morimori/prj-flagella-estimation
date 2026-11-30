@@ -165,3 +165,122 @@ def test_invalid_relaxation_spectrum_is_rejected():
             np.array([1.0]),
             -np.eye(positions.size),
         )
+
+
+def test_stiff_noncontact_transient_is_certified_before_contact_solve(monkeypatch):
+    from sim_swim.dynamics import contact_integration as contact
+    from sim_swim.dynamics.time_integration import weighted_dihedral_gradients
+
+    q = pair(5e-9)
+    quads = np.array([[0, 1, 2, 3]])
+    stiffness = np.array([1e-11])
+    normal = weighted_dihedral_gradients(q, quads, stiffness)[0]
+    force = 1e-9 * normal / np.linalg.norm(normal)
+    mobility = 1e9 * np.eye(q.size)
+    # The initial global travel bound spans the gap by a factor of 800.
+    # Torsion damps the aligned force within a very small fraction of the step.
+    assert DT * np.sqrt(mobility[0, 0] * (force @ mobility @ force)) > 100 * 5e-9
+    response = contact._Response.build(q, quads, stiffness, mobility)
+    expected = (response.operator(DT) @ force).reshape(q.shape)
+    assert np.linalg.norm(expected, axis=1).max() < 1e-11
+    monkeypatch.setattr(
+        contact, "_solve", lambda *args: pytest.fail("Distant pair reached solver")
+    )
+    delta, diss = discrete_contact_step(
+        q,
+        quads,
+        stiffness,
+        mobility,
+        force.reshape(q.shape),
+        np.zeros_like(q),
+        SPRINGS,
+        PAIRS,
+        AMPLITUDE,
+        DECAY,
+        CUTOFF,
+        DT,
+    )
+    np.testing.assert_array_equal(delta, expected)
+    assert diss == float(force @ expected.ravel()) - 0.5 * float(
+        np.sum((response.basis @ expected.ravel()) ** 2)
+    )
+
+
+def test_coupled_reaction_brings_second_pair_into_range(monkeypatch):
+    from sim_swim.dynamics import contact_integration as contact
+
+    first = pair(0.0)
+    second = first + np.array([3e-6, 0.0, 0.0])
+    normal = _distance_gradient(first, first, 0.0).ravel()
+    normals = np.vstack([np.r_[normal, np.zeros(12)], np.r_[np.zeros(12), normal]])
+    coupling = np.outer(normals[0], normals[1]) + np.outer(normals[1], normals[0])
+    mobility = 1e9 * (np.eye(24) - 0.65 * coupling / (normal @ normal))
+    cutoff_force = AMPLITUDE / DECAY * np.exp(-CUTOFF / DECAY)
+    compliance = cutoff_force * DT * (normals[0] @ mobility @ normals[0])
+    second[2:, 2] += 0.2 * compliance
+    q = np.vstack([first, second])
+    free_delta = -0.85 * compliance * normals[0] / (normal @ normal)
+    force = np.linalg.solve(mobility, free_delta / DT).reshape(q.shape)
+    springs = np.arange(8).reshape(-1, 2)
+    pairs = np.array([[0, 1], [2, 3]])
+    impulses = []
+    original_solve = contact._solve
+
+    def capture(positions, beads, *args):
+        impulses.append(len(beads))
+        return original_solve(positions, beads, *args)
+
+    monkeypatch.setattr(contact, "_solve", capture)
+    delta, _ = discrete_contact_step(
+        q,
+        NO_QUADS,
+        np.zeros(0),
+        mobility,
+        force,
+        np.zeros_like(q),
+        springs,
+        pairs,
+        AMPLITUDE,
+        DECAY,
+        CUTOFF,
+        DT,
+    )
+    assert impulses == [1, 2]
+    assert _distance(q[4:]) > CUTOFF and _distance((q + delta)[4:]) < CUTOFF
+    # Compare the selected solution to one solving the two impulses from the start.
+    eps = 64 * np.finfo(float).eps * max(CUTOFF, abs(q).max())
+    both, _ = original_solve(
+        q,
+        springs[pairs].reshape(-1, 4),
+        CUTOFF,
+        DECAY,
+        cutoff_force,
+        force.ravel(),
+        free_delta.reshape(q.shape),
+        DT * mobility,
+        eps,
+    )
+    np.testing.assert_allclose(delta, both, rtol=2e-12, atol=1e-20)
+
+
+def test_travel_bound_covers_reversal_with_zero_endpoint_motion():
+    from sim_swim.dynamics.contact_integration import _Path, _Response
+    from sim_swim.dynamics.time_integration import phi2_negative
+
+    # A symmetric rank-one relaxing mode couples two bead velocities. The
+    # first bead's terminal displacement cancels its initial forward motion.
+    q = np.zeros((2, 3))
+    rate = 20 / DT
+    mode = np.array([1.0, 0.0, 0.0, 1.0, 0.0, 0.0]) * np.sqrt(rate / 2)
+    response = _Response(np.eye(q.size), mode[None, :], np.array([rate]), mode[:, None])
+    x = DT * rate
+    force = np.array(
+        [1.0, 0.0, 0.0, 2 / (x * phi2_negative(np.array([x]))[0]) - 1, 0.0, 0.0]
+    )
+    delta = (response.operator(DT) @ force).reshape(q.shape)
+    path = _Path(response, q, force, DT, delta)
+    observed = np.array(
+        [np.linalg.norm(path.at(t) - q, axis=1) for t in np.linspace(0, DT, 101)]
+    )
+    assert np.linalg.norm(delta[0]) < 1e-19 and observed[:, 0].max() > 1e-8
+    assert np.all(observed <= path.travel)

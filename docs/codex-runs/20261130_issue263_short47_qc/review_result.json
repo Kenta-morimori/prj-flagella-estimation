@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "summary": "Recorded the completed Euler arm and isolated an unresolved numerical update in the candidate at 63.660 ms. Implemented a geometric diagnostic rejection and a conservative contact-search improvement. The candidate is ineligible for the 1 s stage.",
+  "source_issue": 263,
+  "runtime_commit": "65edfb9880072e80157f00bb7aa6579731381c73",
+  "reservation": 47,
+  "scientific_acceptance": false,
+  "stage_decision": "do_not_advance",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "The candidate's full 0.12 s two-arm QC and replay are unavailable. Reconstructed internal coordinates at 63.660 ms were anchored to the actual checkpoint and to archived work and spin through 63 ms.",
+    "The original positional dihedral has no unique value at a straight triplet. A changed material representation requires independent validation."
+  ],
+  "tests_reviewed": [
+    "Actual Euler child completed all 30000 steps, standalone common strict screen pass, 12 portable child files with source-before/source-after/local SHA-256 agreement.",
+    "Actual parent checkpoint at 15000 steps and 59 ms last archived coordinates. Replayed 58 to 59 ms positions within 9.53e-22 m, work through 63 ms within 2.78e-34 J per millisecond interval.",
+    "Two local BDF tolerances reach the degenerate torsion plane at about 0.301 microseconds from the reconstructed critical state; step refinements do not establish a continuation.",
+    "21 targeted contact-kernel, engine-retry, rotation/work and torsion tests pass. Exact anomalous input is rejected before changing time or coordinates. Eight other saved configurations each complete eight steps.",
+    "Conservative chord bounds reproduce the original displacement and frozen dissipation bytes on both expensive saved steps. Multiple contact states, emergent contacts and within-step re-entry were checked."
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/phase2/phase2_263_time_update_short47.md", "outputs/2026-11-30/212320/issue263_reservation47_checkpoint/completed_euler_index.json"],
+  "user_review_points": ["Numerical QC is delegated. Cancelling a running reservation and adopting a canonical model are separate operator decisions."],
+  "adr_required": false,
+  "adr_reason": "Diagnostic rejection and contact-search optimization for an opt-in candidate. No new physical model was adopted; ADR 0029 remains proposed.",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["Evaluate the material-frame representation locally at the identified singularity; verify objective bending/twist response and motor work before a new dynamic campaign."]
+}
