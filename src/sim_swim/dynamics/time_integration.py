@@ -7,6 +7,32 @@ import numpy as np
 from sim_swim.dynamics.forces import dihedral_angles_and_gradients
 
 
+def weighted_dihedral_gradients(
+    positions_m: np.ndarray, quads: np.ndarray, stiffness_J: np.ndarray
+) -> np.ndarray:
+    """Assemble B = sqrt(k) G from the Cartesian gradients of active dihedrals."""
+    if len(quads) == 0:
+        return np.empty((0, positions_m.size))
+    _, gradients = dihedral_angles_and_gradients(positions_m[quads])
+    basis = np.zeros((len(quads), positions_m.size))
+    coordinates = (3 * quads[:, :, None] + np.arange(3)).reshape(len(quads), -1)
+    basis[np.arange(len(quads))[:, None], coordinates] = np.sqrt(stiffness_J)[
+        :, None
+    ] * gradients.reshape(len(quads), -1)
+    return basis
+
+
+def phi2_negative(rates_dt: np.ndarray) -> np.ndarray:
+    """Evaluate phi_2(-x), including the removable singularity at zero."""
+    # phi_2(-x) = (exp(-x) - 1 + x) / x^2; use its series near zero.
+    small = np.abs(rates_dt) < 1e-4
+    phi2 = np.empty_like(rates_dt)
+    phi2[small] = 0.5 - rates_dt[small] / 6.0 + rates_dt[small] ** 2 / 24.0
+    x = rates_dt[~small]
+    phi2[~small] = (np.expm1(-x) + x) / x**2
+    return phi2
+
+
 def torsion_exponential_step(
     positions_m: np.ndarray,
     quads: np.ndarray,
@@ -27,20 +53,10 @@ def torsion_exponential_step(
     drift = drift_m_s.reshape(-1)
     if dt_s == 0 or len(quads) == 0:
         return (dt_s * drift).reshape(positions_m.shape), 0.0
-    _, gradients = dihedral_angles_and_gradients(positions_m[quads])
-    basis = np.zeros((len(quads), positions_m.size))
-    coordinates = (3 * quads[:, :, None] + np.arange(3)).reshape(len(quads), -1)
-    basis[np.arange(len(quads))[:, None], coordinates] = np.sqrt(stiffness_J)[
-        :, None
-    ] * gradients.reshape(len(quads), -1)
+    basis = weighted_dihedral_gradients(positions_m, quads, stiffness_J)
     response = mobility @ basis.T
     rates, modes = np.linalg.eigh(dt_s * (basis @ response))
-    # phi_2(-x) = (exp(-x) - 1 + x) / x^2; use its series near zero.
-    small = np.abs(rates) < 1e-4
-    phi2 = np.empty_like(rates)
-    phi2[small] = 0.5 - rates[small] / 6.0 + rates[small] ** 2 / 24.0
-    x = rates[~small]
-    phi2[~small] = (np.expm1(-x) + x) / x**2
+    phi2 = phi2_negative(rates)
     correction = modes @ (phi2 * (modes.T @ (basis @ drift)))
     delta = dt_s * drift - dt_s**2 * (response @ correction)
     strain_increment = basis @ delta

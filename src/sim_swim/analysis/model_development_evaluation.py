@@ -304,6 +304,11 @@ def _row(
         "first_failure_category": first_failure_category,
         "first_failure_at": first_failure_at,
     }
+    if "physical_hypothesis" in axes:
+        values["physical_hypothesis"] = axes["physical_hypothesis"]
+        values["physical_hypothesis_label"] = (record.get("axis_labels") or {}).get(
+            "physical_hypothesis", ""
+        )
     if stage == "short_screen":
         values.update(
             {
@@ -510,6 +515,16 @@ def _plot_count(rows: list[dict[str, Any]], output_path: Path) -> None:
     torques = sorted({float(row["torque_Nm"]) for row in rows})
     dts = sorted({float(row["dt_star"]) for row in rows})
     by_cell = {(float(row["torque_Nm"]), float(row["dt_star"])): row for row in rows}
+    if len(by_cell) < len(rows):
+        columns = sorted(rows, key=lambda row: str(row["condition_id"]))
+        _plot_condition_columns(
+            columns,
+            output_path,
+            labels=[str(row["condition_id"]) for row in columns],
+            xlabel="condition",
+            title=f"Model-development short screen (n_flagella={rows[0]['n_flagella']})",
+        )
+        return
     panels = (("screen_status", "screen status"),) + SCREEN_METRICS
     figure, axes = plt.subplots(3, 3, figsize=(15, 13), constrained_layout=True)
     for axis, (metric, label) in zip(axes.flat, panels, strict=False):
@@ -562,9 +577,6 @@ def _plot_count(rows: list[dict[str, Any]], output_path: Path) -> None:
 def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> None:
     """Render a sparse n-by-canonical-slot-pattern QC heatmap."""
 
-    import matplotlib.pyplot as plt
-    from matplotlib.colors import BoundaryNorm, ListedColormap
-
     # An attachment pattern can have multiple interaction/mechanism arms.
     # Preserve each condition instead of letting the last arm replace a cell.
     columns = sorted(
@@ -575,9 +587,6 @@ def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> 
             str(row["condition_id"]),
         ),
     )
-    condition_ids = [str(row["condition_id"]) for row in columns]
-    if len(set(condition_ids)) != len(condition_ids):
-        raise ValueError("Duplicate condition IDs in attachment heatmap")
     pattern_counts = {
         str(row["attachment_pattern"]): sum(
             other["attachment_pattern"] == row["attachment_pattern"] for other in rows
@@ -590,6 +599,29 @@ def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> 
         else f"{row['attachment_pattern_label']}\n{row['condition_id']}"
         for row in columns
     ]
+    _plot_condition_columns(
+        columns,
+        output_path,
+        labels=labels,
+        xlabel="canonical attachment slots (C6 rotations identified)",
+        title="Model-development attachment-pattern QC (masked = not applicable)",
+    )
+
+
+def _plot_condition_columns(
+    rows: list[dict[str, Any]],
+    output_path: Path,
+    *,
+    labels: list[str],
+    xlabel: str,
+    title: str,
+) -> None:
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import BoundaryNorm, ListedColormap
+
+    condition_ids = [str(row["condition_id"]) for row in rows]
+    if len(set(condition_ids)) != len(condition_ids):
+        raise ValueError("Duplicate condition IDs in QC heatmap")
     counts = sorted({int(row["n_flagella"]) for row in rows})
     by_cell = {(int(row["n_flagella"]), str(row["condition_id"])): row for row in rows}
     panels = (("screen_status", "screen status"),) + SCREEN_METRICS
@@ -627,7 +659,7 @@ def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> 
         axis.set_xticks(range(len(condition_ids)), labels)
         axis.set_yticks(range(len(counts)), [f"n={count}" for count in counts])
         axis.tick_params(axis="x", labelrotation=60, labelsize=7)
-        axis.set_xlabel("canonical attachment slots (C6 rotations identified)")
+        axis.set_xlabel(xlabel)
         axis.set_ylabel("n_flagella")
         for (row_index, column_index), value in np.ndenumerate(matrix):
             if not math.isfinite(float(value)):
@@ -641,7 +673,7 @@ def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> 
                 column_index, row_index, text, ha="center", va="center", fontsize=7
             )
     axes.flat[-1].axis("off")
-    figure.suptitle("Model-development attachment-pattern QC (masked = not applicable)")
+    figure.suptitle(title)
     figure.savefig(output_path, dpi=220)
     plt.close(figure)
 
@@ -763,6 +795,10 @@ def _write_replay_input(
             records.append(record)
             summary_row = dict(source_rows[source_condition_id])
             summary_row["condition_id"] = str(record["condition_id"])
+            if "physical_hypothesis" in record["axis_values"]:
+                # Match each video panel to the QC column. The manifest and
+                # evaluation CSV retain the display label in its original language.
+                summary_row["condition_label"] = condition_id
             summary_row["development_evaluation_status"] = statuses[condition_id]
             summary_row["development_evaluation_stage"] = str(contract["stage"])
             summary_rows.append(summary_row)

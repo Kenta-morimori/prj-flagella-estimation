@@ -560,7 +560,11 @@ class TimeParams:
     integration_method: str = "euler"
 
     def __post_init__(self) -> None:
-        if self.integration_method not in ("euler", "torsion_exponential"):
+        if self.integration_method not in (
+            "euler",
+            "torsion_exponential",
+            "torsion_exponential_discrete_contact",
+        ):
             raise ValueError(
                 f"Unsupported time.integration.method: {self.integration_method!r}"
             )
@@ -863,12 +867,17 @@ class SimulationConfig:
             integration_method=self.time.integration_method,
         )
         object.__setattr__(self, "time", resolved_time)
+        if self.time.integration_method != "euler" and self.brownian.enabled:
+            raise ValueError(
+                f"{self.time.integration_method} requires deterministic dynamics (Brownian off)"
+            )
         if (
-            self.time.integration_method == "torsion_exponential"
-            and self.brownian.enabled
+            self.time.integration_method == "torsion_exponential_discrete_contact"
+            and self.potentials.spring_spring_repulsion.force_curve
+            != "exponential_cutoff"
         ):
             raise ValueError(
-                "torsion_exponential requires deterministic dynamics (Brownian off)"
+                "Discrete contact requires the exponential_cutoff potential"
             )
 
     def validate_execution_supported(self) -> None:

@@ -118,6 +118,7 @@ class StepDiagnostics:
     local_twist_tip_activity_ratio: float
     force_balance_diagnostics: dict[str, float] = field(default_factory=dict)
     frozen_torsion_dissipation_J: float | None = None
+    frozen_discrete_contact_dissipation_J: float | None = None
 
 
 class DynamicsEngine:
@@ -319,7 +320,7 @@ class DynamicsEngine:
         )
         self.motor_local_bend_scale = float(cfg.motor.local_bend_scale)
         self.motor_local_torsion_scale = float(cfg.motor.local_torsion_scale)
-        if cfg.time.integration_method == "torsion_exponential":
+        if cfg.time.integration_method != "euler":
             stiffness = np.zeros(len(model.torsion_quads), dtype=float)
             stiffness[self.flag_torsion_rows] = (
                 self.k_torsion * self.flag_torsion_stiffness_scale
@@ -853,6 +854,45 @@ class DynamicsEngine:
             dt_star: 無次元時間刻み（dt/tau）。
         """
 
+        if self.cfg.time.integration_method != "torsion_exponential_discrete_contact":
+            return self._step(dt_star)
+
+        # The contact solve may reject an unresolved crossing. A retry must
+        # start with the same motor, polymorph and observation history.
+        arrays = [
+            self.model.flag_states,
+            self.model.torque_signs,
+            *self.local_twist_orientations,
+        ]
+        tracker = self.segment_contact_tracker
+        if tracker is not None:
+            arrays.extend((tracker.first, tracker.first_segments, tracker.duration))
+            tracker_steps = tracker.steps
+        saved_arrays = [array.copy() for array in arrays]
+        position, time = self.model.positions_m, self.t_star
+        twist_diag = self.local_twist_latest_diag
+        support = self.motor_reaction_support_bead_counts_observed.copy()
+        fallback = self.motor_reaction_fallback_used
+        phase = self.phase_drive
+        if phase is not None:
+            phase_work, phase_start = phase.work_total_J, phase._before_phases
+        try:
+            return self._step(dt_star)
+        except Exception:
+            self.model.positions_m, self.t_star = position, time
+            self.local_twist_latest_diag = twist_diag
+            self.motor_reaction_fallback_used = fallback
+            self.motor_reaction_support_bead_counts_observed.clear()
+            self.motor_reaction_support_bead_counts_observed.update(support)
+            for array, saved in zip(arrays, saved_arrays, strict=True):
+                np.copyto(array, saved)
+            if tracker is not None:
+                tracker.steps = tracker_steps
+            if phase is not None:
+                phase.work_total_J, phase._before_phases = phase_work, phase_start
+            raise
+
+    def _step(self, dt_star: float) -> StepDiagnostics:
         dt_star_eff = max(float(dt_star), 0.0)
         dt_s = dt_star_eff * self.cfg.tau_s
         self._update_run_tumble_state()
@@ -1234,7 +1274,28 @@ class DynamicsEngine:
 
         brownian_disp = xi.reshape((-1, 3))
         frozen_dissipation = None
-        if self.cfg.time.integration_method == "torsion_exponential":
+        contact_dissipation = None
+        if self.cfg.time.integration_method == "torsion_exponential_discrete_contact":
+            from sim_swim.dynamics.contact_integration import discrete_contact_step
+
+            delta, contact_dissipation = discrete_contact_step(
+                pos_before,
+                self.integration_torsion_quads,
+                self.integration_torsion_stiffness,
+                mobility,
+                forces,
+                repulsion_forces,
+                self.model.spring_pairs,
+                self.segment_pair_indices_for_repulsion,
+                self.repulsion_A,
+                max(
+                    self.repulsion_a_m, 1e-12
+                ),  # Same decay floor as the instantaneous force.
+                self.repulsion_cutoff_m,
+                dt_s,
+            )
+            pos_after = pos_before + delta
+        elif self.cfg.time.integration_method == "torsion_exponential":
             delta, stiffness_work = torsion_exponential_step(
                 pos_before,
                 self.integration_torsion_quads,
@@ -1299,6 +1360,7 @@ class DynamicsEngine:
         )
         return StepDiagnostics(
             frozen_torsion_dissipation_J=frozen_dissipation,
+            frozen_discrete_contact_dissipation_J=contact_dissipation,
             force_balance_diagnostics=balance,
             dt_star=dt_star_eff,
             dt_s=dt_s,

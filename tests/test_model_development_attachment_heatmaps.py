@@ -1,10 +1,12 @@
 import numpy as np
 import pytest
 from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 
 from sim_swim.analysis.model_development_evaluation import (
     SCREEN_METRICS,
     _plot_attachment_patterns,
+    _plot_count,
 )
 
 
@@ -44,3 +46,28 @@ def test_duplicate_condition_identity_is_rejected(tmp_path):
     pair[1]["condition_id"] = pair[0]["condition_id"]
     with pytest.raises(ValueError, match="Duplicate condition IDs"):
         _plot_attachment_patterns(pair, tmp_path / "duplicate.png")
+
+
+def test_time_updates_at_same_torque_and_dt_keep_both_ids(tmp_path, monkeypatch):
+    conditions = [
+        {
+            "condition_id": condition_id,
+            "n_flagella": 3,
+            "torque_Nm": 2.5e-20,
+            "dt_star": 1e-4,
+            "screen_status": status,
+            **{metric: 0.0 for metric, _ in SCREEN_METRICS},
+        }
+        for condition_id, status in [("implicit", "pass"), ("euler", "fail")]
+    ]
+
+    def inspect_plot(figure, *args, **kwargs):
+        panel = figure.axes[0]
+        assert [tick.get_text() for tick in panel.get_xticklabels()] == [
+            "euler",
+            "implicit",
+        ]
+        np.testing.assert_array_equal(panel.images[0].get_array(), [[0.0, 1.0]])
+
+    monkeypatch.setattr(Figure, "savefig", inspect_plot)
+    _plot_count(conditions, tmp_path / "screen.png")

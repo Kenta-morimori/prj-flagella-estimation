@@ -806,6 +806,8 @@ class Simulator:
                 archive_interval_s,
                 frozen_torsion_work=self.config.time.integration_method
                 == "torsion_exponential",
+                discrete_contact_work=self.config.time.integration_method
+                == "torsion_exponential_discrete_contact",
             )
             if step_summary_dir is not None and self.config.output.rotation_diagnostics
             else None

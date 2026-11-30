@@ -91,13 +91,13 @@ sweep:
       short_name: update
       values:
       - method: euler
-      - method: torsion_exponential
+      - method: torsion_exponential_discrete_contact
       ids:
       - nf03__slots024__J_euler
-      - nf03__slots024__J_torsion_exp
+      - nf03__slots024__J_discrete_contact
       labels:
       - 現行Euler
-      - ねじりの指数更新
+      - ねじりの指数更新＋離散接触力
       keys:
         method: time.integration.method
 output:
