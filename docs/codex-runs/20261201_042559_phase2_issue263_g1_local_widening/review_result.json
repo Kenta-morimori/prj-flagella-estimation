@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "scientific_acceptance": false,
+  "summary": "3保存姿勢の局所荷重比較で、同軸G1の菌体側断面を広げる寄与は両方の軸定義でslot 0が最大だった。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["3姿勢はいずれも緩和初期。持続性と長期の駆動変更の効果は未判定。"],
+  "tests_reviewed": [
+    "入力4アーカイブのSHA-256を過去の追跡済み証拠と照合。固定断面の位置とslot順も照合。",
+    "3姿勢×8荷重×3刻みで受動力配列の一致、駆動力の加法性を検査。駆動・停止の32 µs再生5件で既存の座標と完全一致。",
+    "6通りの追加順序で平均した寄与を、部分集合の重み付き和で独立計算して照合。3つの刻みと2種類の軸で順位を確認。",
+    "駆動下の局所変化率から計算した2区間・2断面・2軸の幅変化を既存の軌道と照合。証拠JSONと文書リンクを検査。物理コードと設定の変更はなく、full pytestは省略。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/phase2/phase2_263_g1_coaxial_slot2.md", "docs/codex-runs/20261201_042559_phase2_issue263_g1_local_widening/evidence.json"],
+  "user_review_points": ["slot 0とslot 2の局所的な寄与、およびslot 4の符号の軸定義依存。"],
+  "adr_required": false,
+  "adr_reason": "既存の物理モデルと保存点を用いた補助診断。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約49の0.12秒で束幅の超過がある場合、その前後の自由軌道の保存点で駆動寄与を再照合する。"]
+}
