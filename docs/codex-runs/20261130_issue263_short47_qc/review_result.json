@@ -22,7 +22,9 @@
     "Five archived near-cutoff interpolants each crossed exactly once by independent outward-rounded derivative bounds. Interpolated normals and closest-point witnesses certify these in 37-47 subdivisions. Seven archived trajectories previously rejected by the sweep certificate complete 32 microseconds; the shared accepted frames match bitwise. Tests include both directions of a rotating separating plane, same-side re-entry and centerline overlap.",
     "Matched 32-microsecond probes compared two phase drives with and without nine proximal positional dihedrals. Independent continuous solves and timestep refinement support the local eliminated cases. Neither drive supplies the potential increment along any of six tested finite-angle G1 paths even when the nine terms are removed.",
     "Native cs10 records through 64 ms are identical across two reads (65 rows). Cumulative frozen dissipation 539.364 T and absolute input work 5.638 T imply a work defect of at least 94.67 times the input, for any defined, nonnegative passive endpoint energy.",
-    "Full repository test directory on the final rotating-normal implementation: 1178 passed. Repository hook: 405 light tests passed."
+    "Full repository test directory on the final rotating-normal implementation: 1178 passed. Repository hook: 405 light tests passed.",
+    "A fixed G1 roll axis preserves all 192 eligible distal-pair distances and gives a full-turn distal hull clearance bound of 0.28078 um. With all three connectors explicit, two independently chosen static objectives reached the 58-degree endpoint with the nine proximal dihedrals omitted. No complete connector cycle or dynamic selection gate was met.",
+    "The joint transverse shift plus a freely relaxed chain-0 junction reached 174 sampled degrees. The first negative cumulative work margin occurred at 105 degrees. In the matched three-junction branch it occurred at 109 degrees. Neither branch supplies the required work to sustain a cycle."
   ],
   "user_review_required": false,
   "user_review_command": null,
@@ -40,6 +42,6 @@
   "push_status": "not_pushed",
   "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
   "next_actions": [
-    "Evaluate coupled proximal deformation and clearance on the near-bundle geometry, holding motor torque, lengths and material coefficients fixed. Construct the next short campaign only after an eligible mechanism is identified."
+    "Compare the rigid-distal assumption with elastic relaxation at matched motor phases from the same G1 state. Check actual signed bead rotation, unchanged material parameters, strict clearance and bundle geometry before constructing a new short campaign."
   ]
 }
