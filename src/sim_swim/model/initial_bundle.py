@@ -136,6 +136,29 @@ def load_initial_bundle(cfg, body_um, original_chains_um, attach_ids, body_edges
         raise ValueError("Initial bundle distal screw axis is undefined")
     axes /= lengths[:, None]
     axes *= np.sign(np.sum(axes * (distal[:, -1] - distal[:, 0]), axis=1))[:, None]
+    offsets = cfg.flagella.initial_phase_offsets_deg or ()
+    if any(offsets):
+        if cfg.flagella.initial_bundle_mode != "axis_transition_rear":
+            raise ValueError("Physical phase offset requires an axis transition")
+        for i, angle_deg in enumerate(offsets):
+            if angle_deg == 0:
+                continue
+            # A rotation about the attachment preserves the hook and the screw line
+            # simultaneously only when the attachment lies on that line.
+            pivot = body[attach_ids[i]]
+            arm = points[i] - pivot
+            axial = np.outer(arm @ axes[i], axes[i])
+            radial = arm - axial
+            radii = np.linalg.norm(radial[start:], axis=1)
+            if np.ptp(radii) > 1e-9:
+                raise ValueError("Physical phase offset requires a coaxial attachment")
+            angle = np.deg2rad(angle_deg)
+            points[i] = (
+                pivot
+                + axial
+                + np.cos(angle) * radial
+                + np.sin(angle) * np.cross(axes[i], radial)
+            )
     diameter = 2 * cfg.bead_radius_m / cfg.b_m
     min_body_bead = float(
         np.linalg.norm(points[:, :, None] - body[None, None], axis=-1).min()
@@ -220,6 +243,16 @@ def load_initial_bundle(cfg, body_um, original_chains_um, attach_ids, body_edges
         ),
         "design_energy_over_T": record["design_energy_over_T"],
     }
+    if any(offsets):
+        metadata["applied_screw_phase_offsets_deg"] = list(offsets)
+        base_phase = metadata.pop("common_phase_deg")
+        metadata["reference_common_phase_deg"] = base_phase
+        metadata["filament_phases_deg"] = (base_phase + np.asarray(offsets)).tolist()
+        metadata["reference_distal_phase_shape_error_over_b"] = phase_error
+        rotated = distal - distal.mean(axis=1, keepdims=True)
+        metadata["distal_phase_shape_error_over_b"] = float(
+            np.max(np.linalg.norm(rotated - rotated[0], axis=-1))
+        )
     return list(points * b_um), metadata
 
 

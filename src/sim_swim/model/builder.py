@@ -1302,7 +1302,7 @@ class ModelBuilder:
                 or cfg.flagella.initial_hook_body_axis_perpendicular
             ):
                 raise ValueError(f"{bundle_mode} requires hook preprocessing disabled")
-            if any(offsets or ()):
+            if bundle_mode == "phase_aligned_rear" and any(offsets or ()):
                 raise ValueError(
                     f"{bundle_mode} state already defines its physical phase"
                 )
@@ -1322,9 +1322,15 @@ class ModelBuilder:
                 )
             for points, target in zip(points_all[1:], selected):
                 points[:] = target
-            initial_phases = np.full(
-                n_flagella, math.radians(initial_geometry_metadata["common_phase_deg"])
-            )
+            if any(offsets or ()):
+                initial_phases = np.deg2rad(
+                    initial_geometry_metadata["filament_phases_deg"]
+                )
+            else:
+                initial_phases = np.full(
+                    n_flagella,
+                    math.radians(initial_geometry_metadata["common_phase_deg"]),
+                )
         elif (
             cfg.flagella.initial_bundle_state_path is not None
             or cfg.flagella.initial_bundle_state_sha256 is not None
