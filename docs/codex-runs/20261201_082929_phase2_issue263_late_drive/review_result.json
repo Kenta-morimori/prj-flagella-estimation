@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "3位相の同一姿勢から駆動の有無だけを変え、束幅超過付近の前進・材料点の回転・受動エネルギーを比較した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "比較窓は256 µsであり、完全周期・0.12秒の回復・定常遊泳は未判定。"
+  ],
+  "tests_reviewed": [
+    "固定ソースfc6f481の14経路。3位相×駆動有無×4/2 µs、基準位相の駆動有無×1 µs。駆動継続4 µsの全保存姿勢を既存軌道とバイト照合。",
+    "各分岐の入力アーカイブSHAと初期状態を照合し、停止時の入力仕事ゼロ、全8区間での受動エネルギー減少、保存姿勢から独立再計算した前進量を確認。文書・記録のみの追記につき全pytestの再実行を省略。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/codex-runs/20261201_082929_phase2_issue263_late_drive/evidence.json"
+  ],
+  "user_review_points": [
+    "3本とも回っていても、駆動継続と停止で比較した前進量の差は局所窓で位相に依存する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の実験候補を用いた診断。設定・物理モデル・採択基準の変更はない。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "0.12秒の全区間と40 ms窓での束の回復、回転・前進・仕事収支を確認する。"
+  ]
+}
