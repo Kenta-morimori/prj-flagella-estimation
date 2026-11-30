@@ -87,7 +87,14 @@ def test_internal_step_recorder_and_reusable_analysis(tmp_path):
     (evaluation / "summary.csv").write_text(
         "condition_id,screen_status\n" + record["condition_id"] + ",pass\n"
     )
+    analyze(run, evaluation, tmp_path / "analysis", material_turns=True)
+    turns = json.loads((tmp_path / "analysis/material_turns.json").read_text())
+    entry = turns[record["condition_id"]]
+    assert entry["common_start_s"] is None
+    assert len(entry["flags"]) == cfg.flagella.n_flagella
+    assert entry["status"].startswith("insufficient coverage")
     analyze(run, evaluation, tmp_path / "analysis")
+    assert not (tmp_path / "analysis/material_turns.json").exists()
     result = json.loads((tmp_path / "analysis/manifest.json").read_text())
     assert result["conditions"][0]["rotation_valid_fraction"] == 1.0
     assert result["conditions"][0]["state_count"] == len(states)

@@ -233,11 +233,106 @@ def completed_rotation_cycles(rows: list[dict], n_flags: int) -> tuple[list[dict
     return records, "available: complete best-fit-spin turns; no stationarity gate"
 
 
+def _positive_turn_boundaries(times, turns):
+    """Interpolate first passages of consecutive +1 turns on the original trace."""
+    relative = turns - turns[0]
+    peak = np.maximum.accumulate(relative)
+    targets = np.arange(1, int(peak[-1]) + 1)
+    hi = np.searchsorted(peak, targets)
+    lo = hi - 1
+    fraction = (targets - relative[lo]) / (relative[hi] - relative[lo])
+    return times[lo] + fraction * (times[hi] - times[lo])
+
+
+def post_relaxation_turns(rotation, n_flags, geometry_times, forward_um, *, dt_s):
+    """Measure axial displacement between material-phase first passages per flag."""
+    times = np.array([float(r["t_s"]) for r in rotation])
+    phase = np.array(
+        [[float(r[f"flag{i}_phase_rad"]) for i in range(n_flags)] for r in rotation]
+    )
+    if not np.isfinite(phase).all() or not all(
+        int(r[f"flag{i}_valid"]) for r in rotation for i in range(n_flags)
+    ):
+        return {"status": "unavailable: invalid rotation phase"}
+    gaps = np.diff(times)
+    if len(times) < 2 or not np.isfinite(times).all() or np.any(gaps < 0):
+        raise ValueError("Rotation needs ordered finite timestamps")
+    duplicate = gaps <= dt_s * 1e-3
+    if np.any(np.abs(np.diff(phase, axis=0)[duplicate]) > 1e-12):
+        raise ValueError("Inconsistent near-duplicate rotation samples")
+    keep = np.r_[~duplicate, True]
+    times, turns = times[keep], phase[keep] / (2 * np.pi)
+    if len(times) < 2 or np.any(np.abs(np.diff(turns, axis=0)) >= 0.25):
+        return {"status": "unavailable: unresolved rotation sampling"}
+
+    boundaries = [_positive_turn_boundaries(times, trace) for trace in turns.T]
+    flags = [
+        {
+            "flag": i,
+            "whole_positive_turns": len(crossings),
+            "whole_net_turns": float(trace[-1] - trace[0]),
+            "whole_max_retreat_turns": float(
+                np.max(np.maximum.accumulate(trace) - trace)
+            ),
+        }
+        for i, (trace, crossings) in enumerate(zip(turns.T, boundaries))
+    ]
+    result = {"flags": flags, "common_start_s": None}
+    if any(len(crossings) < 2 for crossings in boundaries):
+        result["status"] = (
+            "insufficient coverage: not all flags completed two positive turns"
+        )
+        return result
+
+    start = max(crossings[1] for crossings in boundaries)
+    result.update(common_start_s=float(start), status="available")
+    later = times > start
+    post_times = np.r_[start, times[later]]
+    for flag, trace in zip(flags, turns.T):
+        post = np.r_[np.interp(start, times, trace), trace[later]]
+        cycle_times = np.r_[start, _positive_turn_boundaries(post_times, post)]
+        flag["post_net_turns"] = float(post[-1] - post[0])
+        flag["post_max_retreat_turns"] = float(
+            np.max(np.maximum.accumulate(post) - post)
+        )
+        flag["cycles"] = []
+
+        # Check total phase travel between geometry samples, including reversals
+        # visible only in the more frequent rotation diagnostics.
+        travel = np.r_[0.0, np.cumsum(np.abs(np.diff(trace)))]
+        geometry_travel = np.diff(np.interp(geometry_times, times, travel))
+        for begin, end in zip(cycle_times[:-1], cycle_times[1:]):
+            first = max(0, geometry_times.searchsorted(begin, side="right") - 1)
+            last = geometry_times.searchsorted(end, side="left")
+            covered = geometry_times[0] <= begin and end <= geometry_times[-1]
+            resolved = covered and np.all(geometry_travel[first:last] < 0.25)
+            displacement = None
+            if resolved:
+                x0, x1 = np.interp([begin, end], geometry_times, forward_um)
+                displacement = float(x1 - x0)
+            flag["cycles"].append(
+                {
+                    "start_s": float(begin),
+                    "end_s": float(end),
+                    "period_s": float(end - begin),
+                    "forward_displacement_um": displacement,
+                    "geometry_phase_resolved": bool(resolved),
+                }
+            )
+    if any(not flag["cycles"] for flag in flags):
+        result["status"] = (
+            "insufficient coverage: post-relaxation turn missing for at least one flag"
+        )
+    return result
+
+
 def analyze(
     run_dir: Path,
     evaluation_dir: Path,
     output_dir: Path,
     additional_windows: tuple[tuple[float, float], ...] = (),
+    *,
+    material_turns: bool = False,
 ):
     # Compact summaries and common QC precede archives.
     manifest = json.loads((run_dir / "run_manifest.json").read_text())
@@ -251,6 +346,7 @@ def analyze(
     windows = []
     cycles = []
     provenance = []
+    turn_reports = {}
     for record in manifest["conditions"]:
         cid = record["condition_id"]
         path = run_dir / "conditions" / cid
@@ -430,6 +526,14 @@ def analyze(
             rows, cfg.flagella.n_flagella
         )
         cycles.extend(condition_cycles)
+        if material_turns:
+            turn_reports[cid] = post_relaxation_turns(
+                rotation,
+                cfg.flagella.n_flagella,
+                times,
+                forward_um,
+                dt_s=cfg.tau_s * cfg.dt_star,
+            )
         provenance.append(
             {
                 "condition_id": cid,
@@ -457,6 +561,11 @@ def analyze(
         write_csv(output_dir / "bundle_rotation_cycles.csv", cycles)
     else:
         (output_dir / "bundle_rotation_cycles.csv").unlink(missing_ok=True)
+    turn_path = output_dir / "material_turns.json"
+    if material_turns:
+        turn_path.write_text(json.dumps(turn_reports, indent=2, allow_nan=False) + "\n")
+    else:
+        turn_path.unlink(missing_ok=True)
     _plot(all_rows, output_dir)
     (output_dir / "manifest.json").write_text(
         json.dumps(
@@ -476,6 +585,7 @@ def analyze(
                 "acceptance_gate": False,
                 "forward_displacement_definition": "Center increments projected onto mean endpoint forward axes; cumulative displacement interpolated at window and cycle boundaries.",
                 "phase_definition": "integrated internal-step best-fit axial spin relative to body; accumulated phase drift, not fitted absolute initial phase",
+                **({"material_turns_file": turn_path.name} if material_turns else {}),
                 "conditions": provenance,
             },
             indent=2,
@@ -532,12 +642,18 @@ def main(argv=None):
         default=[],
         help="Also report this interval in seconds (repeatable).",
     )
+    parser.add_argument(
+        "--material-turns",
+        action="store_true",
+        help="Report each flag's positive turns and axial displacement after all flags finish two turns.",
+    )
     args = parser.parse_args(argv)
     analyze(
         args.run_dir,
         args.evaluation_dir,
         args.output_dir,
         tuple((lo, hi) for lo, hi in args.window_s),
+        material_turns=args.material_turns,
     )
 
 

@@ -9,6 +9,7 @@ from sim_swim.analysis.bundle_rotation import (
     cumulative_axial_displacement_um,
     motor_root_lateral_arms_um,
     observation_windows,
+    post_relaxation_turns,
     write_csv,
 )
 
@@ -178,3 +179,97 @@ def test_mixed_flagella_counts_export_without_dropping_fields(tmp_path, reverse)
         result = {row["condition_id"]: row for row in csv.DictReader(stream)}
     assert result["single"]["flag2_phase_rad"] == ""
     assert float(result["triple"]["flag2_phase_rad"]) == pytest.approx(2.2)
+
+
+def two_flag_rotation():
+    times = np.arange(125) / 20
+    # Flag 0 crosses one turn twice. Flag 1 completes its second turn at 4 s.
+    fast = np.interp(times, [0, 1, 1.25, 1.5, 6.2], [0, 1.2, 0.8, 1.2, 5.9])
+    rotation = [
+        {
+            "t_s": t,
+            "flag0_phase_rad": a * 2 * np.pi,
+            "flag0_valid": "1",
+            "flag1_phase_rad": t * np.pi,
+            "flag1_valid": "1",
+        }
+        for t, a in zip(times, fast)
+    ]
+    return times, rotation
+
+
+def test_material_first_passages_use_common_start_and_signed_displacement():
+    t, rotation = two_flag_rotation()
+    report = post_relaxation_turns(rotation, 2, t, -(t**2), dt_s=4e-6)
+    assert report["status"] == "available"
+    assert report["common_start_s"] == pytest.approx(4)
+    fast, slow = report["flags"]
+    assert fast["whole_positive_turns"] == 5
+    assert fast["whole_max_retreat_turns"] == pytest.approx(0.4)
+    assert [c["end_s"] for c in fast["cycles"]] == pytest.approx([5, 6])
+    assert [c["end_s"] for c in slow["cycles"]] == pytest.approx([6])
+    assert [c["forward_displacement_um"] for c in fast["cycles"]] == pytest.approx(
+        [-9, -11]
+    )
+    assert slow["cycles"][0]["forward_displacement_um"] == pytest.approx(-20)
+
+
+def test_material_turns_keep_period_when_geometry_is_undersampled():
+    t, rotation = two_flag_rotation()
+    geometry = np.r_[t[t < 4.5], t[t > 5.5]]
+    report = post_relaxation_turns(rotation, 2, geometry, geometry, dt_s=4e-6)
+    fast = report["flags"][0]["cycles"]
+    assert len(fast) == 2 and fast[0]["period_s"] == pytest.approx(1)
+    assert all(c["forward_displacement_um"] is None for c in fast)
+
+
+def test_material_turns_detect_reverse_motion_between_geometry_frames():
+    t, rotation = two_flag_rotation()
+    # Four native increments have a small combined advance but total phase
+    # travel above a quarter turn. The first post-relaxation cycle spans them.
+    excursion = np.interp(t, [4.5, 4.55, 4.6, 4.65, 4.7], [0, 0.15, 0, -0.1, 0])
+    for r, extra in zip(rotation, excursion):
+        r["flag0_phase_rad"] += 2 * np.pi * extra
+    geometry = t[(t <= 4.5) | (t >= 4.7)]
+    report = post_relaxation_turns(rotation, 2, geometry, geometry, dt_s=4e-6)
+    first, second = report["flags"][0]["cycles"]
+    assert first["forward_displacement_um"] is None
+    assert second["forward_displacement_um"] == pytest.approx(1)
+
+
+def test_material_turns_handle_short_invalid_and_unresolved_clocks():
+    t, rotation = two_flag_rotation()
+    short = post_relaxation_turns(rotation[:65], 2, t, t, dt_s=4e-6)
+    assert short["common_start_s"] is None
+    assert [f["whole_positive_turns"] for f in short["flags"]] == [2, 1]
+    only_fast = post_relaxation_turns(rotation[:110], 2, t, t, dt_s=4e-6)
+    assert only_fast["status"].startswith("insufficient coverage")
+    assert [len(f["cycles"]) for f in only_fast["flags"]] == [1, 0]
+    # An invalid raw sample between archived poses also invalidates the clock.
+    rotation[1]["flag1_valid"] = "0"
+    assert (
+        "invalid"
+        in post_relaxation_turns(rotation, 2, t[::2], t[::2], dt_s=4e-6)["status"]
+    )
+    rotation[1]["flag1_valid"] = "1"
+    rotation[1]["flag1_phase_rad"] = -np.pi
+    assert "unresolved" in post_relaxation_turns(rotation, 2, t, t, dt_s=4e-6)["status"]
+
+
+def test_material_turns_preserve_genuine_reverse_excursion_and_reject_conflicting_duplicate():
+    t, rotation = two_flag_rotation()
+    # A full turn followed by a retreat is still one first passage. The signed
+    # net and peak-to-current retreat expose the loss of sustained rotation.
+    for row in rotation:
+        u = row["t_s"]
+        row["flag0_phase_rad"] = 2 * np.pi * (u if u <= 3.0 else 6 - u)
+    rotation.append({**rotation[-1], "t_s": t[-1] + 1e-11})
+    report = post_relaxation_turns(rotation, 2, t, t, dt_s=4e-6)
+    fast = report["flags"][0]
+    assert fast["whole_positive_turns"] == 3
+    assert fast["whole_net_turns"] == pytest.approx(-0.2)
+    assert fast["whole_max_retreat_turns"] == pytest.approx(3.2)
+    assert not fast["cycles"]
+    rotation[-1]["flag0_phase_rad"] += 0.1
+    with pytest.raises(ValueError, match="near-duplicate"):
+        post_relaxation_turns(rotation, 2, t, t, dt_s=4e-6)
