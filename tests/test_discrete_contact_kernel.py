@@ -316,3 +316,32 @@ def test_travel_bound_covers_reversal_with_zero_endpoint_motion():
     )
     assert np.linalg.norm(delta[0]) < 1e-19 and observed[:, 0].max() > 1e-8
     assert np.all(observed <= path.travel)
+
+
+def test_subpicometer_cutoff_crossing_matches_scalar_force_balance():
+    # The segments remain horizontal and their closest points stay at the midpoints.
+    # The normal gap therefore depends affinely on the mean contact force.
+    from scipy.optimize import brentq
+
+    q = pair(1e-13)
+    cutoff_force = AMPLITUDE / DECAY * np.exp(-CUTOFF / DECAY)
+    mobility = 1e9
+    scale = DT * mobility * cutoff_force
+    external = np.zeros_like(q)
+    external[2:, 2] = -0.015 * cutoff_force
+    gap = q[2, 2] - CUTOFF
+    magnitude = brentq(
+        lambda f: f - _relative_secant(gap, gap + scale * (f - 0.015), DECAY),
+        0.0,
+        1.0,
+        xtol=1e-15,
+    )
+    expected = external.copy()
+    expected[:2, 2] -= magnitude * cutoff_force / 2
+    expected[2:, 2] += magnitude * cutoff_force / 2
+
+    displacement, loss = update(q, external)
+    np.testing.assert_allclose(
+        displacement, DT * mobility * expected, rtol=2e-10, atol=1e-24
+    )
+    np.testing.assert_allclose(loss, np.sum(expected * displacement), rtol=2e-10)

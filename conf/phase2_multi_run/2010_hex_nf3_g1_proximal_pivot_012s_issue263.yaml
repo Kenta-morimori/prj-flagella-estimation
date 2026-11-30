@@ -1,0 +1,114 @@
+kind: generic_multi_run
+metadata:
+  role: sweep
+  canonical: false
+  source_issue: https://github.com/Kenta-morimori/prj-flagella-estimation/issues/263
+  model_id: 2010_hex_nf3_g1_proximal_pivot
+  description: 同じ無負荷G1配置から、近位3二面角の有無と相対位相駆動・有効トルクを4 µsで比較する。
+development_evaluation:
+  version: 1
+  profile_id: 2010_hex_project
+  stage: short_screen
+  expected_condition_count: 3
+  geometry:
+    require_initial_segment_clearance: true
+  axes:
+  - physical_hypothesis
+  qc:
+    exclude_diagnostics_from_gate:
+    - hook_angle_err_max_deg
+    required_gates:
+    - finite
+    - shape_body
+    - hook_length
+    - flag
+    - motor
+    max_motor_force_balance_residual_ratio: 1.0e-08
+    max_motor_torque_balance_residual_ratio: 0.02
+  accepted_source_campaigns:
+  - conf/phase2_multi_run/2010_hex_nf3_g1_proximal_pivot_012s_issue263.yaml
+  replay:
+    group_by:
+    - n_flagella
+    - physical_hypothesis
+    camera_3d: fixed
+    view_range_mode: campaign-envelope
+    show_flagella_axes: true
+  long_duration:
+    status: requires_short_screen_review
+    duration_s: 1.0
+    expected_steps: 250001
+    feature_evaluation: separate_issue
+  short_screen:
+    duration_s: 0.12
+    expected_steps: 30000
+base_config: conf/sim_swim_2010_hex.yaml
+base_overrides:
+  time.duration:
+    value: 3.0
+    unit: tau
+  time.scale_policy: reference_torque
+  time.integration.dt_star: 0.0001
+  motor.torque_Nm: 2.5e-20
+  motor.reference_torque_Nm: 2.5e-20
+  motor.enable_switching: false
+  motor.body_reaction_full_vector: true
+  motor.body_reaction_support: attach_one_ring
+  motor.attach_frame_reaction: energy_gradient
+  motor.local_attach_frame_position_scale: 1.0
+  motor.segment_torque_correction: none
+  motor.segment_torque_distribution: fixed_weights
+  brownian.enabled: false
+  potentials.spring_spring_repulsion.body_flagella_enabled: true
+  potentials.torsion.force_method: analytic
+  flagella.placement_mode: explicit_center_layer_slots
+  flagella.n_flagella: 3
+  flagella.attachment_slots:
+  - 0
+  - 2
+  - 4
+  flagella.initial_hook_force_neutral: false
+  flagella.initial_hook_body_axis_perpendicular: false
+  flagella.initial_phase_offsets_deg:
+  - 0
+  - 0
+  - 0
+  seed.attach_seed: 0
+  seed.phase_seed: 0
+  output.policy: compact
+  output.archive_interval_s: 0.001
+  output.rotation_diagnostics: true
+  flagella.initial_bundle_mode: axis_transition_rear
+  flagella.initial_bundle_state_path: conf/phase2_initial/2010_hex_nf3_g1_proximal_pivot.json
+  flagella.initial_bundle_state_sha256: cd38db16749b199cdde94a00fb931cce0bc33e5223e1c7802d07668a9be161eb
+  motor.segment_force_placement: distributed
+  potentials.spring_spring_repulsion.force_curve: exponential_cutoff
+  flagella.initial_root_tangent_angle_deg: 0.0
+  time.integration.method: torsion_exponential_discrete_contact
+  motor.force_distribution: relative_phase_work
+  potentials.bend.root_response: cosine
+  output.segment_contact_diagnostics: true
+sweep:
+  axes:
+    physical_hypothesis:
+      short_name: root_drive
+      values:
+      - {drive: relative_phase_work, root: positional}
+      - {drive: relative_phase_work, root: omit_positional}
+      - {drive: effective_vector_torque, root: omit_positional}
+      ids:
+      - nf03__slots024__M_positional
+      - nf03__slots024__M_relaxed
+      - nf03__slots024__D_relaxed
+      labels:
+      - 相対位相駆動・近位二面角あり
+      - 相対位相駆動・近位二面角なし
+      - 有効トルク・近位二面角なし
+      keys:
+        drive: motor.force_distribution
+        root: potentials.torsion.root_response
+output:
+  base_dir: outputs
+  timestamp_subdir: true
+  save_state_archive: true
+  progress_interval: 1000

@@ -1,0 +1,417 @@
+{
+  "status": "PASS",
+  "scope": "local mechanics and short-screen setup",
+  "scientific_acceptance": false,
+  "source_runtime": "65edfb9880072e80157f00bb7aa6579731381c73",
+  "candidate_inputs": {
+    "conf/phase2_initial/2010_hex_nf3_g1_proximal_pivot.json": "cd38db16749b199cdde94a00fb931cce0bc33e5223e1c7802d07668a9be161eb",
+    "conf/phase2_multi_run/2010_hex_nf3_g1_proximal_pivot_012s_issue263.yaml": "3dc853eb8447a707731604991fe692056dc634e4d381f6bf434b81ec11cce1d5",
+    "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_proximal_pivot_012s_job.yaml": "29adf542cca42d77b2c94ee0d7dd818c009abd3213c80e098738d8ba8c7e3792"
+  },
+  "g1_work": [
+    {
+      "perturb": 0,
+      "samples": 16384,
+      "min_sampled": 0.3264896298169262,
+      "continuous_lower": 0.3067994850228512,
+      "derivative_upper": 107.900437830713
+    },
+    {
+      "perturb": 2,
+      "samples": 16384,
+      "min_sampled": 0.11850780278683826,
+      "continuous_lower": 0.09889363056651525,
+      "derivative_upper": 108.46851957551533
+    },
+    {
+      "perturb": -2,
+      "samples": 16384,
+      "min_sampled": 0.18120820129459214,
+      "continuous_lower": 0.16418028922908195,
+      "derivative_upper": 107.31547190928049
+    }
+  ],
+  "g1_geometry": [
+    {
+      "name": "0",
+      "n": 768,
+      "perturb_deg": 0,
+      "all_phase_pair_lower": 0.20325907602133392,
+      "sampled_pair_min": 0.2049999999999999,
+      "hull_lower": 0.20325907602133392,
+      "width_upper": 0.27322393079066504,
+      "width_sampled": 0.26991053228883205,
+      "axis_angle": 0.0,
+      "rear": 2.086238228513514,
+      "prescribed_transport_um": 0.07001610006627333,
+      "M": {
+        "min_surplus": 0.4310721198275065,
+        "step_fraction_free_forward": 0.9817708333333334,
+        "free_axial_range": [
+          -0.013056091500134762,
+          7.710866366187608
+        ],
+        "median_tangent_power_fraction": 0.003140086125773096
+      },
+      "D": {
+        "min_surplus": 0.326491541923417,
+        "step_fraction_free_forward": 0.9830729166666666,
+        "free_axial_range": [
+          -0.010934855755673597,
+          7.74466737301599
+        ],
+        "median_tangent_power_fraction": 0.0008453235451900423
+      }
+    },
+    {
+      "name": "0",
+      "n": 768,
+      "perturb_deg": 2,
+      "all_phase_pair_lower": 0.20325907602133392,
+      "sampled_pair_min": 0.2049999999999999,
+      "hull_lower": 0.20325907602133392,
+      "width_upper": 0.2798104827227467,
+      "width_sampled": 0.2764970824381387,
+      "axis_angle": 0.1455851927389848,
+      "rear": 2.0853917234192534,
+      "prescribed_transport_um": 0.06993519676685345,
+      "M": {
+        "min_surplus": 0.41983619189364924,
+        "step_fraction_free_forward": 0.9466145833333334,
+        "free_axial_range": [
+          -0.11139188472556076,
+          7.975528813685589
+        ],
+        "median_tangent_power_fraction": 0.003781267566360242
+      },
+      "D": {
+        "min_surplus": 0.11850804856985195,
+        "step_fraction_free_forward": 0.92578125,
+        "free_axial_range": [
+          -0.10890587123424059,
+          8.007984103874023
+        ],
+        "median_tangent_power_fraction": 0.0012859012640432058
+      }
+    },
+    {
+      "name": "0",
+      "n": 768,
+      "perturb_deg": -2,
+      "all_phase_pair_lower": 0.20325907602133392,
+      "sampled_pair_min": 0.2049999999999999,
+      "hull_lower": 0.20325907602133392,
+      "width_upper": 0.27994901831408386,
+      "width_sampled": 0.27663561802947584,
+      "axis_angle": 0.1455851927389848,
+      "rear": 2.0853917234192534,
+      "prescribed_transport_um": 0.0699461955929491,
+      "M": {
+        "min_surplus": 0.4301624427593448,
+        "step_fraction_free_forward": 1.0,
+        "free_axial_range": [
+          0.0861373899364518,
+          7.451651292528823
+        ],
+        "median_tangent_power_fraction": 0.0037453223066717407
+      },
+      "D": {
+        "min_surplus": 0.18121021213992422,
+        "step_fraction_free_forward": 1.0,
+        "free_axial_range": [
+          0.08787218992338959,
+          7.486763395845417
+        ],
+        "median_tangent_power_fraction": 0.0010702856289347374
+      }
+    }
+  ],
+  "free_runs": [
+    {
+      "kind": "omitted",
+      "drive": "M",
+      "perturb": 0,
+      "previous_stop": {
+        "start_us": 6024,
+        "reason": "Discrete contact actual endpoint impulse residual"
+      },
+      "retry_count": 184,
+      "endpoint_forward_nm": -0.20120511121634882,
+      "spin_deg": [
+        13.781688029816461,
+        14.509885143227686,
+        13.016615449106041
+      ],
+      "balance_over_W": 0.0001021312049970192,
+      "geometry": {
+        "distal_pair_angle_max_deg": 1.0650233459006648,
+        "distal_bundle_rear_angle_deg": 2.129946978409853,
+        "distal_axis_spread_max_um": 0.272690895623554,
+        "distal_shared_length_um": 3.34172133056482,
+        "min_pair_gap_nm": 7.556751049383784e-06,
+        "minimum_pair_ids": [
+          0,
+          7,
+          31,
+          32
+        ],
+        "pairs_inside": 0,
+        "U_contact_T": 0.0,
+        "min_hull_gap_nm": 7.556750947212976e-06,
+        "min_hull_filament_segment": [
+          31,
+          32
+        ],
+        "min_hull_ub_gap_nm": 7.556751085990854e-06,
+        "min_root_sine": 0.21530388229490077
+      }
+    },
+    {
+      "kind": "omitted",
+      "drive": "M",
+      "perturb": 2,
+      "previous_stop": {
+        "start_us": 5892,
+        "reason": "Discrete contact actual endpoint impulse residual"
+      },
+      "retry_count": 202,
+      "endpoint_forward_nm": -0.2803560969478372,
+      "spin_deg": [
+        13.768751862370435,
+        14.458222283535171,
+        12.998712511664102
+      ],
+      "balance_over_W": 0.00010720659392373573,
+      "geometry": {
+        "distal_pair_angle_max_deg": 1.1240184688631978,
+        "distal_bundle_rear_angle_deg": 2.1263047985157946,
+        "distal_axis_spread_max_um": 0.2721414691894675,
+        "distal_shared_length_um": 3.34242032941983,
+        "min_pair_gap_nm": -1.0343894883464591e-07,
+        "minimum_pair_ids": [
+          0,
+          1,
+          31,
+          32
+        ],
+        "pairs_inside": 5,
+        "U_contact_T": 9.513265675622843e-10,
+        "min_hull_gap_nm": -1.0343909062626722e-07,
+        "min_hull_filament_segment": [
+          31,
+          32
+        ],
+        "min_hull_ub_gap_nm": -1.0343900735954037e-07,
+        "min_root_sine": 0.20562956070464594
+      }
+    },
+    {
+      "kind": "omitted",
+      "drive": "M",
+      "perturb": -2,
+      "previous_stop": {
+        "start_us": 6064,
+        "reason": "Discrete contact actual endpoint impulse residual"
+      },
+      "retry_count": 183,
+      "endpoint_forward_nm": -0.11941473936874343,
+      "spin_deg": [
+        13.788419342756608,
+        14.548956026519244,
+        13.024599325613186
+      ],
+      "balance_over_W": 0.0001070949888155027,
+      "geometry": {
+        "distal_pair_angle_max_deg": 1.0082884558067926,
+        "distal_bundle_rear_angle_deg": 2.1329045258955137,
+        "distal_axis_spread_max_um": 0.2733936966505186,
+        "distal_shared_length_um": 3.3409674783617085,
+        "min_pair_gap_nm": 7.425193094859578e-06,
+        "minimum_pair_ids": [
+          0,
+          1,
+          31,
+          32
+        ],
+        "pairs_inside": 0,
+        "U_contact_T": 0.0,
+        "min_hull_gap_nm": 7.4251928494639685e-06,
+        "min_hull_filament_segment": [
+          31,
+          32
+        ],
+        "min_hull_ub_gap_nm": 7.425193099264149e-06,
+        "min_root_sine": 0.2188309746044144
+      }
+    },
+    {
+      "kind": "retained",
+      "drive": "M",
+      "perturb": 0,
+      "previous_stop": {
+        "start_us": 6840,
+        "reason": "Discrete contact actual endpoint impulse residual"
+      },
+      "retry_count": 122,
+      "endpoint_forward_nm": -0.1269294095103311,
+      "spin_deg": [
+        13.683956657191036,
+        14.381537636101884,
+        12.80567552136333
+      ],
+      "balance_over_W": 0.00010296373113911318,
+      "geometry": {
+        "distal_pair_angle_max_deg": 1.1814997735325403,
+        "distal_bundle_rear_angle_deg": 1.9993886133689753,
+        "distal_axis_spread_max_um": 0.27287428810694425,
+        "distal_shared_length_um": 3.3389974179137103,
+        "min_pair_gap_nm": 8.549331467909804e-06,
+        "minimum_pair_ids": [
+          0,
+          1,
+          31,
+          32
+        ],
+        "pairs_inside": 0,
+        "U_contact_T": 0.0,
+        "min_hull_gap_nm": 8.54933152050208e-06,
+        "min_hull_filament_segment": [
+          31,
+          32
+        ],
+        "min_hull_ub_gap_nm": 8.549331409479777e-06,
+        "min_root_sine": 0.21418428124043332
+      }
+    },
+    {
+      "kind": "omitted",
+      "drive": "D",
+      "perturb": 0,
+      "previous_stop": {
+        "start_us": 5608,
+        "reason": "Discrete contact actual endpoint impulse residual"
+      },
+      "retry_count": 241,
+      "endpoint_forward_nm": 0.05079193575672902,
+      "spin_deg": [
+        13.464579938671788,
+        14.236888437650007,
+        12.70370182397031
+      ],
+      "balance_over_W": 7.12866462345158e-05,
+      "geometry": {
+        "distal_pair_angle_max_deg": 1.541097057348156,
+        "distal_bundle_rear_angle_deg": 2.161102002325113,
+        "distal_axis_spread_max_um": 0.27218004767533227,
+        "distal_shared_length_um": 3.3407690594948147,
+        "min_pair_gap_nm": 7.231429358326371e-06,
+        "minimum_pair_ids": [
+          0,
+          1,
+          31,
+          32
+        ],
+        "pairs_inside": 0,
+        "U_contact_T": 0.0,
+        "min_hull_gap_nm": 7.231429177689819e-06,
+        "min_hull_filament_segment": [
+          31,
+          32
+        ],
+        "min_hull_ub_gap_nm": 7.23142923320097e-06,
+        "min_root_sine": 0.21620077186593395
+      }
+    }
+  ],
+  "public_from_initial": [
+    {
+      "kind": "omitted",
+      "drive": "M",
+      "end": 8192,
+      "failure": null,
+      "elapsed_s": 73.85092770896154,
+      "forward_nm": -0.20120511121734935,
+      "spin_deg": [
+        13.78168802981605,
+        14.50988514322519,
+        13.016615449105405
+      ]
+    },
+    {
+      "kind": "retained",
+      "drive": "M",
+      "end": 8192,
+      "failure": null,
+      "elapsed_s": 69.52943954098737,
+      "forward_nm": -0.12692940950929482,
+      "spin_deg": [
+        13.68395665719113,
+        14.381537636100544,
+        12.805675521362549
+      ]
+    },
+    {
+      "kind": "omitted",
+      "drive": "D",
+      "end": 8192,
+      "failure": null,
+      "elapsed_s": 77.82549466600176,
+      "forward_nm": 0.050791935758391145,
+      "spin_deg": [
+        13.464579938672163,
+        14.236888437647586,
+        12.703701823970727
+      ]
+    }
+  ],
+  "independent_relative_error_4us_1us": [
+    9.597028099405186e-05,
+    2.603575133770972e-05
+  ],
+  "prescribed_motion": {
+    "phase_deg": [
+      142.68714697324603,
+      142.68714697324603,
+      142.68714697324603
+    ],
+    "coefs": [
+      [
+        -0.465994730722759,
+        -0.16284966670879797,
+        0.3088260844392594,
+        -0.15752430893977973
+      ],
+      [
+        -0.46010814902592534,
+        -0.13433785575274465,
+        -0.13417806408844887,
+        0.11192806735258129
+      ],
+      [
+        0.10603437437925524,
+        0.06502884979048636,
+        0.3109536087403746,
+        0.08425086129777962
+      ]
+    ],
+    "per_arm_min": [
+      -1.7381689392779593,
+      -1.0735936295838941,
+      -1.9637495569058352
+    ],
+    "sum_min": 0.32649272488402814,
+    "crank_extremes_deg": [
+      36.02342106274561,
+      36.0101875534582,
+      36.005233859757084
+    ],
+    "optimizer_success": true,
+    "basis": [
+      "sin(theta)",
+      "sin(2 theta)",
+      "1-cos(theta)",
+      "1-cos(2 theta)"
+    ],
+    "coefficients_unit": "rad"
+  }
+}

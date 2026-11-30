@@ -467,6 +467,7 @@ class TorsionPotentialParams:
     phi0_deg: dict[str, float] | None = None
     fd_eps_over_b: float = 0.1
     force_method: str = "finite_difference"
+    root_response: str = "positional"
 
 
 @dataclass(frozen=True)
@@ -1032,6 +1033,8 @@ class SimulationConfig:
             dynamics["repulsion_force_curve"] = (
                 self.potentials.spring_spring_repulsion.force_curve
             )
+        if self.potentials.torsion.root_response != "positional":
+            dynamics["root_torsion_response"] = self.potentials.torsion.root_response
         if self.potentials.torsion.force_method != "finite_difference":
             dynamics["torsion_force_method"] = self.potentials.torsion.force_method
         if force_distribution == "hook_coupled_body_reaction":
@@ -1487,6 +1490,11 @@ class SimulationConfig:
             "potentials.bend.root_response",
             self.potentials.bend.root_response,
             "cosine",
+        )
+        add(
+            "potentials.torsion.root_response",
+            self.potentials.torsion.root_response,
+            "positional",
         )
         expected_torsion = (
             {"normal": -30.0, "semicoiled": 32.5, "curly1": 60.0}
@@ -2030,7 +2038,19 @@ class SimulationConfig:
             ),
             fd_eps_over_b=float(fd_eps_over_b if fd_eps_over_b is not None else 0.1),
             force_method=str(torsion_raw.get("force_method", "finite_difference")),
+            root_response=str(torsion_raw.get("root_response", "positional")),
         )
+        if torsion.root_response not in {"positional", "omit_positional"}:
+            raise ValueError(
+                "potentials.torsion.root_response must be positional or omit_positional"
+            )
+        if (
+            torsion.root_response == "omit_positional"
+            and flagella.initial_bundle_mode != "axis_transition_rear"
+        ):
+            raise ValueError(
+                "omit_positional requires axis_transition_rear proximal reference rows"
+            )
         if torsion.force_method not in {"finite_difference", "analytic"}:
             raise ValueError(
                 "potentials.torsion.force_method must be finite_difference or analytic"

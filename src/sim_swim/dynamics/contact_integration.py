@@ -8,6 +8,7 @@ coupled position update. All distances and impulses are in SI units.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal, localcontext
 
 import numpy as np
 from scipy.optimize import brentq, root
@@ -24,6 +25,72 @@ from sim_swim.dynamics.time_integration import (
 
 def _distance(points: np.ndarray) -> float:
     return _closest_points_on_segments(*points)[-1]
+
+
+class _EndpointImpulseError(RuntimeError):
+    """The force secant is inconsistent with the measured endpoint."""
+
+
+def _unrounded_gap(points, displacement, cutoff):
+    """Distance from the cutoff at the exact sum of binary64 coordinates and increments.
+
+    Only used on a rejected contact. Subtraction of two nearly equal absolute
+    distances can lose the digits that determine what fraction of a step was
+    inside the repulsive cutoff. Use the finite segments including their ends.
+    """
+    with localcontext() as context:
+        context.prec = 54
+        q = [
+            [
+                Decimal.from_float(float(x)) + Decimal.from_float(float(dx))
+                for x, dx in zip(point, change, strict=True)
+            ]
+            for point, change in zip(points, displacement, strict=True)
+        ]
+
+        def subtract(a, b):
+            return [x - y for x, y in zip(a, b, strict=True)]
+
+        def dot(a, b):
+            return sum(x * y for x, y in zip(a, b, strict=True))
+
+        def cross(a, b):
+            return [
+                a[1] * b[2] - a[2] * b[1],
+                a[2] * b[0] - a[0] * b[2],
+                a[0] * b[1] - a[1] * b[0],
+            ]
+
+        def clamp(x):
+            return max(0, min(1, x))
+
+        u, v, w = subtract(q[1], q[0]), subtract(q[3], q[2]), subtract(q[0], q[2])
+        a, b, c = dot(u, u), dot(u, v), dot(v, v)
+        d, e = dot(u, w), dot(v, w)
+        candidates = [(0, 0)]
+        if c:
+            candidates.extend([(0, clamp(e / c)), (1, clamp((b + e) / c))])
+        if a:
+            candidates.extend([(clamp(-d / a), 0), (clamp((b - d) / a), 1)])
+        normal = cross(u, v)
+        determinant = dot(normal, normal)
+        if determinant:
+            along_u = dot(cross(v, w), normal) / determinant
+            along_v = dot(cross(u, w), normal) / determinant
+            if 0 <= along_u <= 1 and 0 <= along_v <= 1:
+                candidates.append((along_u, along_v))
+        distance_squared = min(
+            sum((x + t * y - s * z) ** 2 for x, y, z in zip(w, u, v, strict=True))
+            for t, s in candidates
+        )
+        return float(distance_squared.sqrt() - Decimal.from_float(float(cutoff)))
+
+
+def _impulse_matches(g0, g1, magnitude, decay, displacement_scale, eps):
+    if max(abs(g0), abs(g1)) <= 4 * eps:
+        return -1e-7 <= magnitude <= 1 + 1e-7
+    discrepancy = abs(magnitude - _relative_secant(g0, g1, decay))
+    return discrepancy * displacement_scale <= max(1e-20, 4 * eps)
 
 
 def _distance_gradient(start: np.ndarray, end: np.ndarray, change: float):
@@ -269,20 +336,30 @@ def _solve(
     initial,
     response,
     length_roundoff,
+    *,
+    precise=False,
 ):
-    gaps = np.array([_distance(positions[ids]) - cutoff for ids in pair_beads])
+    zero = np.zeros((4, 3))
+
+    def endpoint_gap(ids, change):
+        if precise:
+            return _unrounded_gap(positions[ids], change, cutoff)
+        return _distance(positions[ids] + change) - cutoff
+
+    gaps = np.array([endpoint_gap(ids, zero) for ids in pair_beads])
     alpha = np.array([_relative_secant(gap, gap, decay) for gap in gaps])
     delta = initial
     # Freeze directions in the outer loop. The inner solve handles all
     # coupled pair magnitudes at once, including an interior sliding impulse.
     for _ in range(12):
         gradients = np.zeros((len(pair_beads), positions.size))
+        trial_gaps = np.empty_like(gaps)
         for i, ids in enumerate(pair_beads):
-            end_distance = _distance(positions[ids] + delta[ids])
+            trial_gaps[i] = endpoint_gap(ids, delta[ids])
             direction = _distance_gradient(
                 positions[ids],
                 positions[ids] + delta[ids],
-                (end_distance - cutoff) - gaps[i],
+                trial_gaps[i] - gaps[i],
             )
             cols = (3 * ids[:, None] + np.arange(3)).ravel()
             np.add.at(gradients[i], cols, direction.ravel())
@@ -290,7 +367,13 @@ def _solve(
         self_compliance = np.diag(compliance)
         if np.any(self_compliance <= 0):
             raise RuntimeError("Invalid discrete contact normal mobility")
-        free_gaps = gaps + gradients @ (response @ other_forces)
+        free_delta = response @ other_forces
+        if precise:
+            # Anchor the affine constraint at this trial's measured gap. A
+            # sub-ulp gap error can be amplified by the secant at a crossing.
+            free_gaps = trial_gaps + gradients @ (free_delta - delta.ravel())
+        else:
+            free_gaps = gaps + gradients @ free_delta
 
         def residual(magnitudes):
             uncoupled_gaps = (
@@ -316,7 +399,20 @@ def _solve(
         average_force = other_forces + cutoff_force * (gradients.T @ alpha)
         proposed = (response @ average_force).reshape(positions.shape)
         if np.max(np.abs(proposed - delta)) <= length_roundoff:
-            break
+            if not precise or all(
+                _impulse_matches(
+                    g0,
+                    endpoint_gap(ids, proposed[ids]),
+                    magnitude,
+                    decay,
+                    np.linalg.norm(response @ (cutoff_force * gradient), np.inf),
+                    length_roundoff,
+                )
+                for ids, g0, magnitude, gradient in zip(
+                    pair_beads, gaps, alpha, gradients, strict=True
+                )
+            ):
+                break
         delta = proposed
     else:
         raise RuntimeError("Discrete contact geometry did not converge")
@@ -326,17 +422,40 @@ def _solve(
         pair_beads, gaps, alpha, gradients, strict=True
     ):
         q1 = positions[ids] + proposed[ids]
-        g1 = _distance(q1) - cutoff
+        g1 = endpoint_gap(ids, proposed[ids])
         midpoint = positions[ids] + 0.5 * proposed[ids]
         local_gradient = gradient_row.reshape(positions.shape)[ids]
         sec = _relative_secant(g0, g1, decay)
-        if max(abs(g0), abs(g1)) <= 4 * length_roundoff:
-            if not -1e-7 <= magnitude <= 1.0 + 1e-7:
-                raise RuntimeError("Discrete contact impulse outside its face")
-        elif abs(magnitude - sec) * np.linalg.norm(
+        displacement_scale = np.linalg.norm(
             response @ (cutoff_force * gradient_row), np.inf
-        ) > max(1e-20, 4 * length_roundoff):
-            raise RuntimeError("Discrete contact actual endpoint impulse residual")
+        )
+        if not _impulse_matches(
+            g0, g1, magnitude, decay, displacement_scale, length_roundoff
+        ):
+            if max(abs(g0), abs(g1)) <= 4 * length_roundoff:
+                raise RuntimeError("Discrete contact impulse outside its face")
+            raise _EndpointImpulseError(
+                "Discrete contact actual endpoint impulse residual"
+            )
+        if precise:
+            # The integrator stores fl(q + dx). TwoSum gives the rounding
+            # residual of that addition for each endpoint. Segment distance
+            # changes by at most the sum of the two segment Hausdorff bounds.
+            dx = proposed[ids]
+            from_start = q1 - positions[ids]
+            rounding = (positions[ids] - (q1 - from_start)) + (dx - from_start)
+            segment_offsets = np.linalg.norm(rounding, axis=1).reshape(2, 2).max(axis=1)
+            stored_gap = _unrounded_gap(q1, zero, cutoff)
+            gap_roundoff = abs(np.spacing(g1)) + abs(np.spacing(stored_gap))
+            if abs(stored_gap - g1) > np.nextafter(
+                segment_offsets.sum() + gap_roundoff, np.inf
+            ):
+                raise RuntimeError(
+                    "Discrete contact stored endpoint exceeds its rounding bound"
+                )
+            # Check work against the actual stored potential difference too.
+            sec = _relative_secant(g0, stored_gap, decay)
+            g1 = stored_gap
         # Absolute length-equivalent work error (times cutoff_force); graph check above
         # controls the force even if the normal displacement is almost zero.
         if abs(
@@ -448,7 +567,7 @@ def discrete_contact_step(
                 )
             break
         selected.update(reachable)
-        delta, force = _solve(
+        solve_args = (
             positions,
             pair_beads[sorted(selected)],
             cutoff_m,
@@ -459,6 +578,10 @@ def discrete_contact_step(
             step_operator,
             length_roundoff,
         )
+        try:
+            delta, force = _solve(*solve_args)
+        except _EndpointImpulseError:
+            delta, force = _solve(*solve_args, precise=True)
     for index in sorted(selected):
         _verify_sweep(path, pair_beads[index], cutoff_m, length_roundoff)
     dissipation = float(force @ delta.ravel()) - 0.5 * float(

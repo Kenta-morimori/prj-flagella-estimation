@@ -104,6 +104,24 @@ def load_initial_bundle(cfg, body_um, original_chains_um, attach_ids, body_edges
     start = int(record["distal_start_bead"])
     if not 1 <= start <= points.shape[1] - 5:
         raise ValueError("Initial bundle requires at least five distal beads")
+    if cfg.flagella.initial_bundle_mode == "axis_transition_rear":
+        if start != 3:
+            raise ValueError("Fixed proximal references require distal_start_bead=3")
+        # The input may reposition each distal helix by a proper rigid motion.
+        # Check handedness as well as shape before assigning proximal rest angles.
+        for original, target in zip(
+            originals[:, start:], points[:, start:], strict=True
+        ):
+            x = original - original.mean(axis=0)
+            y = target - target.mean(axis=0)
+            u, _, vt = np.linalg.svd(x.T @ y)
+            rotation = u @ vt
+            if np.linalg.det(rotation) < 0 or not np.allclose(
+                x @ rotation, y, rtol=0, atol=1e-8
+            ):
+                raise ValueError(
+                    "Fixed proximal references require the original distal helix"
+                )
     distal = points[:, start:]
     centered = distal - distal.mean(axis=1, keepdims=True)
     phase_error = float(np.max(np.linalg.norm(centered - centered[0], axis=-1)))

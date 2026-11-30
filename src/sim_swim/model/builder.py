@@ -1232,7 +1232,10 @@ class ModelBuilder:
             for j in range(idx.shape[0] - 2):
                 bending_triplets.append((int(idx[j]), int(idx[j + 1]), int(idx[j + 2])))
                 bending_flag_ids.append(f_id)
-            for j in range(idx.shape[0] - 3):
+            first_torsion = (
+                3 if cfg.potentials.torsion.root_response == "omit_positional" else 0
+            )
+            for j in range(first_torsion, idx.shape[0] - 3):
                 torsion_quads.append(
                     (int(idx[j]), int(idx[j + 1]), int(idx[j + 2]), int(idx[j + 3]))
                 )
@@ -1271,7 +1274,14 @@ class ModelBuilder:
             raise ValueError(
                 "initial_phase_offsets_deg must contain one finite value per flagellum"
             )
-        if bundle_mode == "axis_transition_rear":
+        if (
+            bundle_mode == "axis_transition_rear"
+            and cfg.flagella.initial_bundle_state_path is None
+        ):
+            if cfg.flagella.initial_bundle_state_sha256 is not None:
+                raise ValueError(
+                    "initial_bundle_state_sha256 requires initial_bundle_state_path"
+                )
             from sim_swim.model.root_transition import place_axis_transition
 
             initial_geometry_metadata = place_axis_transition(
@@ -1284,19 +1294,17 @@ class ModelBuilder:
                 offsets or (0.0,) * n_flagella,
                 2.0 * cfg.bead_radius_m / UM_TO_M,
             )
-        elif bundle_mode == "phase_aligned_rear":
+        elif bundle_mode in {"phase_aligned_rear", "axis_transition_rear"}:
             from sim_swim.model.initial_bundle import load_initial_bundle
 
             if (
                 cfg.flagella.initial_hook_force_neutral
                 or cfg.flagella.initial_hook_body_axis_perpendicular
             ):
-                raise ValueError(
-                    "phase_aligned_rear requires hook preprocessing disabled"
-                )
+                raise ValueError(f"{bundle_mode} requires hook preprocessing disabled")
             if any(offsets or ()):
                 raise ValueError(
-                    "phase_aligned_rear state already defines its physical phase"
+                    f"{bundle_mode} state already defines its physical phase"
                 )
             reference_positions_um = np.concatenate(points_all, axis=0)
             selected, initial_geometry_metadata = load_initial_bundle(
@@ -1306,6 +1314,12 @@ class ModelBuilder:
                 np.asarray(attach_ids),
                 np.asarray([pair for pair in spring_pairs if max(pair) < n_body]),
             )
+            if bundle_mode == "axis_transition_rear":
+                initial_geometry_metadata.update(
+                    method="file_axis_transition_rear_v1",
+                    natural_geometry_changed=True,
+                    root_torsion_response=cfg.potentials.torsion.root_response,
+                )
             for points, target in zip(points_all[1:], selected):
                 points[:] = target
             initial_phases = np.full(
@@ -1315,7 +1329,9 @@ class ModelBuilder:
             cfg.flagella.initial_bundle_state_path is not None
             or cfg.flagella.initial_bundle_state_sha256 is not None
         ):
-            raise ValueError("initial_bundle_state_path requires phase_aligned_rear")
+            raise ValueError(
+                "initial_bundle_state_path requires phase_aligned_rear or axis_transition_rear"
+            )
         elif bundle_mode in {"compact_rear", "compact_clearance_rear"}:
             if not cfg.flagella.initial_hook_body_axis_perpendicular:
                 raise ValueError(

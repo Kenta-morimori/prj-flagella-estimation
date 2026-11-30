@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "63点のG1候補の固定初期座標、近位二面角対照、接触点の力積再評価を標準実装に追加し、0.12秒の比較用入力を検証した。",
+  "scientific_acceptance": false,
+  "stage_decision": "eligible_for_short_screen",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "8.192 msでは一周期の運動に達しておらず、Dの摂動再現も未評価。"
+  ],
+  "tests_reviewed": [
+    "1193 passed, 15 subtests passed (full pytest).",
+    "3条件の初期座標・離隔・30,000ステップと共通QCの条件数を照合。cs10_qualified dry-runで条件別の3出力を確認。",
+    "基準3条件は初期時刻から8.192 msに到達。近位位置二面角を除いたMで初期位相±2度の2条件も同じ時刻まで検証。",
+    "接触点近傍の独立DOP853積分2許容値と、実装の4 µs、1 µs積分を比較。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261201_003000_phase2_issue263_g1_pivot/local_evidence.json",
+    "outputs/2026-11-30/235832/issue263_shaft_contact/manifest.json"
+  ],
+  "user_review_points": ["候補採択の判断は周期平均前進と摂動再現を確認してから行う。"],
+  "adr_required": false,
+  "adr_reason": "任意選択のpending候補の比較。標準モデルの採択は保留し、既存のADR 0029は提案段階に置く。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["固定commitで0.12秒の独立3条件を実行し、共通QCとreplay、後方束、回転、変位で1秒検証への移行を判定する。"]
+}
