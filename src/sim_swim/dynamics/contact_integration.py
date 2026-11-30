@@ -162,64 +162,75 @@ def _candidate_indices(q, ends, bead_travel, cutoff, eps, *, first_only=False):
     return selected
 
 
-def _verify_sweep(path, ids, cutoff, eps):
-    """Certify each resolved cutoff crossing on the accepted interpolation.
+def _sweep_endpoint(points):
+    a, b, s, t, distance = _closest_points_on_segments(*points)
+    if distance <= 1e-18:
+        raise RuntimeError("Discrete contact encountered overlapping centerlines")
+    corners = points[:2, None] - points[None, 2:]
+    weights = np.array([1 - s, s, t - 1, -t])
+    return points - points[0], corners, (a - b) / distance, weights, distance
 
-    A midpoint separating plane gives a continuous lower bound. Holding the two
-    midpoint material parameters gives an upper bound. The chord interpolation
-    remainder is bounded by (interval length)^2 max|relative acceleration|/8.
-    Only intervals near a boundary need subdivision.
+
+def _verify_sweep(path, ids, cutoff, eps):
+    """Bound segment separation along the entire accepted interpolation.
+
+    Interpolate the two endpoint separating normals and, separately, the two
+    pairs of closest material parameters. On a linear chord each projected
+    corner distance and each feasible witness vector is quadratic in time.
+    Their Bernstein coefficients bound them on the entire interval, including
+    a rotation of the separating plane. Bound exponential curvature separately.
     """
     modes = path.accel_modes[ids]
+    relative_modes = np.abs(modes[:2, None] - modes[None, 2:])
     examined = 0
 
-    def classify(lo, hi, qlo, qhi, glo, ghi, depth):
+    def classify(lo, hi, left, right, depth):
         nonlocal examined
         examined += 1
         if examined > 4096 or depth > 54:
             raise RuntimeError(
-                f"Discrete contact could not resolve a swept cutoff at beads {ids.tolist()} ({depth=}, {examined=}, {glo=:.4g}, {ghi=:.4g})"
+                f"Discrete contact could not resolve a swept cutoff at beads "
+                f"{ids.tolist()} ({depth=}, {examined=}, "
+                f"glo={left[-1] - cutoff:.4g}, ghi={right[-1] - cutoff:.4g})"
             )
-        midtime = (lo + hi) / 2
-        qmid = path.at(midtime)[ids]
-        a, b, s, t, d = _closest_points_on_segments(*qmid)
-        if d <= 1e-18:
-            raise RuntimeError("Discrete contact encountered overlapping centerlines")
-        n = (a - b) / d
+        q0, corners0, n0, w0, d0 = left
+        q1, corners1, n1, w1, d1 = right
+        # The interpolated normal has norm at most one. Every material pair
+        # is a convex combination of the four endpoint differences.
+        projections = np.stack(
+            (corners0 @ n0, 0.5 * (corners0 @ n1 + corners1 @ n0), corners1 @ n1)
+        )
+        # Interpolated material coordinates stay on their segments. Their
+        # separation bounds the minimum from above, including changes of feature.
+        witnesses = np.stack((w0 @ q0, 0.5 * (w1 @ q0 + w0 @ q1), w1 @ q1))
         decay = np.exp(-path.response.rates * lo)
-        # For any material pair the relative acceleration is in the convex hull
-        # of the four endpoint-pair accelerations.
-        relative = modes[:2, None] - modes[None, 2:]
-        curved = np.linalg.norm(np.abs(relative) @ decay, axis=2)
-        margin = (hi - lo) ** 2 / 8
-        p0 = (qlo[:2, None] - qlo[None, 2:]) @ n
-        p1 = (qhi[:2, None] - qhi[None, 2:]) @ n
-        lower = np.min(np.minimum(p0, p1) - margin * curved) - cutoff
-        weights = np.array([1 - s, s, t - 1, -t])
-        upper = max(np.linalg.norm(weights @ qlo), np.linalg.norm(weights @ qhi))
-        upper += margin * np.max(curved)
-        upper -= cutoff
+        curvature = (hi - lo) ** 2 / 8 * np.linalg.norm(relative_modes @ decay, axis=2)
+        scale = max(cutoff, np.max(np.abs(corners0)), np.max(np.abs(corners1)))
+        pad = 16 * np.finfo(float).eps * scale
+        separation_bound = np.min(projections - curvature) - pad
+        lower = separation_bound - cutoff
+        upper = (
+            np.max(np.linalg.norm(witnesses, axis=1)) + np.max(curvature) - cutoff + pad
+        )
         if lower > eps:
             return [1]
-        if upper < -eps:
+        if upper < -eps and separation_bound > 1e-18:
             return [-1]
-        if lower >= -2 * eps and upper <= 2 * eps:
+        if lower >= -2 * eps and upper <= 2 * eps and separation_bound > 1e-18:
             return [0]
-        gmid = d - cutoff
-        if (min(glo, ghi) > eps and gmid < -eps) or (
-            max(glo, ghi) < -eps and gmid > eps
-        ):
+        midtime = (lo + hi) / 2
+        middle = _sweep_endpoint(path.at(midtime)[ids])
+        g0, gm, g1 = d0 - cutoff, middle[-1] - cutoff, d1 - cutoff
+        if (min(g0, g1) > eps and gm < -eps) or (max(g0, g1) < -eps and gm > eps):
             raise RuntimeError("Discrete contact swept path re-entered the cutoff")
-        # Only sub-roundoff excursions are indistinguishable at the boundary.
-        return classify(lo, midtime, qlo, qmid, glo, gmid, depth + 1) + classify(
-            midtime, hi, qmid, qhi, gmid, ghi, depth + 1
+        return classify(lo, midtime, left, middle, depth + 1) + classify(
+            midtime, hi, middle, right, depth + 1
         )
 
-    q0 = path.start[ids]
-    q1 = path.at(path.dt)[ids]
-    g0 = _distance(q0) - cutoff
-    g1 = _distance(q1) - cutoff
-    states = classify(0.0, path.dt, q0, q1, g0, g1, 0)
+    left = _sweep_endpoint(path.start[ids])
+    right = _sweep_endpoint(path.at(path.dt)[ids])
+    g0, g1 = left[-1] - cutoff, right[-1] - cutoff
+    states = classify(0.0, path.dt, left, right, 0)
     start = 0 if abs(g0) <= eps else int(np.sign(g0))
     end = 0 if abs(g1) <= eps else int(np.sign(g1))
     sequence = [x for x in (start, *states, end) if x]

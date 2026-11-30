@@ -91,6 +91,38 @@ def test_stationary_cutoff_can_support_interior_impulse():
     assert abs(diss) < 1e-35
 
 
+@pytest.mark.parametrize("reverse", [False, True])
+def test_resolves_crossing_as_closest_segment_normal_rotates(reverse):
+    from sim_swim.dynamics.contact_integration import _Path, _Response, _verify_sweep
+
+    # At step fraction z the exact distance is (d0 + rise*z)/sqrt(1+(tilt*z)^2).
+    # Both closest points are interior. The derivative is strictly positive
+    # because rise > d0*tilt**2, including away from the cutoff crossing.
+    rise, tilt = 4e-16, 2e-5
+    start = pair(-0.5 * rise)
+    delta = np.zeros_like(start)
+    delta[:2, 2] = tilt * start[:2, 0]
+    delta[2:, 2] = rise
+    if reverse:
+        start, delta = start + delta, -delta
+    assert (_distance(start) - CUTOFF) * (_distance(start + delta) - CUTOFF) < 0
+    response = _Response.build(start, NO_QUADS, np.empty(0), np.eye(start.size))
+    path = _Path(response, start, delta.ravel() / DT, DT, delta)
+    _verify_sweep(path, np.arange(4), CUTOFF, 64 * np.finfo(float).eps * CUTOFF)
+
+
+def test_crossing_centerlines_inside_cutoff_is_rejected():
+    from sim_swim.dynamics.contact_integration import _Path, _Response, _verify_sweep
+
+    start = pair(-0.75 * CUTOFF)
+    delta = np.zeros_like(start)
+    delta[2:, 2] = -0.5 * CUTOFF
+    response = _Response.build(start, NO_QUADS, np.empty(0), np.eye(start.size))
+    path = _Path(response, start, delta.ravel() / DT, DT, delta)
+    with pytest.raises(RuntimeError, match="overlapping centerlines"):
+        _verify_sweep(path, np.arange(4), CUTOFF, 64 * np.finfo(float).eps * CUTOFF)
+
+
 def test_same_side_reentry_is_detected_with_all_endpoint_forces_off():
     q = pair(0.0)
     # The two short, parallel transverse segments start and end well outside

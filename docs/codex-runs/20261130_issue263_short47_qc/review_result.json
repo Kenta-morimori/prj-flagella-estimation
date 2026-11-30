@@ -16,17 +16,28 @@
     "Actual parent checkpoint at 15000 steps and 59 ms last archived coordinates. Replayed 58 to 59 ms positions within 9.53e-22 m, work through 63 ms within 2.78e-34 J per millisecond interval.",
     "Two local BDF tolerances reach the degenerate torsion plane at about 0.301 microseconds from the reconstructed critical state; step refinements do not establish a continuation.",
     "21 targeted contact-kernel, engine-retry, rotation/work and torsion tests pass. Exact anomalous input is rejected before changing time or coordinates. Eight other saved configurations each complete eight steps.",
-    "Conservative chord bounds reproduce the original displacement and frozen dissipation bytes on both expensive saved steps. Multiple contact states, emergent contacts and within-step re-entry were checked."
+    "Conservative chord bounds reproduce the original displacement and frozen dissipation bytes on both expensive saved steps. Multiple contact states, emergent contacts and within-step re-entry were checked.",
+    "Integration with main preserved the fixed simulation sources for reservation 47. Before the new diagnostic guard, all 16 archived Euler/discrete steps matched the original forces, displacements and work. After integration the repository test suite passed (1175 tests).",
+    "The completed Euler arm matches reservation 46 on all 121 shared regular archive frames and all 121 work and labelled phase records. Fixed-camera 3D and 2D Euler replays have 41 frames each; frames 0, 20 and 40 were inspected.",
+    "Five archived near-cutoff interpolants each crossed exactly once by independent outward-rounded derivative bounds. Interpolated normals and closest-point witnesses certify these in 37-47 subdivisions. Seven archived trajectories previously rejected by the sweep certificate complete 32 microseconds; the shared accepted frames match bitwise. Tests include both directions of a rotating separating plane, same-side re-entry and centerline overlap.",
+    "Matched 32-microsecond probes compared two phase drives with and without nine proximal positional dihedrals. Independent continuous solves and timestep refinement support the local eliminated cases. Neither drive supplies the potential increment along any of six tested finite-angle G1 paths even when the nine terms are removed."
   ],
   "user_review_required": false,
   "user_review_command": null,
-  "user_review_outputs": ["docs/phase2/phase2_263_time_update_short47.md", "outputs/2026-11-30/212320/issue263_reservation47_checkpoint/completed_euler_index.json"],
-  "user_review_points": ["Numerical QC is delegated. Cancelling a running reservation and adopting a canonical model are separate operator decisions."],
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_time_update_short47.md",
+    "outputs/2026-11-30/212320/issue263_reservation47_checkpoint/completed_euler_index.json"
+  ],
+  "user_review_points": [
+    "Numerical QC is delegated. Cancelling a running reservation and adopting a canonical model are separate operator decisions."
+  ],
   "adr_required": false,
   "adr_reason": "Diagnostic rejection and contact-search optimization for an opt-in candidate. No new physical model was adopted; ADR 0029 remains proposed.",
   "commit_type": "diagnostic",
   "commit_hash": null,
   "push_status": "not_pushed",
   "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
-  "next_actions": ["Evaluate the material-frame representation locally at the identified singularity; verify objective bending/twist response and motor work before a new dynamic campaign."]
+  "next_actions": [
+    "Evaluate coupled proximal deformation and clearance on the near-bundle geometry, holding motor torque, lengths and material coefficients fixed. Construct the next short campaign only after an eligible mechanism is identified."
+  ]
 }
