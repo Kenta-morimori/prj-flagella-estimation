@@ -1,0 +1,49 @@
+"""Deterministic fixed-step integration kernels for configuration-space drift."""
+
+from __future__ import annotations
+
+import numpy as np
+
+from sim_swim.dynamics.forces import dihedral_angles_and_gradients
+
+
+def torsion_exponential_step(
+    positions_m: np.ndarray,
+    quads: np.ndarray,
+    stiffness_J: np.ndarray,
+    mobility: np.ndarray,
+    drift_m_s: np.ndarray,
+    dt_s: float,
+) -> tuple[np.ndarray, float]:
+    """Advance the full drift with a frozen Gauss–Newton torsion Jacobian.
+
+    For the active filament dihedral gradients G and B = sqrt(k) G,
+    the local velocity model is
+    v(x + d) = v(x) - M B.T B d. Its exact displacement requires only the
+    small symmetric matrix dt B M B.T. Both the force at x and M are unmodified.
+    The second result is the frozen quadratic stiffness energy, so the
+    frozen trajectory dissipates F(x)·d - 0.5 |B d|².
+    """
+    drift = drift_m_s.reshape(-1)
+    if dt_s == 0 or len(quads) == 0:
+        return (dt_s * drift).reshape(positions_m.shape), 0.0
+    _, gradients = dihedral_angles_and_gradients(positions_m[quads])
+    basis = np.zeros((len(quads), positions_m.size))
+    coordinates = (3 * quads[:, :, None] + np.arange(3)).reshape(len(quads), -1)
+    basis[np.arange(len(quads))[:, None], coordinates] = np.sqrt(stiffness_J)[
+        :, None
+    ] * gradients.reshape(len(quads), -1)
+    response = mobility @ basis.T
+    rates, modes = np.linalg.eigh(dt_s * (basis @ response))
+    # phi_2(-x) = (exp(-x) - 1 + x) / x^2; use its series near zero.
+    small = np.abs(rates) < 1e-4
+    phi2 = np.empty_like(rates)
+    phi2[small] = 0.5 - rates[small] / 6.0 + rates[small] ** 2 / 24.0
+    x = rates[~small]
+    phi2[~small] = (np.expm1(-x) + x) / x**2
+    correction = modes @ (phi2 * (modes.T @ (basis @ drift)))
+    delta = dt_s * drift - dt_s**2 * (response @ correction)
+    strain_increment = basis @ delta
+    return delta.reshape(positions_m.shape), 0.5 * float(
+        strain_increment @ strain_increment
+    )

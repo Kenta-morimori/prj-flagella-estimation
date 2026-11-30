@@ -557,6 +557,13 @@ class TimeParams:
     legacy_duration_s: float | None = None
     legacy_dt_star: float | None = None
     scale_policy: str = TIME_SCALE_POLICY_PROFILE_DEFAULT
+    integration_method: str = "euler"
+
+    def __post_init__(self) -> None:
+        if self.integration_method not in ("euler", "torsion_exponential"):
+            raise ValueError(
+                f"Unsupported time.integration.method: {self.integration_method!r}"
+            )
 
 
 @dataclass(frozen=True)
@@ -712,12 +719,15 @@ def _parse_time_params(raw: dict[str, Any]) -> TimeParams:
     has_canonical_integration = integration_raw not in (None, "")
     if has_canonical_integration and not isinstance(integration_raw, dict):
         raise ValueError("time.integration must be a mapping with dt_star")
+    integration_method = (integration_raw or {}).get(
+        "method", time_raw.get("integration_method", "euler")
+    )
 
     legacy_dt_star_present = time_raw.get("dt_star") not in (None, "")
     if legacy_dt_star_present:
         legacy_keys_used.append("time.dt_star")
 
-    if has_canonical_integration:
+    if has_canonical_integration and "dt_star" in integration_raw:
         canonical_dt = integration_raw.get("dt_star")
         integration_dt_star = (
             float(canonical_dt) if canonical_dt not in (None, "") else None
@@ -795,6 +805,7 @@ def _parse_time_params(raw: dict[str, Any]) -> TimeParams:
         ),
         legacy_dt_star=(float(time_raw["dt_star"]) if legacy_dt_star_present else None),
         scale_policy=scale_policy,
+        integration_method=integration_method,
     )
 
 
@@ -849,8 +860,16 @@ class SimulationConfig:
             legacy_duration_s=self.time.legacy_duration_s,
             legacy_dt_star=self.time.legacy_dt_star,
             scale_policy=self.time.scale_policy,
+            integration_method=self.time.integration_method,
         )
         object.__setattr__(self, "time", resolved_time)
+        if (
+            self.time.integration_method == "torsion_exponential"
+            and self.brownian.enabled
+        ):
+            raise ValueError(
+                "torsion_exponential requires deterministic dynamics (Brownian off)"
+            )
 
     def validate_execution_supported(self) -> None:
         """Reject profiles that are not ready even for evaluation runs."""
@@ -1294,6 +1313,11 @@ class SimulationConfig:
             "dt_star": float(self.dt_star),
             "tau_s": float(self.tau_s),
             "dt_internal_s": float(self.dt_s),
+            **(
+                {"integration_method": self.time.integration_method}
+                if self.time.integration_method != "euler"
+                else {}
+            ),
             "total_steps": int(self.total_steps),
             "final_state_t_s": float(self.final_state_t_s),
             "final_step_summary_t_s": float(self.final_step_summary_t_s),
@@ -2250,6 +2274,14 @@ class SimulationConfig:
                 if "duration_s" in time_overrides:
                     merged_time.pop("duration", None)
                 if "integration" in time_overrides:
+                    # A method-only override must retain the physical integration step.
+                    if isinstance(time_overrides["integration"], dict) and (
+                        "dt_star" not in time_overrides["integration"]
+                        and "dt_star" not in time_overrides
+                    ):
+                        merged_time["integration"] = {
+                            "dt_star": self.time.integration_dt_star
+                        }
                     merged_time.pop("dt_star", None)
                     merged_time.pop("integration_dt_star", None)
                     merged_time.pop("legacy_dt_star", None)

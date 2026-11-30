@@ -244,7 +244,17 @@ def compute_torsion_forces_analytic(
     forces = np.zeros_like(positions_m)
     if len(quads) == 0 or kt == 0:
         return forces
-    points = positions_m[quads]
+    phi, gradient = dihedral_angles_and_gradients(positions_m[quads])
+    dphi = (phi - phi0_rad + np.pi) % (2 * np.pi) - np.pi
+    if np.any(np.abs(np.abs(dphi) - np.pi) < 1e-12):
+        raise RuntimeError("torsion wrapped-energy cusp")
+    local = -kt * dphi[:, None, None] * gradient
+    np.add.at(forces, quads.ravel(), local.reshape(-1, 3))
+    return forces
+
+
+def dihedral_angles_and_gradients(points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Return the signed angle and its Cartesian gradient for each quadruple."""
     b0 = points[:, 0] - points[:, 1]
     b1 = points[:, 2] - points[:, 1]
     b2 = points[:, 3] - points[:, 2]
@@ -262,9 +272,6 @@ def compute_torsion_forces_analytic(
         raise RuntimeError("degenerate torsion plane")
     x = np.sum(v * w, axis=1)
     y = np.sum(np.cross(n, v) * w, axis=1)
-    dphi = (np.arctan2(y, x) - phi0_rad + np.pi) % (2 * np.pi) - np.pi
-    if np.any(np.abs(np.abs(dphi) - np.pi) < 1e-12):
-        raise RuntimeError("torsion wrapped-energy cusp")
     denom = x * x + y * y
     gx = (-y / denom)[:, None]
     gy = (x / denom)[:, None]
@@ -278,9 +285,7 @@ def compute_torsion_forces_analytic(
     an -= u[:, None] * av + avn * b0 + z[:, None] * aw + awn * b2
     ab1 = (an - np.sum(an * n, axis=1)[:, None] * n) / length[:, None]
     gradient = np.stack([ab0, -ab0 - ab1, ab1 - ab2, ab2], axis=1)
-    local = -kt * dphi[:, None, None] * gradient
-    np.add.at(forces, quads.ravel(), local.reshape(-1, 3))
-    return forces
+    return np.arctan2(y, x), gradient
 
 
 def compute_hook_forces(
@@ -545,6 +550,30 @@ def _closest_points_on_segments(
     return p1 + s * u_m, p2 + t * v_m, s, t, distance
 
 
+def _possible_contact_indices(positions, springs, pairs, cutoff, observer):
+    """Keep every potential contact and every potential closest-pair witness."""
+    if observer is not None and not hasattr(observer, "distance_search_radii"):
+        # Arbitrary observers may consume the individual distances of all pairs.
+        return range(len(pairs))
+    starts = positions[springs[:, 0]]
+    ends = positions[springs[:, 1]]
+    lower = np.minimum(starts, ends)
+    upper = np.maximum(starts, ends)
+    a, b = pairs.T
+    # Each projected bounding-box gap is a lower bound on segment distance.
+    gap = np.maximum(lower[a] - upper[b], lower[b] - upper[a]).max(axis=1)
+    radius = cutoff
+    if observer is not None:
+        middle = 0.5 * starts + 0.5 * ends
+        possible_distance = np.linalg.norm(middle[a] - middle[b], axis=1)
+        radius = np.maximum(cutoff, observer.distance_search_radii(possible_distance))
+    # Keep borderline pairs for the original scalar solver, including ties.
+    scale = float(np.max(np.abs(positions)))
+    dtype = positions.dtype if np.issubdtype(positions.dtype, np.inexact) else float
+    padding = 64 * np.finfo(dtype).eps * scale
+    return np.flatnonzero(~(gap > radius + padding))
+
+
 def compute_segment_repulsion_forces(
     positions_m: np.ndarray,
     spring_pairs: np.ndarray,
@@ -568,7 +597,10 @@ def compute_segment_repulsion_forces(
     cutoff_eff = max(cutoff, 0.0)
     a_eff = max(a_length, 1e-12)
 
-    for pair_index, (seg_a, seg_b) in enumerate(segment_pair_indices):
+    for pair_index in _possible_contact_indices(
+        positions_m, spring_pairs, segment_pair_indices, cutoff_eff, contact_diagnostics
+    ):
+        seg_a, seg_b = segment_pair_indices[pair_index]
         i, j = spring_pairs[int(seg_a)]
         k, ell = spring_pairs[int(seg_b)]
 

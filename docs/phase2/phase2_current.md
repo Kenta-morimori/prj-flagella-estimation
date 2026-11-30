@@ -28,6 +28,10 @@ Phase 3が使用するcanonical physical simulation modelをfreezeする．
 
 ## Active work
 
+### Issue #263　後方束を維持する遊泳候補
+
+11月30日から、nf3の固定刻み時間更新の検算と近束の回転経路の静的検証を並行中。現行J条件で接触前の速度反転に改善がある一方、接触中の仕事収支が未解決。12月11日を目安に推奨候補と残論点を整理する。[比較結果と実行手順](phase2_263_fixed_step_update.md)
+
 ### Issue #215: 5.0 s body--flagella axis angle診断
 
 Issue #204の2.0 s feature-study referenceと同じ2010 project tau-linked条件を、5.0 s・

@@ -46,6 +46,12 @@ class SegmentContactStep:
             self.minimum[group] = distance
             self.witness[group] = (segment_a, segment_b, s, t)
 
+    def distance_search_radii(self, upper_bounds):
+        """A known point pair bounds the closest distance in each contact group."""
+        bounds = np.full(3, np.inf)
+        np.minimum.at(bounds, self.groups, upper_bounds)
+        return bounds[self.groups]
+
     def applied_force(self, index, beads, s, t, force):
         group = int(self.groups[index])
         self.active[group] += 1

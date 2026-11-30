@@ -31,6 +31,7 @@ from sim_swim.dynamics.frame_potential import attachment_frame_energy_forces
 from sim_swim.dynamics.hydro_rpy import compute_rpy_mobility
 from sim_swim.dynamics.phase_drive import PhaseWorkDrive
 from sim_swim.dynamics.segment_contact_diagnostics import SegmentContactTracker
+from sim_swim.dynamics.time_integration import torsion_exponential_step
 from sim_swim.model.types import PolymorphState, SimModel
 from sim_swim.sim.hook_frame import (
     hook_attach_frame,
@@ -116,6 +117,7 @@ class StepDiagnostics:
     local_twist_abs_max_deg: float
     local_twist_tip_activity_ratio: float
     force_balance_diagnostics: dict[str, float] = field(default_factory=dict)
+    frozen_torsion_dissipation_J: float | None = None
 
 
 class DynamicsEngine:
@@ -317,6 +319,22 @@ class DynamicsEngine:
         )
         self.motor_local_bend_scale = float(cfg.motor.local_bend_scale)
         self.motor_local_torsion_scale = float(cfg.motor.local_torsion_scale)
+        if cfg.time.integration_method == "torsion_exponential":
+            stiffness = np.zeros(len(model.torsion_quads), dtype=float)
+            stiffness[self.flag_torsion_rows] = (
+                self.k_torsion * self.flag_torsion_stiffness_scale
+            )
+            if not cfg.is_motor_off_torque:
+                stiffness[self.flag_local_torsion_rows] *= (
+                    self.motor_local_torsion_scale
+                )
+            if np.any(~np.isfinite(stiffness)) or np.any(stiffness < 0):
+                raise ValueError(
+                    "torsion_exponential requires finite nonnegative torsion stiffness"
+                )
+            active = stiffness > 0
+            self.integration_torsion_quads = model.torsion_quads[active]
+            self.integration_torsion_stiffness = stiffness[active]
         self.hook_attach_first_rest_lengths_m = self._hook_attach_first_rest_lengths_m()
         self.hook_first_second_rest_lengths_m = self._hook_first_second_rest_lengths_m()
         self.hook_attach_layer_indices = hook_attach_layer_indices(self.model)
@@ -1215,7 +1233,20 @@ class DynamicsEngine:
             )
 
         brownian_disp = xi.reshape((-1, 3))
-        pos_after = pos_before + (drift * dt_s + xi).reshape((-1, 3))
+        frozen_dissipation = None
+        if self.cfg.time.integration_method == "torsion_exponential":
+            delta, stiffness_work = torsion_exponential_step(
+                pos_before,
+                self.integration_torsion_quads,
+                self.integration_torsion_stiffness,
+                mobility,
+                drift,
+                dt_s,
+            )
+            frozen_dissipation = float(np.sum(forces * delta)) - stiffness_work
+            pos_after = pos_before + delta
+        else:
+            pos_after = pos_before + (drift * dt_s + xi).reshape((-1, 3))
         self.model.positions_m = pos_after
         self.t_star += dt_star_eff
         body_equiv_norm = np.linalg.norm(body_equiv_forces, axis=1)
@@ -1267,6 +1298,7 @@ class DynamicsEngine:
             }
         )
         return StepDiagnostics(
+            frozen_torsion_dissipation_J=frozen_dissipation,
             force_balance_diagnostics=balance,
             dt_star=dt_star_eff,
             dt_s=dt_s,

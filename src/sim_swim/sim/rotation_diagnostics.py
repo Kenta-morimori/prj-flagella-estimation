@@ -56,7 +56,14 @@ def axial_spin_increment(before: np.ndarray, after: np.ndarray) -> tuple[float, 
 class RotationDiagnosticsRecorder:
     """Integrate each step; emit compact per-flag phase/work at archive cadence."""
 
-    def __init__(self, model, output_dir: Path, interval_s: float):
+    def __init__(
+        self,
+        model,
+        output_dir: Path,
+        interval_s: float,
+        *,
+        frozen_torsion_work: bool = False,
+    ):
         self.model = model
         self.interval = interval_s
         self.next_t = interval_s
@@ -65,10 +72,13 @@ class RotationDiagnosticsRecorder:
         self.valid = np.ones_like(self.phase, dtype=bool)
         self.motor_work = 0.0
         self.total_work = 0.0
+        self.frozen_dissipation = 0.0 if frozen_torsion_work else None
         self.last_written = -1.0
         self.path = output_dir / "rotation_diagnostics.csv"
         self.file = self.path.open("w", newline="")
         fields = ["t_s", "motor_work_J", "total_force_work_J"]
+        if frozen_torsion_work:
+            fields.append("frozen_torsion_dissipation_J")
         for i in range(len(self.phase)):
             fields += [f"flag{i}_phase_rad", f"flag{i}_valid", f"flag{i}_fit_rms_max_m"]
         self.writer = csv.DictWriter(self.file, fieldnames=fields)
@@ -83,6 +93,13 @@ class RotationDiagnosticsRecorder:
                     "validity": "false after degenerate fit or >=0.25rad internal-step rotation; no phase reset",
                     "fit_rms": "maximum non-rigid fit residual since previous emitted sample",
                     "work": "sum F(prestep) dot displacement for all beads, in lab frame; no Brownian work separation",
+                    **(
+                        {
+                            "frozen_torsion_dissipation_J": "Accumulated integral of v.T M^-1 v for each frozen Gauss-Newton torsion step, F0 dot delta minus half |sqrt(k) G delta|^2. Approximation to dissipation of the moving nonlinear system."
+                        }
+                        if frozen_torsion_work
+                        else {}
+                    ),
                     "sampling_interval_s": interval_s,
                     "qc_gate": False,
                 },
@@ -104,6 +121,8 @@ class RotationDiagnosticsRecorder:
         delta = after - before
         self.motor_work += float(np.sum(diag.motor_forces * delta))
         self.total_work += float(np.sum(diag.total_forces * delta))
+        if self.frozen_dissipation is not None:
+            self.frozen_dissipation += diag.frozen_torsion_dissipation_J
         if t_s + 1e-12 >= self.next_t or final:
             self.write(t_s)
             while self.next_t <= t_s + 1e-12:
@@ -117,6 +136,8 @@ class RotationDiagnosticsRecorder:
             "motor_work_J": self.motor_work,
             "total_force_work_J": self.total_work,
         }
+        if self.frozen_dissipation is not None:
+            row["frozen_torsion_dissipation_J"] = self.frozen_dissipation
         for i in range(len(self.phase)):
             row.update(
                 {

@@ -801,7 +801,11 @@ class Simulator:
         online_summary = OnlineRunSummary(expected_steps=total_steps)
         rotation_recorder = (
             RotationDiagnosticsRecorder(
-                self.model, step_summary_dir, archive_interval_s
+                self.model,
+                step_summary_dir,
+                archive_interval_s,
+                frozen_torsion_work=self.config.time.integration_method
+                == "torsion_exponential",
             )
             if step_summary_dir is not None and self.config.output.rotation_diagnostics
             else None

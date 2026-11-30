@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -18,6 +19,32 @@ from sim_swim.sim.params import SimulationConfig
 def crossing():
     # Endpoints are all outside cutoff, but segment interiors are only0.1um apart.
     return np.array([[-1, 0, 0], [1, 0, 0], [0, 0.1, -1], [0, 0.1, 1]]) * 1e-6
+
+
+@pytest.mark.parametrize("cutoff", [0.0, 0.2e-6, 0.75e-6])
+def test_contact_search_preserves_all_forces_and_closest_witnesses(cutoff):
+    rng = np.random.default_rng(263)
+    q = rng.uniform(-2e-6, 2e-6, size=(28, 3))
+    q[:4] = crossing()
+    q[4] = q[5]  # A zero-length segment participates in both search paths.
+    springs = np.arange(len(q)).reshape(-1, 2)
+    pairs = np.column_stack(np.triu_indices(len(springs), k=1))
+    owners = np.repeat([-1, 0, 1, 2, 0, 0, 1], 4)
+    tracker = SegmentContactTracker(springs, pairs, owners < 0, owners)
+    full = tracker.new_step()
+    selected = tracker.new_step()
+    full_observer = SimpleNamespace(
+        distance=full.distance, applied_force=full.applied_force
+    )
+    args = (q, springs, pairs, 2.5e-20, cutoff, 0.1e-6)
+    reference = compute_segment_repulsion_forces(
+        *args, contact_diagnostics=full_observer
+    )
+    actual = compute_segment_repulsion_forces(*args, contact_diagnostics=selected)
+    np.testing.assert_array_equal(actual, reference)
+    np.testing.assert_array_equal(compute_segment_repulsion_forces(*args), reference)
+    for key in ("minimum", "witness", "active", "max_force", "forces", "candidates"):
+        np.testing.assert_array_equal(getattr(full, key), getattr(selected, key))
 
 
 @pytest.mark.parametrize(
