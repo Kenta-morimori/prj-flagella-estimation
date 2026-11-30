@@ -1,0 +1,379 @@
+{
+  "scope": "Local matched intervention from loaded nominal pose at 7.936 ms, prior to 0.12 s trials",
+  "source_commit": "c4f76a1d118b5f0dfaf46798603b50a9d224334e",
+  "start_pose": "d45d06bd35f28f83c2649b7a3a2a59fb16ddde45910e6dcdfd07c5cf23fc348e",
+  "physical_start_ms": 7.936,
+  "condition": "nf03__slots024__D_coaxial_zero",
+  "torque_scale_Nm": 2.5e-20,
+  "conventions": {
+    "energy_defect": "abs(delta U + frozen dissipation - left-point internal step motor work), divided by absolute motor work (drive on) or released passive energy (drive off)",
+    "drive_off": "Zero the drive signs at the saved pose, leaving reference torque, passive terms and time scale fixed",
+    "geometry": "Every 32 us saved frame; distal spread <= 0.286543 um, pair angle <= 20 deg, bundle rear angle <= 15 deg"
+  },
+  "cases": {
+    "off_2us": {
+      "last_saved_elapsed_us": 3968,
+      "last_saved": {
+        "elapsed_us": 3968,
+        "forward_nm": 0.14306634730966739,
+        "spin_deg": [
+          -0.193158936909307,
+          -0.15797860812804093,
+          -0.1773466959887651
+        ],
+        "U_T": 0.008360856102085798,
+        "work_T": 0.0,
+        "abswork_T": 0.0,
+        "drag_T": 0.0589149359957525,
+        "defect_T": 2.4694198879619822e-05
+      },
+      "failure": {
+        "attempt_end_us": 3984,
+        "reason": "Discrete contact swept path re-entered the cutoff"
+      },
+      "common_3p968_ms": {
+        "elapsed_us": 3968,
+        "forward_nm": 0.14306634730966739,
+        "spin_deg": [
+          -0.193158936909307,
+          -0.15797860812804093,
+          -0.1773466959887651
+        ],
+        "U_T": 0.008360856102085798,
+        "work_T": 0.0,
+        "abswork_T": 0.0,
+        "drag_T": 0.0589149359957525,
+        "defect_T": 2.4694198879619822e-05
+      },
+      "released_fraction_at_common": 0.8756770318508769,
+      "geometry_count": 125,
+      "geometry_frames": 125,
+      "max_width_um": 0.27015627485528293,
+      "max_pair_deg": 1.5679376353090229,
+      "max_rear_deg": 2.200061854391609,
+      "last_normalized_budget_defect": 0.00041932581911951165,
+      "start_U_T": 0.06725109789895868
+    },
+    "off_4us": {
+      "last_saved_elapsed_us": 4192,
+      "last_saved": {
+        "elapsed_us": 4192,
+        "forward_nm": 0.15156037029697886,
+        "spin_deg": [
+          -0.20066168664451262,
+          -0.16381711925548656,
+          -0.18372826813817325
+        ],
+        "U_T": 0.007637060113472826,
+        "work_T": 0.0,
+        "abswork_T": 0.0,
+        "drag_T": 0.05966381067264026,
+        "defect_T": 4.9772887154408973e-05
+      },
+      "failure": {
+        "attempt_end_us": 4196,
+        "reason": "Discrete contact geometry did not converge"
+      },
+      "common_3p968_ms": {
+        "elapsed_us": 3968,
+        "forward_nm": 0.14307513334596036,
+        "spin_deg": [
+          -0.19318021399176874,
+          -0.15799725401737036,
+          -0.17736944809407945
+        ],
+        "U_T": 0.008357301897376063,
+        "work_T": 0.0,
+        "abswork_T": 0.0,
+        "drag_T": 0.05894321686322859,
+        "defect_T": 4.942086164597126e-05
+      },
+      "released_fraction_at_common": 0.875729881615725,
+      "geometry_count": 132,
+      "geometry_frames": 132,
+      "max_width_um": 0.2701563018463047,
+      "max_pair_deg": 1.569664763551841,
+      "max_rear_deg": 2.2014490365461064,
+      "last_normalized_budget_defect": 0.0008349189050657983,
+      "start_U_T": 0.06725109789895868
+    },
+    "on_2us": {
+      "last_saved_elapsed_us": 8192,
+      "last_saved": {
+        "elapsed_us": 8192,
+        "forward_nm": 0.3842345513914949,
+        "spin_deg": [
+          13.129946986795485,
+          13.77925962695919,
+          12.577711332598549
+        ],
+        "U_T": 0.08420456669729733,
+        "work_T": 0.6993126503437077,
+        "abswork_T": 0.6993126503437077,
+        "drag_T": 0.682359838675428,
+        "defect_T": 6.571300590341167e-07
+      },
+      "failure": null,
+      "common_3p968_ms": {
+        "elapsed_us": 3968,
+        "forward_nm": 0.19450590812639482,
+        "spin_deg": [
+          6.360426344401749,
+          6.733848098770877,
+          6.124194606072378
+        ],
+        "U_T": 0.07817481403534797,
+        "work_T": 0.3433742052618639,
+        "abswork_T": 0.3433742052618639,
+        "drag_T": 0.33245094756283633,
+        "defect_T": 4.584373617388948e-07
+      },
+      "released_fraction_at_common": -0.16243178888769383,
+      "geometry_count": 257,
+      "geometry_frames": 257,
+      "max_width_um": 0.27942606098783634,
+      "max_pair_deg": 3.153328365926892,
+      "max_rear_deg": 2.611041918667486,
+      "last_normalized_budget_defect": 9.396799252968489e-07,
+      "start_U_T": 0.06725109789895868
+    },
+    "on_4us": {
+      "last_saved_elapsed_us": 8192,
+      "last_saved": {
+        "elapsed_us": 8192,
+        "forward_nm": 0.38427158102125025,
+        "spin_deg": [
+          13.129956501729254,
+          13.779266975348747,
+          12.577714454946818
+        ],
+        "U_T": 0.084205621300969,
+        "work_T": 0.6993140084659959,
+        "abswork_T": 0.6993140084659959,
+        "drag_T": 0.6823608001191785,
+        "defect_T": 1.3150551929630439e-06
+      },
+      "failure": null,
+      "common_3p968_ms": {
+        "elapsed_us": 3968,
+        "forward_nm": 0.1945239163140143,
+        "spin_deg": [
+          6.360436725102148,
+          6.733855309213625,
+          6.1242007689838704
+        ],
+        "U_T": 0.07817620250979028,
+        "work_T": 0.3433759759930672,
+        "abswork_T": 0.3433759759930672,
+        "drag_T": 0.3324517887973519,
+        "defect_T": 9.174151162638644e-07
+      },
+      "released_fraction_at_common": -0.16245243501074147,
+      "geometry_count": 257,
+      "geometry_frames": 257,
+      "max_width_um": 0.27942585391714186,
+      "max_pair_deg": 3.153329536310472,
+      "max_rear_deg": 2.611027458854709,
+      "last_normalized_budget_defect": 1.880493136191749e-06,
+      "start_U_T": 0.06725109789895868
+    }
+  },
+  "paired": {
+    "4": {
+      "common_elapsed_us": 4192,
+      "drive_on_minus_off_nm": 0.05433174064301394,
+      "cumulative_difference_sign_changes_us": [
+        [
+          288,
+          320
+        ]
+      ],
+      "drive_on_more_forward_32us_intervals": 127,
+      "intervals": 131
+    },
+    "2": {
+      "common_elapsed_us": 3968,
+      "drive_on_minus_off_nm": 0.05143956081672743,
+      "cumulative_difference_sign_changes_us": [
+        [
+          288,
+          320
+        ]
+      ],
+      "drive_on_more_forward_32us_intervals": 120,
+      "intervals": 124
+    }
+  },
+  "first_failed_4us_step": {
+    "native_step_start_us": 12128,
+    "native_error_reproduced": true,
+    "comparison": [
+      {
+        "h_us": 4,
+        "rule": "native",
+        "error": "Discrete contact geometry did not converge"
+      },
+      {
+        "h_us": 4,
+        "rule": "precise",
+        "error": "Discrete contact geometry did not converge"
+      },
+      {
+        "h_us": 2.0,
+        "rule": "native",
+        "error": null,
+        "max_motion_m": 9.54065643759407e-12,
+        "drag_T": 1.2158328280503195e-05,
+        "work_T": 0.0,
+        "relative_final_displacement_diff_from_finest": 0.0001897658003868405
+      },
+      {
+        "h_us": 2.0,
+        "rule": "precise",
+        "error": null,
+        "max_motion_m": 9.540656437580836e-12,
+        "drag_T": 1.2158328280506021e-05,
+        "work_T": 0.0,
+        "relative_final_displacement_diff_from_finest": 0.00018976585254109094
+      },
+      {
+        "h_us": 1.0,
+        "rule": "native",
+        "error": null,
+        "max_motion_m": 9.53923427122116e-12,
+        "drag_T": 1.215539559275906e-05,
+        "work_T": 0.0,
+        "relative_final_displacement_diff_from_finest": 6.336642562141432e-05
+      },
+      {
+        "h_us": 1.0,
+        "rule": "precise",
+        "error": null,
+        "max_motion_m": 9.539234271260864e-12,
+        "drag_T": 1.2155395592745273e-05,
+        "work_T": 0.0,
+        "relative_final_displacement_diff_from_finest": 6.33661238016614e-05
+      },
+      {
+        "h_us": 0.5,
+        "rule": "precise",
+        "error": null,
+        "max_motion_m": 9.538523495633395e-12,
+        "drag_T": 1.2153967487218197e-05,
+        "work_T": 0.0,
+        "relative_final_displacement_diff_from_finest": 0.0
+      }
+    ]
+  },
+  "exploratory_refinement": {
+    "4": {
+      "last_frame": {
+        "elapsed_us": 8192,
+        "forward_nm": 0.2875206843962586,
+        "spin_deg": [
+          -0.30146367779998146,
+          -0.24064668790626093,
+          -0.2636692866289724
+        ],
+        "U_T": 0.0020621921169420927,
+        "drag_T": 0.06524064342239529
+      },
+      "failure": null,
+      "stop": "completed",
+      "rejected_trial_count": 1527,
+      "accepted_step_counts": {
+        "4": 886,
+        "2.0": 14,
+        "0.25": 761,
+        "0.125": 2,
+        "0.5": 917,
+        "1.0": 3
+      }
+    },
+    "2": {
+      "last_frame": {
+        "elapsed_us": 4544,
+        "forward_nm": 0.16470570789250408,
+        "spin_deg": [
+          -0.21189083637909528,
+          -0.17251662727639347,
+          -0.19317369867861645
+        ],
+        "U_T": 0.006655364922398788,
+        "drag_T": 0.060620488845190966
+      },
+      "failure": {
+        "last_accepted_elapsed_us": 4551.9999999986685,
+        "reason": "Discrete contact swept path re-entered the cutoff"
+      },
+      "stop": "local rejection budget (2000)",
+      "rejected_trial_count": 2001,
+      "accepted_step_counts": {
+        "2": 7,
+        "0.25": 2276,
+        "0.125": 8
+      }
+    }
+  },
+  "local_8p192_ms_work_6_conditions": {
+    "local_validation": "PASS",
+    "formal_short_status": "awaiting reservations 48 and 49",
+    "conditions": 6,
+    "saved_intervals_per_condition": 256,
+    "work_reference_percent_range": [
+      0.007125826173932831,
+      0.0102963731155718
+    ],
+    "max_32us_reference_percent": 0.04388811401118361,
+    "max_32us_production_reconstructed_percent": 0.04391033474470097,
+    "max_reconstruction_endpoint_difference_m": 0.0,
+    "max_passive_derivative_error_over_force_norm": 6.939715737785735e-10,
+    "prior_archive_reanalysis_4_csv_sha256": {
+      "nf03__slots024__J_bfon_control__intervals.csv": "c88ff3eca5f0424ef6bb9f19139550098679b24c28b4f746876d68c466121d92",
+      "nf03__slots024__J_bfon_control__states.csv": "f72acb128af09578a9411001e954de3ddaf4ff6480adba06e11e35a106c437e7",
+      "nf03__slots024__J_bfoff_control__intervals.csv": "b485aeaab630d6113d3ce555ed8f41b309b9b47755ca0a4925e822cdb9a15421",
+      "nf03__slots024__J_bfoff_control__states.csv": "4151bdfd65147107d16c7892857d94ead45fe4b71aa42a2fda9fba557d629a3d"
+    },
+    "pending": "0.12 s strict QC, saved-window energy, geometry, spin, forward displacement and 3D/2D review"
+  },
+  "reservation_47_latest": {
+    "physical_time_s": 0.06599999999999338,
+    "source_file_mtime_jst": "2026-12-01T02:00:07+09:00",
+    "previous_sample_mtime_jst": "2026-12-01T00:04:41+09:00",
+    "cumulative_motor_work_J": 1.45078793731742e-19,
+    "cumulative_motor_absolute_work_J": 1.45078793731742e-19,
+    "cumulative_frozen_dissipation_J": 8.117765610986121e-17,
+    "initial_energy_upper_J": 5.575e-48,
+    "terminal_energy_lower_J": 0,
+    "work_defect_lower_bound_over_abs_motor": 558.5418463429106,
+    "prior_65ms_csv_is_prefix": true,
+    "full_short_complete": false
+  },
+  "stage_decision": "await_short_screen",
+  "scientific_acceptance": false,
+  "local_directory": "outputs/2026-12-01/020255/issue263_release_duration",
+  "files_sha256": {
+    "local_refinement.py": "0d1b7cefb9b1e97038f2a2c2b7177433f69b5a2fc851f5d08af1ce0a5fd5b4d5",
+    "off_2us.json": "f52531f5612083e3694b6d0c5bd2cfc28264f229c86022f9708209d1e7a68bc1",
+    "off_2us.npz": "45bb1a8044aaf7ae272067ca012298f3fbfdff899c4309402b1fd2552703358f",
+    "off_4us.json": "697dc74fc62f3a8273e61166fad2d75e70403e17fdc6adca19356f1dd055bb0b",
+    "off_4us.npz": "54752d5f2fdfe017e0883978971d9327187074bc815ae519c36fe909a0efb293",
+    "on_2us.json": "8bba9e3ed7127fc472637749eccbde9afcd89a4ddc48a9fb8af99c10b8406193",
+    "on_2us.npz": "1a348e125e0f0256dc10ff67f7f41ffaf6f2630c1cb8ad10a5837c3db9732a56",
+    "on_4us.json": "35c10feba795af6ab545eb0d34954a42717b1f3c7331432c3090c4b95e51d641",
+    "on_4us.npz": "0ef18afe73d120424031a093966c9a875383c09506158aa1aa5df268a9a3e84e",
+    "outer.json": "29effa94f9171783f00c5b27fc697115bc2c31754b38801bb8c477b0dda874bb",
+    "outer.py": "ab9eeaff8d58d1f2a3cd034b8b87c9b61ad6fa35a137a123c08071039f8bc1d4",
+    "package_results.py": "1c24d97870fbb85a56de5877925158bfc29ff29a62c1107ccd5ff836bdc3a1c3",
+    "probe.py": "26d7b1ab7f48e0e1b058fec6f03921cdc3ae419b7435904b2beb85ff59fe8930",
+    "refined_2.json": "870448f4fa247e63b0e0ed550d7aebb00dc31a4a6925f1ad013bedb71ea7bf3d",
+    "refined_2.npz": "67b5559047c7420cba8ae894bf4f21dd2e6e38e1329b4412211ffed191673d9d",
+    "refined_4.json": "28c82ff7a0a3984bbe74157c81eae1860b84fedbf216d4a32d6f67485b6332fd",
+    "refined_4.npz": "e204c0717c3e8c690e9820b1ca57afd476e0d6f65d1e40f131679ad3d2290b6b",
+    "retry.py": "584e5f213fe70590ea22173a1a989b5bff6b9bc28c0c375f8fd2712a51720a66",
+    "retry_off_4us.json": "518d7e4c5ae08b65a236033403b92bdeaad528554544ab86165e5f4844367c10",
+    "retry_off_4us.npz": "3dff93999f8633e093c6a3024fd4c4e3e9a75125956972abe10cb194d605da77",
+    "review.py": "d9bc1e5567bd6e1369357137f2c1a32f73ea81f3cf25827775e8591f474c9b70",
+    "summary.json": "f78fd91bb4b932d2cea0dcd716e51fb2b03fdd49fb876893c39cae48b42df7eb"
+  }
+}
