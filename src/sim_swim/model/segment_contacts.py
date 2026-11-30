@@ -5,7 +5,9 @@ from __future__ import annotations
 import numpy as np
 
 
-def select_repulsion_segment_pairs(candidates, body_spring_mask, body_flagella_enabled):
+def select_repulsion_segment_pairs(
+    candidates, body_spring_mask, body_flagella_enabled, flagella_flagella_enabled=True
+):
     """Exclude body/body pairs; hooks are non-body segments, as in runtime."""
     first = body_spring_mask[candidates[:, 0]]
     second = body_spring_mask[candidates[:, 1]]
@@ -15,8 +17,11 @@ def select_repulsion_segment_pairs(candidates, body_spring_mask, body_flagella_e
     active = ~bb
     if not body_flagella_enabled:
         active &= ~bf
+    if not flagella_flagella_enabled:
+        active &= ~ff
     return candidates[active], {
         "body_flagella_enabled": bool(body_flagella_enabled),
+        "flagella_flagella_enabled": bool(flagella_flagella_enabled),
         "all_non_neighbor": len(candidates),
         "body_body_excluded": int(bb.sum()),
         "body_flagella_candidate": int(bf.sum()),

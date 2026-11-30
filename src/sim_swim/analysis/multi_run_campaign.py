@@ -435,6 +435,7 @@ def geometry_preflight(
                 model.segment_pair_indices,
                 body_mask,
                 cfg.potentials.spring_spring_repulsion.body_flagella_enabled,
+                cfg.potentials.spring_spring_repulsion.flagella_flagella_enabled,
             )
             contact = segment_clearance_metrics(
                 model.positions_m,
