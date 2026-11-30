@@ -530,15 +530,15 @@ def _closest_points_on_segments(
     if c > 0.0:
         candidates.extend(
             [
-                (0.0, float(np.clip(e / c, 0.0, 1.0))),
-                (1.0, float(np.clip((e + b) / c, 0.0, 1.0))),
+                (0.0, min(max(e / c, 0.0), 1.0)),
+                (1.0, min(max((e + b) / c, 0.0), 1.0)),
             ]
         )
     if a > 0.0:
         candidates.extend(
             [
-                (float(np.clip(-d / a, 0.0, 1.0)), 0.0),
-                (float(np.clip((b - d) / a, 0.0, 1.0)), 1.0),
+                (min(max(-d / a, 0.0), 1.0), 0.0),
+                (min(max((b - d) / a, 0.0), 1.0), 1.0),
             ]
         )
     parameters = np.asarray(candidates)

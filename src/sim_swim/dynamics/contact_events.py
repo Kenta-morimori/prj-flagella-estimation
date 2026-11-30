@@ -13,7 +13,7 @@ from sim_swim.dynamics.contact_event_bounds import (
 from sim_swim.dynamics.contact_integration import (
     ContactEventRequired,
     _candidate_indices,
-    _distance_gradient,
+    _instantaneous_distance_gradient,
     _unrounded_gap,
     discrete_contact_step,
 )
@@ -64,7 +64,7 @@ class _FrozenContacts:
         for row, index in zip(rows, indices, strict=True):
             pair = self.pairs[index]
             p = positions[pair]
-            np.add.at(row, pair, _distance_gradient(p, p, 0.0))
+            np.add.at(row, pair, _instantaneous_distance_gradient(p))
         return rows.reshape(len(indices), positions.size)
 
     def displacement(self, state):

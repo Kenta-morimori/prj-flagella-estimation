@@ -218,6 +218,38 @@ def _gradient_bounds(controls, positions, pairs):
         )
     parameter_change[fixed] = 0
     relative_motion[fixed] = witness_change[fixed]
+    # Restrict the closest-point problem to one endpoint and minimize over
+    # the other segment. The squared minimum free-edge length bounds the
+    # curvature of its one-parameter least-squares objective from below.
+    # When the omitted coordinate keeps its strict one-sided optimality sign,
+    # the restricted solution also minimizes over the full parameter box.
+    for edge, change, coordinate, free_edge, free_change in (
+        (u, du, s, v, dv),
+        (-v, dv, t, u, du),
+    ):
+        free_length = np.linalg.norm(free_edge, axis=1)
+        free_length_lower = free_length - free_change
+        free_parameter_change = np.divide(
+            free_change * distance + (free_length + free_change) * witness_change,
+            free_length_lower**2,
+            out=np.full_like(free_length_lower, np.inf),
+            where=free_length_lower > 0,
+        )
+        # A box coordinate and its perturbation are both in [0, 1].
+        free_parameter_change = np.minimum(free_parameter_change, 1.0)
+        motion = witness_change + (free_length + free_change) * free_parameter_change
+        slope = _dot(edge, separation)
+        edge_length = np.linalg.norm(edge, axis=1) + change
+        slope_error = change * distance + edge_length * motion
+        slope_error += 64 * np.finfo(float).eps * edge_length * (distance + motion)
+        pinned = (free_length_lower > 0) & (
+            ((coordinate == 0) & (slope > slope_error))
+            | ((coordinate == 1) & (slope < -slope_error))
+        )
+        parameter_change[pinned] = np.minimum(
+            parameter_change[pinned], free_parameter_change[pinned]
+        )
+        relative_motion[pinned] = np.minimum(relative_motion[pinned], motion[pinned])
     if not np.isfinite(relative_motion).all():
         raise RuntimeError(
             "Cannot bound the closest material parameters of sliding segments"

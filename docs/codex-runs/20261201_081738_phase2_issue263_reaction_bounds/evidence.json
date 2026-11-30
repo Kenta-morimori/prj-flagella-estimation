@@ -1,0 +1,271 @@
+{
+  "source_issue": 263,
+  "source_reservation": 51,
+  "fixed_baseline": "004a529f9e45296968fbe0a771a540ebff21096d",
+  "trajectory": "nf03__slots024__D_coaxial_minus5, 21.468 to 22.272 ms, 201 steps at 4 us",
+  "hosts": {
+    "mac": {
+      "wall_s": {
+        "improved1": 21.3622677027015,
+        "baseline": 33.25442736019613,
+        "improved2": 22.01277850603219,
+        "baseline_previous": 33.28818203951232
+      },
+      "median_baseline_s": 33.27130469985423,
+      "median_updated_s": 21.687523104366846,
+      "fraction_time_saved": 0.34816132700495306,
+      "state_frames_identical": 202,
+      "work_increments_identical": 201,
+      "dissipation_increments_identical": 201
+    },
+    "cs10": {
+      "wall_s": {
+        "improved1": 49.75289118429646,
+        "baseline": 81.3832035055384,
+        "improved2": 49.10890409629792,
+        "baseline_previous": 80.55761798890308
+      },
+      "median_baseline_s": 80.97041074722074,
+      "median_updated_s": 49.43089764029719,
+      "fraction_time_saved": 0.389518996085939,
+      "state_frames_identical": 202,
+      "work_increments_identical": 201,
+      "dissipation_increments_identical": 201
+    }
+  },
+  "intervals_by_saved_pose": [
+    {
+      "time_us": 21728,
+      "old_intervals": 27580,
+      "new_intervals": 2558
+    },
+    {
+      "time_us": 21720,
+      "old_intervals": 6497,
+      "new_intervals": 587
+    },
+    {
+      "time_us": 21856,
+      "old_intervals": 17,
+      "new_intervals": 17
+    },
+    {
+      "time_us": 21468,
+      "old_intervals": 240,
+      "new_intervals": 18
+    }
+  ],
+  "windows_by_phase": [
+    {
+      "phase_deg": 0,
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "start_us": 0,
+      "end_us": 32,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 0,
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "start_us": 7936,
+      "end_us": 7968,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 0,
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "start_us": 19328,
+      "end_us": 19360,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 0,
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "start_us": 20128,
+      "end_us": 20160,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 0,
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "start_us": 21440,
+      "end_us": 21472,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 0,
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "start_us": 21728,
+      "end_us": 21760,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 0,
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "start_us": 22496,
+      "end_us": 22528,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": -5,
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "start_us": 0,
+      "end_us": 32,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": -5,
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "start_us": 7936,
+      "end_us": 7968,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": -5,
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "start_us": 19328,
+      "end_us": 19360,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": -5,
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "start_us": 20128,
+      "end_us": 20160,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": -5,
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "start_us": 21440,
+      "end_us": 21472,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": -5,
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "start_us": 21728,
+      "end_us": 21760,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": -5,
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "start_us": 22496,
+      "end_us": 22528,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 5,
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "start_us": 0,
+      "end_us": 32,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 5,
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "start_us": 7936,
+      "end_us": 7968,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 5,
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "start_us": 19328,
+      "end_us": 19360,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 5,
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "start_us": 20128,
+      "end_us": 20160,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 5,
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "start_us": 21440,
+      "end_us": 21472,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 5,
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "start_us": 21728,
+      "end_us": 21760,
+      "steps": 8,
+      "endpoint_identical": true
+    },
+    {
+      "phase_deg": 5,
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "start_us": 22496,
+      "end_us": 22528,
+      "steps": 8,
+      "endpoint_identical": true
+    }
+  ],
+  "geometric_enclosure_trial": {
+    "validated": 418,
+    "unresolved": 182,
+    "pinned_count": 559,
+    "samples": 10450,
+    "max_measured_over_enclosure": 0.499939384370918,
+    "seed": 2630817
+  },
+  "closest_point_bitwise_cases": {
+    "random": 1500,
+    "reversed": 1500,
+    "point": 1500,
+    "parallel": 1500,
+    "near_parallel": 1500,
+    "shared_vertex": 1500,
+    "collinear_overlap": 1500,
+    "orthogonal": 1500
+  },
+  "changed_source_sha256": {
+    "src/sim_swim/dynamics/forces.py": "8ee4e825ad4c4c4dfbb00c72975a5639925a0a1eb2776683e696a565eadfb3e4",
+    "src/sim_swim/dynamics/contact_events.py": "1adbee7e67043f24a49016731ef05b2aac5d11d83f0c34930863eda0e5062e7d",
+    "src/sim_swim/dynamics/contact_event_bounds.py": "af680638621b49ad00d81abcf037b8eb5bec87f8a6349ddf712cb8688abf08c2",
+    "src/sim_swim/dynamics/contact_integration.py": "ab5f3f20cfe7284cf62b064d170eb84d3d9bc80ec74052d1ff8e933df0f08559"
+  },
+  "evidence_directory": "outputs/2026-12-01/081738/issue263_reaction_bounds",
+  "scope": "A measured 0.804 ms contact interval and saved-state controls; cost of the complete simulation and selection are pending.",
+  "conditional_time_scenarios": {
+    "conditional_one_s_hours": 17.07811554736636,
+    "conditional_3p5s_hours": 59.77340441578225,
+    "assumptions": "Only the later 1 and 3.5 s runs use the updated bounds. Short 48–50 use the prior 6406 s proxy, short 51 uses its own fixed, measured contact-interval rate. No QC/transfer/pauses.",
+    "fastest": {
+      "through_first_long": "2026-12-09T01:57+09:00",
+      "through_repro": "2026-12-11T13:44+09:00"
+    },
+    "mean": {
+      "through_first_long": "2026-12-09T07:12+09:00",
+      "through_repro": "2026-12-11T18:59+09:00"
+    },
+    "slowest": {
+      "through_first_long": "2026-12-09T14:20+09:00",
+      "through_repro": "2026-12-12T02:07+09:00"
+    }
+  }
+}

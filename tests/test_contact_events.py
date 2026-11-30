@@ -11,8 +11,9 @@ from sim_swim.analysis.multi_run_campaign import (
     load_yaml,
     normalize_campaign_config,
 )
-from sim_swim.dynamics.contact_event_bounds import _verify_separation
+from sim_swim.dynamics.contact_event_bounds import _gradient_bounds, _verify_separation
 from sim_swim.dynamics.contact_events import _FrozenContacts
+from sim_swim.dynamics.contact_integration import _distance_gradient
 from sim_swim.dynamics.engine import DynamicsEngine
 from sim_swim.model.builder import ModelBuilder
 from sim_swim.sim.params import SimulationConfig
@@ -203,3 +204,26 @@ def test_bernstein_curve_matches_scipy_dense_output_between_ode_nodes():
                 for j, p in enumerate(controls)
             )
             np.testing.assert_allclose(obtained, expected, atol=5e-24, rtol=1e-12)
+
+
+@pytest.mark.parametrize("pair", [[0, 1, 2, 3], [3, 2, 1, 0]])
+def test_gradient_enclosure_when_a_closest_endpoint_slides_or_changes(pair):
+    # One almost-parallel segment projects into the interior of the second.
+    positions = np.array([[0.5, 1, 0], [1.5, 1.01, 0.1], [0, 0, 0], [2, 0, 0]])
+    curves = np.zeros((2, 3, 4, 3))
+    curves[0, 1, :2, 0] = 0.0005
+    curves[0, 2, :2, 0] = 0.001
+    # The same endpoint is closest at both ends of the second curve. The
+    # closest point moves along the first segment halfway through the interval.
+    curves[1, 1, 1, 1] = -0.04
+    ids = np.array(pair)
+    _, gradients, bounds = _gradient_bounds(curves, positions, ids[None])
+    assert np.sqrt(2) * 0.0005 <= bounds[0, 0] < 0.01
+    assert bounds[1, 0] > 1
+    for curve, initial, enclosure in zip(curves, gradients, bounds, strict=True):
+        for time in np.linspace(0, 1, 17):
+            weights = [(1 - time) ** 2, 2 * time * (1 - time), time**2]
+            q = (positions + np.einsum("t,tij->ij", weights, curve))[ids]
+            gradient = _distance_gradient(q, q, 0)
+            delta = gradient - initial.reshape(4, 3)[ids]
+            assert np.linalg.norm(delta) <= enclosure[0] + 1e-14

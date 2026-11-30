@@ -98,14 +98,17 @@ def _impulse_matches(g0, g1, magnitude, decay, displacement_scale, eps):
     return discrepancy * displacement_scale <= max(1e-20, 4 * eps)
 
 
+def _instantaneous_distance_gradient(points: np.ndarray) -> np.ndarray:
+    pa, pb, s, t, distance = _closest_points_on_segments(*points)
+    if distance <= 1e-18:
+        raise RuntimeError("Discrete contact has no resolved midpoint normal")
+    return np.outer([1 - s, s, t - 1, -t], (pa - pb) / distance)
+
+
 def _distance_gradient(start: np.ndarray, end: np.ndarray, change: float):
     """Symmetric distance secant, perpendicular to rigid midpoint velocities."""
     mid = 0.5 * (start + end)
-    pa, pb, s, t, distance = _closest_points_on_segments(*mid)
-    if distance <= 1e-18:
-        raise RuntimeError("Discrete contact has no resolved midpoint normal")
-    normal = (pa - pb) / distance
-    gradient = np.outer([1 - s, s, t - 1, -t], normal)
+    gradient = _instantaneous_distance_gradient(mid)
     dx = end - start
     secant_error = change - np.sum(gradient * dx)
     # Distances are measured on stored coordinates. A sub-ulp residual does
