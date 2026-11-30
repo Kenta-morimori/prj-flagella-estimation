@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "RPY行列をビーズごとにまとめて計算し、短期・長時間検証に使う流体計算の費用を削減した。",
+  "scientific_acceptance": false,
+  "stage_decision": "await_short_screen",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "予約48と49の短期試験はそれぞれの固定コミットで待機中。",
+    "cs10で計測した値は行列単独の実費。長時間軌道の全体所要時間は完走結果から更新する。"
+  ],
+  "tests_reviewed": [
+    "Full pytest: 1201 passed, 15 subtests passed.",
+    "34 targeted hydro, Brownian, field and contact tests passed. Cutoff/overlap and float32 input checks use the independent scalar formula.",
+    "Macとcs10で固定コミット43bb6cdのRPY実装と17入力・536391要素をそれぞれ比較。試験した全要素が一致。",
+    "Macで3位相・2開始姿勢から各64ステップを再実行。全保存座標と各区間の散逸総量が一致。基準は初期配置から2048ステップを再生し、全257保存姿勢と全保存時刻の累積散逸が一致。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_fixed_step_update.md",
+    "docs/codex-runs/20261201_012620_phase2_issue263_mobility/runtime_evidence.json"
+  ],
+  "user_review_points": ["長時間化は先行する短期の物理QC・固定カメラ再生の審査後に判断する。"],
+  "adr_required": false,
+  "adr_reason": "既存RPYの同じ式・距離分岐を使った実装上の高速化。",
+  "commit_type": "performance",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約48・49の成果物を同期して共通QCと前進・束・回転を判定し、通過した検証に限り新規の固定コミットで1秒向けの実機計画を確認する。"]
+}
