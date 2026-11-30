@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "G1の保存姿勢で菌体中心の凸包からべん毛中心線までの距離と非結合ビーズ間距離を求め、初回接触付近の全内部ステップ終点と刻み依存性を照合した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": ["局所再生は各条件の接触開始付近192 µs。全0.12秒の離隔と未保存時刻の挙動は別に確認する。"],
+  "tests_reviewed": [
+    "共通の実効0.20 µm cutoffとビーズ径、6条件の結合・ビーズID、7入力のSHA-256を照合。",
+    "初期6条件と基準の延長を含む計1,799保存姿勢について、変形中の凸包までの線分距離の上下界、反発対象3,840組の距離、非結合の菌体・べん毛ビーズ中心間距離を検算。",
+    "6条件の4 µs刻み・選択した2条件の2/1 µs刻みの計874ステップ終点を検算。4 µs再生では42件の32 µs保存座標が完全一致。",
+    "10例の最接近点の上界と分離平面による下界を60桁演算で照合。表の数値、JSON、文書リンクとgit diff --checkを確認。物理コードと設定の変更はないため全pytestは省略。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/phase2/phase2_263_g1_pivot_screen.md", "docs/phase2/phase2_current.md", "docs/codex-runs/20261201_060935_phase2_issue263_g1_clearance/evidence.json"],
+  "user_review_points": ["反発開始距離を下回る量、非結合ビーズ間距離、ステップ間の観測限界。"],
+  "adr_required": false,
+  "adr_reason": "保存座標の補助診断とPhase 2現在地の更新。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["G1の0.12秒の最接近箇所・時刻・食い込みの大きさと数値刻みへの感度を、共通QCおよび束・回転・仕事の評価と合わせて報告する。"]
+}

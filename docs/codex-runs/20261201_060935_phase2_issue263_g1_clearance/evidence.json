@@ -1,0 +1,222 @@
+{
+  "source_issue": 263,
+  "source_head": "b2552c07d8d69fef761d0b02c4654ef1f76ab794",
+  "output": "outputs/2026-12-01/060935/issue263_g1_body_clearance",
+  "length_definition": "Euclidean distance from non-hook flag centreline segments to convex hull of the moving 30 body bead centers. Compared to 0.20 micrometres. Also independently measured nonbonded body-flag bead center distances.",
+  "archives": [
+    {
+      "condition": "nf03__slots024__M_positional",
+      "start_us": 0,
+      "end_us": 8192,
+      "source_path": "outputs/2026-11-30/235832/issue263_shaft_contact/native_retained_M_0_4_0_8192.npz",
+      "sha256": "bd278197e78bdb12dd84ef9e3b217dd70191be15893237542ddc3ef9237a5508",
+      "frames": 257,
+      "hull_min_um": 0.20000000854937477,
+      "runtime_min_um": 0.20000000854937477,
+      "body_flag_unbonded_bead_min_um": 0.2557129709784402
+    },
+    {
+      "condition": "nf03__slots024__M_relaxed",
+      "start_us": 0,
+      "end_us": 8192,
+      "source_path": "outputs/2026-11-30/235832/issue263_shaft_contact/native_omitted_M_0_4_0_8192.npz",
+      "sha256": "4c5721731b43fb60402c523bb125edcd299061cd385130ef9f98555efce43ac7",
+      "frames": 257,
+      "hull_min_um": 0.2000000075567178,
+      "runtime_min_um": 0.2000000075567178,
+      "body_flag_unbonded_bead_min_um": 0.2557468152411703
+    },
+    {
+      "condition": "nf03__slots024__D_relaxed",
+      "start_us": 0,
+      "end_us": 8192,
+      "source_path": "outputs/2026-11-30/235832/issue263_shaft_contact/native_omitted_D_0_4_0_8192.npz",
+      "sha256": "7b95ab6eb60bc5102e43c39c7acc9bf0c2470f6c616473b1ee5af412ad702af3",
+      "frames": 257,
+      "hull_min_um": 0.20000000723148909,
+      "runtime_min_um": 0.20000000723148909,
+      "body_flag_unbonded_bead_min_um": 0.25586841338143845
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "start_us": 0,
+      "end_us": 8192,
+      "source_path": "outputs/2026-12-01/005613/issue263_single_phase/free_public_0.npz",
+      "sha256": "d45d06bd35f28f83c2649b7a3a2a59fb16ddde45910e6dcdfd07c5cf23fc348e",
+      "frames": 257,
+      "hull_min_um": 0.20000000726661882,
+      "runtime_min_um": 0.20000000726661882,
+      "body_flag_unbonded_bead_min_um": 0.25588740190865755
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "start_us": 7936,
+      "end_us": 16128,
+      "source_path": "outputs/2026-12-01/020255/issue263_release_duration/on_4us.npz",
+      "sha256": "0ef18afe73d120424031a093966c9a875383c09506158aa1aa5df268a9a3e84e",
+      "frames": 257,
+      "hull_min_um": 0.20000000234554272,
+      "runtime_min_um": 0.2000000023455427,
+      "body_flag_unbonded_bead_min_um": 0.2551774573192372
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "start_us": 0,
+      "end_us": 8192,
+      "source_path": "outputs/2026-12-01/005613/issue263_single_phase/free_public_-5.npz",
+      "sha256": "ab0b90e70744d54676f3e2aa46cd302c7b42899c7738a59c89009d4e13290131",
+      "frames": 257,
+      "hull_min_um": 0.19999999232899024,
+      "runtime_min_um": 0.19999999232899024,
+      "body_flag_unbonded_bead_min_um": 0.2558459980660738
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "start_us": 0,
+      "end_us": 8192,
+      "source_path": "outputs/2026-12-01/005613/issue263_single_phase/free_public_5.npz",
+      "sha256": "2eb930ef5e1ccfa133fc6e059c1f31a04f3360ed38d1cbe123b1160ed43fbad1",
+      "frames": 257,
+      "hull_min_um": 0.20000000457470973,
+      "runtime_min_um": 0.20000000457470984,
+      "body_flag_unbonded_bead_min_um": 0.2559407340443425
+    }
+  ],
+  "onset_windows": [
+    {
+      "condition": "nf03__slots024__M_positional",
+      "dt_us": 4,
+      "start_us": 6400,
+      "stop_us": 6592,
+      "min_at_us": 6452,
+      "valid_endpoints": 49,
+      "native_32us_matches": 7,
+      "max_below_cutoff_fm": 4.233889211446851,
+      "worst_saved_stride_um": 0.20000007622589083
+    },
+    {
+      "condition": "nf03__slots024__M_relaxed",
+      "dt_us": 4,
+      "start_us": 5600,
+      "stop_us": 5792,
+      "min_at_us": 5636,
+      "valid_endpoints": 49,
+      "native_32us_matches": 7,
+      "max_below_cutoff_fm": 7.727646023081292,
+      "worst_saved_stride_um": 0.20000008725585697
+    },
+    {
+      "condition": "nf03__slots024__D_relaxed",
+      "dt_us": 4,
+      "start_us": 5056,
+      "stop_us": 5248,
+      "min_at_us": 5108,
+      "valid_endpoints": 49,
+      "native_32us_matches": 7,
+      "max_below_cutoff_fm": 5.728147706163256,
+      "worst_saved_stride_um": 0.20000010016429998
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "dt_us": 4,
+      "start_us": 5056,
+      "stop_us": 5248,
+      "min_at_us": 5100,
+      "valid_endpoints": 49,
+      "native_32us_matches": 7,
+      "max_below_cutoff_fm": 9.095358133315301,
+      "worst_saved_stride_um": 0.20000010245596378
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "dt_us": 2,
+      "start_us": 5056,
+      "stop_us": 5248,
+      "min_at_us": 5098,
+      "valid_endpoints": 97,
+      "native_32us_matches": 0,
+      "max_below_cutoff_fm": 4.149066756831132,
+      "worst_saved_stride_um": 0.20000002670516182
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "dt_us": 1,
+      "start_us": 5056,
+      "stop_us": 5248,
+      "min_at_us": 5098,
+      "valid_endpoints": 193,
+      "native_32us_matches": 0,
+      "max_below_cutoff_fm": 2.3986881370063884,
+      "worst_saved_stride_um": 0.1999999996119298
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "dt_us": 4,
+      "start_us": 5120,
+      "stop_us": 5312,
+      "min_at_us": 5184,
+      "valid_endpoints": 49,
+      "native_32us_matches": 7,
+      "max_below_cutoff_fm": 7.671009771836879,
+      "worst_saved_stride_um": 0.19999999232899024
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "dt_us": 2,
+      "start_us": 5120,
+      "stop_us": 5312,
+      "min_at_us": 5184,
+      "valid_endpoints": 97,
+      "native_32us_matches": 0,
+      "max_below_cutoff_fm": 4.613863596736323,
+      "worst_saved_stride_um": 0.19999999538613641
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "dt_us": 1,
+      "start_us": 5120,
+      "stop_us": 5312,
+      "min_at_us": 5183,
+      "valid_endpoints": 193,
+      "native_32us_matches": 0,
+      "max_below_cutoff_fm": 1.1833481972089999,
+      "worst_saved_stride_um": 0.20000000754054234
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "dt_us": 4,
+      "start_us": 4992,
+      "stop_us": 5184,
+      "min_at_us": 5036,
+      "valid_endpoints": 49,
+      "native_32us_matches": 7,
+      "max_below_cutoff_fm": 0.15330084424114432,
+      "worst_saved_stride_um": 0.2000000128530368
+    }
+  ],
+  "witness": {
+    "body_bead": 0,
+    "flag_beads": [
+      31,
+      32
+    ],
+    "slot": 0,
+    "flag_segment_fraction_range": [
+      0.7243549533681465,
+      0.7246719277864073
+    ],
+    "supporting_plane_versus_feasible_distance_max_fm": 1.1e-50,
+    "arithmetic_decimal_digits": 60
+  },
+  "local_sources": {
+    "screen.py": "d4cb8eeb1240cef5c42e2cabc7de210ff354b306c481f83c9ea0cd68abe5fd89",
+    "internal.py": "73b02a163aa647103b4792fa2993aead22559238b29ed5ac06c603bef36a7883",
+    "witness.py": "6c84073d4dbaa5b46f696b61678dc83937b4d3fad49a22777657f7c50ba9394f",
+    "package.py": "6a0a61ad38054aa6af3bb4b31cf9f60c61f3011676d1c92ea8f2a92eec747852",
+    "screen.json": "87c7a0903a880fb08255e3ee37774c25d906fb79f75e049126a0860b38897bbc",
+    "internal.json": "10547940e3ce19a160a82e4a43ee708e25ee737feb77614d202beb492c21169f",
+    "witness.json": "7be599af8a8feaff5618a64e0c0b6c936948f32978348772eba037050790c7f8"
+  },
+  "certificate_source_sha256": "f7292e99712c5d4bcea04c2b7c230e82741509acb5391356a7ee82c364dfa252",
+  "coverage": "Recorded 32 us sample times across local archives; all integrator endpoints inside ten 192 us replay windows. No claim about unobserved path or 0.12 s outcomes."
+}

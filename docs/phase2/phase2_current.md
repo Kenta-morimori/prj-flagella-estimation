@@ -30,7 +30,7 @@ Phase 3が使用するcanonical physical simulation modelをfreezeする．
 
 ### Issue #263　後方束を維持する遊泳候補
 
-11月30日、予約47でEuler対照は0.12秒を完走。新候補は0.063660秒付近で3点がほぼ一直線になり、位置から求める二面角に大きな誤差が出たため1秒への移行を保留した。直線部における材料の向きの表現と、後方の近束を回せる接続形状を検証する。12月11日を目安に推奨候補と残論点を整理する。[予約47の結果](phase2_263_time_update_short47.md)・[近束の検算と実行手順](phase2_263_fixed_step_update.md)
+12月1日、予約47の旧配置・離散接触候補は仕事収支の不整合により1秒への昇格対象から除外した。次は、3本のG1元配置（予約48）と、第2鎖を付着点に同軸化した配置（予約49）の計6条件を0.12秒で比較する。後方束、各鎖の回転と菌体の前進、接触、仕事収支を確認して1秒に進める候補を絞り、12月11日を目安に推奨候補と残論点を整理する。[選定状況と実行順](https://github.com/Kenta-morimori/prj-flagella-estimation/issues/263)・[元配置と評価手順](phase2_263_g1_pivot_screen.md)・[同軸配置](phase2_263_g1_coaxial_slot2.md)
 
 ### Issue #215: 5.0 s body--flagella axis angle診断
 
