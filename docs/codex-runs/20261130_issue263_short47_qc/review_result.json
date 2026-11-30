@@ -28,7 +28,8 @@
     "Matched original motor phases alone reversed two of three labelled spins during an elastic relaxation. Holding the measured spin as well yields a 98 to 105 degree seven-interval clearance-certified witness. A zero-load path with omitted proximal terms was constructed through 84.25 degrees; imposed force/torque-free body motion on that prefix has negative net axial translation.",
     "Small rigid rotations about the fixed attachments establish 2 and 5 nm initial clearance with unchanged natural rest and negligible prestress. Eight independent variant/step cells reached 512 microseconds with positive labelled material spin. All four 5 nm extensions then reached a discrete endpoint impulse rejection between 2.163 and 3.268 ms. None met the 0.12 s campaign gate.",
     "From both 5 nm, 4 us last saved contact states, two DOP853 event/sliding tolerances traversed the next 32 us with maximum common-frame difference below 8.5e-22 m. A local midpoint update with the observed single face, explicit hit-time localization and tangential motion produced endpoint discrepancies below 2e-7 of the reference displacement at 4 us; halving the step reduced errors approximately fourfold.",
-    "Four short free trajectories reach 8.192 ms with both step sizes from the same saved coordinates. All three chains rotate positively while cumulative translation is negative in every case. Independent tolerance and contact-entry comparisons pass. At 16 times distal stretch, bend and torsion stiffness both proximal variants give negative cumulative displacement at 5.120 ms with the 4 us update."
+    "Four short free trajectories reach 8.192 ms with both step sizes from the same saved coordinates. All three chains rotate positively while cumulative translation is negative in every case. Independent tolerance and contact-entry comparisons pass. At 16 times distal stretch, bend and torsion stiffness both proximal variants give negative cumulative displacement at 5.120 ms with the 4 us update.",
+    "G2 static three-shaft reference with 66 beads and 4,245 active segment pairs. Nominal and two fixed-rest phase perturbations meet continuous geometric and D tangential work bounds; positive axial transport under prescribed motion agrees at 384/768 samples. Independent 3-axis Stokes projections with D/M yield reverse velocities in subsets of configurations. Local constitutive analyses compare force-extension and angular response without adopting coefficients."
   ],
   "user_review_required": false,
   "user_review_command": null,
@@ -37,7 +38,10 @@
     "outputs/2026-11-30/212320/issue263_reservation47_checkpoint/completed_euler_index.json",
     "outputs/2026-11-30/223604/issue263_matched_elastic/manifest.json",
     "docs/phase2/phase2_263_g1_axial_response.md",
-    "outputs/2026-11-30/230615/issue263_axial_response/manifest.json"
+    "outputs/2026-11-30/230615/issue263_axial_response/manifest.json",
+    "docs/phase2/phase2_263_separate_axes_cycle.md",
+    "docs/codex-runs/20261130_issue263_short47_qc/separate_axes_reference.json",
+    "outputs/2026-11-30/234033/issue263_filament_pull/manifest.json"
   ],
   "user_review_points": [
     "Numerical QC is delegated. Cancelling a running reservation and adopting a canonical model are separate operator decisions."
@@ -49,6 +53,7 @@
   "push_status": "not_pushed",
   "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
   "next_actions": [
+    "Examine the first contact surface under independent proximal phase drift. Resolve its reaction torque with all three shaft coordinates and true repulsion before any long run.",
     "Constrain distal stiffness against a comparable force-extension observable and test full-turn geometry with mobile proximal beads before promoting any swimming candidate.",
     "Select active faces from eligible segment geometry without using the reference label, compare entries and releases including simultaneous contacts, and verify actual body response and work. Keep early positive labelled spin separate from sustained forward cycles."
   ]
