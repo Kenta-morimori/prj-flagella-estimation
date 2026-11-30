@@ -1,0 +1,545 @@
+{
+  "issue": 263,
+  "reservation_under_comparison": 48,
+  "runtime_commit": "cc4a373c2c6514d3765f93642797c08077113497",
+  "rigid_initial": [
+    {
+      "angle_deg": 0,
+      "clearance_um": 0.2049999999999998,
+      "hull_um": 0.20499999999999974,
+      "force_ratio": 3.562782501679857e-13,
+      "distal_pair_angle_max_deg": 0.0,
+      "distal_bundle_rear_angle_deg": 2.086238228513514,
+      "distal_axis_spread_max_um": 0.26991053228883205,
+      "distal_shared_length_um": 3.3443784686917217
+    },
+    {
+      "angle_deg": 2,
+      "clearance_um": 0.2049999999999998,
+      "hull_um": 0.20499999999999974,
+      "force_ratio": 3.2280673827065445e-13,
+      "distal_pair_angle_max_deg": 0.1455851927389848,
+      "distal_bundle_rear_angle_deg": 2.0853917234192534,
+      "distal_axis_spread_max_um": 0.2699695772212792,
+      "distal_shared_length_um": 3.3446363446165095
+    },
+    {
+      "angle_deg": -2,
+      "clearance_um": 0.20499999999999985,
+      "hull_um": 0.20499999999999974,
+      "force_ratio": 3.459191390645297e-13,
+      "distal_pair_angle_max_deg": 0.1455851927389848,
+      "distal_bundle_rear_angle_deg": 2.0853917234192534,
+      "distal_axis_spread_max_um": 0.27114516418508433,
+      "distal_shared_length_um": 3.344082102953258
+    },
+    {
+      "angle_deg": 1,
+      "clearance_um": 0.20499999999999985,
+      "hull_um": 0.20499999999999985,
+      "force_ratio": 3.6225464049137287e-13,
+      "distal_pair_angle_max_deg": 0.07280367003050382,
+      "distal_bundle_rear_angle_deg": 2.086026586208274,
+      "distal_axis_spread_max_um": 0.26988982135266193,
+      "distal_shared_length_um": 3.344512279344719
+    },
+    {
+      "angle_deg": -1,
+      "clearance_um": 0.20499999999999988,
+      "hull_um": 0.2049999999999998,
+      "force_ratio": 3.8582054429604505e-13,
+      "distal_pair_angle_max_deg": 0.07280367003050382,
+      "distal_bundle_rear_angle_deg": 2.086026586208274,
+      "distal_axis_spread_max_um": 0.2704487486940002,
+      "distal_shared_length_um": 3.344235031959424
+    },
+    {
+      "angle_deg": 0.5,
+      "clearance_um": 0.20499999999999985,
+      "hull_um": 0.20499999999999985,
+      "force_ratio": 3.622725628522815e-13,
+      "distal_pair_angle_max_deg": 0.03640321929248184,
+      "distal_bundle_rear_angle_deg": 2.086185316935174,
+      "distal_axis_spread_max_um": 0.2698875762435096,
+      "distal_shared_length_um": 3.3444465850760623
+    },
+    {
+      "angle_deg": -0.5,
+      "clearance_um": 0.20499999999999988,
+      "hull_um": 0.20499999999999985,
+      "force_ratio": 3.4332422290951866e-13,
+      "distal_pair_angle_max_deg": 0.03640321929248184,
+      "distal_bundle_rear_angle_deg": 2.086185316935174,
+      "distal_axis_spread_max_um": 0.27015983849789243,
+      "distal_shared_length_um": 3.3443079455609026
+    }
+  ],
+  "duration_ms": 8.192,
+  "analysis_scope": "local free response",
+  "scientific_acceptance": false,
+  "cells": [
+    {
+      "mode": "D",
+      "angle_deg": -2,
+      "dt_us": 4,
+      "end_us": 8192,
+      "axial_nm": 0.14076413108807984,
+      "spin_deg": [
+        13.483568295778024,
+        14.274413728930496,
+        12.70434487158833
+      ],
+      "max_width_um": 0.2729779156631769,
+      "max_rear_deg": 2.1464079819679025,
+      "max_pair_deg": 1.486087758159816,
+      "geometry_passing_frames": 257,
+      "frames": 257,
+      "spin_min_increment_32us_deg": [
+        0.05194877807292464,
+        0.0548115949830148,
+        0.04870755140574268
+      ],
+      "axial_in_1p024ms_windows_nm": [
+        0.04961182143635632,
+        0.02236748031437482,
+        0.013560077629094336,
+        0.007673748248312115,
+        0.0031373487781132525,
+        0.01428745973672707,
+        0.016149710057280484,
+        0.013976484887821439
+      ],
+      "potential_change_T": 0.06681527675446261,
+      "drag_T": 0.779319223500196,
+      "work_T": 0.846069081932391,
+      "balance_T": 6.541832226758526e-05,
+      "source_sha256": "07f4ae361b871f1cd99b788a65486cdcbabd709ce9af57006e6866fbbb4dac35",
+      "archive_sha256": "ac0ac5568f833aa1c23ca917265b38d41abd58d595da6a1fe6fa4b9edc5ba7ed"
+    },
+    {
+      "mode": "D",
+      "angle_deg": -2,
+      "dt_us": 2,
+      "end_us": 8192,
+      "axial_nm": 0.1407185402312865,
+      "spin_deg": [
+        13.483548084508609,
+        14.274400752592301,
+        12.704337334041087
+      ],
+      "max_width_um": 0.2729780215702365,
+      "max_rear_deg": 2.146425000402295,
+      "max_pair_deg": 1.4860961944427722,
+      "geometry_passing_frames": 257,
+      "frames": 257,
+      "spin_min_increment_32us_deg": [
+        0.05194888435542744,
+        0.054811685689687195,
+        0.04870767773708984
+      ],
+      "axial_in_1p024ms_windows_nm": [
+        0.049587409213892895,
+        0.022365814017311185,
+        0.013553446729051385,
+        0.007667974553914644,
+        0.0031335055230537895,
+        0.014290325224125475,
+        0.01614671696766097,
+        0.013973348002276148
+      ],
+      "potential_change_T": 0.06680830043017766,
+      "drag_T": 0.7792856756508383,
+      "work_T": 0.8460612862649474,
+      "balance_T": 3.268981606863175e-05,
+      "source_sha256": "8b3205027d259b25f3d01769635c754e81823a47527290afbd93e219f8e7cfea",
+      "archive_sha256": "2f037098c34d322126272f5cad7ae42ddd9f76ec3c182a7fd93c2d59dbc924eb"
+    },
+    {
+      "mode": "passive",
+      "angle_deg": -2,
+      "dt_us": 4,
+      "end_us": 8192,
+      "axial_nm": 0.08466154967403888,
+      "spin_deg": [
+        0.020837842016109862,
+        -0.009680828370754128,
+        0.0040654785431421
+      ],
+      "max_width_um": 0.27099818882222493,
+      "max_rear_deg": 2.0853917234192534,
+      "max_pair_deg": 0.1455851927389848,
+      "geometry_passing_frames": 257,
+      "frames": 257,
+      "spin_min_increment_32us_deg": [
+        5.493614157033033e-06,
+        -0.00018550268924218407,
+        7.303714936025103e-06
+      ],
+      "axial_in_1p024ms_windows_nm": [
+        0.04412650606026898,
+        0.012221879662121127,
+        0.006505742889754376,
+        0.00498049922985494,
+        0.0044539489585770226,
+        0.004230648591608391,
+        0.004112330640082457,
+        0.00402999364177159
+      ],
+      "potential_change_T": -0.001427029726113281,
+      "drag_T": 0.0014320387981865202,
+      "work_T": 0.0,
+      "balance_T": 5.009072073239133e-06,
+      "source_sha256": "5b01d20dd70156684b11dfeed9950219cb2bb27523c7038d48f60990104b3e79",
+      "archive_sha256": "b8071235a42a6788b6d72affd50981ecdb445ac9c065a8a26795317b1bb7efe1"
+    },
+    {
+      "mode": "D",
+      "angle_deg": 0,
+      "dt_us": 4,
+      "end_us": 8192,
+      "axial_nm": 0.050791935758391145,
+      "spin_deg": [
+        13.464579938672163,
+        14.236888437647586,
+        12.703701823970727
+      ],
+      "max_width_um": 0.27218004767533266,
+      "max_rear_deg": 2.161102002325282,
+      "max_pair_deg": 1.541097057348156,
+      "geometry_passing_frames": 257,
+      "frames": 257,
+      "spin_min_increment_32us_deg": [
+        0.05195434529095344,
+        0.05460858375932709,
+        0.04873412354693052
+      ],
+      "axial_in_1p024ms_windows_nm": [
+        0.005103537074833676,
+        0.009535167907654563,
+        0.006208559133680808,
+        0.0016210686540615582,
+        -0.0024473958349816964,
+        0.011311483788365828,
+        0.010943609613605638,
+        0.008515905421170769
+      ],
+      "potential_change_T": 0.06830621740799882,
+      "drag_T": 0.776833358064803,
+      "work_T": 0.8450793320617987,
+      "balance_T": 6.024341100308028e-05,
+      "source_sha256": "8ce61513b11cfccd2120810c201094da921238d5a03a4b28da442a6b9ab714c9",
+      "archive_sha256": "7b95ab6eb60bc5102e43c39c7acc9bf0c2470f6c616473b1ee5af412ad702af3"
+    },
+    {
+      "mode": "D",
+      "angle_deg": 0,
+      "dt_us": 2,
+      "end_us": 8192,
+      "axial_nm": 0.05074771765596006,
+      "spin_deg": [
+        13.464561130335778,
+        14.236878186086262,
+        12.703694520991988
+      ],
+      "max_width_um": 0.2721801619441971,
+      "max_rear_deg": 2.1611182823476747,
+      "max_pair_deg": 1.5411057802061945,
+      "geometry_passing_frames": 257,
+      "frames": 257,
+      "spin_min_increment_32us_deg": [
+        0.05195444498779267,
+        0.054608672178448,
+        0.04873425585793889
+      ],
+      "axial_in_1p024ms_windows_nm": [
+        0.005101125107949799,
+        0.009521592752536945,
+        0.006197039584236843,
+        0.0016133034113389524,
+        -0.002454476431975716,
+        0.011316079092081696,
+        0.010940379551019105,
+        0.008512674588772438
+      ],
+      "potential_change_T": 0.06829924032942121,
+      "drag_T": 0.7768024892202051,
+      "work_T": 0.845071621320323,
+      "balance_T": 3.010822930338275e-05,
+      "source_sha256": "66ab22c0738f0b7d03c520f49e60a9bac70a228ba316d332ae6271bca996c420",
+      "archive_sha256": "fe958b14cdbaf9da212ce4e8cddeec0c1ea2f33e48c791678d465ebd66e2e099"
+    },
+    {
+      "mode": "passive",
+      "angle_deg": 0,
+      "dt_us": 4,
+      "end_us": 8192,
+      "axial_nm": 1.032982811054916e-14,
+      "spin_deg": [
+        9.441972262901219e-12,
+        1.7701545548512742e-11,
+        9.243121212125976e-13
+      ],
+      "max_width_um": 0.2699105322888321,
+      "max_rear_deg": 2.086238228513514,
+      "max_pair_deg": 0.0,
+      "geometry_passing_frames": 257,
+      "frames": 257,
+      "spin_min_increment_32us_deg": [
+        -7.102944223660545e-14,
+        -8.540315611493694e-14,
+        -1.0849454327699978e-13
+      ],
+      "axial_in_1p024ms_windows_nm": [
+        4.042964971198633e-15,
+        3.138240534707015e-15,
+        1.40305716291044e-15,
+        7.176613507675101e-16,
+        4.3473334131310715e-16,
+        1.8331651481578424e-16,
+        1.7322991505657303e-16,
+        2.366243197800982e-16
+      ],
+      "potential_change_T": -2.632394424124707e-28,
+      "drag_T": 1.401442090906626e-26,
+      "work_T": 0.0,
+      "balance_T": 1.375118146665379e-26,
+      "source_sha256": "79cda178198a89e7a5d1252123196916015813f38f0575545447602f98fd3aac",
+      "archive_sha256": "b5d2466dba22205a1061496ab0ef46ae368ff6cfce2f7126aa4ccc6a874f9c37"
+    },
+    {
+      "mode": "D",
+      "angle_deg": 2,
+      "dt_us": 4,
+      "end_us": 8192,
+      "axial_nm": -0.03633667066340657,
+      "spin_deg": [
+        13.438165051354492,
+        14.18712008342174,
+        12.69166331555722
+      ],
+      "max_width_um": 0.27155612952231806,
+      "max_rear_deg": 2.175190528781298,
+      "max_pair_deg": 1.5958633258430361,
+      "geometry_passing_frames": 257,
+      "frames": 257,
+      "spin_min_increment_32us_deg": [
+        0.05193243955752358,
+        0.05435995458027776,
+        0.04871334993891452
+      ],
+      "axial_in_1p024ms_windows_nm": [
+        -0.03775745100191559,
+        -0.0028627498397107987,
+        -0.0008810464726886347,
+        -0.004260836496557507,
+        -0.0063716462363290136,
+        0.006857279963358727,
+        0.005798412796847112,
+        0.0031413666235891383
+      ],
+      "potential_change_T": 0.06707634764734975,
+      "drag_T": 0.7765319095537154,
+      "work_T": 0.8435432440115861,
+      "balance_T": 6.501318947904622e-05,
+      "source_sha256": "2d5852809f8026bca6936e1896a75aa10cf645ea60d8758d742a6b360fda1224",
+      "archive_sha256": "a2f08c8cb147058cc1522aaee88d0fa108ed894b40dbef2fb69cf0d6b13844ac"
+    },
+    {
+      "mode": "D",
+      "angle_deg": 2,
+      "dt_us": 2,
+      "end_us": 8192,
+      "axial_nm": -0.03638042516236644,
+      "spin_deg": [
+        13.438148134547097,
+        14.187112833467586,
+        12.691656382034038
+      ],
+      "max_width_um": 0.27155625088813956,
+      "max_rear_deg": 2.1752058357663064,
+      "max_pair_deg": 1.5958723462984545,
+      "geometry_passing_frames": 257,
+      "frames": 257,
+      "spin_min_increment_32us_deg": [
+        0.051932532952992716,
+        0.054360041179538854,
+        0.04871348899492567
+      ],
+      "axial_in_1p024ms_windows_nm": [
+        -0.03773981158201216,
+        -0.0028880018210313482,
+        -0.000897283142687326,
+        -0.004270446684871469,
+        -0.006373249313084826,
+        0.006855305617188286,
+        0.0057949725626727025,
+        0.0031380892014596998
+      ],
+      "potential_change_T": 0.06706937956754574,
+      "drag_T": 0.7764987431312824,
+      "work_T": 0.8435356348050842,
+      "balance_T": 3.248789374399319e-05,
+      "source_sha256": "ba281fb7288cac9c0943c7a0142500a57c74a53d23837650099069f409fddb44",
+      "archive_sha256": "6096fa52223e67394b0e6a4d9da00fd04548840eed54fc4f6ff2ea07fb440697"
+    },
+    {
+      "mode": "passive",
+      "angle_deg": 2,
+      "dt_us": 4,
+      "end_us": 8192,
+      "axial_nm": -0.08162835720282734,
+      "spin_deg": [
+        -0.024929810098861187,
+        0.008251643458632085,
+        -0.00570448484953152
+      ],
+      "max_width_um": 0.26983226985831965,
+      "max_rear_deg": 2.103829665428491,
+      "max_pair_deg": 0.14643788091808344,
+      "geometry_passing_frames": 257,
+      "frames": 257,
+      "spin_min_increment_32us_deg": [
+        -0.0005889864321319383,
+        1.5836157971495235e-05,
+        -2.7386868433581027e-05
+      ],
+      "axial_in_1p024ms_windows_nm": [
+        -0.04246641340615636,
+        -0.01178409533014061,
+        -0.006240114304282514,
+        -0.0048009387257557865,
+        -0.00431550895074774,
+        -0.00411000011273667,
+        -0.003997270665850539,
+        -0.0039140157071571174
+      ],
+      "potential_change_T": -0.0014067286078854044,
+      "drag_T": 0.0014116470817753933,
+      "work_T": 0.0,
+      "balance_T": 4.918473889988905e-06,
+      "source_sha256": "162d45f8bfe999962a71dadcf2f2e486b84e6832d4dbdd818eb5752be55b1517",
+      "archive_sha256": "e690d9fe4b5870b94c847faea1adc4bae8393fcbd2360dc567139e287e3dc728"
+    },
+    {
+      "mode": "rigid_D",
+      "angle_deg": -2,
+      "dt_us": 4,
+      "end_us": 8192,
+      "axial_nm": 0.06344447689940055,
+      "spin_deg": [
+        13.45758199430838,
+        14.242926095096097,
+        12.703750517658339
+      ],
+      "max_width_um": 0.2727968017513027,
+      "max_rear_deg": 2.1843410305655993,
+      "max_pair_deg": 1.532663175787867,
+      "geometry_passing_frames": 257,
+      "frames": 257,
+      "spin_min_increment_32us_deg": [
+        0.05192017041063046,
+        0.05467022595036042,
+        0.04870555397326726
+      ],
+      "axial_in_1p024ms_windows_nm": [
+        0.005363733431358123,
+        0.010238563176092324,
+        0.007344746221667349,
+        0.003157750058976269,
+        -0.0006257988183485733,
+        0.01343933094361343,
+        0.013367969036414629,
+        0.011158182849627003
+      ],
+      "potential_change_T": 0.06825062825095358,
+      "drag_T": 0.7768545301512546,
+      "work_T": 0.8450449409358137,
+      "balance_T": 6.0217466394507646e-05,
+      "source_sha256": "b479586adcd229d422a7a7e4360e4ddb65c7efd70d0f5d703cd0bea5873bc3bc",
+      "archive_sha256": "6101230d3cb44d1f721040fedbe45c6f76e3fcb19eae1de80ad21c18b0158659"
+    },
+    {
+      "mode": "rigid_D",
+      "angle_deg": 2,
+      "dt_us": 4,
+      "end_us": 8192,
+      "axial_nm": 0.037953358386626716,
+      "spin_deg": [
+        13.465075425210209,
+        14.217844541269738,
+        12.688865844986225
+      ],
+      "max_width_um": 0.2719581153562428,
+      "max_rear_deg": 2.1352825557569397,
+      "max_pair_deg": 1.5477915589104911,
+      "geometry_passing_frames": 257,
+      "frames": 257,
+      "spin_min_increment_32us_deg": [
+        0.05195939008047645,
+        0.05449192688297444,
+        0.048700653696704066
+      ],
+      "axial_in_1p024ms_windows_nm": [
+        0.00479429586155828,
+        0.008788448713420284,
+        0.005044248302434084,
+        6.938599113118574e-05,
+        -0.004307433853465492,
+        0.00915689693345334,
+        0.008521461977495003,
+        0.005886054460600032
+      ],
+      "potential_change_T": 0.06841170216727514,
+      "drag_T": 0.776149537239075,
+      "work_T": 0.8445009454624282,
+      "balance_T": 6.029394392192966e-05,
+      "source_sha256": "c174784f122710e02febae7fb819912164afd6620fdf8155ce7d743e64027bfe",
+      "archive_sha256": "4ece1bf866e9a338f029782c0ffa8d11689b081f8b7da6e9eecaaa4b4f61fe6d"
+    }
+  ],
+  "contrasts": [
+    {
+      "angle_deg": -2,
+      "axial_4us_nm": 0.14076413108807984,
+      "axial_2us_nm": 0.1407185402312865,
+      "passive_nm": 0.08466154967403888,
+      "active_minus_passive_nm": 0.05610258141404095,
+      "refinement_delta_nm": -4.559085679334274e-05
+    },
+    {
+      "angle_deg": 0,
+      "axial_4us_nm": 0.050791935758391145,
+      "axial_2us_nm": 0.05074771765596006,
+      "passive_nm": 1.032982811054916e-14,
+      "active_minus_passive_nm": 0.05079193575838081,
+      "refinement_delta_nm": -4.4218102431083095e-05
+    },
+    {
+      "angle_deg": 2,
+      "axial_4us_nm": -0.03633667066340657,
+      "axial_2us_nm": -0.03638042516236644,
+      "passive_nm": -0.08162835720282734,
+      "active_minus_passive_nm": 0.04529168653942077,
+      "refinement_delta_nm": -4.3754498959873434e-05
+    }
+  ],
+  "inputs": {
+    "free.py": "adf77495f346d204673397d0b7be8004d26278dfc9bd1c1e1024c9a2af0f536e",
+    "assess.py": "217b060070417f3075a3d7a31b2f4eadefa89fcc7fe6ed6cdab5c9bbaa3f3e76",
+    "rigid_pose.py": "941c61afbfacd14ba0ea0a9f395fcddeb7ae430401fa9d766de7c0efcb70fb3b",
+    "manifest.json": "9808a94587793c610e765b777cf8ab57a921c383b14b4c4653f144fe8f4175f0",
+    "2010_hex_nf3_g1_proximal_pivot.json": "cd38db16749b199cdde94a00fb931cce0bc33e5223e1c7802d07668a9be161eb"
+  },
+  "previous_reservation_snapshot": {
+    "reservation": 47,
+    "source_commit": "65edfb9880072e80157f00bb7aa6579731381c73",
+    "progress_at_s": 0.0649999999999935,
+    "passive_initial_energy_T": 2.2171305519785864e-28,
+    "frozen_dissipation_T": 1911.9148750405259,
+    "absolute_work_T": 5.720497452149649,
+    "minimum_work_defect_over_absolute_work": 333.22178596060144,
+    "checkpoint_files": 7,
+    "sha256_index": "outputs/2026-12-01/003609/issue263_d_phase/reservation47/manifest.json"
+  },
+  "source_dir": "outputs/2026-12-01/003609/issue263_d_phase"
+}

@@ -6,27 +6,36 @@
   "stage_decision": "eligible_for_short_screen",
   "blocking_issues": [],
   "non_blocking_issues": [
-    "8.192 msでは一周期の運動に達しておらず、Dの摂動再現も未評価。"
+    "周期平均の前進、時間の長い摂動再現は未評価。局所のD正味変位は遠位位相摂動の一方向で負。"
   ],
   "tests_reviewed": [
     "1193 passed, 15 subtests passed (full pytest).",
     "3条件の初期座標・離隔・30,000ステップと共通QCの条件数を照合。cs10_qualified dry-runで条件別の3出力を確認。",
     "基準3条件は初期時刻から8.192 msに到達。近位位置二面角を除いたMで初期位相±2度の2条件も同じ時刻まで検証。",
-    "接触点近傍の独立DOP853積分2許容値と、実装の4 µs、1 µs積分を比較。"
+    "接触点近傍の独立DOP853積分2許容値と、実装の4 µs、1 µs積分を比較。",
+    "固定cc4a373のD駆動で遠位±2°と基準配置を2刻みで比較し、同一初期形状の停止対照と独立な全鎖回転の2配置も検証。8.192 msの11計算の仕事収支、座標、ラベル別回転、初期幾何、変位の符号を照合。",
+    "予約47の未完走側で65 msまでの回転・仕事記録を含む7ファイルの実機前後とローカルSHA-256が一致。"
   ],
   "user_review_required": false,
   "user_review_command": null,
   "user_review_outputs": [
     "docs/phase2/phase2_263_g1_pivot_screen.md",
     "docs/codex-runs/20261201_003000_phase2_issue263_g1_pivot/local_evidence.json",
-    "outputs/2026-11-30/235832/issue263_shaft_contact/manifest.json"
+    "outputs/2026-11-30/235832/issue263_shaft_contact/manifest.json",
+    "docs/codex-runs/20261201_003000_phase2_issue263_g1_pivot/d_phase_response.json"
   ],
-  "user_review_points": ["候補採択の判断は周期平均前進と摂動再現を確認してから行う。"],
+  "user_review_points": [
+    "候補採択の判断は周期平均前進と摂動再現を確認してから行う。"
+  ],
   "adr_required": false,
   "adr_reason": "任意選択のpending候補の比較。標準モデルの採択は保留し、既存のADR 0029は提案段階に置く。",
   "commit_type": "diagnostic",
   "commit_hash": null,
   "push_status": "not_pushed",
   "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
-  "next_actions": ["固定commitで0.12秒の独立3条件を実行し、共通QCとreplay、後方束、回転、変位で1秒検証への移行を判定する。"]
+  "next_actions": [
+    "予約48の0.12秒3条件を共通QCとreplayで審査し、後方束・回転・前進と仕事収支で1秒検証を判定する。"
+  ],
+  "runtime_commit": "cc4a373c2c6514d3765f93642797c08077113497",
+  "reservation": 48
 }
