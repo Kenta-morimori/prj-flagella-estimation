@@ -1330,7 +1330,11 @@ class ModelBuilder:
                 springs = np.asarray(spring_pairs, dtype=int)
                 body_mask = np.all(springs < n_body, axis=1)
                 pairs, _ = select_repulsion_segment_pairs(
-                    _segment_pairs_without_neighbors(springs), body_mask, True
+                    _segment_pairs_without_neighbors(springs),
+                    body_mask,
+                    # Use a common initial geometry for all interaction controls.
+                    body_flagella_enabled=True,
+                    flagella_flagella_enabled=True,
                 )
                 segment_topology = (springs, pairs, body_mask)
             placement_metadata = _place_initial_rear_bundle(

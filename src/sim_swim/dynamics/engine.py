@@ -458,6 +458,7 @@ class DynamicsEngine:
                 self.model.segment_pair_indices,
                 self.body_spring_mask,
                 self.cfg.potentials.spring_spring_repulsion.body_flagella_enabled,
+                self.cfg.potentials.spring_spring_repulsion.flagella_flagella_enabled,
             )
         )
         return counts

@@ -94,33 +94,33 @@ def test_four_conditions_pass_with_identical_coordinates_within_geometry():
 
 
 @pytest.mark.parametrize("body_enabled", [False, True])
-def test_runtime_and_preflight_share_exact_pair_selection(body_enabled):
+@pytest.mark.parametrize("flagella_enabled", [False, True])
+def test_runtime_and_preflight_share_exact_pair_selection(
+    body_enabled, flagella_enabled
+):
     campaign, conditions, base = matrix()
-    cfg = base.with_overrides(conditions[0]["config_overrides"]).with_overrides(
-        {
-            "potentials": {
-                "spring_spring_repulsion": {"body_flagella_enabled": body_enabled}
-            }
-        }
+    condition = deepcopy(conditions[0])
+    controls = condition["config_overrides"]["potentials"]["spring_spring_repulsion"]
+    controls.update(
+        body_flagella_enabled=body_enabled, flagella_flagella_enabled=flagella_enabled
     )
+    cfg = base.with_overrides(condition["config_overrides"])
     m = ModelBuilder(cfg).build()
     e = DynamicsEngine(m, cfg)
     mask = np.all(m.bead_is_body[m.spring_pairs], axis=1)
     selected, counts = select_repulsion_segment_pairs(
-        m.segment_pair_indices, mask, body_enabled
+        m.segment_pair_indices, mask, body_enabled, flagella_enabled
     )
-    # Independent formula protects the runtime refactor from changing interactions.
     pairs = m.segment_pair_indices
     i, j = mask[pairs[:, 0]], mask[pairs[:, 1]]
-    expected = pairs[~(i & j) & (body_enabled | ~(i ^ j))]
+    expected = pairs[((i ^ j) & body_enabled) | ((~i & ~j) & flagella_enabled)]
     np.testing.assert_array_equal(selected, expected)
     np.testing.assert_array_equal(selected, e.segment_pair_indices_for_repulsion)
     assert counts == e.segment_repulsion_pair_counts
-    assert (
-        counts["body_flagella_active"] > 0
-        if body_enabled
-        else counts["body_flagella_active"] == 0
-    )
+    preflight = geometry_preflight(campaign, [condition])[condition["condition_id"]]
+    assert counts == preflight["initial_segment_clearance"]["pair_counts"]
+    ref = ModelBuilder(base.with_overrides(conditions[0]["config_overrides"])).build()
+    np.testing.assert_array_equal(m.positions_m, ref.positions_m)
 
 
 @pytest.mark.parametrize("scale", [1, 1e-6, 1e6])

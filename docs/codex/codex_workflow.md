@@ -27,6 +27,14 @@ task checkbox、commit message、PR 本文、Codex の final response は二次�
 
 `execution:cs10` かつ独立 condition が2以上なら、Codex は parallel job config、worker plan、`cs10_qualified`、dry-run、condition ごとの output 分離を確認するまで runtime を開始しない。serial 例外には、Issue runbook の具体的な技術理由と、開始前の User 明示承認 Issue コメント URL が必要である。
 
+## 複数仮説の検証計画
+
+原因が未解明で有力な仮説が複数ある場合、Codex は仮説ごとの調査・実験設計・実装準備を並行して進める。各仮説について、予測、競合仮説と異なる観測指標、反証条件、最短の short screen と本検証、事前の判定基準、独立 condition 数、Mac と cs10 の wall time 見積りを整理する。仮説を支持・棄却・未判定に分け、未判定を成功や採択とみなさない。
+
+cs10 の占有時間が限られる場合は、複数仮説を一度に区別できる共通実験を優先する。次の判断を変える可能性と所要時間を比較して short screen の実行順を決め、結果を確認してから長時間 job の順序と必要性を更新する。結果を見る前に判定基準を固定し、判断変更の理由を Issue または runbook に残す。
+
+同じ実装・固定 commit で実行できる独立 condition は、上記の parallel job 契約に従って一つの job 内で並列化できる。異なる固定 commit の job は `docs/codex/cs10_runbook.md` の逐次 queue で扱う。queue への予約や job の開始を含む各操作の明示承認は、計画や優先順位を決めたことから推測しない。
+
 ## Issue の Roadmap metadata
 
 新規 Issue は Issue Form の必須 `Roadmap category (Milestone)` を選択する。`issue-roadmap-sync` workflow は Project #8 へ Issue を登録し、対応 Milestone と作成日（JST）の `Start date` を同期する。`Planned target date` は任意の `YYYY-MM-DD` 入力であり、指定時は `Target date` へ同期する。Issue close 時に Target date が未設定なら、その Issue の終了日（JST）を補完する。既に予定日があれば上書きしない。
@@ -158,12 +166,14 @@ commit message の形式:
 * `main` または `master` に直接 commit しない。
 * merge 後は default branch を同期し、merge 済み task branch を local と remote で削除し、古い remote-tracking ref を prune する。merge 前の branch と、継続作業のため明示的に保持する branch は保全する。
 * 次の task は、更新済み default branch から新しい task-specific branch で開始する。
+* Issue 用 branch を作るときは、先に `gh issue develop --list <issue> --repo <owner/repo>` で Development 欄の linked branch を確認する。未連携なら、task / Issue が指定した target branch（指定がなければ repository default branch）を基点に `gh issue develop <issue> --base <target-branch> --name <branch> --repo <owner/repo>` で作成し、`--list` と Issue の Development 欄で連携を確認する。`--base` は後続の `gh pr create` の base にもなるため、PR 作成時にも target を確認する。作業 checkout が別に必要なら、その linked branch を fetch して使う。
+* branch が既に存在する場合は、Issue の Development 欄と PR の linked Issue を確認する。PR が source Issue に既に linked なら関係を重複作成しない。削除済み branch は履歴を無理に復元せず、現存する PR と Issue の関係を確認する。どちらにも連携がなければ、Issue の Development 欄から既存 branch を選んで連携するか、Issue から新しい branch を作る。
 * 有用な `FAIL` 進捗は、明確に diagnostic または WIP であり完了を主張しない場合だけ commit する。
 * remote access があれば feature branch を push する。
 * GitHub remote access があれば、feature branch を push した後に PR を作成する。
 * 初回完了報告は、final task state の commit・push と source-Issue-linked PR の作成後にだけ送る。例外は、PR を作成しないという明示的なユーザー指示、または PR 作成失敗の試行と concrete blocker の報告だけである。
 * 新規 GitHub Issue / sub-issue は、受入済み task の追跡、follow-up の分割、Project 構造の維持に必要な場合だけ作成する。残作業の候補を見つけただけでは作成せず、具体案を提示してユーザー承認を得る。
-* PR 本文で元の source Issue に PR を紐付ける。PR がその Issue を完了する意図のときだけ `Closes #<issue>` / `Fixes #<issue>` を使う。
+* PR 本文で元の source Issue に PR を紐付ける。branch の Development 連携だけでは PR と Issue の対応を省略しない。PR がその Issue を完了する意図のときだけ `Closes #<issue>` / `Fixes #<issue>` を使い、途中 PR では `Refs #<issue>` などで参照する。GitHub は Development 欄で linked PR を default branch に merge した際に Issue を自動 close し得るため、途中 PR の merge 後も Issue 状態と残受入条件を確認し、未完了なら reopen する（[GitHub Docs](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)）。
 * task または Issue が指定した branch を target とする。target branch の指定がなければ repository default branch を target とする。
 * `review_result.json` が `PASS`、CI が pass、`codex-review-gate` が pass であり、ユーザー visual review や major design decision が未解決でない場合だけ、小規模で判断不要な PR を merge する。
 * 物理解釈、dataset adoption、phase boundary、ML training policy、output contract、または qualitative acceptance を変更する PR は、明示的なユーザー承認なしに merge しない。
