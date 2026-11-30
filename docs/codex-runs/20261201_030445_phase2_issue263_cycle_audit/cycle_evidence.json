@@ -1,0 +1,163 @@
+{
+  "method": "For each chain interpolate the first upward crossing of successive 2\u03c0 targets in recorded signed phase. Define a common relaxation boundary after the last chain completes two turns, reanchor all phases there and repeat. Interpolate archived cumulative body-axis displacement at each subsequent target.",
+  "fixed_simulation_commit": "59890c05460ba3032d50813afaa488ed3440f271",
+  "portable_files_sha256_verified": 37,
+  "common_qc": {
+    "nf03__slots024__DJ_combined": "pass",
+    "nf03__slots024__D_clearance_vector": "pass",
+    "nf03__slots024__J_transition": "fail",
+    "nf03__slots024__R_clearance_control": "pass"
+  },
+  "output_dir": "outputs/2026-12-01/030445/issue263_cycle_audit",
+  "hashes": {
+    "compare_passages.py": "358ad9fdcf1c63036e92ade6502059cf50898c056c8d8657ef2a48c2db3f5202",
+    "cycle_displacement.py": "77a0067636efc43d4c1bf977ae3c9aaac90eb6cb042259a028ad207078699801",
+    "result.json": "4275c9a9a79c342dd2e9037e6e2569570247c325c600b019ac249dcb3af88ede",
+    "cycle_displacements.json": "9dceec5c1ea2d3f4ba736aef75aafa2dd1b946cc8b099b6bae3408684d9f2677",
+    "bundle/manifest.json": "4210a5efd2cf35f62c751de1ae6350671f85e42f7b90719d3f3052cbc3dd9554",
+    "bundle/bundle_rotation_timeseries.csv": "06578c970801f3b8df5ff5599cd74f635f81eff4da0ead0e7ea9039d0c937d8d"
+  },
+  "conditions": {
+    "nf03__slots024__DJ_combined": {
+      "common_relaxation_end_s": 0.6436296886400825,
+      "flags": [
+        {
+          "flag": 0,
+          "whole_first_passage_turns": 7,
+          "whole_net_turns": 7.747343002459444,
+          "whole_largest_reverse_excursion_turns": 0.0,
+          "max_native_vs_geometry_boundary_difference_s": 3.999998127612869e-06,
+          "post_turns": 5,
+          "post_forward_um_by_turn": [
+            0.03517056212971584,
+            0.030595047436832983,
+            0.07970547718924581,
+            0.0496469895434197,
+            0.051289917484144465
+          ]
+        },
+        {
+          "flag": 1,
+          "whole_first_passage_turns": 8,
+          "whole_net_turns": 8.814597532152623,
+          "whole_largest_reverse_excursion_turns": 0.0,
+          "max_native_vs_geometry_boundary_difference_s": 3.999998109849301e-06,
+          "post_turns": 6,
+          "post_forward_um_by_turn": [
+            0.03711762979272908,
+            0.031297674443620666,
+            0.045939750980958566,
+            0.0405241518746217,
+            0.04912767192614184,
+            0.03538252280410703
+          ]
+        },
+        {
+          "flag": 2,
+          "whole_first_passage_turns": 9,
+          "whole_net_turns": 9.861910380741968,
+          "whole_largest_reverse_excursion_turns": 0.0,
+          "max_native_vs_geometry_boundary_difference_s": 3.999998150261419e-06,
+          "post_turns": 7,
+          "post_forward_um_by_turn": [
+            0.03777153926040128,
+            0.03943204499794406,
+            0.031386838508059206,
+            0.03047708176800098,
+            0.02544107547120962,
+            0.0449240271262841,
+            0.03141015878176656
+          ]
+        }
+      ]
+    },
+    "nf03__slots024__D_clearance_vector": {
+      "common_relaxation_end_s": 1.202668544561018,
+      "flags": [
+        {
+          "flag": 0,
+          "whole_first_passage_turns": 4,
+          "whole_net_turns": 4.979652880249605,
+          "whole_largest_reverse_excursion_turns": 0.0,
+          "max_native_vs_geometry_boundary_difference_s": 3.999997752357487e-06,
+          "post_turns": 2,
+          "post_forward_um_by_turn": [
+            -0.07935930967661642,
+            -0.07541353374611881
+          ]
+        },
+        {
+          "flag": 1,
+          "whole_first_passage_turns": 4,
+          "whole_net_turns": 4.978703606804816,
+          "whole_largest_reverse_excursion_turns": 0.0,
+          "max_native_vs_geometry_boundary_difference_s": 3.999997752135442e-06,
+          "post_turns": 2,
+          "post_forward_um_by_turn": [
+            -0.07955823295059125,
+            -0.07589939259114556
+          ]
+        },
+        {
+          "flag": 2,
+          "whole_first_passage_turns": 4,
+          "whole_net_turns": 4.9777025491541345,
+          "whole_largest_reverse_excursion_turns": 0.0,
+          "max_native_vs_geometry_boundary_difference_s": 3.999997752579532e-06,
+          "post_turns": 2,
+          "post_forward_um_by_turn": [
+            -0.07941936050660006,
+            -0.07621116897944138
+          ]
+        }
+      ]
+    },
+    "nf03__slots024__R_clearance_control": {
+      "common_relaxation_end_s": 1.3637138701566243,
+      "flags": [
+        {
+          "flag": 0,
+          "whole_first_passage_turns": 4,
+          "whole_net_turns": 4.82290267362485,
+          "whole_largest_reverse_excursion_turns": 0.00013960176326377471,
+          "max_native_vs_geometry_boundary_difference_s": 5.2238657843872716e-11,
+          "post_turns": 2,
+          "post_forward_um_by_turn": [
+            -0.08088431657681261,
+            -0.04515487257498374
+          ]
+        },
+        {
+          "flag": 1,
+          "whole_first_passage_turns": 5,
+          "whole_net_turns": 5.041031042003553,
+          "whole_largest_reverse_excursion_turns": 0.0001346361508591798,
+          "max_native_vs_geometry_boundary_difference_s": 7.029798965163536e-11,
+          "post_turns": 3,
+          "post_forward_um_by_turn": [
+            -0.07258414502226473,
+            0.005274743178685315,
+            -0.006569784496639863
+          ]
+        },
+        {
+          "flag": 2,
+          "whole_first_passage_turns": 4,
+          "whole_net_turns": 4.571972502377299,
+          "whole_largest_reverse_excursion_turns": 0.00012675266182782252,
+          "max_native_vs_geometry_boundary_difference_s": 5.4138915572821134e-11,
+          "post_turns": 2,
+          "post_forward_um_by_turn": [
+            -0.084793862434766,
+            -0.04091846537783861
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Positive first passages describe rotation coverage and do not by themselves establish stationarity or continued drive.",
+    "Multiple flag clocks can cover the same body trajectory and are not independent replicates.",
+    "Accepted QC/completion, rear bundle geometry, body rotation and perturbation checks remain distinct selection criteria."
+  ]
+}

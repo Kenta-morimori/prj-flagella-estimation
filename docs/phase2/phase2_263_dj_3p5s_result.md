@@ -50,3 +50,15 @@ Dの初期2周期除外後の周期CVは.31–.37%だが2周期だけで、十�
 ローカル正本：`outputs/2026-11-11/181925/issue263_main42_review/`。`portable_index.json`、`run_summary_first.json`、`evaluation/`、`bundle_rotation/`、`quantitative_summary.json`、`all_step_contact_summary.json`、`body_hull_audit.json`、`mechanism_timeseries.csv`、`flag_cycles.csv`、`replay_verification.json`、再現script、manifest/run.log/review_resultを保存。追加診断は採択gateではなく、共通QC-PASS archiveの解釈に限った。未検証の瞬間力再構成は結論に用いない。
 
 [結果review_result](../codex-runs/20261111_issue263_dj_3p5s_result/review_result.json)は**報告・再現性のPASS**であり、4条件全体の物理QC PASSやモデル採択を意味しない。[ADR0029](../adr/0029_phase2_effective_torque_and_root_transition_direction.md)はProposedのまま。次の物理設計・採否はユーザーレビュー後とし、新しい実行予約はしていない。追加位置復元処理/scale削除はmerge前残件、#271密集同位相は別Issueのまま。
+
+## 12月1日の再解析　小さな逆回転を含む周期と前進
+
+保存した37ファイルのSHA-256を照合し、共通QCを通った3条件を再解析した。材料点の累積位相が正方向に2π、4πと初めて達した時刻を線形補間した。同じしきい値を逆行のあと再びまたいでも、同一の回転として扱う。3本すべてが2回転を終えた時刻に各鎖の位相を基準に取り直し、それ以降の各1回転について、菌体軸に沿った累積変位の差を求めた。
+
+| 条件 | 全鎖が2回転を終えた時刻 | その後の完全周期数（鎖0 / 1 / 2） | 正味前進した周期数（同順） | 1周期の変位範囲 |
+| --- | ---: | --- | --- | ---: |
+| R | 1.364秒 | 2 / 3 / 2 | 0 / 1 / 0 | −0.08479 ～ +0.00527 µm |
+| D | 1.203秒 | 2 / 2 / 2 | 0 / 0 / 0 | −0.07956 ～ −0.07541 µm |
+| D+J | 0.644秒 | 5 / 6 / 7 | 5 / 6 / 7 | +0.02544 ～ +0.07971 µm |
+
+Rの各鎖が過去の最大位相から逆行した量は最大でも0.000140回転だった。このため従来の厳密単調な周期集計では全区間が比較不可だったが、正方向の初回通過で全区間に4 / 5 / 4回転を確認できた。緩和後の大半の周期では菌体が後退した。D+Jは3本のどの鎖で区切っても各周期の変位が正だったが、後半の束幅と軸角は選定基準から外れる。3本の時計は同じ菌体の軌道に重なるので、周期数を足して独立な反復数とはしない。G1でも、完全周期の有無、各周期の変位、束幾何を併記する。[条件別の位相・変位と照合記録](../codex-runs/20261201_030445_phase2_issue263_cycle_audit/cycle_evidence.json)
