@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "元配置のD駆動について予約52固定版の2条件を40 msまで独立に再計算した。短期にみられた根元ねじりありの前進は持続せず、両条件で後退と束幅上限超過が続いた。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "正式な0.12秒の共通QC・固定視点再生はcs10の予約52の完走後に実施する。"
+  ],
+  "tests_reviewed": [
+    "対象の束幾何・運動解析テスト13件が通過。今回は研究記録と図を更新した。",
+    "予約52の固定コミット、設定、初期座標を照合。各条件10,000ステップを完了し、既存の22.528 msまでの各705姿勢は全ビーズでビット一致。",
+    "1 ms間隔の保存位置から再構成した前進の最大差は0.000010 nm未満。両条件の全1,250区間で3本が正方向に回転した。",
+    "32.000、35.968、39.744 msの各256 µsの区間で4 µs刻みの終点が保存座標と一致。4/2/1 µs刻みのすべてで後退し、ねじりありの後退量が大きかった。",
+    "全区間の仕事収支・幾何の数値、公開する表の数値・画像のSHA、図の表示と文書リンクを確認。git diff --check通過。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/phase2/figures/issue263_original_g1_root_torsion.png",
+    "docs/codex-runs/20261201_152410_phase2_issue263_root_window/evidence.json"
+  ],
+  "user_review_points": [
+    "後退・束幅と正方向回転を分けて解釈し、次の40–80、80–120 msで両者の回復を調べる。"
+  ],
+  "adr_required": false,
+  "adr_reason": "予約済みの同一条件の局所検証を延長した。",
+  "commit_type": "analysis",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約48・51・52の正式完走後、各固定版の共通QC・固定視点再生、各40 ms窓の前進・束・回転・仕事に基づいて1秒昇格を判定する。"
+  ]
+}
