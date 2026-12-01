@@ -1,0 +1,584 @@
+{
+  "scope": "Reservation 48 fixed model and integration, local first-window diagnostic. No formal QC or long-stage release.",
+  "source_issue": 263,
+  "source_commit": "cc4a373c2c6514d3765f93642797c08077113497",
+  "campaign_sha256": {
+    "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_proximal_pivot_012s_job.yaml": "29adf542cca42d77b2c94ee0d7dd818c009abd3213c80e098738d8ba8c7e3792",
+    "conf/phase2_multi_run/2010_hex_nf3_g1_proximal_pivot_012s_issue263.yaml": "3dc853eb8447a707731604991fe692056dc634e4d381f6bf434b81ec11cce1d5",
+    "conf/sim_swim_2010_hex.yaml": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+    "conf/phase2_initial/2010_hex_nf3_g1_proximal_pivot.json": "cd38db16749b199cdde94a00fb931cce0bc33e5223e1c7802d07668a9be161eb"
+  },
+  "local_output": "outputs/2026-12-01/155210/issue263_fixed48_window",
+  "equal_comparison_us": 17728,
+  "conditions": {
+    "M_positional": {
+      "source": {
+        "commit": "cc4a373c2c6514d3765f93642797c08077113497",
+        "condition": "nf03__slots024__M_positional",
+        "duration_goal_us": 40000,
+        "dt_us": 4,
+        "accepted_us": 17756,
+        "prefix_32us_poses_bitwise_equal": 257,
+        "previous_archive_sha256": "bd278197e78bdb12dd84ef9e3b217dd70191be15893237542ddc3ef9237a5508",
+        "first_failure": {
+          "type": "RuntimeError",
+          "reason": "Discrete contact swept path re-entered the cutoff",
+          "attempt_us": 17760,
+          "last_accepted_us": 17756,
+          "rollback_exact": true
+        },
+        "archive_sha256": "2af81539875c01e3441b15200b918eaade724e5ff1ca39ab1058c5fdeee177d0",
+        "runtime_s": 204.87394054199103,
+        "window_driver_sha256": "3892e9286ad3160f95c8fc904b8decfb8f1945e149eca196e71ab2db2fa0bf47",
+        "metric_columns": [
+          "forward_nm",
+          "spin0_deg",
+          "spin2_deg",
+          "spin4_deg",
+          "work_J",
+          "abs_work_J",
+          "loss_J",
+          "defect_J"
+        ],
+        "before_sha256": "f7182018d0b53ffd4537b680d5b5ecc05dc8100e360fd772fba7f4bad981f92e"
+      },
+      "terminal_check": {
+        "first_archive_us": 17472,
+        "last_archive_us": 17756,
+        "replayed_poses": 9,
+        "exact_last_poses": true,
+        "fixed_step_failure": {
+          "type": "RuntimeError",
+          "message": "Discrete contact swept path re-entered the cutoff",
+          "unchanged": true
+        },
+        "local_only_two_half_steps": {
+          "accepted_steps": 0,
+          "message": "Discrete contact swept path re-entered the cutoff"
+        }
+      },
+      "common_saved": {
+        "t_us": 17728,
+        "forward_nm": -0.7703736774974149,
+        "spin_deg": [
+          29.163881697519464,
+          30.498565077751035,
+          26.833293709943447
+        ],
+        "width_um": 0.28369834823143397,
+        "pair_deg": 2.8060277223819354,
+        "rear_deg": 2.046304031792671,
+        "rear_offset_um": 0.6772903562623598,
+        "joint": true,
+        "work_defect_over_abs_input": 5.751892762816827e-05
+      },
+      "last_accepted": {
+        "t_us": 17756,
+        "forward_nm": -0.7732684310687992,
+        "spin_deg": [
+          29.209084606199003,
+          30.545356713911673,
+          26.87360514457884
+        ],
+        "width_um": 0.283741662208189,
+        "pair_deg": 2.8109229768073813,
+        "rear_deg": 2.0467386915225774,
+        "rear_offset_um": 0.6772723154829741,
+        "joint": true,
+        "work_defect_over_abs_input": 5.7447139188666446e-05
+      },
+      "first_saved_joint_failure_us": null,
+      "first_window_complete": false,
+      "three_positive_every_saved_interval": true,
+      "independent_forward_max_difference_nm": 4.326128011378216e-09
+    },
+    "M_relaxed": {
+      "source": {
+        "commit": "cc4a373c2c6514d3765f93642797c08077113497",
+        "condition": "nf03__slots024__M_relaxed",
+        "duration_goal_us": 40000,
+        "dt_us": 4,
+        "accepted_us": 19548,
+        "prefix_32us_poses_bitwise_equal": 257,
+        "previous_archive_sha256": "4c5721731b43fb60402c523bb125edcd299061cd385130ef9f98555efce43ac7",
+        "first_failure": {
+          "type": "RuntimeError",
+          "reason": "Discrete contact swept path re-entered the cutoff",
+          "attempt_us": 19552,
+          "last_accepted_us": 19548,
+          "rollback_exact": true
+        },
+        "archive_sha256": "e585be79b06f259ae5ba1c8c2e20751ca0257d94d10d7718f947277261997eec",
+        "runtime_s": 234.89726100000553,
+        "window_driver_sha256": "3892e9286ad3160f95c8fc904b8decfb8f1945e149eca196e71ab2db2fa0bf47",
+        "metric_columns": [
+          "forward_nm",
+          "spin0_deg",
+          "spin2_deg",
+          "spin4_deg",
+          "work_J",
+          "abs_work_J",
+          "loss_J",
+          "defect_J"
+        ],
+        "before_sha256": "7ac09fead8414ba0b69ef1dbfcba84acd38b6c58b2d85a324d28769f26d91b09"
+      },
+      "terminal_check": {
+        "first_archive_us": 19264,
+        "last_archive_us": 19548,
+        "replayed_poses": 9,
+        "exact_last_poses": true,
+        "fixed_step_failure": {
+          "type": "RuntimeError",
+          "message": "Discrete contact swept path re-entered the cutoff",
+          "unchanged": true
+        },
+        "local_only_two_half_steps": {
+          "accepted_steps": 0,
+          "message": "Discrete contact swept path re-entered the cutoff"
+        }
+      },
+      "common_saved": {
+        "t_us": 17728,
+        "forward_nm": -0.9266979165946335,
+        "spin_deg": [
+          29.521750446771474,
+          30.81873383852096,
+          27.59117103964633
+        ],
+        "width_um": 0.28159976930629904,
+        "pair_deg": 2.43315146852468,
+        "rear_deg": 2.479200134640203,
+        "rear_offset_um": 0.682589721063534,
+        "joint": true,
+        "work_defect_over_abs_input": 5.654327713269625e-05
+      },
+      "last_accepted": {
+        "t_us": 19548,
+        "forward_nm": -1.126668919714623,
+        "spin_deg": [
+          32.52808593859682,
+          33.8830451714721,
+          30.33381672784827
+        ],
+        "width_um": 0.2839786889213291,
+        "pair_deg": 2.6967930409705834,
+        "rear_deg": 2.579633230400792,
+        "rear_offset_um": 0.6818477726039794,
+        "joint": true,
+        "work_defect_over_abs_input": 5.229830425382658e-05
+      },
+      "first_saved_joint_failure_us": null,
+      "first_window_complete": false,
+      "three_positive_every_saved_interval": true,
+      "independent_forward_max_difference_nm": 6.570988642096154e-09
+    },
+    "D_relaxed": {
+      "source": {
+        "commit": "cc4a373c2c6514d3765f93642797c08077113497",
+        "condition": "nf03__slots024__D_relaxed",
+        "duration_goal_us": 40000,
+        "dt_us": 4,
+        "accepted_us": 19944,
+        "prefix_32us_poses_bitwise_equal": 257,
+        "previous_archive_sha256": "7b95ab6eb60bc5102e43c39c7acc9bf0c2470f6c616473b1ee5af412ad702af3",
+        "first_failure": {
+          "type": "RuntimeError",
+          "reason": "Discrete contact impulse did not converge",
+          "attempt_us": 19948,
+          "last_accepted_us": 19944,
+          "rollback_exact": true
+        },
+        "archive_sha256": "f5e3dcfa81aa68e5c4f50fd279d20174fb7b5a55b6b00c20961944bdbbc99a82",
+        "runtime_s": 244.04998700000579,
+        "window_driver_sha256": "3892e9286ad3160f95c8fc904b8decfb8f1945e149eca196e71ab2db2fa0bf47",
+        "metric_columns": [
+          "forward_nm",
+          "spin0_deg",
+          "spin2_deg",
+          "spin4_deg",
+          "work_J",
+          "abs_work_J",
+          "loss_J",
+          "defect_J"
+        ],
+        "before_sha256": "f73c5ecd09bf26631f94628fb311c207c00c50da9bc4bf2061da9c0f6a8ca6ef"
+      },
+      "terminal_check": {
+        "first_archive_us": 19680,
+        "last_archive_us": 19944,
+        "replayed_poses": 9,
+        "exact_last_poses": true,
+        "fixed_step_failure": {
+          "type": "RuntimeError",
+          "message": "Discrete contact impulse did not converge",
+          "unchanged": true
+        },
+        "local_only_two_half_steps": {
+          "accepted_steps": 0,
+          "message": "Discrete contact impulse did not converge"
+        }
+      },
+      "common_saved": {
+        "t_us": 17728,
+        "forward_nm": -0.01869107771700169,
+        "spin_deg": [
+          28.94558248068061,
+          30.27973415424022,
+          27.080917467763236
+        ],
+        "width_um": 0.2797819462139111,
+        "pair_deg": 3.4125860650511526,
+        "rear_deg": 2.6327833086082575,
+        "rear_offset_um": 0.6822995371238472,
+        "joint": true,
+        "work_defect_over_abs_input": 3.714801681938368e-05
+      },
+      "last_accepted": {
+        "t_us": 19944,
+        "forward_nm": -0.07649363620178275,
+        "spin_deg": [
+          32.55335755465853,
+          33.948141177383405,
+          30.389864121744328
+        ],
+        "width_um": 0.28234935984747617,
+        "pair_deg": 3.8434484524531216,
+        "rear_deg": 2.7897541668154164,
+        "rear_offset_um": 0.6814894780301924,
+        "joint": true,
+        "work_defect_over_abs_input": 3.35095870181555e-05
+      },
+      "first_saved_joint_failure_us": null,
+      "first_window_complete": false,
+      "three_positive_every_saved_interval": true,
+      "independent_forward_max_difference_nm": 4.62770586781569e-09,
+      "comparison_with_event_contact_52": {
+        "source_sha256": "5a24d33f387423d77c1746d732052b049484a720725aabbdb47195dcb78eaacf",
+        "shared_samples": 639,
+        "last_shared_us": 19936,
+        "bitwise_equal_all_shared": true,
+        "first_bitwise_difference_us": null,
+        "max_bead_displacement_difference_um": 0.0
+      }
+    }
+  },
+  "script_sha256": {
+    "check.py": "3892e9286ad3160f95c8fc904b8decfb8f1945e149eca196e71ab2db2fa0bf47",
+    "replay.py": "8e9c048349cc1da7ccb39a9882d9b530e118681c1f25e9b128ada5422b503c7f",
+    "summarize.py": "d0a0375ec015aa9c5e7dfafa16901744f8a132d31a977e831a66948151ae54c1"
+  },
+  "cross_host_single_steps": [
+    {
+      "solver": "frozen",
+      "case": "D_relaxed",
+      "at_us": 19808,
+      "role": "earlier_control",
+      "input_sha256": "7a0cdaa5b34be8a9e2fbc7f22e0b708608c9f5a1d7d9df9dde629cc97d74807d",
+      "status_on_both_hosts": "accepted",
+      "unchanged_if_rejected": null,
+      "error": null,
+      "max_position_difference_m": 5.293955920339377e-23
+    },
+    {
+      "solver": "frozen",
+      "case": "D_relaxed",
+      "at_us": 19944,
+      "role": "failure",
+      "input_sha256": "f73c5ecd09bf26631f94628fb311c207c00c50da9bc4bf2061da9c0f6a8ca6ef",
+      "status_on_both_hosts": "rejected",
+      "unchanged_if_rejected": true,
+      "error": "Discrete contact impulse did not converge",
+      "max_position_difference_m": null
+    },
+    {
+      "solver": "frozen",
+      "case": "M_relaxed",
+      "at_us": 19392,
+      "role": "earlier_control",
+      "input_sha256": "12aae5aaa42be238d3de3a589c907eec02753224617e64ff4a2b69662427c7fa",
+      "status_on_both_hosts": "accepted",
+      "unchanged_if_rejected": null,
+      "error": null,
+      "max_position_difference_m": 1.3234990774659128e-23
+    },
+    {
+      "solver": "frozen",
+      "case": "M_relaxed",
+      "at_us": 19548,
+      "role": "failure",
+      "input_sha256": "7ac09fead8414ba0b69ef1dbfcba84acd38b6c58b2d85a324d28769f26d91b09",
+      "status_on_both_hosts": "rejected",
+      "unchanged_if_rejected": true,
+      "error": "Discrete contact swept path re-entered the cutoff",
+      "max_position_difference_m": null
+    },
+    {
+      "solver": "frozen",
+      "case": "M_positional",
+      "at_us": 17600,
+      "role": "earlier_control",
+      "input_sha256": "c3071a88fa7f87a29fac0b91536718a156a319a6411642c896d1d5b94dd7ce5b",
+      "status_on_both_hosts": "accepted",
+      "unchanged_if_rejected": null,
+      "error": null,
+      "max_position_difference_m": 1.0587911840678754e-22
+    },
+    {
+      "solver": "frozen",
+      "case": "M_positional",
+      "at_us": 17756,
+      "role": "failure",
+      "input_sha256": "f7182018d0b53ffd4537b680d5b5ecc05dc8100e360fd772fba7f4bad981f92e",
+      "status_on_both_hosts": "rejected",
+      "unchanged_if_rejected": true,
+      "error": "Discrete contact swept path re-entered the cutoff",
+      "max_position_difference_m": null
+    },
+    {
+      "solver": "event",
+      "case": "D_relaxed",
+      "at_us": 19808,
+      "role": "earlier_control",
+      "input_sha256": "7a0cdaa5b34be8a9e2fbc7f22e0b708608c9f5a1d7d9df9dde629cc97d74807d",
+      "status_on_both_hosts": "accepted",
+      "unchanged_if_rejected": null,
+      "error": null,
+      "max_position_difference_m": 5.293955920339377e-23
+    },
+    {
+      "solver": "event",
+      "case": "D_relaxed",
+      "at_us": 19944,
+      "role": "failure",
+      "input_sha256": "f73c5ecd09bf26631f94628fb311c207c00c50da9bc4bf2061da9c0f6a8ca6ef",
+      "status_on_both_hosts": "accepted",
+      "unchanged_if_rejected": null,
+      "error": null,
+      "max_position_difference_m": 1.3234990774659128e-23
+    },
+    {
+      "solver": "event",
+      "case": "M_relaxed",
+      "at_us": 19392,
+      "role": "earlier_control",
+      "input_sha256": "12aae5aaa42be238d3de3a589c907eec02753224617e64ff4a2b69662427c7fa",
+      "status_on_both_hosts": "accepted",
+      "unchanged_if_rejected": null,
+      "error": null,
+      "max_position_difference_m": 1.3234990774659128e-23
+    },
+    {
+      "solver": "event",
+      "case": "M_relaxed",
+      "at_us": 19548,
+      "role": "failure",
+      "input_sha256": "7ac09fead8414ba0b69ef1dbfcba84acd38b6c58b2d85a324d28769f26d91b09",
+      "status_on_both_hosts": "accepted",
+      "unchanged_if_rejected": null,
+      "error": null,
+      "max_position_difference_m": 0.0
+    },
+    {
+      "solver": "event",
+      "case": "M_positional",
+      "at_us": 17600,
+      "role": "earlier_control",
+      "input_sha256": "c3071a88fa7f87a29fac0b91536718a156a319a6411642c896d1d5b94dd7ce5b",
+      "status_on_both_hosts": "accepted",
+      "unchanged_if_rejected": null,
+      "error": null,
+      "max_position_difference_m": 1.0587911840678754e-22
+    },
+    {
+      "solver": "event",
+      "case": "M_positional",
+      "at_us": 17756,
+      "role": "failure",
+      "input_sha256": "f7182018d0b53ffd4537b680d5b5ecc05dc8100e360fd772fba7f4bad981f92e",
+      "status_on_both_hosts": "accepted",
+      "unchanged_if_rejected": null,
+      "error": null,
+      "max_position_difference_m": 2.6469779601696886e-23
+    }
+  ],
+  "cross_host_scope": "Single fixed step from provided Mac poses, run independently on Mac and cs10. This does not establish a full remote trajectory.",
+  "local_event_from_initial": {
+    "M_positional": {
+      "source": {
+        "commit": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+        "condition": "nf03__slots024__M_positional",
+        "duration_goal_us": 40000,
+        "dt_us": 4,
+        "accepted_us": 40000,
+        "prefix_32us_poses_bitwise_equal": 257,
+        "previous_archive_sha256": "bd278197e78bdb12dd84ef9e3b217dd70191be15893237542ddc3ef9237a5508",
+        "first_failure": null,
+        "archive_sha256": "ccca6ba4ea316e956013218716f0f83dbc5ddfa70de17e027f2a81440cb13299",
+        "runtime_s": 164.78478799998993,
+        "window_driver_sha256": "6752ac637af0c985c53997aefaee30f05ad6f507a40a25559eff596ca4cc230a",
+        "metric_columns": [
+          "forward_nm",
+          "spin0_deg",
+          "spin2_deg",
+          "spin4_deg",
+          "work_J",
+          "abs_work_J",
+          "loss_J",
+          "defect_J"
+        ]
+      },
+      "previous_poses_exact": true,
+      "previous_shared_poses": 568,
+      "last_common_us": 17728,
+      "forward_nm": -3.896899446576069,
+      "end_spin_deg": [
+        64.56888337751903,
+        66.91648874412846,
+        57.80790563649239
+      ],
+      "every_output_interval_positive_spin": true,
+      "end_width_um": 0.336605043004606,
+      "end_pair_deg": 6.740916015308197,
+      "end_rear_deg": 2.675218042558294,
+      "first_saved_width_or_angle_miss_us": 19488,
+      "work_defect_over_absolute_input": 2.995765960747096e-05,
+      "independent_max_forward_diff_nm": 4.803870634617624e-09,
+      "windows": [
+        {
+          "begin_us": 0,
+          "end_us": 8000,
+          "forward_nm": -0.12051445887546698
+        },
+        {
+          "begin_us": 8000,
+          "end_us": 16000,
+          "forward_nm": -0.4828101933072463
+        },
+        {
+          "begin_us": 16000,
+          "end_us": 24000,
+          "forward_nm": -0.9163960657757829
+        },
+        {
+          "begin_us": 24000,
+          "end_us": 32000,
+          "forward_nm": -1.1681332244861622
+        },
+        {
+          "begin_us": 32000,
+          "end_us": 40000,
+          "forward_nm": -1.2090455041314105
+        }
+      ]
+    },
+    "M_relaxed": {
+      "source": {
+        "commit": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+        "condition": "nf03__slots024__M_relaxed",
+        "duration_goal_us": 40000,
+        "dt_us": 4,
+        "accepted_us": 40000,
+        "prefix_32us_poses_bitwise_equal": 257,
+        "previous_archive_sha256": "4c5721731b43fb60402c523bb125edcd299061cd385130ef9f98555efce43ac7",
+        "first_failure": null,
+        "archive_sha256": "e0c5e9287efff25bff0d23a71feb34b94aec28354459ed573afb9bc676c16e8e",
+        "runtime_s": 179.41550187498797,
+        "window_driver_sha256": "6752ac637af0c985c53997aefaee30f05ad6f507a40a25559eff596ca4cc230a",
+        "metric_columns": [
+          "forward_nm",
+          "spin0_deg",
+          "spin2_deg",
+          "spin4_deg",
+          "work_J",
+          "abs_work_J",
+          "loss_J",
+          "defect_J"
+        ]
+      },
+      "previous_poses_exact": true,
+      "previous_shared_poses": 626,
+      "last_common_us": 19520,
+      "forward_nm": -3.7709207618216385,
+      "end_spin_deg": [
+        66.53564727784696,
+        67.42077339461736,
+        60.72525877070172
+      ],
+      "every_output_interval_positive_spin": true,
+      "end_width_um": 0.3236794023857676,
+      "end_pair_deg": 5.607632840157678,
+      "end_rear_deg": 4.029037722038621,
+      "first_saved_width_or_angle_miss_us": 21376,
+      "work_defect_over_absolute_input": 2.9479531581095643e-05,
+      "independent_max_forward_diff_nm": 6.869884661142578e-09,
+      "windows": [
+        {
+          "begin_us": 0,
+          "end_us": 8000,
+          "forward_nm": -0.19245592401738676
+        },
+        {
+          "begin_us": 8000,
+          "end_us": 16000,
+          "forward_nm": -0.5614769571395145
+        },
+        {
+          "begin_us": 16000,
+          "end_us": 24000,
+          "forward_nm": -0.9109779940041725
+        },
+        {
+          "begin_us": 24000,
+          "end_us": 32000,
+          "forward_nm": -1.0526768476952864
+        },
+        {
+          "begin_us": 32000,
+          "end_us": 40000,
+          "forward_nm": -1.0533330389652784
+        }
+      ]
+    }
+  },
+  "contact_poses_file": "contact_poses.csv",
+  "contact_poses_sha256": "89990915d1aa2d5a83367e6a004d242e82e74732a8b44f0a55dd795493d1b8d8",
+  "scientific_acceptance": false,
+  "matched_four_conditions_40ms": {
+    "source": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+    "same_initial_coordinates_sha256": "3e29a1b7846765cb40d20efec7aa22814121be7c3e9b3ccaa75579997d93f4f3",
+    "only_differences": [
+      "motor.force_distribution",
+      "potentials.torsion.root_response"
+    ],
+    "D_reference_evidence_sha256": "e7ffc2f44f98860953e27e80450782de63680fa7ee8c4bb8a040c9d37e827661",
+    "values": {
+      "M_positional": {
+        "forward_nm": -3.896899446576069,
+        "width_um": 0.336605043004606,
+        "archive_sha256": "ccca6ba4ea316e956013218716f0f83dbc5ddfa70de17e027f2a81440cb13299"
+      },
+      "M_relaxed": {
+        "forward_nm": -3.7709207618216385,
+        "width_um": 0.3236794023857676,
+        "archive_sha256": "e0c5e9287efff25bff0d23a71feb34b94aec28354459ed573afb9bc676c16e8e"
+      },
+      "D_positional": {
+        "forward_nm": -0.6154965235101517,
+        "width_um": 0.3355091779151454,
+        "archive_sha256": "6e2b2991268935e93d442feac6fc806bb777210cfcba05195747f7ad9b8e912c"
+      },
+      "D_relaxed": {
+        "forward_nm": -0.7718341262095251,
+        "width_um": 0.3178159943084819,
+        "archive_sha256": "5a24d33f387423d77c1746d732052b049484a720725aabbdb47195dcb78eaacf"
+      }
+    },
+    "M_retained_minus_omitted_last_sign_change_between_us": [
+      33664,
+      33696
+    ],
+    "M_retained_minus_omitted_at_40ms_nm": -0.12597868475443041,
+    "D_retained_minus_omitted_at_40ms_nm": 0.15633760269937336
+  }
+}
