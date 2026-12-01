@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "Phase 2の現状に予約48～50の数値停止、40 msの初期配置・位相・根元ねじり比較と予約51・52の判定手順を反映した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "正式0.12秒の予約51・52は待機中。"
+  ],
+  "tests_reviewed": [
+    "git diff --check、Phase 2現状ページの相対リンクとアンカーを照合した。",
+    "40 msの軸変位、束幅、−5°の終盤の前進を公開済み固定版の証拠と照合した。文書更新のため計算再実行と全pytestは省略した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_current.md"
+  ],
+  "user_review_points": [
+    "正式0.12秒の未判定事項と候補選定の進め方。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存証拠に基づく現状ページの更新。",
+  "commit_type": "docs",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約51・52の完走後、固定版の共通QC、再生、後半2窓を確認する。"
+  ]
+}
