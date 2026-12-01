@@ -21,6 +21,7 @@ from sim_swim.analysis.distal_bundle import (
     add_cycle_geometry,
     distal_bundle_geometry,
 )
+from sim_swim.analysis.motion_components import axial_motion_components_um
 from sim_swim.analysis.multi_run_campaign import load_yaml
 from sim_swim.dynamics.forces import _principal_axis_or_none
 from sim_swim.model.builder import ModelBuilder
@@ -341,6 +342,7 @@ def analyze(
     *,
     material_turns: bool = False,
     distal_bundle: DistalBundleLimits | None = None,
+    motion_split_bead: int | None = None,
 ):
     # Compact summaries and common QC precede archives.
     manifest = json.loads((run_dir / "run_manifest.json").read_text())
@@ -413,6 +415,23 @@ def analyze(
         ]
         forward_axes = np.array([body.axis for body in bodies])
         forward_um = cumulative_axial_displacement_um(centers, forward_axes)
+        motion_cumulative = {}
+        if motion_split_bead is not None:
+            increments = [
+                axial_motion_components_um(
+                    positions[j],
+                    positions[j + 1],
+                    (forward_axes[j] + forward_axes[j + 1]) * 0.5,
+                    model,
+                    cfg.fluid.viscosity_Pa_s,
+                    motion_split_bead,
+                )
+                for j in range(len(times) - 1)
+            ]
+            motion_cumulative = {
+                key: np.r_[0.0, np.cumsum([step[key] for step in increments])]
+                for key in increments[0]
+            }
         if material_turns:
             turn_report = post_relaxation_turns(
                 rotation,
@@ -571,6 +590,9 @@ def analyze(
                 item["body_net_turns"] = (
                     float((p1 - p0) / (2 * np.pi)) if lo >= times[0] - 1e-9 else np.nan
                 )
+            for key, accumulated in motion_cumulative.items():
+                first_value, last_value = np.interp([lo, hi], times, accumulated)
+                item[key] = float(last_value - first_value)
             windows.append(item)
         condition_cycles, cycle_status = completed_rotation_cycles(
             rows, cfg.flagella.n_flagella
@@ -650,6 +672,19 @@ def analyze(
                     if distal_bundle is not None
                     else {}
                 ),
+                **(
+                    {
+                        "motion_split_bead": motion_split_bead,
+                        "motion_components_definition": "Axial displacement in micrometers from force/torque-free RPY response to measured shape changes, using midpoint positions and a rigid body fit. The split is the first distal bead in each filament. Per-flag proximal terms are subsets of motion_proximal_um. The unexplained term is observed displacement minus the four reconstructed components.",
+                        "motion_components_source_sha256": hashlib.sha256(
+                            Path(__file__)
+                            .with_name("motion_components.py")
+                            .read_bytes()
+                        ).hexdigest(),
+                    }
+                    if motion_split_bead is not None
+                    else {}
+                ),
                 "conditions": provenance,
             },
             indent=2,
@@ -717,6 +752,12 @@ def main(argv=None):
         metavar=("START_BEAD", "WIDTH_UM", "PAIR_DEG", "REAR_DEG"),
         help="Measure distal axes and the saved-frame fraction meeting all three limits.",
     )
+    parser.add_argument(
+        "--motion-split-bead",
+        type=int,
+        metavar="FIRST_DISTAL_BEAD",
+        help="First distal bead (zero-based) for a window displacement breakdown using full RPY resistance.",
+    )
     args = parser.parse_args(argv)
     limits = None
     if args.distal_bundle is not None:
@@ -734,6 +775,7 @@ def main(argv=None):
         tuple((lo, hi) for lo, hi in args.window_s),
         material_turns=args.material_turns,
         distal_bundle=limits,
+        motion_split_bead=args.motion_split_bead,
     )
 
 

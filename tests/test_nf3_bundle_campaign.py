@@ -96,6 +96,7 @@ def test_internal_step_recorder_and_reusable_analysis(tmp_path):
         tmp_path / "analysis",
         material_turns=True,
         distal_bundle=limits,
+        motion_split_bead=3,
     )
     window_path = tmp_path / "analysis/bundle_rotation_windows.csv"
     with window_path.open() as stream:
@@ -103,6 +104,19 @@ def test_internal_step_recorder_and_reusable_analysis(tmp_path):
     with (tmp_path / "analysis/bundle_rotation_timeseries.csv").open() as stream:
         frames = list(csv.DictReader(stream))
     assert len(frames) == int(window["samples"])
+    components = (
+        "body_deformation",
+        "proximal",
+        "distal_rigid",
+        "distal_deformation",
+        "unexplained",
+    )
+    assert sum(
+        float(window[f"motion_{name}_um"]) for name in components
+    ) == pytest.approx(float(window["forward_displacement_um"]), abs=1e-13)
+    assert sum(
+        float(window[f"motion_flag{i}_proximal_um"]) for i in range(3)
+    ) == pytest.approx(float(window["motion_proximal_um"]), abs=1e-13)
     passing = sum(r["distal_within_limits"] == "True" for r in frames)
     assert int(window["distal_joint_pass_samples"]) == passing
     assert float(window["distal_joint_pass_fraction_saved"]) == passing / len(frames)
@@ -119,6 +133,7 @@ def test_internal_step_recorder_and_reusable_analysis(tmp_path):
     assert entry["status"].startswith("insufficient coverage")
     analyze(run, evaluation, tmp_path / "analysis")
     assert not (tmp_path / "analysis/material_turns.json").exists()
+    assert "motion_proximal_um" not in window_path.read_text().splitlines()[0]
     result = json.loads((tmp_path / "analysis/manifest.json").read_text())
     assert result["conditions"][0]["rotation_valid_fraction"] == 1.0
     assert result["conditions"][0]["state_count"] == len(states)
