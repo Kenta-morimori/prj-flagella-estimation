@@ -378,11 +378,12 @@ def analyze(
     motion_split_bead: int | None = None,
 ):
     # Compact summaries and common QC precede archives.
-    manifest = json.loads((run_dir / "run_manifest.json").read_text())
-    qc = {
-        r["condition_id"]: r
-        for r in csv.DictReader((evaluation_dir / "summary.csv").open())
-    }
+    from sim_swim.analysis.model_development_evaluation import load_run_qc
+
+    raw_manifest = (run_dir / "run_manifest.json").read_bytes()
+    manifest = json.loads(raw_manifest)
+    manifest_sha256 = hashlib.sha256(raw_manifest).hexdigest()
+    qc = load_run_qc(evaluation_dir, run_dir, manifest, manifest_sha256)
     output_dir.mkdir(parents=True, exist_ok=True)
     baseline = SimulationConfig.from_dict(load_yaml(Path(manifest["base_config"])))
     all_rows = []
@@ -680,14 +681,16 @@ def analyze(
                 "analyzer_source_sha256": hashlib.sha256(
                     Path(__file__).read_bytes()
                 ).hexdigest(),
-                "run_manifest_sha256": hashlib.sha256(
-                    (run_dir / "run_manifest.json").read_bytes()
-                ).hexdigest(),
+                "run_manifest_sha256": manifest_sha256,
                 "qc_summary_sha256": hashlib.sha256(
                     (evaluation_dir / "summary.csv").read_bytes()
                 ).hexdigest(),
                 "source_run": str(run_dir.resolve()),
                 "qc_source": str(evaluation_dir.resolve()),
+                "qc_source_manifest_sha256_by_condition": {
+                    cid: row.get("source_run_manifest_sha256") or None
+                    for cid, row in qc.items()
+                },
                 "acceptance_gate": False,
                 "forward_displacement_definition": "Center increments projected onto mean endpoint forward axes; cumulative displacement interpolated at window and cycle boundaries.",
                 "phase_definition": "integrated internal-step best-fit axial spin relative to body; accumulated phase drift, not fitted absolute initial phase",

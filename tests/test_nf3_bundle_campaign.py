@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 from dataclasses import asdict
 from pathlib import Path
@@ -8,6 +9,7 @@ import pytest
 
 from sim_swim.analysis.bundle_rotation import analyze
 from sim_swim.analysis.distal_bundle import DistalBundleLimits
+from sim_swim.analysis.model_development_evaluation import load_run_qc
 from sim_swim.analysis.multi_run_campaign import (
     build_campaign_conditions,
     load_yaml,
@@ -17,6 +19,46 @@ from sim_swim.sim.core import Simulator
 from sim_swim.sim.params import SimulationConfig
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_common_qc_matches_source_in_a_combined_evaluation(tmp_path):
+    run = tmp_path / "campaign"
+    condition = run / "conditions" / "shared"
+    condition.mkdir(parents=True)
+    summary = condition / "run_summary.json"
+    summary.write_text("{}")
+    manifest = {
+        "conditions": [{"condition_id": "shared"}],
+        "campaign_config": "campaign.yaml",
+        "git": {"commit": "revision", "is_clean": True},
+    }
+    digest = hashlib.sha256(json.dumps(manifest).encode()).hexdigest()
+    row = dict(
+        condition_id="canonical",
+        source_condition_id="shared",
+        screen_status="pass",
+        source_git_commit="revision",
+        source_campaign="campaign.yaml",
+        source_run_manifest_sha256=digest,
+        run_summary_sha256=hashlib.sha256(summary.read_bytes()).hexdigest(),
+    )
+
+    def select(*rows):
+        with (tmp_path / "summary.csv").open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=row.keys())
+            writer.writeheader()
+            writer.writerows(rows)
+        return load_run_qc(tmp_path, run, manifest, digest)
+
+    foreign = {**row, "source_run_manifest_sha256": "another run"}
+    assert select(foreign, row)["shared"] == row
+    for field in ("source_git_commit", "source_campaign", "source_run_manifest_sha256"):
+        with pytest.raises(ValueError, match="No matching common QC"):
+            select({**row, field: "different"})
+    with pytest.raises(ValueError, match="Ambiguous common QC"):
+        select(row, row)
+    with pytest.raises(ValueError, match="run_summary.json"):
+        select({**row, "run_summary_sha256": "different"})
 
 
 def configurations():

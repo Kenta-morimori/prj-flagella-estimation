@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -137,6 +138,18 @@ def test_common_evaluation_reuses_runs_and_ignores_hook_angle_only(
     assert {row["screen_status"] for row in rows} == {"pass"}
     assert {row["raw_nonbody_any_fail"] for row in rows} == {False, True}
     assert len(provenance) == 2
+    for row in rows:
+        source = Path(row["source_output_dir"])
+        assert (
+            row["run_summary_sha256"]
+            == hashlib.sha256((source / "run_summary.json").read_bytes()).hexdigest()
+        )
+        assert (
+            row["source_run_manifest_sha256"]
+            == hashlib.sha256(
+                (source.parent / "run_manifest.json").read_bytes()
+            ).hexdigest()
+        )
     outputs = build_evaluation(
         config_path=CONFIG,
         run_dirs=[fine, coarse],

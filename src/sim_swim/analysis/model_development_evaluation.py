@@ -239,7 +239,61 @@ def _profile_key(profile: dict[str, Any]) -> tuple[Any, ...]:
 
 
 def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def load_run_qc(
+    evaluation_dir: Path, run_dir: Path, manifest: dict, manifest_sha256: str
+) -> dict[str, dict[str, str]]:
+    """Select common-QC rows belonging to the requested source campaign."""
+    condition_ids = {record["condition_id"] for record in manifest["conditions"]}
+    with (evaluation_dir / "summary.csv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    selected = {}
+    commit = None
+    for row in rows:
+        cid = row.get("source_condition_id") or row["condition_id"]
+        if cid not in condition_ids:
+            continue
+        if row.get("source_run_manifest_sha256") and (
+            row["source_run_manifest_sha256"] != manifest_sha256
+        ):
+            continue
+        if row.get("source_campaign") and (
+            row["source_campaign"] != manifest.get("campaign_config")
+        ):
+            continue
+        if row.get("source_git_commit"):
+            if commit is None:
+                commit = _campaign_git_provenance(run_dir=run_dir, manifest=manifest)[
+                    "commit"
+                ]
+            if row["source_git_commit"] != commit:
+                continue
+        condition_dir = run_dir / "conditions" / cid
+        # Older short screens recorded the measured wall time before content hashes.
+        if not row.get("run_summary_sha256") and row.get("wall_time_s"):
+            performance = _read_json(condition_dir / "performance.json")
+            if float(row["wall_time_s"]) != float(performance["wall_time_s"]):
+                continue
+        if cid in selected:
+            raise ValueError(f"Ambiguous common QC for source condition: {cid}")
+        for name, key in (
+            ("run_summary.json", "run_summary_sha256"),
+            ("state_archive.npz", "state_archive_sha256"),
+        ):
+            if name == "state_archive.npz" and row["screen_status"] != "pass":
+                continue
+            if row.get(key) and _sha256(condition_dir / name) != row[key]:
+                raise ValueError(f"Common QC source SHA-256 mismatch for {cid}: {name}")
+        selected[cid] = row
+    missing = condition_ids - selected.keys()
+    if missing:
+        raise ValueError(
+            f"No matching common QC for source conditions: {sorted(missing)}"
+        )
+    return selected
 
 
 def _first_failure(summary: dict[str, Any]) -> tuple[str, float | str]:
@@ -266,7 +320,9 @@ def _row(
     stage: str,
 ) -> dict[str, Any]:
     output_dir = Path(str(record["output_dir"])).resolve()
-    summary = _read_json(output_dir / "run_summary.json")
+    raw_summary = (output_dir / "run_summary.json").read_bytes()
+    summary = json.loads(raw_summary)
+    archive = output_dir / "state_archive.npz"
     performance = _read_json(output_dir / "performance.json")
     axes = dict(record.get("axis_values", {}) or {})
     time = dict(record.get("time", {}) or {})
@@ -303,6 +359,11 @@ def _row(
         ),
         "source_campaign": str(record.get("source_campaign", "")),
         "source_git_commit": str(record.get("source_git_commit", "")),
+        "source_run_manifest_sha256": record.get("source_run_manifest_sha256", ""),
+        "run_summary_sha256": hashlib.sha256(raw_summary).hexdigest(),
+        "state_archive_sha256": (
+            _sha256(archive) if stage == "long_duration" or archive.is_file() else ""
+        ),
         "source_reused": bool(record.get("source_reused", False)),
         "first_failure_category": first_failure_category,
         "first_failure_at": first_failure_at,
@@ -329,9 +390,7 @@ def _row(
             {
                 "duration_s": float(time.get("duration_s", 0.0)),
                 "full_ring_rotation_equivalent": values["n_flagella"] == 6,
-                "run_summary_sha256": _sha256(output_dir / "run_summary.json"),
                 "performance_sha256": _sha256(output_dir / "performance.json"),
-                "state_archive_sha256": _sha256(output_dir / "state_archive.npz"),
             }
         )
     for metric, _ in SCREEN_METRICS[:6]:
@@ -421,7 +480,9 @@ def collect_rows(
     records_by_id: dict[str, tuple[dict[str, Any], dict[str, str]]] = {}
     provenance: list[dict[str, Any]] = []
     for run_dir in run_dirs:
-        manifest = _read_json(run_dir / "run_manifest.json")
+        raw_manifest = (run_dir / "run_manifest.json").read_bytes()
+        manifest = json.loads(raw_manifest)
+        manifest_sha256 = hashlib.sha256(raw_manifest).hexdigest()
         profile = dict(manifest.get("model_profile", {}) or {})
         if profile != expected_profile:
             raise ValueError(f"Model profile mismatch in {run_dir}: {profile}")
@@ -506,6 +567,7 @@ def collect_rows(
             canonical_record["axis_values"] = dict(expected_record["axis_values"])
             canonical_record["axis_labels"] = dict(expected_record["axis_labels"])
             canonical_record["source_campaign"] = campaign_config
+            canonical_record["source_run_manifest_sha256"] = manifest_sha256
             canonical_record["source_git_commit"] = str(git["commit"])
             canonical_record["source_reused"] = False
             records_by_id[condition_id] = (
