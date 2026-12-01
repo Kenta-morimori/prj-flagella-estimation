@@ -1,0 +1,101 @@
+{
+  "previous_commit": "9616e79c074c5854d2283c2d859048456d98dcde",
+  "completed_condition_records": 50,
+  "largest_match_error_s": 7.124612011466525e-11,
+  "archives": [
+    {
+      "manifest": "outputs/2026-09-07/152311/issue61_2015_1tau_parallel/campaign/run_manifest.json",
+      "sha256": "8a6d3378a13026d9de61dfeeeb36589590e83aa4d27fce83fa1a413831f7ed07",
+      "completed_conditions": 3
+    },
+    {
+      "manifest": "outputs/2026-09-18/194634/parallel/issue244_2010_hex_torque_1tau__23153081ab06/campaign/run_manifest.json",
+      "sha256": "2317b7e920be0e99436bbac8cb399cc5fed6b71784bb0f30492161789181b35a",
+      "completed_conditions": 10
+    },
+    {
+      "manifest": "outputs/2026-09-22/203850/parallel/queue-00008-d1ca2234__480d09541b15/campaign/run_manifest.json",
+      "sha256": "644136b1a9e728da8976baa3963fcb42ed79ce191bdd3921dd131cf81dd821be",
+      "completed_conditions": 6
+    },
+    {
+      "manifest": "outputs/2026-10-24/141900/issue271_mac_10k/campaign/run_manifest.json",
+      "sha256": "19a8c67e4b39d255003afb5e7476b1690ac35e3cb15803629c78c1c4006bfcfe",
+      "completed_conditions": 5
+    },
+    {
+      "manifest": "outputs/2026-11-03/200133/issue263_dj_short_review/portable/campaign/run_manifest.json",
+      "sha256": "3d002bcd28b882fca83cef127d6855fccc99d665e0a1a2027280fc37e1575453",
+      "completed_conditions": 4
+    },
+    {
+      "manifest": "outputs/2026-11-04/173618/issue263_clearance_short_review/portable/campaign/run_manifest.json",
+      "sha256": "c8a6e047c7214ab1e936b00bc10360f55b7c719a06fac3279f4c0e2857739910",
+      "completed_conditions": 4
+    },
+    {
+      "manifest": "outputs/2026-11-11/181925/issue263_main42_review/portable/campaign/run_manifest.json",
+      "sha256": "948595a293661a54c373467f372b9e3eb2c12e60ef05e026e570dec01833309f",
+      "completed_conditions": 4
+    },
+    {
+      "manifest": "outputs/2026-11-11/234018/issue263_mk_short43_review/portable/campaign/run_manifest.json",
+      "sha256": "96c3f13bbdeeeca0ece50160ea2f25d6903419000f8be3b4e3730f508111d798",
+      "completed_conditions": 4
+    },
+    {
+      "manifest": "outputs/2026-11-12/223130/issue263_mk_1s44_review/portable/campaign/run_manifest.json",
+      "sha256": "a2511f922a96dd0d82dce44ca53e0b7dde294c673476554363c2e7af076b5a93",
+      "completed_conditions": 4
+    },
+    {
+      "manifest": "outputs/2026-11-13/190235/issue263_contact_short45_review/portable/campaign/run_manifest.json",
+      "sha256": "ae057cb3ec077ef9b7af100b369dc0c3dfc3db541af67d683fefe3dab5b42739",
+      "completed_conditions": 2
+    },
+    {
+      "manifest": "outputs/2026-11-14/103501/issue263_contact_main46_review/portable/campaign/run_manifest.json",
+      "sha256": "df9f2a3d0aaeda1f8e50f69cfffd0496e461f05c6160885518a2afeb2057eb6e",
+      "completed_conditions": 2
+    },
+    {
+      "manifest": "outputs/2026-11-30/210001/issue263_portable_recovery/offline_46/portable/campaign/run_manifest.json",
+      "sha256": "df9f2a3d0aaeda1f8e50f69cfffd0496e461f05c6160885518a2afeb2057eb6e",
+      "completed_conditions": 2
+    }
+  ],
+  "original_campaigns_compared": [
+    {
+      "reservation": 43,
+      "conditions": 4,
+      "statuses": {
+        "nf03__slots024__DJ_control": "pass",
+        "nf03__slots024__K_internal": "pass",
+        "nf03__slots024__MK_combined": "pass",
+        "nf03__slots024__M_phase": "pass"
+      }
+    },
+    {
+      "reservation": 44,
+      "conditions": 4,
+      "statuses": {
+        "nf03__slots024__DJ_control": "pass",
+        "nf03__slots024__K_internal": "pass",
+        "nf03__slots024__MK_combined": "pass",
+        "nf03__slots024__M_phase": "pass"
+      }
+    }
+  ],
+  "mixed_short_summary_in_long_campaign": {
+    "before": "accepted",
+    "after": "rejected_step_count",
+    "source_expected_steps": 250001,
+    "wrong_summary_rows": 10000
+  },
+  "mixed_portable_summary_with_valid_original_path": {
+    "before": "accepted_original_path",
+    "after": "rejected_local_step_count"
+  },
+  "evaluator_source_sha256": "73cbf1207f38fbf39b1246d892ffbae3b1789b23c5a8f12487767fc99fb8e8e0",
+  "scope": "QC input integrity; no scientific selection"
+}

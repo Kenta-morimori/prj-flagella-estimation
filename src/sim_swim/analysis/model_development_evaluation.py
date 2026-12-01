@@ -217,14 +217,17 @@ def _resolve_condition_output_dir(
     """Resolve a condition directory after an archive is moved between hosts."""
 
     configured = Path(str(record["output_dir"])).expanduser()
-    candidates = [configured]
+    candidates = []
     for condition_id in (source_condition_id, str(record["condition_id"])):
         candidates.extend(
-            (run_dir / condition_id, run_dir / "conditions" / condition_id)
+            (run_dir / "conditions" / condition_id, run_dir / condition_id)
         )
+    candidates.append(configured)
     for candidate in candidates:
         if (candidate / "run_summary.json").is_file():
             return candidate.resolve()
+        if candidate.exists() or candidate.is_symlink():
+            raise FileNotFoundError(f"Missing run_summary.json in {candidate}")
     raise FileNotFoundError(
         "Could not resolve synchronized condition output for "
         f"{source_condition_id} under {run_dir}"
@@ -359,13 +362,37 @@ def _equal_values(left: Any, right: Any) -> bool:
 
 
 def _require_completed_source(
-    *, summary: dict[str, Any], source_row: dict[str, str], condition_id: str
+    *,
+    summary: dict[str, Any],
+    source_row: dict[str, str],
+    condition_id: str,
+    planned_time: dict[str, Any],
 ) -> None:
     if not _bool(source_row.get("completed", "")):
         raise ValueError(f"Source condition is not completed: {condition_id}")
     execution = dict(summary.get("execution", {}) or {})
     if execution.get("status") != "completed":
         raise ValueError(f"Source run_summary is not completed: {condition_id}")
+    # Older campaign records may only specify dt. When the fixed run records
+    # its endpoint, bind the selected artifact to that plan before scoring it.
+    if "total_steps" in planned_time:
+        steps = planned_time["total_steps"]
+        if (
+            not isinstance(steps, int)
+            or steps <= 0
+            or execution.get("row_count") != steps
+        ):
+            raise ValueError(f"Source step count differs from campaign: {condition_id}")
+    if "final_step_summary_t_s" in planned_time:
+        expected = planned_time["final_step_summary_t_s"]
+        observed = execution.get("observed_final_t_s")
+        if not (
+            isinstance(expected, (int, float))
+            and isinstance(observed, (int, float))
+            and math.isfinite(expected)
+            and math.isclose(observed, expected, rel_tol=1e-9, abs_tol=1e-12)
+        ):
+            raise ValueError(f"Source end time differs from campaign: {condition_id}")
 
 
 def collect_rows(
@@ -449,6 +476,7 @@ def collect_rows(
                 summary=source_summary,
                 source_row=source_rows[source_condition_id],
                 condition_id=source_condition_id,
+                planned_time=dict(record.get("time") or {}),
             )
             if stage == "long_duration":
                 final_archive = output_dir / "state_archive.npz"
