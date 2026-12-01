@@ -13,12 +13,66 @@ from sim_swim.analysis.multi_run_campaign import (
 )
 from sim_swim.dynamics.contact_event_bounds import _gradient_bounds, _verify_separation
 from sim_swim.dynamics.contact_events import _FrozenContacts
-from sim_swim.dynamics.contact_integration import _distance_gradient
+from sim_swim.dynamics.contact_integration import (
+    _distance_gradient,
+    _instantaneous_distance_gradient,
+)
 from sim_swim.dynamics.engine import DynamicsEngine
 from sim_swim.model.builder import ModelBuilder
 from sim_swim.sim.params import SimulationConfig
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_batched_contact_rows_match_individual_pairs():
+    positions = np.array(
+        [
+            [0, 0, 0],
+            [2, 0, 0],
+            [1, -1, 1],
+            [1, 1, 1],
+            [0, 1, 0],
+            [2, 1, 0],
+            [3, 2, 1],
+            [4, 2, 2],
+        ],
+        dtype=float,
+    )
+    # Interior crossing, parallel tie, endpoint projection, and point segments.
+    pairs = np.array(
+        [
+            [0, 1, 2, 3],
+            [0, 1, 4, 5],
+            [0, 1, 6, 7],
+            [1, 1, 2, 3],
+            [6, 7, 1, 1],
+            [0, 0, 7, 7],
+        ]
+    )
+    n = positions.size
+    system = _FrozenContacts(
+        positions,
+        np.eye(n),
+        np.empty((0, n)),
+        np.zeros(n),
+        0.5,
+        0.1,
+        1,
+        1,
+        pairs,
+        np.ones(len(positions)),
+        1e-12,
+    )
+    indices = np.array([5, 1, 0, 4, 3, 2, 1])
+    expected = np.zeros((len(indices), *positions.shape))
+    for row, pair in zip(expected, pairs[indices], strict=True):
+        np.add.at(row, pair, _instantaneous_distance_gradient(positions[pair]))
+    np.testing.assert_array_equal(
+        system.gradients(positions, indices), expected.reshape(len(indices), -1)
+    )
+    positions[7] = positions[0]
+    with pytest.raises(RuntimeError, match="no resolved midpoint normal"):
+        system.gradients(positions, indices)
 
 
 def test_contact_and_release_with_separated_endpoints():

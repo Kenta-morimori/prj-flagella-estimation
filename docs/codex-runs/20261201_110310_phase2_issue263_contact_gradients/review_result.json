@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "同時に評価する5対以上の接触勾配をまとめて計算し、同じ固定刻みの軌跡・仕事・散逸を両機で照合した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "接触が集中した0.804 msの実測と初期軌跡の部分標本を用いた。長時間試験の実費は未確定。"
+  ],
+  "tests_reviewed": [
+    "pytest 全体 1236 passed, 15 subtests passed。未解決法線の明示的な検査を加えた後の関連テスト35件もPASS。",
+    "Macとcs10で各版2回、固定入力の202姿勢・201仕事・201散逸を予約51固定版と照合。各機12,800組を逐次計算と比較し、cs10成果物14件のSHA-256を同期前後とローカルで照合。",
+    "Macで等間隔の132区間全1,056ステップと、3位相から選んだ9区間全576ステップを照合。21別区間の保存終点一致と418曲線の10,450位置で上界を検算。",
+    "Ruff check、Ruff format --check、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261201_110310_phase2_issue263_contact_gradients/evidence.json",
+    "docs/phase2/phase2_263_fixed_step_update.md"
+  ],
+  "user_review_points": [
+    "cs10の接触集中区間で10.1%短縮。Macの初期等間隔標本は0.23%の差。"
+  ],
+  "adr_required": false,
+  "adr_reason": "力則、物理パラメータ、QC、出力契約を保った計算実装の変更。",
+  "commit_type": "perf",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約51の正式な0.12秒のQCと実費を確認し、通過時の後続予約に使用する。"
+  ]
+}

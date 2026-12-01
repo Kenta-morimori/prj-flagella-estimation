@@ -8,6 +8,7 @@ from scipy.optimize import lsq_linear
 
 from sim_swim.dynamics.contact_event_bounds import (
     UnresolvedEventPath,
+    segment_witnesses,
     verify_event_path,
 )
 from sim_swim.dynamics.contact_integration import (
@@ -61,10 +62,25 @@ class _FrozenContacts:
 
     def gradients(self, positions, indices):
         rows = np.zeros((len(indices), *positions.shape))
-        for row, index in zip(rows, indices, strict=True):
-            pair = self.pairs[index]
-            p = positions[pair]
-            np.add.at(row, pair, _instantaneous_distance_gradient(p))
+        pairs = self.pairs[indices]
+        # Up to four pairs, scalar evaluation costs less than preparing a batch.
+        if len(pairs) < 5:
+            for row, pair in zip(rows, pairs, strict=True):
+                np.add.at(row, pair, _instantaneous_distance_gradient(positions[pair]))
+        else:
+            points = positions[pairs]
+            _, weights, distances = segment_witnesses(points, force_law=True)
+            a, b, c, d = points.transpose(1, 0, 2)
+            # Form the actual two witness points before subtraction, as in the
+            # scalar force law. Each original pair retains its own reaction row.
+            first = a + weights[:, 1, None] * (b - a)
+            second = c - weights[:, 3, None] * (d - c)
+            normals = (first - second) / distances[:, None]
+            np.add.at(
+                rows,
+                (np.arange(len(pairs))[:, None], pairs),
+                weights[:, :, None] * normals[:, None, :],
+            )
         return rows.reshape(len(indices), positions.size)
 
     def displacement(self, state):

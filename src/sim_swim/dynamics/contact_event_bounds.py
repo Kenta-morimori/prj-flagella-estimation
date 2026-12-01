@@ -63,18 +63,36 @@ def _ratio(numerator, denominator):
     )
 
 
-def _witnesses(points):
-    """Normals and closest feasible material points for batches of finite segments."""
+def segment_witnesses(points, *, force_law=False):
+    """Closest witnesses using the reduction order of the enclosure or scalar force law."""
     a0, a1, b0, b1 = np.moveaxis(points, 1, 0)
     u, v, w = a1 - a0, b1 - b0, a0 - b0
-    scale = np.maximum(np.linalg.norm(u, axis=1), np.linalg.norm(v, axis=1))
+    dot = np.vecdot if force_law else _dot
+    scale = np.sqrt(np.maximum(dot(u, u), dot(v, v)))
     scale = np.where(scale > 0, scale, 1.0)
     u, v, w = (x / scale[:, None] for x in (u, v, w))
-    cross = np.cross(u, v)
-    denominator = _dot(cross, cross)
-    uu, uv, vv, uw, vw = _dot(u, u), _dot(u, v), _dot(v, v), _dot(u, w), _dot(v, w)
-    interior_s = _ratio(_dot(np.cross(v, w), cross), denominator)
-    interior_t = _ratio(_dot(np.cross(u, w), cross), denominator)
+    # Expand the scalar triple products across the batch. Contact events
+    # repeatedly query small sets of pairs during each Runge–Kutta step.
+    ux, uy, uz = u.T
+    vx, vy, vz = v.T
+    wx, wy, wz = w.T
+    cx, cy, cz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+    denominator = cx * cx + cy * cy + cz * cz
+    uu, uv, vv, uw, vw = (
+        dot(u, u),
+        dot(u, v),
+        dot(v, v),
+        dot(u, w),
+        dot(v, w),
+    )
+    interior_s = _ratio(
+        (vy * wz - vz * wy) * cx + (vz * wx - vx * wz) * cy + (vx * wy - vy * wx) * cz,
+        denominator,
+    )
+    interior_t = _ratio(
+        (uy * wz - uz * wy) * cx + (uz * wx - ux * wz) * cy + (ux * wy - uy * wx) * cz,
+        denominator,
+    )
     interior = (
         (denominator > 0)
         & (interior_s >= 0)
@@ -88,7 +106,6 @@ def _witnesses(points):
             np.ones_like(uu),
             _ratio(-uw, uu),
             _ratio(uv - uw, uu),
-            interior_s,
         ],
         axis=1,
     ).clip(0, 1)
@@ -98,22 +115,40 @@ def _witnesses(points):
             _ratio(vw + uv, vv),
             np.zeros_like(uu),
             np.ones_like(uu),
-            interior_t,
         ],
         axis=1,
     ).clip(0, 1)
     offsets = w[:, None] + s[:, :, None] * u[:, None] - t[:, :, None] * v[:, None]
-    squared = _dot(offsets, offsets)
-    squared[~interior, -1] = np.inf
+    edge_squared = _dot(offsets, offsets)
+    if force_law:
+        # Match the scalar force law: take an admissible stationary point,
+        # otherwise the first closest projection onto a nondegenerate edge.
+        edge_squared[vv == 0, :2] = np.inf
+        edge_squared[uu == 0, 2:] = np.inf
+    else:
+        # Enclosures use the shortest measured feasible witness. Keep an edge
+        # on an exact tie, including at a shared endpoint.
+        candidate = (
+            w + interior_s[:, None].clip(0, 1) * u - interior_t[:, None].clip(0, 1) * v
+        )
+        interior &= _dot(candidate, candidate) < edge_squared.min(axis=1)
     row = np.arange(len(points))
-    best = np.argmin(squared, axis=1)
-    distance = np.sqrt(squared[row, best])
+    best = np.argmin(edge_squared, axis=1)
+    s = np.where(interior, interior_s, s[row, best])
+    t = np.where(interior, interior_t, t[row, best])
+    delta = w + s[:, None] * u - t[:, None] * v
+    squared = _dot(delta, delta)
+    if force_law:
+        squared = np.where(
+            interior | ((uu == 0) & (vv == 0)), np.vecdot(delta, delta), squared
+        )
+    distance = np.sqrt(squared)
     if np.any(distance * scale <= 1e-18):
+        if force_law:
+            raise RuntimeError("Discrete contact has no resolved midpoint normal")
         raise RuntimeError("Unresolved swept centerline separation")
-    s, t = s[row, best], t[row, best]
-    return offsets[row, best] / distance[:, None], np.stack(
-        [1 - s, s, t - 1, -t], axis=1
-    )
+    weights = np.stack([1 - s, s, t - 1, -t], axis=1)
+    return delta / distance[:, None], weights, distance * scale
 
 
 def _linear_product(at_end, at_start):
@@ -139,8 +174,8 @@ def _verify_separation(points, modes, cutoff, eps):
         examined += len(points)
         if examined > 300000:
             break
-        normal0, weight0 = _witnesses(points[:, 0])
-        normal1, weight1 = _witnesses(points[:, -1])
+        normal0, weight0, _ = segment_witnesses(points[:, 0])
+        normal1, weight1, _ = segment_witnesses(points[:, -1])
         corners = (points[:, :, :2, None] - points[:, :, None, 2:]).reshape(
             len(points), n, 4, 3
         )
@@ -181,7 +216,7 @@ def _gradient_bounds(controls, positions, pairs):
         -1, degree, 4, 3
     )
     u, v = start[:, 1] - start[:, 0], start[:, 3] - start[:, 2]
-    normals, weights = _witnesses(start)
+    normals, weights, _ = segment_witnesses(start)
     s, t = weights[:, 1], -weights[:, 3]
     separation = np.einsum("bi,bij->bj", weights, start)
     distance = np.linalg.norm(separation, axis=1)
