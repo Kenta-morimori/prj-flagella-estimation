@@ -7,11 +7,53 @@ from sim_swim.analysis.bundle_rotation import (
     archive_sample_indices,
     completed_rotation_cycles,
     cumulative_axial_displacement_um,
+    last_six_cycle_summary,
     motor_root_lateral_arms_um,
     observation_windows,
     post_relaxation_turns,
     write_csv,
 )
+
+
+def test_last_six_turns_compare_consecutive_pairs_on_their_own_clock():
+    periods = np.array([0.9, 0.6, 0.8, 0.7, 1.2, 0.3, 0.4])
+    bounds = np.r_[0.1, 0.1 + np.cumsum(periods)]
+    cycles = [
+        {
+            "start_s": start,
+            "end_s": end,
+            "period_s": end - start,
+            "forward_displacement_um": index - 3,
+            "geometry_phase_resolved": True,
+        }
+        for index, (start, end) in enumerate(zip(bounds[:-1], bounds[1:], strict=True))
+    ]
+    times = np.array([0, 0.5, 1.5, 2.1, 3.1, 3.6, 4.7, 5.5])
+    width = 2 + 3 * times
+    result = last_six_cycle_summary(cycles, times, width)
+    assert result["period_cv"] == pytest.approx(
+        np.std(periods[1:]) / periods[1:].mean()
+    )
+    for index, block in enumerate(result["blocks"]):
+        begin, end = bounds[2 * index + 1], bounds[2 * index + 3]
+        assert [block["start_s"], block["end_s"]] == pytest.approx([begin, end])
+        assert block["mean_period_s"] == pytest.approx((end - begin) / 2)
+        assert block["mean_forward_displacement_per_turn_um"] == 2 * index - 1.5
+        assert block["time_mean_distal_width_um"] == pytest.approx(
+            2 + 1.5 * (begin + end)
+        )
+
+    assert last_six_cycle_summary(cycles[:5], times, width) is None
+    cycles[1].update(geometry_phase_resolved=False, forward_displacement_um=None)
+    width[4] = np.nan
+    partial = last_six_cycle_summary(cycles, times, width)["blocks"]
+    assert partial[0]["mean_forward_displacement_per_turn_um"] is None
+    assert partial[0]["time_mean_distal_width_um"] is None
+    assert partial[1]["mean_forward_displacement_per_turn_um"] == 0.5
+    assert partial[1]["time_mean_distal_width_um"] is None
+    assert partial[2] == result["blocks"][2]
+    without_width = last_six_cycle_summary(cycles, times, None)["blocks"]
+    assert without_width[2]["time_mean_distal_width_um"] is None
 
 
 def test_archive_roundoff_final_sample_does_not_create_velocity_spike():

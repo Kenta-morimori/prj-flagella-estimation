@@ -334,6 +334,39 @@ def post_relaxation_turns(rotation, n_flags, geometry_times, forward_um, *, dt_s
     return result
 
 
+def last_six_cycle_summary(cycles, times, distal_width_um):
+    """Compare three consecutive pairs on one flag's post-relaxation clock."""
+    if len(cycles) < 6:
+        return None
+    tail = cycles[-6:]
+    periods = [cycle["period_s"] for cycle in tail]
+    blocks = []
+    for first, second in zip(tail[::2], tail[1::2], strict=True):
+        start, end = first["start_s"], second["end_s"]
+        forward = None
+        width = None
+        if first["geometry_phase_resolved"] and second["geometry_phase_resolved"]:
+            forward = (
+                first["forward_displacement_um"] + second["forward_displacement_um"]
+            ) / 2
+            if distal_width_um is not None:
+                interior = times[(times > start) & (times < end)]
+                grid = np.r_[start, interior, end]
+                samples = np.interp(grid, times, distal_width_um)
+                if np.isfinite(samples).all():
+                    width = float(np.trapezoid(samples, grid) / (end - start))
+        blocks.append(
+            {
+                "start_s": start,
+                "end_s": end,
+                "mean_period_s": (end - start) / 2,
+                "mean_forward_displacement_per_turn_um": forward,
+                "time_mean_distal_width_um": width,
+            }
+        )
+    return {"period_cv": float(np.std(periods) / np.mean(periods)), "blocks": blocks}
+
+
 def analyze(
     run_dir: Path,
     evaluation_dir: Path,
@@ -598,8 +631,15 @@ def analyze(
             rows, cfg.flagella.n_flagella
         )
         cycles.extend(condition_cycles)
-        if material_turns and distal_bundle is not None:
-            add_cycle_geometry(turn_reports[cid], times, rows)
+        if material_turns:
+            width = None
+            if distal_bundle is not None:
+                add_cycle_geometry(turn_reports[cid], times, rows)
+                width = np.array([r["distal_axis_spread_max_um"] for r in rows])
+            for flag in turn_reports[cid].get("flags", []):
+                flag["last_six_cycles"] = last_six_cycle_summary(
+                    flag.get("cycles", []), times, width
+                )
         provenance.append(
             {
                 "condition_id": cid,
@@ -654,6 +694,7 @@ def analyze(
                 **(
                     {
                         "material_turns_file": turn_path.name,
+                        "last_six_cycles_definition": "Three successive pairs of the last six completed positive turns on each flag's post-relaxation clock. Period CV uses the population standard deviation. Block width is the time average of linearly interpolated saved maximum distal widths. Missing or unresolved measurements stay null.",
                         "body_phase_definition": "Labelled rigid fit between saved poses, projected onto the previous forward axis. Body cycles start at common flag relaxation and advance by a signed full turn from the previous boundary.",
                         "body_turns_source_sha256": hashlib.sha256(
                             Path(__file__).with_name("body_turns.py").read_bytes()

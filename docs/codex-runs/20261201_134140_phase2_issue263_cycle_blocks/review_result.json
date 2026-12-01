@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "材料点回転の既存オプションに、各鎖の最後の6完全周期を2周期ずつ比較する集計を加えた。予約42の3.5秒対照で、周期長と1周期あたりの前進が異なる変動を示すことを確認した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "正式G1の周期再現性は長時間軌道を待つ。幅は保存点を線形補間した時間平均。3ブロックの比較は鎖ごとの周期を基準とする。"
+  ],
+  "tests_reviewed": [
+    "関連35テスト、全1,239テストと15 subtestsが通過。Ruffの形式とlint、git diff --checkが通過。",
+    "標準CLIで予約42のportable 37ファイルのSHAを照合し、QC通過した3条件を再解析。従来の各鎖の周期表は全要素が一致。",
+    "非等間隔の時刻、測定範囲不足、幅欠測、時間分解能不足をテスト。過去の独立解析時系列で、各保存区間を境界で切り分けて再積分した幅の最大差は4.5e-16 µm。",
+    "評価時の保存間隔を1 msから2 msに変更して検算。完全周期の境界を固定したときの1周期あたり前進の最大変化は0.0013 nm。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261201_134140_phase2_issue263_cycle_blocks/validation.json"
+  ],
+  "user_review_points": [
+    "旧対照D+Jはslot 2と4で6周期に到達し、slot 0は5周期。束形状の基準を満たさず、菌体の完全自転は0回。"
+  ],
+  "adr_required": false,
+  "adr_reason": "保存軌道の任意診断を拡張し、物理モデル・採択条件・共通QCの変更はない。",
+  "commit_type": "analysis",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "正式なG1候補が長時間ゲートに進んだ場合、各鎖の周期長・推進と時間平均束幅を同じ区間で確認する。"
+  ]
+}
