@@ -1,0 +1,211 @@
+{
+  "reservation": 47,
+  "source_commit": "65edfb9880072e80157f00bb7aa6579731381c73",
+  "saved_at_jst": "2026-12-01T10:52:15+09:00",
+  "fixed_step_us": 4,
+  "completed_steps": 17500,
+  "expected_steps": 30000,
+  "artifact_sha256": {
+    "diagnostic_samples.csv": "94b3b23f086968310c45396ae8a51a22258992878450cbd114e90f68c60d846b",
+    "initial_geometry_summary.json": "250d78d5ad5a93240a325ccc8fdf7f79a026f82c6862250416f714bc1e1aa31f",
+    "progress.json": "efccb0dfbc97b9b854cb683b0c2dec1547a1f93ae16d6b34c12d7f49aa8866a8",
+    "rotation_diagnostics.csv": "3fb8e74a1b9f75e9879ffdb3dfbeaa2472889067edc71d4d2cf881030e52dcc0",
+    "rotation_diagnostics_manifest.json": "ffddf6ba4f6019472bd2628b13842300f3db3e7610acbce5ff072b3caa83ce4c",
+    "state_archive.partial.npz": "c49b2b14168cdcb94c656b8c103fd8203d1f3825ac35227f02929514d57fd782",
+    "trajectory.partial.csv": "3a64b120335ab72a3ababdfdaa6e6ae18972aac27f3667329ea7ec9c3affc359"
+  },
+  "prior_rotation_prefix_verified": true,
+  "source_before_after_and_local_match": true,
+  "coordinate_energy": {
+    "source_commit": "65edfb9880072e80157f00bb7aa6579731381c73",
+    "archive_sha256": "c49b2b14168cdcb94c656b8c103fd8203d1f3825ac35227f02929514d57fd782",
+    "rotation_sha256": "3fb8e74a1b9f75e9879ffdb3dfbeaa2472889067edc71d4d2cf881030e52dcc0",
+    "prior_saved_coordinates_exact": 60,
+    "integrator_initial_potential_J": 5.523567080502593e-48,
+    "archived_initial_roundtrip_J": 1.7629500487734108e-47,
+    "new_saved_coordinates": 10,
+    "coordinate_end_ms": 69,
+    "work_end_ms": 70,
+    "cumulative_at_ms": [
+      {
+        "ms": 0,
+        "potential_J": 1.7629500487734108e-47,
+        "dissipation_J": 0.0,
+        "signed_work_J": 0.0,
+        "abs_work_J": 0.0,
+        "energy_defect_J": 1.2105933407231516e-47,
+        "defect_over_abs_input": null
+      },
+      {
+        "ms": 59,
+        "potential_J": 2.3560617058265176e-21,
+        "dissipation_J": 1.2820565183329787e-19,
+        "signed_work_J": 1.3056014391614408e-19,
+        "abs_work_J": 1.3056014391614408e-19,
+        "energy_defect_J": 1.5696229803104455e-24,
+        "defect_over_abs_input": 1.2022221584855022e-05
+      },
+      {
+        "ms": 60,
+        "potential_J": 2.36449716654535e-21,
+        "dissipation_J": 1.3027738801081998e-19,
+        "signed_work_J": 1.326403150214082e-19,
+        "abs_work_J": 1.326403150214082e-19,
+        "energy_defect_J": 1.5701559571076892e-24,
+        "defect_over_abs_input": 1.183769773808412e-05
+      },
+      {
+        "ms": 63,
+        "potential_J": 2.3897244965306124e-21,
+        "dissipation_J": 1.3648155947643586e-19,
+        "signed_work_J": 1.3886971249348368e-19,
+        "abs_work_J": 1.3886971249348368e-19,
+        "energy_defect_J": 1.5714794827914536e-24,
+        "defect_over_abs_input": 1.1316214706393906e-05
+      },
+      {
+        "ms": 64,
+        "potential_J": 2.398970247309735e-21,
+        "dissipation_J": 1.3484106420285881e-17,
+        "signed_work_J": 1.4094258736349342e-19,
+        "abs_work_J": 1.4094258736349342e-19,
+        "energy_defect_J": 1.3345562803169697e-17,
+        "defect_over_abs_input": 94.68793678912148
+      },
+      {
+        "ms": 65,
+        "potential_J": 2.4421547523235353e-20,
+        "dissipation_J": 4.7797871876013146e-17,
+        "signed_work_J": 1.4301243630374123e-19,
+        "abs_work_J": 1.4301243630374123e-19,
+        "energy_defect_J": 4.767928098723264e-17,
+        "defect_over_abs_input": 333.392551162247
+      },
+      {
+        "ms": 66,
+        "potential_J": 2.419184445432117e-21,
+        "dissipation_J": 8.117765610986121e-17,
+        "signed_work_J": 1.45078793731742e-19,
+        "abs_work_J": 1.45078793731742e-19,
+        "energy_defect_J": 8.10349965005749e-17,
+        "defect_over_abs_input": 558.5585213123062
+      },
+      {
+        "ms": 67,
+        "potential_J": 2.4289445532331298e-21,
+        "dissipation_J": 1.185698139023075e-16,
+        "signed_work_J": 1.471422061211606e-19,
+        "abs_work_J": 1.471422061211606e-19,
+        "energy_defect_J": 1.1842510064073955e-16,
+        "defect_over_abs_input": 804.8343419781633
+      },
+      {
+        "ms": 68,
+        "potential_J": 2.437811551530958e-21,
+        "dissipation_J": 1.5572312765121919e-16,
+        "signed_work_J": 1.4920272445635557e-19,
+        "abs_work_J": 1.4920272445635557e-19,
+        "energy_defect_J": 1.5557636273831436e-16,
+        "defect_over_abs_input": 1042.7179751923577
+      },
+      {
+        "ms": 69,
+        "potential_J": 2.4468852779539058e-21,
+        "dissipation_J": 2.0010158481515803e-16,
+        "signed_work_J": 1.5126066977371214e-19,
+        "abs_work_J": 1.5126066977371214e-19,
+        "energy_defect_J": 1.9995277103066227e-16,
+        "defect_over_abs_input": 1321.9085392772233
+      }
+    ],
+    "first_saved_abs_defect_over_abs_input_gt_one": 64
+  },
+  "work_at_70ms": {
+    "frozen_dissipation_J": 2.5045410973780996e-16,
+    "motor_work_J": 1.5331617298285293e-19,
+    "abs_motor_work_J": 1.5331617298285293e-19,
+    "initial_potential_upper_J": 5.575e-48,
+    "work_defect_lower_bound_over_abs_motor": 1632.5791904081836,
+    "material_turns": [
+      0.31881734841850856,
+      0.31696193173659637,
+      0.31986591941560144
+    ]
+  },
+  "timing": {
+    "current_physical_ms": 70,
+    "saved_at": "2026-12-01T10:52:15+09:00",
+    "remaining_ms": 50,
+    "seconds_per_simulated_ms": [
+      7075.0,
+      7950.0,
+      9591.0
+    ],
+    "assumed_durations_s": {
+      "short48_to_50_each": 6406.030137,
+      "short51": 12023.52507297061,
+      "one_second": 61481.2159705189,
+      "each_3p5s": 215184.25589681615
+    },
+    "conditional_scenarios": {
+      "fastest_recent": {
+        "start48": "2026-12-05T13:08+09:00",
+        "shorts_finished": "2026-12-05T21:48+09:00",
+        "one_second_finished": "2026-12-06T14:53+09:00",
+        "nominal_3p5s_finished": "2026-12-09T02:39+09:00",
+        "phase_pair_finished": "2026-12-11T14:26+09:00",
+        "hours_until_end_dec11": 9.562126875277778
+      },
+      "mean_recent": {
+        "start48": "2026-12-06T04:50+09:00",
+        "shorts_finished": "2026-12-06T13:30+09:00",
+        "one_second_finished": "2026-12-07T06:35+09:00",
+        "nominal_3p5s_finished": "2026-12-09T18:21+09:00",
+        "phase_pair_finished": "2026-12-12T06:08+09:00",
+        "hours_until_end_dec11": -6.136947198888889
+      },
+      "slowest_recent": {
+        "start48": "2026-12-07T00:04+09:00",
+        "shorts_finished": "2026-12-07T08:45+09:00",
+        "one_second_finished": "2026-12-08T01:50+09:00",
+        "nominal_3p5s_finished": "2026-12-10T13:36+09:00",
+        "phase_pair_finished": "2026-12-13T01:22+09:00",
+        "hours_until_end_dec11": -25.382317569166666
+      }
+    },
+    "assumptions": "Existing queue order, no pause, all QC gates pass, later stages use the improved bounds at the sampled interval rate. Gates, transfers, planning and final reporting add time."
+  },
+  "historical_stage_handoffs": [
+    {
+      "short": 43,
+      "long": 44,
+      "commit": "e32c4ad033411c4bbdfb3fcc6583eab10b93e08e",
+      "short_end_jst": "2026-11-11T23:38:27.425693+09:00",
+      "long_start_jst": "2026-11-11T23:46:04.545216+09:00",
+      "short_end_to_long_start_s": 457.119523,
+      "long_end_jst": "2026-11-12T15:23:35.191103+09:00",
+      "analysis_directory_label_jst": "2026-11-12T22:31:30+09:00",
+      "report_jst": "2026-11-12T23:04:01.640635+09:00",
+      "long_end_to_report_s": 27626.449532,
+      "long_end_to_review_directory_label_s": 25674.808897,
+      "review_directory_label_to_report_s": 1951.640635
+    },
+    {
+      "short": 45,
+      "long": 46,
+      "commit": "823f81873aa601e7a12ad026c80234db16f7fc2d",
+      "short_end_jst": "2026-11-13T18:58:48.803461+09:00",
+      "long_start_jst": "2026-11-13T19:07:23.734526+09:00",
+      "short_end_to_long_start_s": 514.931065,
+      "long_end_jst": "2026-11-14T10:29:22.668748+09:00",
+      "analysis_directory_label_jst": "2026-11-14T10:35:01+09:00",
+      "report_jst": "2026-11-14T11:09:00.143032+09:00",
+      "long_end_to_report_s": 2377.474284,
+      "long_end_to_review_directory_label_s": 338.331252,
+      "review_directory_label_to_report_s": 2039.143032
+    }
+  ],
+  "raw_directory": "outputs/2026-12-01/105249/issue263_reservation47_progress",
+  "coordinate_audit_sha256": "0f06f5cf11164e9ff7ce4f960eef713d8c4503f7bdfdd7c85582a6f1aabf1aa5",
+  "scientific_decision": "Do not advance the original J discrete contact update to 1 s."
+}
