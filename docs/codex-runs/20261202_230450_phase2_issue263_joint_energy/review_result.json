@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約52の固定モデルで近位部と遠位部の同時調整、刻み再現、初期位相の離隔を検証した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "局所再生では完全回転を観測する時間が足りない。±5°を制約した新配置の動的比較は進行中。"
+  ],
+  "tests_reviewed": [
+    "入力保存軌道のSHA-256と固定モデルの改訂を照合し、初期付着位置、近位リンク長、全対象離隔を確認した。",
+    "横移動・傾きの分岐で4 µsと2 µsの12 msと、11.60 msからの長さ不足を照合した。",
+    "重複区間で同一刻みの位置を再現したうえで延長し、幾何不足が続いた分岐を自動で打ち切った。",
+    "各鎖の材料回転、診断用軸変位、仕事収支、±5°の初期離隔を確認した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261202_230450_phase2_issue263_joint_energy/evidence.json"
+  ],
+  "user_review_points": ["長さ基準の最初の不足、位相差の離隔、正式短期に進む前に残っている動的比較を確認する。"],
+  "adr_required": false,
+  "adr_reason": "固定物理モデルの保存姿勢から分岐する局所診断で、正式候補の設定とQC閾値は変更していない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["基準位相と−5°・+5°の各局所分岐を確認し、既出17.28 msとの比較後に正式短期への判断を更新する。"]
+}
