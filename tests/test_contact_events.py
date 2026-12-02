@@ -79,8 +79,15 @@ def test_partition_keeps_outer_stiffness_and_disallows_an_out_of_reach_endpoint(
 
 
 @pytest.mark.parametrize("partition_succeeds", [True, False])
-def test_zero_time_contact_cycle_tries_the_verified_partition(
-    monkeypatch, partition_succeeds
+@pytest.mark.parametrize(
+    ("failure", "message"),
+    [
+        ("cycle", "Unresolved sequence of contact events"),
+        ("release", "Contact release exceeds the geometric tolerance"),
+    ],
+)
+def test_unresolved_contact_event_tries_the_verified_partition(
+    monkeypatch, partition_succeeds, failure, message
 ):
     positions = np.array([[0, 0, 0], [1, 0, 0], [0, 2, 0], [1, 2, 0]], dtype=float)
     system = _FrozenContacts(
@@ -96,13 +103,25 @@ def test_zero_time_contact_cycle_tries_the_verified_partition(
         np.full(4, 0.2),
         1e-14,
     )
-    monkeypatch.setattr(system, "gap", lambda *_: system.eps / 2)
 
     def zero_time_arc(start, state, modes, _max_step, _release_gap):
         next_mode = 0 if modes[0] == 1 else 1
         return SimpleNamespace(t=[start], y=state[:, None]), (0, next_mode)
 
-    monkeypatch.setattr(system, "integrate_arc", zero_time_arc)
+    def release_arc(start, state, _modes, _max_step, _release_gap):
+        endpoint = state.copy()
+        endpoint[0] = 1.0
+        return SimpleNamespace(t=[start + 0.25], y=endpoint[:, None]), (0, 1)
+
+    if failure == "cycle":
+        monkeypatch.setattr(system, "gap", lambda *_: system.eps / 2)
+        monkeypatch.setattr(system, "integrate_arc", zero_time_arc)
+    else:
+        monkeypatch.setattr(
+            system, "gap", lambda displacement, _: 2 * system.eps * np.any(displacement)
+        )
+        monkeypatch.setattr(system, "integrate_arc", release_arc)
+
     verified = (np.zeros_like(positions), 0.0)
     attempts = []
 
@@ -113,7 +132,7 @@ def test_zero_time_contact_cycle_tries_the_verified_partition(
     if partition_succeeds:
         assert system.solve(0.0, 0.25, try_partition=try_partition) is verified
     else:
-        with pytest.raises(RuntimeError, match="Unresolved sequence of contact events"):
+        with pytest.raises(RuntimeError, match=message):
             system.solve(0.0, 0.25, try_partition=try_partition)
     assert attempts == [True]
 

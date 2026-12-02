@@ -298,6 +298,10 @@ class _FrozenContacts:
                 for i in np.flatnonzero((updated != modes) & (updated != _FACE)):
                     residual = self.gap(self.displacement(state), self.pairs[i])
                     if abs(residual) > self.eps:
+                        if try_partition is not None:
+                            partition = try_partition()
+                            if partition is not None:
+                                return partition
                         raise RuntimeError(
                             "Contact release exceeds the geometric tolerance"
                         )
