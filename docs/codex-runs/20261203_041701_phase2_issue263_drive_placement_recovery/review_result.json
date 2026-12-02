@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "剛性0.05の根元3点を120 msまで評価し、同じ80 ms姿勢から駆動位置だけを変えた8 ms比較を検証した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "完全回転、分散方式の初期姿勢からの再現性と位相摂動は未確認。",
+    "予約53の80–120 msは仕事収支上の留保がある。"
+  ],
+  "tests_reviewed": [
+    "共通QC、ステップ数、固定2 µs、仕事収支と保存ファイルのSHA-256。",
+    "80 msの座標・モーター状態・位相と、同じ時刻・回転量での駆動位置比較。",
+    "保存姿勢からの力分解、残りの力・菌体反力・鎖別トルクの一致、2 µs再生。",
+    "予約51–53の記録、図の目視、JSON構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_041701_phase2_issue263_drive_placement_recovery/evidence.json"
+  ],
+  "user_review_points": [
+    "根元3点の120 msでの短縮と、分散に切り替えた直後の回復・再短縮を確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の駆動位置設定を用いた保存姿勢の比較と局所再生。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "分散方式を同じ初期姿勢から短期再生し、回復が続く場合に刻みと初期位相への感度を確認する。"
+  ]
+}
