@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "保存軌道で、長さ2.5 µmと角度条件を90%の時間満たすために必要な幅上限を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "比較は完走した予約51・52の3条件、予約53の完走候補、局所24 msと非hex対照に限定した。",
+    "幅の感度は保存姿勢の幾何評価。周期判定や仕事収支の照合には各軌道の既存QCを使う。"
+  ],
+  "tests_reviewed": [
+    "複数の保存軌道のSHA-256、設定、完走状態を照合した。",
+    "全保存姿勢で現行幅における合否が既存実装と一致した。",
+    "102保存姿勢で推定した最小幅を上下に振り、既存実装で2.5 µmの境界を照合した。",
+    "各集計窓で時間加重90%の境界の上下を再集計した。JSON構文とgit diff --checkを確認した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_014900_phase2_issue263_width_sensitivity/evidence.json"
+  ],
+  "user_review_points": [
+    "予約53の余裕が小さいことと、幅を緩めた場合も予約51・52の後半では短縮が残ることを確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の暫定基準を保存軌道で照合する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54の保存軌道で2刻みの幅の余裕を比較し、仕事収支と束長の両方から0.12秒への移行を判断する。"
+  ]
+}
