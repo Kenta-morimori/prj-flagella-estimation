@@ -1,0 +1,273 @@
+{
+  "source_checkpoint_sha256": "c27ec66b920de3faed97aa988723f61bae7501689764ffeeb27f9c07072b0389",
+  "archived_files": {
+    "run_summary.json": "8cbf85205cf7cedc4e1568c7e6672867c10916ca11906db650b83fdfeebb4016",
+    "rotation_diagnostics.csv": "169a079c1210d8d24bffb722b4625e0be0f6b0a5e074a9727ceb90a6cd9bea9e",
+    "probe.json": "286e92dc952461525f60c62b7a378fb06f13ff8da10a7c827a4ea077365b541b",
+    "states.npz": "7ca27bc16dc4432900312f79eb522f952816a51005fc50c350bb3965c85c08af"
+  },
+  "first_below_length_or_angle_criterion": null,
+  "recovered_after_first_miss": null,
+  "min_length_sample": {
+    "elapsed_us": 32000,
+    "geometry": [
+      2.5201656844351223,
+      1.495095851590686,
+      4.012906555074552,
+      1.4449189238892433,
+      2.4771484200419542
+    ],
+    "required_width_um": 0.2863337982275082,
+    "rear_reach_um": 3.3249188353108363,
+    "angles_pass": true,
+    "turns": [
+      0.22280142818286325,
+      0.24909677495708668,
+      0.19851812097304433
+    ],
+    "turns_valid": true
+  },
+  "max_required_width_sample": {
+    "elapsed_us": 32000,
+    "geometry": [
+      2.5201656844351223,
+      1.495095851590686,
+      4.012906555074552,
+      1.4449189238892433,
+      2.4771484200419542
+    ],
+    "required_width_um": 0.2863337982275082,
+    "rear_reach_um": 3.3249188353108363,
+    "angles_pass": true,
+    "turns": [
+      0.22280142818286325,
+      0.24909677495708668,
+      0.19851812097304433
+    ],
+    "turns_valid": true
+  },
+  "first_pose": {
+    "elapsed_us": 24000,
+    "geometry": [
+      2.834582105451347,
+      1.181368729788571,
+      4.013463817423648,
+      1.0944406118449101,
+      2.400296851207498
+    ],
+    "required_width_um": 0.2836531750840508,
+    "rear_reach_um": 3.3235563799233905,
+    "angles_pass": true,
+    "turns": [
+      0.16585103353951533,
+      0.18326086233824948,
+      0.1493492635850366
+    ],
+    "turns_valid": true
+  },
+  "terminal_pose": {
+    "elapsed_us": 32000,
+    "geometry": [
+      2.5201656844351223,
+      1.495095851590686,
+      4.012906555074552,
+      1.4449189238892433,
+      2.4771484200419542
+    ],
+    "required_width_um": 0.2863337982275082,
+    "rear_reach_um": 3.3249188353108363,
+    "angles_pass": true,
+    "turns": [
+      0.22280142818286325,
+      0.24909677495708668,
+      0.19851812097304433
+    ],
+    "turns_valid": true
+  },
+  "recorder_nominal_lattice_us": 40,
+  "verified_first_ms_saved_poses": 26,
+  "comparison": [
+    {
+      "local_saved": {
+        "elapsed_us": 24000,
+        "geometry": [
+          2.834582105451347,
+          1.181368729788571,
+          4.013463817423648,
+          1.0944406118449101,
+          2.400296851207498
+        ],
+        "required_width_um": 0.2836531750840508,
+        "rear_reach_um": 3.3235563799233905,
+        "angles_pass": true,
+        "turns": [
+          0.16585103353951533,
+          0.18326086233824948,
+          0.1493492635850366
+        ],
+        "turns_valid": true
+      },
+      "earliest_q53_matching_slowest_turn_s": 0.027303655159884564,
+      "q53_at_equal_turn": [
+        3.11439022808453,
+        0.9108424777282063,
+        4.022165455620174
+      ],
+      "q53_at_equal_time": [
+        3.246290601672828,
+        0.7779968478238611,
+        4.021229838042527
+      ]
+    },
+    {
+      "local_saved": {
+        "elapsed_us": 26000,
+        "geometry": [
+          2.7382366976937926,
+          1.278823108030351,
+          4.014620471424116,
+          1.1742663345252207,
+          2.4186376528122193
+        ],
+        "required_width_um": 0.2843749863622261,
+        "rear_reach_um": 3.323501684079328,
+        "angles_pass": true,
+        "turns": [
+          0.1799174314704058,
+          0.1999856541029158,
+          0.1620793019131116
+        ],
+        "turns_valid": true
+      },
+      "earliest_q53_matching_slowest_turn_s": 0.029687810551259894,
+      "q53_at_equal_turn": [
+        3.0285994963899885,
+        0.9969990663824859,
+        4.0224442147475
+      ],
+      "q53_at_equal_time": [
+        3.1666112537998976,
+        0.8581146947266871,
+        4.021679434904184
+      ]
+    },
+    {
+      "local_saved": {
+        "elapsed_us": 28000,
+        "geometry": [
+          2.657283889262695,
+          1.3618950321084273,
+          4.016841533963283,
+          1.2518970325022318,
+          2.4033485749348933
+        ],
+        "required_width_um": 0.2850433441305585,
+        "rear_reach_um": 3.323386267413053,
+        "angles_pass": true,
+        "turns": [
+          0.19364095088862837,
+          0.21708724359552534,
+          0.17378608107449978
+        ],
+        "turns_valid": true
+      },
+      "earliest_q53_matching_slowest_turn_s": 0.03191598789143158,
+      "q53_at_equal_turn": [
+        2.958634023609247,
+        1.0668471549743324,
+        4.022240383851706
+      ],
+      "q53_at_equal_time": [
+        3.087578730670811,
+        0.9376279711760561,
+        4.022118107896707
+      ]
+    },
+    {
+      "local_saved": {
+        "elapsed_us": 30000,
+        "geometry": [
+          2.584788551625556,
+          1.4301874037726907,
+          4.012636434571325,
+          1.3445625767801894,
+          2.4379370214780653
+        ],
+        "required_width_um": 0.2856989185604974,
+        "rear_reach_um": 3.324690053673258,
+        "angles_pass": true,
+        "turns": [
+          0.20877140003329672,
+          0.23303686838574886,
+          0.18529178559749765
+        ],
+        "turns_valid": true
+      },
+      "earliest_q53_matching_slowest_turn_s": 0.034126730084397885,
+      "q53_at_equal_turn": [
+        2.8976097953940023,
+        1.1274707888084965,
+        4.021751994828096
+      ],
+      "q53_at_equal_time": [
+        3.0178004103914637,
+        1.0078009538588728,
+        4.022437275423205
+      ]
+    },
+    {
+      "local_saved": {
+        "elapsed_us": 32000,
+        "geometry": [
+          2.5201656844351223,
+          1.495095851590686,
+          4.012906555074552,
+          1.4449189238892433,
+          2.4771484200419542
+        ],
+        "required_width_um": 0.2863337982275082,
+        "rear_reach_um": 3.3249188353108363,
+        "angles_pass": true,
+        "turns": [
+          0.22280142818286325,
+          0.24909677495708668,
+          0.19851812097304433
+        ],
+        "turns_valid": true
+      },
+      "earliest_q53_matching_slowest_turn_s": 0.03670107634552254,
+      "q53_at_equal_turn": [
+        2.8354508904797284,
+        1.189034625111221,
+        4.021053056841594
+      ],
+      "q53_at_equal_time": [
+        2.9560937107337355,
+        1.069380195026967,
+        4.022229863650861
+      ]
+    }
+  ],
+  "local_scope": {
+    "dt_us": 2,
+    "duration_us": 8000,
+    "error": null,
+    "common_qc_for_accepted_steps": "pass",
+    "wall_seconds": 71.51832624996314,
+    "work_residual_ratio": 0.0002516912167850351,
+    "body_flagellum_distance_um": 0.18580692738455643
+  },
+  "local_replay_code_commit": "ed57bdd099344d399d4b667ca0ccaeee4a5c04c7",
+  "campaign_file_sha256": "dab248b432677e1c0cb8712e0d80c9524d81770dae35e1b94f84e64ca2b841d7",
+  "official_reservation54_fixed_commit": "48fd4b64c20bc8d4ec76df9042510f2dca567294",
+  "initial_material_checkpoint_time_s": 0.024,
+  "total_saved_poses": 201,
+  "average_shortening_rates_um_per_ms": {
+    "24-26 ms": 0.048172703878777146,
+    "30-32 ms": 0.03231143359521682
+  },
+  "terminal_width_margin_um": 0.00020920177249178495,
+  "recorded_terminal_clearance_um": 0.1894172301551463,
+  "step_summary_uses_relative_checkpoint_time": true,
+  "comparison_scope": "Single bounded local replay for the 2 us reference; compare old 4 us fixed weights at equal time and equal slowest-flag material turn. The formal paired campaign remains separate."
+}
