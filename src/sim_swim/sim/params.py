@@ -1901,10 +1901,9 @@ class SimulationConfig:
             motor.force_distribution != "root_torque_segment_couples"
             or not motor.body_reaction_full_vector
             or motor.segment_torque_correction != "none"
-            or motor.segment_torque_distribution != "fixed_weights"
         ):
             raise ValueError(
-                "root_three requires uncorrected fixed-weight segment couples "
+                "root_three requires uncorrected segment couples "
                 "and full-vector body reaction"
             )
         if motor.segment_torque_distribution not in {

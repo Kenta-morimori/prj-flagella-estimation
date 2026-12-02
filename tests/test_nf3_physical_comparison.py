@@ -79,9 +79,19 @@ def test_five_independent_controls_and_duration_only_extension():
 
 
 @pytest.mark.parametrize("deformed", [False, True])
-def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(deformed):
+@pytest.mark.parametrize("distribution", ["fixed_weights", "arm_weighted_minimum_norm"])
+def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(
+    deformed, distribution
+):
     _, _, cfgs = configs()
-    cfg = cfgs[0]
+    cfg = cfgs[0].with_overrides(
+        {
+            "motor": {
+                "segment_force_placement": "root_three",
+                "segment_torque_distribution": distribution,
+            }
+        }
+    )
     m = ModelBuilder(cfg).build()
     p = m.positions_m.copy()
     if deformed:
@@ -100,10 +110,11 @@ def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(defo
         flagella_attach_body_indices=m.flagella_attach_body_indices,
         body_ring_edges=m.body_ring_edges,
         body_vertical_edges=m.body_vertical_edges,
+        segment_torque_distribution=cfg.motor.segment_torque_distribution,
     )
     baseline, _ = compute_root_torque_segment_couples_forces(**kwargs)
     local, diag = compute_root_torque_segment_couples_forces(
-        **kwargs, segment_force_placement="root_three"
+        **kwargs, segment_force_placement=cfg.motor.segment_force_placement
     )
     np.testing.assert_array_equal(local[m.body_indices], baseline[m.body_indices])
     for ids in m.flagella_indices:

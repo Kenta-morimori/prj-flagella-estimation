@@ -1265,12 +1265,10 @@ def compute_root_torque_segment_couples_forces(
     if segment_force_placement not in {"distributed", "root_three"}:
         raise ValueError("Unknown segment force placement")
     if segment_force_placement == "root_three" and (
-        not full_vector_body_reaction
-        or segment_torque_correction != "none"
-        or segment_torque_distribution != "fixed_weights"
+        not full_vector_body_reaction or segment_torque_correction != "none"
     ):
         raise ValueError(
-            "Root localization requires uncorrected fixed weights and full reaction"
+            "Root localization requires uncorrected segment couples and full reaction"
         )
     if len(flagella_indices) == 0:
         return forces, MotorForceDiagnostics()
