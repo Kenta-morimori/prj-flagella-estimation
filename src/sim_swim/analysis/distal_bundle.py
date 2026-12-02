@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from itertools import combinations
 
 import numpy as np
 
@@ -15,6 +16,7 @@ class DistalBundleLimits:
     width_um: float
     pair_angle_deg: float
     rear_angle_deg: float
+    min_overlap_um: float | None = None
 
     def __post_init__(self):
         if not isinstance(self.start_bead, int) or self.start_bead < 0:
@@ -25,6 +27,116 @@ class DistalBundleLimits:
             0 <= limit <= 180 for limit in (self.pair_angle_deg, self.rear_angle_deg)
         ):
             raise ValueError("Distal angle limits must be in [0, 180] degrees")
+
+        if self.min_overlap_um is not None and (
+            not np.isfinite(self.min_overlap_um) or self.min_overlap_um <= 0
+        ):
+            raise ValueError("Minimum qualifying overlap must be finite and positive")
+
+
+def _width_interval(points_um, width_limit_um):
+    """Find the subinterval by bracketing the two roots of RMS width squared."""
+    centered = points_um - points_um.mean(axis=1, keepdims=True)
+    first = centered[0]
+    change = centered[1] - first
+    curvature = float(np.mean(np.sum(change**2, axis=-1)))
+    limit = width_limit_um**2
+
+    def inside(fraction):
+        offsets = first + fraction * change
+        return np.mean(np.sum(offsets**2, axis=-1)) <= limit
+
+    if inside(0.0) and inside(1.0):
+        return 0.0, 1.0
+    if curvature == 0:
+        return None
+    minimum = float(
+        np.clip(-np.mean(np.sum(first * change, axis=-1)) / curvature, 0, 1)
+    )
+    if not inside(minimum):
+        return None
+
+    def boundary(outside, within):
+        if inside(outside):
+            return outside
+        for _ in range(50):
+            middle = (outside + within) / 2
+            if inside(middle):
+                within = middle
+            else:
+                outside = middle
+        return within
+
+    return boundary(0.0, minimum), boundary(1.0, minimum)
+
+
+def _overlap_metrics(points, shared_um, rear, body_end, pair_angle, rear_angle, limits):
+    # Offset coordinates avoid dependence on the choice of origin in the distance tests.
+    offsets_um = (points @ rear - body_end) * 1e6
+    delta_um = (points[1] - points[0]) * 1e6
+    width_section = _width_interval(
+        (points - points[0].mean(axis=0)) * 1e6, limits.width_um
+    )
+    result = {
+        "distal_width_qualified_length_um": 0.0,
+        "distal_width_qualified_rear_start_um": np.nan,
+        "distal_width_qualified_rear_end_um": np.nan,
+        "distal_rear_bundle_length_um": 0.0,
+        "distal_rear_bundle_start_um": np.nan,
+        "distal_rear_bundle_end_um": np.nan,
+        "distal_rear_bundle_within_limits": False,
+    }
+    rear_section = None
+    if width_section is not None:
+        lo, hi = width_section
+        rear_shift = offsets_um[1] - offsets_um[0]
+        result.update(
+            distal_width_qualified_length_um=(hi - lo) * shared_um,
+            distal_width_qualified_rear_start_um=float(
+                np.mean(offsets_um[0] + lo * rear_shift)
+            ),
+            distal_width_qualified_rear_end_um=float(
+                np.mean(offsets_um[0] + hi * rear_shift)
+            ),
+        )
+        for start, end in offsets_um.T:
+            if max(start, end) < 0:
+                break
+            if start < 0:
+                lo = max(lo, -start / (end - start))
+            elif end < 0:
+                hi = min(hi, start / (start - end))
+        else:
+            if lo <= hi:
+                rear_section = (lo, hi)
+                length = (hi - lo) * shared_um
+                result.update(
+                    distal_rear_bundle_length_um=length,
+                    distal_rear_bundle_start_um=float(
+                        np.mean(offsets_um[0] + lo * rear_shift)
+                    ),
+                    distal_rear_bundle_end_um=float(
+                        np.mean(offsets_um[0] + hi * rear_shift)
+                    ),
+                    distal_rear_bundle_within_limits=bool(
+                        len(points[0]) == 3
+                        and length >= limits.min_overlap_um
+                        and pair_angle <= limits.pair_angle_deg
+                        and rear_angle <= limits.rear_angle_deg
+                    ),
+                )
+    for i, j in combinations(range(len(points[0])), 2):
+        first = (points[0, i] - points[0, j]) * 1e6
+        shift = delta_um[i] - delta_um[j]
+        result[f"distal_pair_{i}_{j}_shared_max_um"] = float(
+            max(np.linalg.norm(first), np.linalg.norm(first + shift))
+        )
+        result[f"distal_pair_{i}_{j}_rear_bundle_max_um"] = (
+            float(max(np.linalg.norm(first + u * shift) for u in rear_section))
+            if rear_section is not None
+            else np.nan
+        )
+    return result
 
 
 def distal_bundle_geometry(positions, indices, rear_direction, limits, *, body_indices):
@@ -43,6 +155,19 @@ def distal_bundle_geometry(positions, indices, rear_direction, limits, *, body_i
         "distal_pair_angle_max_deg": np.nan,
         "distal_bundle_rear_angle_deg": np.nan,
     }
+    if limits.min_overlap_um is not None:
+        result.update(
+            distal_width_qualified_length_um=np.nan,
+            distal_width_qualified_rear_start_um=np.nan,
+            distal_width_qualified_rear_end_um=np.nan,
+            distal_rear_bundle_length_um=np.nan,
+            distal_rear_bundle_start_um=np.nan,
+            distal_rear_bundle_end_um=np.nan,
+            distal_rear_bundle_within_limits=False,
+        )
+        for i, j in combinations(range(len(chains)), 2):
+            result[f"distal_pair_{i}_{j}_shared_max_um"] = np.nan
+            result[f"distal_pair_{i}_{j}_rear_bundle_max_um"] = np.nan
     if len(chains) < 2 or any(len(chain) < 2 for chain in chains):
         return result
     # Signed axial position relative to the plane through the rearmost body
@@ -107,6 +232,18 @@ def distal_bundle_geometry(positions, indices, rear_direction, limits, *, body_i
             and rear <= limits.rear_angle_deg
         ),
     )
+    if limits.min_overlap_um is not None:
+        result.update(
+            _overlap_metrics(
+                points,
+                result["distal_shared_length_um"],
+                rear_unit,
+                body_end,
+                pair,
+                rear,
+                limits,
+            )
+        )
     return result
 
 

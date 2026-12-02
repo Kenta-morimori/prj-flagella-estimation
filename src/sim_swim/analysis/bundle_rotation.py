@@ -15,7 +15,11 @@ from pathlib import Path
 
 import numpy as np
 
-from sim_swim.analysis.body_turns import body_material_turns
+from sim_swim.analysis.body_turns import body_material_turns, signed_turn_boundaries
+from sim_swim.analysis.bundle_persistence import (
+    assess_post_relaxation,
+    overlap_window_metrics,
+)
 from sim_swim.analysis.distal_bundle import (
     DistalBundleLimits,
     add_cycle_geometry,
@@ -252,7 +256,9 @@ def _positive_turn_boundaries(times, turns):
     return times[lo] + fraction * (times[hi] - times[lo])
 
 
-def post_relaxation_turns(rotation, n_flags, geometry_times, forward_um, *, dt_s):
+def post_relaxation_turns(
+    rotation, n_flags, geometry_times, forward_um, *, dt_s, allow_reverse=False
+):
     """Measure axial displacement between material-phase first passages per flag."""
     times = np.array([float(r["t_s"]) for r in rotation])
     phase = np.array(
@@ -274,10 +280,25 @@ def post_relaxation_turns(rotation, n_flags, geometry_times, forward_um, *, dt_s
         return {"status": "unavailable: unresolved rotation sampling"}
 
     boundaries = [_positive_turn_boundaries(times, trace) for trace in turns.T]
+    directions = np.ones(n_flags, dtype=int)
+    if allow_reverse:
+        for i, trace in enumerate(turns.T):
+            reverse = _positive_turn_boundaries(times, -trace)
+            forward = boundaries[i]
+            if len(reverse) >= 2 and (len(forward) < 2 or reverse[1] < forward[1]):
+                directions[i] = -1
+                boundaries[i] = reverse
     flags = [
         {
             "flag": i,
-            "whole_positive_turns": len(crossings),
+            **(
+                {
+                    "direction": int(directions[i]),
+                    "whole_resolved_turns_in_direction": len(crossings),
+                }
+                if allow_reverse
+                else {"whole_positive_turns": len(crossings)}
+            ),
             "whole_net_turns": float(trace[-1] - trace[0]),
             "whole_max_retreat_turns": float(
                 np.max(np.maximum.accumulate(trace) - trace)
@@ -288,7 +309,9 @@ def post_relaxation_turns(rotation, n_flags, geometry_times, forward_um, *, dt_s
     result = {"flags": flags, "common_start_s": None}
     if any(len(crossings) < 2 for crossings in boundaries):
         result["status"] = (
-            "insufficient coverage: not all flags completed two positive turns"
+            "insufficient coverage: not all flags completed two turns in one direction"
+            if allow_reverse
+            else "insufficient coverage: not all flags completed two positive turns"
         )
         return result
 
@@ -298,7 +321,11 @@ def post_relaxation_turns(rotation, n_flags, geometry_times, forward_um, *, dt_s
     post_times = np.r_[start, times[later]]
     for flag, trace in zip(flags, turns.T):
         post = np.r_[np.interp(start, times, trace), trace[later]]
-        cycle_times = np.r_[start, _positive_turn_boundaries(post_times, post)]
+        turn_boundaries = (
+            signed_turn_boundaries(post_times, post)
+            if allow_reverse
+            else [(end, 1) for end in _positive_turn_boundaries(post_times, post)]
+        )
         flag["post_net_turns"] = float(post[-1] - post[0])
         flag["post_max_retreat_turns"] = float(
             np.max(np.maximum.accumulate(post) - post)
@@ -309,7 +336,8 @@ def post_relaxation_turns(rotation, n_flags, geometry_times, forward_um, *, dt_s
         # visible only in the more frequent rotation diagnostics.
         travel = np.r_[0.0, np.cumsum(np.abs(np.diff(trace)))]
         geometry_travel = np.diff(np.interp(geometry_times, times, travel))
-        for begin, end in zip(cycle_times[:-1], cycle_times[1:]):
+        begin = start
+        for end, direction in turn_boundaries:
             first = max(0, geometry_times.searchsorted(begin, side="right") - 1)
             last = geometry_times.searchsorted(end, side="left")
             covered = geometry_times[0] <= begin and end <= geometry_times[-1]
@@ -322,11 +350,13 @@ def post_relaxation_turns(rotation, n_flags, geometry_times, forward_um, *, dt_s
                 {
                     "start_s": float(begin),
                     "end_s": float(end),
+                    **({"direction": direction} if allow_reverse else {}),
                     "period_s": float(end - begin),
                     "forward_displacement_um": displacement,
                     "geometry_phase_resolved": bool(resolved),
                 }
             )
+            begin = end
     if any(not flag["cycles"] for flag in flags):
         result["status"] = (
             "insufficient coverage: post-relaxation turn missing for at least one flag"
@@ -391,6 +421,7 @@ def analyze(
     cycles = []
     provenance = []
     turn_reports = {}
+    bundle_assessments = {}
     for record in manifest["conditions"]:
         cid = record["condition_id"]
         path = run_dir / "conditions" / cid
@@ -546,6 +577,20 @@ def analyze(
                     )
             rows.append(row)
         all_rows.extend(rows)
+        overlap = distal_bundle is not None and distal_bundle.min_overlap_um is not None
+        if overlap:
+            qualifies = np.array([r["distal_rear_bundle_within_limits"] for r in rows])
+            turn_evidence = post_relaxation_turns(
+                rotation,
+                cfg.flagella.n_flagella,
+                times,
+                forward_um,
+                dt_s=cfg.tau_s * cfg.dt_star,
+                allow_reverse=True,
+            )
+            bundle_assessments[cid] = assess_post_relaxation(
+                times, qualifies, turn_evidence
+            )
         for lo, hi in observation_windows(float(times[-1]), additional_windows):
             if (lo, hi) in additional_windows and lo < times[0] - 1e-9:
                 raise ValueError(
@@ -577,6 +622,8 @@ def analyze(
                 item["distal_joint_pass_fraction_saved"] = item[
                     "distal_joint_pass_samples"
                 ] / len(window)
+            if overlap:
+                item.update(overlap_window_metrics(times, qualifies, window, lo, hi))
             for key in [
                 "bundle_radius_mean_um",
                 "bundle_rear_angle_deg",
@@ -673,6 +720,10 @@ def analyze(
         turn_path.write_text(json.dumps(turn_reports, indent=2, allow_nan=False) + "\n")
     else:
         turn_path.unlink(missing_ok=True)
+    if distal_bundle is not None and distal_bundle.min_overlap_um is not None:
+        (output_dir / "bundle_persistence.json").write_text(
+            json.dumps(bundle_assessments, indent=2, allow_nan=False) + "\n"
+        )
     _plot(all_rows, output_dir)
     (output_dir / "manifest.json").write_text(
         json.dumps(
@@ -708,7 +759,19 @@ def analyze(
                 ),
                 **(
                     {
-                        "distal_bundle_limits": asdict(distal_bundle),
+                        "distal_bundle_limits": {
+                            key: value
+                            for key, value in asdict(distal_bundle).items()
+                            if value is not None
+                        },
+                        **(
+                            {
+                                "bundle_persistence_file": "bundle_persistence.json",
+                                "bundle_persistence_definition": "Shared relaxation ends after two same-direction material turns per flag. Time is supported where both adjacent saved poses meet the posterior overlap and angle limits. Transition intervals are reported separately. Axial displacement is diagnostic.",
+                            }
+                            if distal_bundle.min_overlap_um is not None
+                            else {}
+                        ),
                         "distal_geometry_source_sha256": hashlib.sha256(
                             Path(__file__).with_name("distal_bundle.py").read_bytes()
                         ).hexdigest(),
@@ -797,6 +860,11 @@ def main(argv=None):
         help="Measure distal axes and the saved-frame fraction meeting all three limits.",
     )
     parser.add_argument(
+        "--distal-bundle-min-overlap-um",
+        type=float,
+        help="Also measure posterior width-qualified overlap and time coverage after relaxation.",
+    )
+    parser.add_argument(
         "--motion-split-bead",
         type=int,
         metavar="FIRST_DISTAL_BEAD",
@@ -804,11 +872,17 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
     limits = None
+    if args.distal_bundle_min_overlap_um is not None and args.distal_bundle is None:
+        parser.error("--distal-bundle-min-overlap-um requires --distal-bundle")
     if args.distal_bundle is not None:
         start, width, pair, rear = args.distal_bundle
         try:
             limits = DistalBundleLimits(
-                int(start), float(width), float(pair), float(rear)
+                int(start),
+                float(width),
+                float(pair),
+                float(rear),
+                args.distal_bundle_min_overlap_um,
             )
         except ValueError as error:
             parser.error(str(error))

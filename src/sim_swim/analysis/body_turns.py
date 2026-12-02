@@ -8,6 +8,23 @@ from scipy.spatial.transform import Rotation
 from sim_swim.sim.rotation_diagnostics import rigid_fit
 
 
+def signed_turn_boundaries(times, turns):
+    """Find successive signed full revolutions of a resolved phase trace."""
+    anchor = turns[0]
+    crossings = []
+    for i in range(1, len(turns)):
+        excursion = turns[i] - anchor
+        if abs(excursion) < 1.0:
+            continue
+        direction = 1 if excursion > 0 else -1
+        anchor += direction
+        fraction = (anchor - turns[i - 1]) / (turns[i] - turns[i - 1])
+        crossings.append(
+            (float(times[i - 1] + fraction * (times[i] - times[i - 1])), direction)
+        )
+    return crossings
+
+
 def body_material_turns(positions, forward_axes, times, forward_um, common_start_s):
     """Integrate fitted rotation about the previous oriented body axis.
 
@@ -65,17 +82,7 @@ def body_material_turns(positions, forward_axes, times, forward_um, common_start
     later = times > start
     trace_times = np.r_[start, times[later]]
     trace = np.r_[np.interp(start, times, phase), phase[later]] / (2 * np.pi)
-    anchor = trace[0]
-    for i in range(1, len(trace)):
-        excursion = trace[i] - anchor
-        if abs(excursion) < 1.0:
-            continue
-        direction = 1 if excursion > 0 else -1
-        anchor += direction
-        fraction = (anchor - trace[i - 1]) / (trace[i] - trace[i - 1])
-        end = float(
-            trace_times[i - 1] + fraction * (trace_times[i] - trace_times[i - 1])
-        )
+    for end, direction in signed_turn_boundaries(trace_times, trace):
         x0, x1 = np.interp([start, end], times, forward_um)
         report["cycles"].append(
             dict(

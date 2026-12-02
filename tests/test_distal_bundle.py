@@ -99,3 +99,42 @@ def test_cycle_geometry_interpolates_only_resolved_valid_boundaries():
 def test_invalid_limits_raise(args):
     with pytest.raises(ValueError):
         DistalBundleLimits(*args)
+
+
+def test_width_qualified_overlap_can_pass_when_the_full_span_is_too_wide():
+    x = np.array([1.0, 3.5, 6.0])
+    spread = np.array([0.60, 0.40, 0.20])
+    chains = [np.column_stack([x, sign * spread, np.zeros(3)]) for sign in (-1, 0, 1)]
+    positions = np.vstack(([[0, 0, 0]], *chains)) * 1e-6
+    limits = DistalBundleLimits(0, np.sqrt(2 / 3) * 0.40, 20, 15, 2.49)
+    result = distal_bundle_geometry(
+        positions, np.arange(1, 10).reshape(3, 3), [1, 0, 0], limits, body_indices=[0]
+    )
+    assert result["distal_width_qualified_length_um"] == pytest.approx(2.5)
+    assert result["distal_rear_bundle_start_um"] == pytest.approx(3.5)
+    assert result["distal_rear_bundle_end_um"] == pytest.approx(6.0)
+    assert result["distal_pair_0_2_shared_max_um"] == pytest.approx(1.2)
+    assert result["distal_pair_0_2_rear_bundle_max_um"] == pytest.approx(0.8)
+    assert result["distal_rear_bundle_within_limits"]
+    assert not result["distal_within_limits"]
+
+
+def test_staggered_tips_and_rear_plane_limit_the_posterior_overlap():
+    chains = [
+        [[x, y, 0] for x in np.linspace(lo, hi, 3)]
+        for lo, hi, y in ((1, 6, -0.1), (2, 7, 0), (0, 5, 0.1))
+    ]
+    positions = np.vstack(([[3, 0, 0]], *chains)) * 1e-6
+    result = distal_bundle_geometry(
+        positions,
+        np.arange(1, 10).reshape(3, 3),
+        [1, 0, 0],
+        DistalBundleLimits(0, 0.286543, 20, 15, 2.5),
+        body_indices=[0],
+    )
+    assert result["distal_shared_length_um"] == pytest.approx(3)
+    assert result["distal_width_qualified_length_um"] == pytest.approx(3)
+    assert result["distal_rear_bundle_length_um"] == pytest.approx(2)
+    assert result["distal_rear_bundle_start_um"] == pytest.approx(0)
+    assert result["distal_rear_bundle_end_um"] == pytest.approx(2)
+    assert not result["distal_rear_bundle_within_limits"]
