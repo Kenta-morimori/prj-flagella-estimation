@@ -204,6 +204,24 @@ reservationのcommit/config/priority差し替え、dispatcher/tmuxの起動・�
 latest-main反映は、いずれの操作の許可も意味しない。User実行のjobは、command、想定出力、
 確認点、最小転送artifactをIssue runbookに記録する。
 
+## モデル開発中の打ち切り判定
+
+Phase 2 の候補を予約する前に、固定commit・入力SHA-256・比較条件ごとに、既知の停止直前からのリプレイと短時間試験の結果を確認する。同じ固定版で棄却が再現した条件を予約する場合は、その実行が次の判断をどう変えるかをIssueに記録する。後続段階は直前の共通QCと固定視点の確認を通過してから予約する。
+
+予約時点で、開始直後に見る保存点、実測速度に基づく次の確認時刻、計算を打ち切る数値条件を記録する。実行中は固定commitと保存ファイルのSHA-256を照合し、用意した判定を保存点に適用する。待機中に固定版の停止が再現した場合も、対象ID・固定commit・再現の根拠を速やかに知らせる。取消を承認された待機予約と実行中予約が連続する場合は、待機側から取り消した後に実行中予約を取り消し、各IDの終端状態と次の開始を照合する。
+
+離散接触の累積仕事を保存する条件で、受動ポテンシャルの基準をそろえて全姿勢で `U(t) ≥ 0`、かつ初期値の上限を確認できた場合は、保存時刻における仕事収支差の下限を検算できる。初期ポテンシャルの上限を引いた散逸と符号付き入力との差を、内部ステップでの絶対入力の累積で割る。入力が小さすぎる保存点は除き、閾値と入力の下限は候補の判定計画で先に定める。
+
+```bash
+.venv-cs10/bin/python -m scripts.cs10.check_work_balance <verified-rotation-diagnostics.csv> \
+  --expected-sha256 <snapshot-sha256> \
+  --initial-potential-upper-j <upper-bound> \
+  --minimum-abs-work-j <minimum-input> \
+  --maximum-defect-ratio <limit>
+```
+
+`threshold_exceeded` は最初に下限が閾値へ達した保存点を示す。`threshold_not_proven` は下限で超過を立証できなかった場合、`insufficient_work` は評価可能な入力に達していない場合である。完走後の共通QCは別途行う。診断コマンドはキューを読み書きせず、取消は予約IDごとの承認に従う。
+
 ## Sequential reservation queue
 
 複数branchのparallel jobを予約する場合は、`scripts/cs10/queue.py`を使う。予約時に

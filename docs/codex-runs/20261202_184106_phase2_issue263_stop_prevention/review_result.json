@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "cs10の固定版候補を予約前に再確認し、実行中の保存記録で仕事収支の破綻を早期に検出する手順と読取専用コマンドを追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "コマンドの適用には、対象の受動ポテンシャルが非負である根拠と初期値の上限が必要。破綻の下限を立証できない場合も、完走後の共通QCを行う。"
+  ],
+  "tests_reviewed": [
+    "queueと仕事収支検算の対象27テスト、Ruff、git diff --checkが通過。",
+    "cs10予約47の86 msまでの検証済みCSVを検算。0.10閾値の初超過は64 ms、下限94.670915885倍。86 msの下限4753.501601875倍は既存の独立計算と1e-9以内で一致。",
+    "閾値未立証、入力不足、壊れた累積値、SHA-256不一致を区別するテストを実施。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex/cs10_runbook.md",
+    "scripts/cs10/check_work_balance.py"
+  ],
+  "user_review_points": [
+    "確定済みの保存記録を使い、対象の数値上限と停止判断を先に記録する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の仕事記録を検算する運用変更で、時間積分・モデル選定・キューの契約を変えない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": []
+}
