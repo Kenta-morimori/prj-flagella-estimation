@@ -245,15 +245,32 @@ def completed_rotation_cycles(rows: list[dict], n_flags: int) -> tuple[list[dict
     return records, "available: complete best-fit-spin turns; no stationarity gate"
 
 
+def interpolate_at_first_passages(
+    turns: np.ndarray, targets: np.ndarray, values: np.ndarray
+) -> np.ndarray:
+    """Sample values on the original intervals that first reach the given turns."""
+    peak = np.maximum.accumulate(turns)
+    if np.any((targets < turns[0]) | (targets > peak[-1]) | ~np.isfinite(targets)):
+        raise ValueError("First-passage targets must fall within the observed advance")
+    high = np.searchsorted(peak, targets, side="left")
+    low = np.maximum(high - 1, 0)
+    fraction = np.divide(
+        targets - turns[low],
+        turns[high] - turns[low],
+        out=np.zeros(len(targets)),
+        where=high != low,
+    )
+    interpolated = values[low] + fraction * (values[high] - values[low])
+    return np.where(
+        fraction == 0, values[low], np.where(fraction == 1, values[high], interpolated)
+    )
+
+
 def _positive_turn_boundaries(times, turns):
     """Interpolate first passages of consecutive +1 turns on the original trace."""
     relative = turns - turns[0]
-    peak = np.maximum.accumulate(relative)
-    targets = np.arange(1, int(peak[-1]) + 1)
-    hi = np.searchsorted(peak, targets)
-    lo = hi - 1
-    fraction = (targets - relative[lo]) / (relative[hi] - relative[lo])
-    return times[lo] + fraction * (times[hi] - times[lo])
+    targets = np.arange(1, int(relative.max()) + 1)
+    return interpolate_at_first_passages(relative, targets, times)
 
 
 def post_relaxation_turns(

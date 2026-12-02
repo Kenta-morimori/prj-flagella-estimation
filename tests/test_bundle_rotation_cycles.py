@@ -7,12 +7,24 @@ from sim_swim.analysis.bundle_rotation import (
     archive_sample_indices,
     completed_rotation_cycles,
     cumulative_axial_displacement_um,
+    interpolate_at_first_passages,
     last_six_cycle_summary,
     motor_root_lateral_arms_um,
     observation_windows,
     post_relaxation_turns,
     write_csv,
 )
+
+
+def test_first_passages_use_the_original_segment_after_a_retreat():
+    turns = np.array([0.0, 1.0, 0.5, 0.5, 1.5, 2.0])
+    points = np.array([0.0, 1.0, np.nextafter(1.0, np.inf), 1.25, 2.0])
+    np.testing.assert_allclose(
+        interpolate_at_first_passages(turns, points, np.arange(6.0)),
+        [0.0, 1.0, 3.5, 3.75, 5.0],
+    )
+    with pytest.raises(ValueError, match="observed advance"):
+        interpolate_at_first_passages(turns, np.array([2.1]), np.arange(6.0))
 
 
 def test_last_six_turns_compare_consecutive_pairs_on_their_own_clock():
