@@ -153,7 +153,12 @@ class _Response:
 
     @classmethod
     def build(cls, q, quads, stiffness, mobility):
-        basis = weighted_dihedral_gradients(q, quads, stiffness)
+        return cls.from_basis(
+            weighted_dihedral_gradients(q, quads, stiffness), mobility
+        )
+
+    @classmethod
+    def from_basis(cls, basis, mobility):
         response = mobility @ basis.T
         projected = basis @ response
         if not np.isfinite(projected).all():
@@ -516,12 +521,16 @@ def discrete_contact_step(
     decay_m: float,
     cutoff_m: float,
     dt_s: float,
+    *,
+    frozen_response: _Response | None = None,
 ) -> tuple[np.ndarray, float]:
     """Return displacement in m and dissipated J for the frozen average-force model.
 
     Assumes deterministic drift, a symmetric positive RPY mobility, and the
     shifted exponential cutoff potential. The supplied total and repulsive
     forces must be from the same prestep configuration and eligible pair list.
+    A supplied frozen response retains the outer step's mobility and torsion
+    basis when this kernel verifies an internal substep.
 
     Coverage refers to the computed interpolating trajectory. The physical
     nonlinear trajectory needs an independent convergence comparison.
@@ -535,11 +544,21 @@ def discrete_contact_step(
     if not (np.isfinite(force).all() and np.isfinite(mobility).all()):
         raise ValueError("Nonfinite force or mobility in discrete contact")
     drift = mobility @ force
-    if len(segment_pairs) == 0 or amplitude_J == 0 or cutoff_m <= 0:
-        delta, stiffness_work = torsion_exponential_step(
-            positions, quads, stiffness_J, mobility, drift, dt_s
-        )
+
+    def free_motion():
+        if frozen_response is None:
+            delta, stiffness_work = torsion_exponential_step(
+                positions, quads, stiffness_J, mobility, drift, dt_s
+            )
+        else:
+            delta = (frozen_response.operator(dt_s) @ force).reshape(positions.shape)
+            stiffness_work = (
+                0.5 * np.linalg.norm(frozen_response.basis @ delta.ravel()) ** 2
+            )
         return delta, float(force @ delta.ravel()) - stiffness_work
+
+    if len(segment_pairs) == 0 or amplitude_J == 0 or cutoff_m <= 0:
+        return free_motion()
     if decay_m <= 0 or amplitude_J < 0:
         raise ValueError(
             "Discrete contact requires positive decay and nonnegative amplitude"
@@ -573,11 +592,10 @@ def discrete_contact_step(
     ):
         if np.any(initial_repulsion):
             raise RuntimeError("Initial force disagrees with discrete contact coverage")
-        delta, stiffness_work = torsion_exponential_step(
-            positions, quads, stiffness_J, mobility, drift, dt_s
-        )
-        return delta, float(force @ delta.ravel()) - stiffness_work
-    response = _Response.build(positions, quads, stiffness_J, mobility)
+        return free_motion()
+    response = frozen_response or _Response.build(
+        positions, quads, stiffness_J, mobility
+    )
     step_operator = response.operator(dt_s)
     delta = (step_operator @ force).reshape(positions.shape)
     other_forces = force - initial_repulsion.ravel()

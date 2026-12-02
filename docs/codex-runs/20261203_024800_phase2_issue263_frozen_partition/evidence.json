@@ -1,0 +1,169 @@
+{
+  "before_source_commit": "47d63b6fe92e7c915d67441a770308a676ba012f",
+  "tested_source_sha256": {
+    "src/sim_swim/dynamics/contact_events.py": "d1e0693c71fcea2626a42a4fda9591c78c1ad2dd348d8ff7dad3f9e3dc043a3f",
+    "src/sim_swim/dynamics/contact_event_bounds.py": "15ac1ac98707b041cbaee65c5469f6181bf0683e8733b19ce1374623fc5f8856",
+    "src/sim_swim/dynamics/contact_integration.py": "8dd1989ab3614eecc81910a5d92a57c173ce63772b5952dfebe9ffb307662f12"
+  },
+  "source_archive_sha256": "e2a2e5eab5938c43159d7d18aa1e4e2a8d6b0c700d514ebe68a93fe8dba5fadd",
+  "checkpoint_us": 8138,
+  "start_rank_diagnostic": {
+    "counts": {
+      "representative_point_below_production_floor": 236,
+      "expanded_point_below_production_floor": 236,
+      "expanded_interval_above_production_floor": 0,
+      "representative_interval_zero_lower_bound": 236
+    },
+    "representative": {
+      "distance_to_arc_endpoints_m": [
+        [
+          1,
+          1.213537651693313e-09,
+          1.0203744115695048e-21
+        ],
+        [
+          2,
+          1.0203744115695048e-21,
+          1.4754893996518869e-09
+        ]
+      ],
+      "control_polygon_displacement_m": 1.0199899620962805e-21,
+      "signature": [
+        -1,
+        1985,
+        6,
+        1985,
+        -1,
+        1985
+      ],
+      "duplicate_counts": [
+        2,
+        1
+      ],
+      "smallest_to_largest_representative": 1.0451706335157843e-12,
+      "relative_interval_variation": 2.170604000636413e-12,
+      "smallest_to_largest_expanded": 9.854010593918317e-13,
+      "expanded_relative_interval_variation": 1.7723063096992255e-12
+    }
+  },
+  "independent_frozen_replay": {
+    "checkpoint_us": 8138,
+    "source_archive_sha256": "e2a2e5eab5938c43159d7d18aa1e4e2a8d6b0c700d514ebe68a93fe8dba5fadd",
+    "twist_sha256": "777652cab0686e927200612515959e62327ec8393580c0dba532d38b9db34504",
+    "fixed_initial_drive_and_mobility": true,
+    "quadratic_force_reanchored_between_substeps": true,
+    "geometry_and_energy_checks_unchanged": true,
+    "captured_pairs": 11,
+    "contact_force_N": 4.598493014643029e-14,
+    "amplitude_reconstructed_Nm": 2.4999999999999996e-20,
+    "input_arrays_sha256": {
+      "positions": "5dd10e000796330750efc5d3a13389bf9cedb717ddb495c7511e5a9d47c82667",
+      "mobility": "92793e3e248e03c9094158b97b0a8a75de23e92e23b6f2fccf8d5bf5eb18141b",
+      "basis": "21decb9d36efa59d55e2b2c26309ffcae275d33df7a1d83dd82e11e821d8cba5",
+      "force": "1c8a8269edc6732e7192b2de82e5f61d309772a80c796be07322f807a8bd5742",
+      "pairs": "22c391d6da166d7ad9e7944b635a8adc4b08572a53f316ed5df662fa4a5678d4"
+    },
+    "tested": {
+      "half_1us": {
+        "requested_dt_us": [
+          1.0,
+          1.0
+        ],
+        "accepted": [
+          {
+            "step_us": 1.0,
+            "dissipation_J": 4.06634305093941e-21,
+            "wall_s": 0.01823233300819993
+          },
+          {
+            "step_us": 1.0,
+            "dissipation_J": 4.065334575117609e-21,
+            "wall_s": 0.018366041011177003
+          }
+        ],
+        "elapsed_us": 2.0,
+        "next_failure": null,
+        "terminal_pose_sha256": "dc22adaa57265c189dc1e338046cc2717dc871650588519e32fe503dff189539",
+        "frozen_total_dissipation_J": 8.131677626057019e-21,
+        "frozen_energy_balance_error_J": -1.0532429383367696e-35,
+        "frozen_energy_balance_relative": 1.295234497444629e-15,
+        "energy_within_reference_tolerance": true,
+        "max_bead_displacement_nm": 1.7164327323197366,
+        "wall_s": 0.03870099998312071
+      },
+      "quarter_05us": {
+        "requested_dt_us": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "accepted": [
+          {
+            "step_us": 0.5,
+            "dissipation_J": 2.0332320357965195e-21,
+            "wall_s": 0.015472917002625763
+          },
+          {
+            "step_us": 0.5,
+            "dissipation_J": 2.0331641304194238e-21,
+            "wall_s": 0.018062207964248955
+          },
+          {
+            "step_us": 0.5,
+            "dissipation_J": 2.0328772678401325e-21,
+            "wall_s": 0.015440916002262384
+          },
+          {
+            "step_us": 0.5,
+            "dissipation_J": 2.0323731057666537e-21,
+            "wall_s": 0.015233625017572194
+          }
+        ],
+        "elapsed_us": 2.0,
+        "next_failure": null,
+        "terminal_pose_sha256": "deaadb97fef0d129e8853bb9afdd42820005a432efe0bdba2e6ddb90a2e7fa45",
+        "frozen_total_dissipation_J": 8.131646539822729e-21,
+        "frozen_energy_balance_error_J": 2.7083389842945504e-35,
+        "frozen_energy_balance_relative": 3.3306157258940485e-15,
+        "energy_within_reference_tolerance": true,
+        "max_bead_displacement_nm": 1.7164319918611082,
+        "wall_s": 0.06773191597312689
+      }
+    }
+  },
+  "standard_runtime_entry_point": {
+    "archive_sha256": "e2a2e5eab5938c43159d7d18aa1e4e2a8d6b0c700d514ebe68a93fe8dba5fadd",
+    "checkpoint_us": 8138,
+    "partition_calls": [
+      {
+        "frozen_basis_count": 15,
+        "frozen_step_us": 2.0,
+        "initial_max_travel_nm": 3.1839034772684105,
+        "result": {
+          "displacement_max_nm": 1.7164327323197366,
+          "dissipated_J": 8.131677626057019e-21
+        }
+      }
+    ],
+    "result": {
+      "accepted_steps": 1,
+      "requested_steps": 1,
+      "dt_us": 2.0,
+      "error": null,
+      "terminal_bundle_um": 3.338426528539278,
+      "terminal_pose_sha256": "dc22adaa57265c189dc1e338046cc2717dc871650588519e32fe503dff189539",
+      "total_intervals_examined": 119700,
+      "wall_s": 45.47130804200424,
+      "by_face_count": {
+        "3": {
+          "calls": 20,
+          "examined": 119700,
+          "certified": 28227
+        }
+      }
+    }
+  },
+  "physical_scope": "Single 2 \u00b5s outer step at the reconstructed 8.138 ms checkpoint, with frozen noncontact loads, mobility and torsion basis.",
+  "fixed_reservation54_commit": "48fd4b64c20bc8d4ec76df9042510f2dca567294"
+}

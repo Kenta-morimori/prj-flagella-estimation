@@ -13,6 +13,10 @@ class UnresolvedEventPath(RuntimeError):
     """The dense position curve could not be enclosed in its assigned cutoff region."""
 
 
+class UncertifiedSlidingReactions(RuntimeError):
+    """The sliding reactions could not be certified over the dense path."""
+
+
 @lru_cache(maxsize=4)
 def _power_to_bernstein(degree):
     return np.array(
@@ -462,6 +466,10 @@ def verify_event_path(system, arcs):
                 break
             controls = _bisect_batch(controls[~accepted])
         else:
-            raise RuntimeError("Cannot bound the sliding contact reactions")
+            raise UncertifiedSlidingReactions(
+                "Cannot bound the sliding contact reactions"
+            )
         if examined > 150000:
-            raise RuntimeError("Sliding contact reaction subdivision limit")
+            raise UncertifiedSlidingReactions(
+                "Sliding contact reaction subdivision limit"
+            )

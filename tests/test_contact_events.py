@@ -16,7 +16,7 @@ from sim_swim.dynamics.contact_event_bounds import (
     _projected_reactions,
     _verify_separation,
 )
-from sim_swim.dynamics.contact_events import _FrozenContacts
+from sim_swim.dynamics.contact_events import _FrozenContacts, _partition_frozen_step
 from sim_swim.dynamics.contact_integration import (
     _distance_gradient,
     _instantaneous_distance_gradient,
@@ -40,6 +40,41 @@ def test_almost_dependent_contact_reactions_keep_the_small_normal_direction():
     np.testing.assert_allclose(
         _projected_reactions(weighted, singular, force, scale), expected, atol=1e-14
     )
+
+
+def test_partition_keeps_outer_stiffness_and_disallows_an_out_of_reach_endpoint():
+    positions = np.array([[0, 0, 0], [1, 0, 0], [0, 2, 0], [1, 2, 0]], dtype=float)
+    pairs = np.arange(4).reshape(1, 4)
+    system = _FrozenContacts(
+        positions,
+        np.eye(12),
+        2 * np.eye(12)[:1],
+        np.eye(12)[0],
+        0.1,
+        0.1,
+        1.0,
+        0.2,
+        pairs,
+        np.full(4, 0.2),
+        1e-14,
+    )
+    springs = pairs.reshape(2, 2)
+    segments = np.array([[0, 1]])
+    repulsion = np.zeros_like(positions)
+    delta, loss = _partition_frozen_step(
+        system, 0.0, repulsion, springs, segments, 0.1 * np.e
+    )
+    expected = -np.expm1(-0.8) / 4
+    np.testing.assert_allclose(delta.ravel(), expected * np.eye(12)[0], atol=1e-14)
+    assert loss == pytest.approx(expected - 2 * expected**2, rel=1e-12)
+
+    initial = positions.copy()
+    system.travel[:] = 1e-4
+    assert (
+        _partition_frozen_step(system, 0.0, repulsion, springs, segments, 0.1 * np.e)
+        is None
+    )
+    np.testing.assert_array_equal(system.positions, initial)
 
 
 def test_batched_contact_rows_match_individual_pairs():

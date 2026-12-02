@@ -7,6 +7,7 @@ from scipy.integrate import solve_ivp
 from scipy.optimize import lsq_linear
 
 from sim_swim.dynamics.contact_event_bounds import (
+    UncertifiedSlidingReactions,
     UnresolvedEventPath,
     segment_witnesses,
     verify_event_path,
@@ -15,9 +16,11 @@ from sim_swim.dynamics.contact_integration import (
     ContactEventRequired,
     _candidate_indices,
     _instantaneous_distance_gradient,
+    _Response,
     _unrounded_gap,
     discrete_contact_step,
 )
+from sim_swim.dynamics.forces import compute_segment_repulsion_forces
 from sim_swim.dynamics.time_integration import (
     torsion_exponential_step,
     weighted_dihedral_gradients,
@@ -299,6 +302,11 @@ class _FrozenContacts:
 
         dx = self.displacement(state)
         loss = float(state[-1] * self.energy_unit)
+        self.verify_work(dx, loss, initial_potential)
+        verify_event_path(self, arcs)
+        return dx, loss
+
+    def verify_work(self, dx, loss, initial_potential):
         if not np.isfinite(dx).all() or not np.isfinite(loss) or loss < 0:
             raise RuntimeError("Invalid frozen contact displacement or dissipation")
         # Both the continuous endpoint and the coordinates that will be stored must balance.
@@ -319,14 +327,67 @@ class _FrozenContacts:
             tolerance = max(1e-10 * self.energy_unit, 1e-8 * max(abs(balance), loss))
             if abs(balance - loss) > tolerance:
                 raise RuntimeError("Frozen contact work differs from dissipation")
-        verify_event_path(self, arcs)
-        return dx, loss
 
 
 def _potential(gaps, cutoff_force, decay):
     return float(
         cutoff_force * decay * np.sum(np.expm1(-np.minimum(gaps, 0.0) / decay))
     )
+
+
+def _partition_frozen_step(
+    system, initial_potential, initial_repulsion, spring_pairs, segment_pairs, amplitude
+):
+    """Try a bounded partition with the original loads, mobility and torsion basis."""
+    response = _Response.from_basis(system.basis, system.mobility)
+    empty_quads = np.empty((0, 4), dtype=int)
+    empty_stiffness = np.empty(0)
+    for count in (2, 4):
+        position = system.positions
+        repulsion = initial_repulsion
+        displacement = np.zeros_like(position)
+        dissipation = 0.0
+        try:
+            for step in range(count):
+                # Reanchor the same quadratic potential at this substep's start.
+                restoring = system.basis.T @ (system.basis @ displacement.ravel())
+                force = (system.force - restoring).reshape(position.shape) + repulsion
+                change, loss = discrete_contact_step(
+                    position,
+                    empty_quads,
+                    empty_stiffness,
+                    system.mobility,
+                    force,
+                    repulsion,
+                    spring_pairs,
+                    segment_pairs,
+                    amplitude,
+                    system.decay,
+                    system.cutoff,
+                    system.dt / count,
+                    frozen_response=response,
+                )
+                position = position + change
+                displacement = position - system.positions
+                if np.any(
+                    np.linalg.norm(displacement, axis=1) > system.travel + system.eps
+                ):
+                    raise RuntimeError("Partition exceeds the frozen contact reach")
+                dissipation += loss
+                if step + 1 < count:
+                    repulsion = compute_segment_repulsion_forces(
+                        position,
+                        spring_pairs,
+                        segment_pairs,
+                        amplitude,
+                        system.cutoff,
+                        system.decay,
+                    )
+            system.verify_work(displacement, dissipation, initial_potential)
+        except (RuntimeError, np.linalg.LinAlgError):
+            continue
+        return displacement, dissipation
+    return None
 
 
 def _resolve_event_step(
@@ -400,12 +461,25 @@ def _resolve_event_step(
             )
             # An entry and exit can lie between two ODE nodes. Localize again
             # at finer internal resolution if the whole-path check detects this.
-            for max_step in (0.25, 0.0625):
-                try:
-                    return system.solve(initial_potential, max_step=max_step)
-                except UnresolvedEventPath:
-                    continue
-            return system.solve(initial_potential, max_step=0.015625)
+            try:
+                for max_step in (0.25, 0.0625):
+                    try:
+                        return system.solve(initial_potential, max_step=max_step)
+                    except UnresolvedEventPath:
+                        continue
+                return system.solve(initial_potential, max_step=0.015625)
+            except UncertifiedSlidingReactions:
+                recovered = _partition_frozen_step(
+                    system,
+                    initial_potential,
+                    initial_repulsion,
+                    spring_pairs,
+                    segment_pairs,
+                    amplitude,
+                )
+                if recovered is None:
+                    raise
+                return recovered
         if np.any(initial_repulsion):
             raise RuntimeError(
                 "Initial repulsion disagrees with the event contact coverage"
