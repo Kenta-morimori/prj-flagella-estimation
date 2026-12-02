@@ -1,0 +1,900 @@
+{
+  "definition": "For planning, linearly extend measured per-filament signed phase from the end of each prefix. Use shared 2-turn relaxation and the slowest period thereafter. The estimates are conditional and use no forward-displacement gate.",
+  "history": {
+    "long42": {
+      "stage": "long42",
+      "fixed_commit": "59890c05460ba3032d50813afaa488ed3440f271",
+      "records": {
+        "nf03__slots024__DJ_combined": {
+          "rotation_sha256": "13ebf1871edaba333ca85d258cf6d9f61a23d4f994780b3163669174071b7c1d",
+          "archived_end_s": 3.5000000000712457,
+          "actual_common_relaxation_end_s": 0.6436296886400825,
+          "actual_complete_turn_counts": [
+            5,
+            6,
+            7
+          ],
+          "actual_all_flags_complete_turn_times_s": {
+            "1": 1.112313654613416,
+            "3": 2.150818844841099,
+            "6": null
+          },
+          "forecast": [
+            {
+              "window_s": [
+                0.04,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.423989379691625,
+                4.222165650793263,
+                4.377128281908641
+              ],
+              "net_turns_at_window_end": [
+                0.5388890435785001,
+                0.5213924296952442,
+                0.5350908967891499
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.47020122197880937,
+                "first_complete_turn_each": 0.7070465006125644,
+                "third_complete_turn_each": 1.1807370578800744,
+                "sixth_complete_turn_each": 1.8912728937813394
+              }
+            },
+            {
+              "window_s": [
+                0.08,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.400213557364544,
+                4.052585160490429,
+                4.284587527387122
+              ],
+              "net_turns_at_window_end": [
+                0.5388890435785001,
+                0.5213924296952442,
+                0.5350908967891499
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.4848553976656767,
+                "first_complete_turn_each": 0.7316114707395325,
+                "third_complete_turn_each": 1.2251236168872441,
+                "sixth_complete_turn_each": 1.9653918361088116
+              }
+            }
+          ],
+          "first_turn_optimism_s": [
+            0.40526715400085167,
+            0.38070218387388355
+          ],
+          "forecast_before_end_but_first_turn_unseen": [],
+          "reforecast_from_1s": [
+            {
+              "window_s": [
+                0.6,
+                1.0
+              ],
+              "signed_rates_turns_per_s": [
+                2.176324221807071,
+                2.3022891141592363,
+                2.64109870698303
+              ],
+              "net_turns_at_window_end": [
+                2.921062352737059,
+                2.9032101037071834,
+                2.9148310821595893
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.6436296886400825,
+                "first_complete_turn_each": 1.0889990856937168,
+                "third_complete_turn_each": 2.007979805551412,
+                "sixth_complete_turn_each": 3.3864508853379545
+              }
+            },
+            {
+              "window_s": [
+                0.8,
+                1.0
+              ],
+              "signed_rates_turns_per_s": [
+                2.082921614079754,
+                2.2227954372548413,
+                2.2250402108837
+              ],
+              "net_turns_at_window_end": [
+                2.921062352737059,
+                2.9032101037071834,
+                2.9148310821595893
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.6436296886400825,
+                "first_complete_turn_each": 1.0929899928084872,
+                "third_complete_turn_each": 2.053179750541455,
+                "sixth_complete_turn_each": 3.4934643871409055
+              }
+            }
+          ],
+          "first_turn_optimism_s_from_1s": [
+            0.023314568919699186,
+            0.019323661804928838
+          ]
+        },
+        "nf03__slots024__D_clearance_vector": {
+          "rotation_sha256": "69e7c466239288ce7e66af1e849c22c85119f0899c5a0b49336c01c0729049df",
+          "archived_end_s": 3.5000000000712457,
+          "actual_common_relaxation_end_s": 1.202668544561018,
+          "actual_complete_turn_counts": [
+            2,
+            2,
+            2
+          ],
+          "actual_all_flags_complete_turn_times_s": {
+            "1": 1.9754647340858864,
+            "3": null,
+            "6": null
+          },
+          "forecast": [
+            {
+              "window_s": [
+                0.04,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                1.9131504465370788,
+                1.9131504465350921,
+                1.9131504465349836
+              ],
+              "net_turns_at_window_end": [
+                0.2904916278898966,
+                0.2904916278897375,
+                0.2904916278897304
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 1.013556685626297,
+                "first_complete_turn_each": 1.536254731569917,
+                "third_complete_turn_each": 2.5816508234571574,
+                "sixth_complete_turn_each": 4.149744961288017
+              }
+            },
+            {
+              "window_s": [
+                0.08,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                1.5998103970910693,
+                1.5998103970875188,
+                1.5998103970879192
+              ],
+              "net_turns_at_window_end": [
+                0.2904916278898966,
+                0.2904916278897375,
+                0.2904916278897304
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 1.1885693599831897,
+                "first_complete_turn_each": 1.8136434323985937,
+                "third_complete_turn_each": 3.0637915772294018,
+                "sixth_complete_turn_each": 4.939013794475613
+              }
+            }
+          ],
+          "first_turn_optimism_s": [
+            0.4392100025159693,
+            0.1618213016872927
+          ],
+          "forecast_before_end_but_first_turn_unseen": [],
+          "reforecast_from_1s": [
+            {
+              "window_s": [
+                0.6,
+                1.0
+              ],
+              "signed_rates_turns_per_s": [
+                0.45761156566807626,
+                0.4572438460104844,
+                0.4577139252338941
+              ],
+              "net_turns_at_window_end": [
+                1.4271808295159554,
+                1.4270337416525463,
+                1.4272217733420725
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 2.253086866770681,
+                "first_complete_turn_each": 4.440103725991724,
+                "third_complete_turn_each": 8.814137444433811,
+                "sixth_complete_turn_each": 15.375188022096943
+              }
+            },
+            {
+              "window_s": [
+                0.8,
+                1.0
+              ],
+              "signed_rates_turns_per_s": [
+                0.5622476571201164,
+                0.5617790952208835,
+                0.5627026532125824
+              ],
+              "net_turns_at_window_end": [
+                1.4271808295159554,
+                1.4270337416525463,
+                1.4272217733420725
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 2.019913811713075,
+                "first_complete_turn_each": 3.799972928378522,
+                "third_complete_turn_each": 7.360091161709416,
+                "sixth_complete_turn_each": 12.700268511705756
+              }
+            }
+          ],
+          "first_turn_optimism_s_from_1s": [
+            -2.464638991905838,
+            -1.8245081942926356
+          ]
+        },
+        "nf03__slots024__R_clearance_control": {
+          "rotation_sha256": "213758c8ed065dac02c2a7ed770aff915d19dfaf653afd00914524f54f3646ef",
+          "archived_end_s": 3.5000000000712457,
+          "actual_common_relaxation_end_s": 1.3637138701566243,
+          "actual_complete_turn_counts": [
+            2,
+            3,
+            2
+          ],
+          "actual_all_flags_complete_turn_times_s": {
+            "1": 2.1698971818726474,
+            "3": null,
+            "6": null
+          },
+          "forecast": [
+            {
+              "window_s": [
+                0.04,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                1.6014038487373756,
+                1.601403848736749,
+                1.6014038487377653
+              ],
+              "net_turns_at_window_end": [
+                0.24467425643518032,
+                0.24467425643512458,
+                0.24467425643522914
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 1.2161168508178286,
+                "first_complete_turn_each": 1.840568953133456,
+                "third_complete_turn_each": 3.089473157764711,
+                "sixth_complete_turn_each": 4.962829464711593
+              }
+            },
+            {
+              "window_s": [
+                0.08,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                1.4084506838050017,
+                1.408450683804106,
+                1.408450683805434
+              ],
+              "net_turns_at_window_end": [
+                0.24467425643518032,
+                0.24467425643512458,
+                0.24467425643522914
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 1.3662812960009996,
+                "first_complete_turn_each": 2.07628130629535,
+                "third_complete_turn_each": 3.4962813268840507,
+                "sixth_complete_turn_each": 5.626281357767102
+              }
+            }
+          ],
+          "first_turn_optimism_s": [
+            0.32932822873919143,
+            0.09361587557729756
+          ],
+          "forecast_before_end_but_first_turn_unseen": [],
+          "reforecast_from_1s": [
+            {
+              "window_s": [
+                0.6,
+                1.0
+              ],
+              "signed_rates_turns_per_s": [
+                0.6833671590356855,
+                0.6833674308872928,
+                0.6820859459600226
+              ],
+              "net_turns_at_window_end": [
+                1.5009364227257045,
+                1.5009365314662455,
+                1.5004239374957733
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 1.7324239202745677,
+                "first_complete_turn_each": 3.1985148226351487,
+                "third_complete_turn_each": 6.13069662735631,
+                "sixth_complete_turn_each": 10.528969334438054
+              }
+            },
+            {
+              "window_s": [
+                0.8,
+                1.0
+              ],
+              "signed_rates_turns_per_s": [
+                0.89229961162859,
+                0.8923001553290513,
+                0.8897371854767757
+              ],
+              "net_turns_at_window_end": [
+                1.5009364227257045,
+                1.5009365314662455,
+                1.5004239374957733
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 1.5614872241588096,
+                "first_complete_turn_each": 2.68541462240972,
+                "third_complete_turn_each": 4.93326941891154,
+                "sixth_complete_turn_each": 8.30505161366427
+              }
+            }
+          ],
+          "first_turn_optimism_s_from_1s": [
+            -1.0286176407625014,
+            -0.5155174405370726
+          ]
+        }
+      }
+    },
+    "one44": {
+      "stage": "one44",
+      "fixed_commit": "e32c4ad033411c4bbdfb3fcc6583eab10b93e08e",
+      "records": {
+        "nf03__slots024__DJ_control": {
+          "rotation_sha256": "367709cf6548d1a1997fe0bd002dff18cab41ee1adbe67fff0d6db241b7d5c99",
+          "archived_end_s": 1.0000039999982029,
+          "actual_common_relaxation_end_s": 0.6436296886400825,
+          "actual_complete_turn_counts": [
+            0,
+            0,
+            0
+          ],
+          "actual_all_flags_complete_turn_times_s": {
+            "1": null,
+            "3": null,
+            "6": null
+          },
+          "forecast": [
+            {
+              "window_s": [
+                0.04,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.423989379691625,
+                4.222165650793263,
+                4.377128281908641
+              ],
+              "net_turns_at_window_end": [
+                0.5388890435785001,
+                0.5213924296952442,
+                0.5350908967891499
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.47020122197880937,
+                "first_complete_turn_each": 0.7070465006125644,
+                "third_complete_turn_each": 1.1807370578800744,
+                "sixth_complete_turn_each": 1.8912728937813394
+              }
+            },
+            {
+              "window_s": [
+                0.08,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.400213557364544,
+                4.052585160490429,
+                4.284587527387122
+              ],
+              "net_turns_at_window_end": [
+                0.5388890435785001,
+                0.5213924296952442,
+                0.5350908967891499
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.4848553976656767,
+                "first_complete_turn_each": 0.7316114707395325,
+                "third_complete_turn_each": 1.2251236168872441,
+                "sixth_complete_turn_each": 1.9653918361088116
+              }
+            }
+          ],
+          "first_turn_optimism_s": null,
+          "forecast_before_end_but_first_turn_unseen": [
+            0.7070465006125644,
+            0.7316114707395325
+          ]
+        },
+        "nf03__slots024__K_internal": {
+          "rotation_sha256": "733ffa0945d2fd570401410c7dd758ba105672e6d1414847a964abcdfa9b09a6",
+          "archived_end_s": 1.0000039999982029,
+          "actual_common_relaxation_end_s": 0.6102114892141636,
+          "actual_complete_turn_counts": [
+            0,
+            0,
+            1
+          ],
+          "actual_all_flags_complete_turn_times_s": {
+            "1": null,
+            "3": null,
+            "6": null
+          },
+          "forecast": [
+            {
+              "window_s": [
+                0.04,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.444083723680691,
+                4.220632058459139,
+                4.380993623880774
+              ],
+              "net_turns_at_window_end": [
+                0.5403553288521231,
+                0.5209690069912608,
+                0.5354637965869704
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.47042879183093284,
+                "first_complete_turn_each": 0.7073601296374978,
+                "third_complete_turn_each": 1.1812228052506277,
+                "sixth_complete_turn_each": 1.8920168186703228
+              }
+            },
+            {
+              "window_s": [
+                0.08,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.405993682074037,
+                4.064835084738019,
+                4.274233084371264
+              ],
+              "net_turns_at_window_end": [
+                0.5403553288521231,
+                0.5209690069912608,
+                0.5354637965869704
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.4838600243739196,
+                "first_complete_turn_each": 0.7298724650150263,
+                "third_complete_turn_each": 1.22189734629724,
+                "sixth_complete_turn_each": 1.9599346682205603
+              }
+            }
+          ],
+          "first_turn_optimism_s": null,
+          "forecast_before_end_but_first_turn_unseen": [
+            0.7073601296374978,
+            0.7298724650150263
+          ]
+        },
+        "nf03__slots024__MK_combined": {
+          "rotation_sha256": "063ad1102e0c445f9770ac759fe40a533af0930f2f8a124877e7aa2891215aa7",
+          "archived_end_s": 1.0000039999982029,
+          "actual_common_relaxation_end_s": 0.6133069205733439,
+          "actual_complete_turn_counts": [
+            0,
+            0,
+            0
+          ],
+          "actual_all_flags_complete_turn_times_s": {
+            "1": null,
+            "3": null,
+            "6": null
+          },
+          "forecast": [
+            {
+              "window_s": [
+                0.04,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.359097717201168,
+                4.111177282642466,
+                4.234276933866334
+              ],
+              "net_turns_at_window_end": [
+                0.529873254996384,
+                0.5076382567911327,
+                0.5194261911195559
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.4830010677257024,
+                "first_complete_turn_each": 0.7262403958427444,
+                "third_complete_turn_each": 1.2127190520768285,
+                "sixth_complete_turn_each": 1.9424370364279544
+              }
+            },
+            {
+              "window_s": [
+                0.08,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.327094384310558,
+                3.9746998087357825,
+                4.130541382951484
+              ],
+              "net_turns_at_window_end": [
+                0.529873254996384,
+                0.5076382567911327,
+                0.5194261911195559
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.49546527159834414,
+                "first_complete_turn_each": 0.7470565987728273,
+                "third_complete_turn_each": 1.2502392531217936,
+                "sixth_complete_turn_each": 2.005013234645243
+              }
+            }
+          ],
+          "first_turn_optimism_s": null,
+          "forecast_before_end_but_first_turn_unseen": [
+            0.7262403958427444,
+            0.7470565987728273
+          ]
+        },
+        "nf03__slots024__M_phase": {
+          "rotation_sha256": "ee4ee074d87073e4ab5c3df13ac55ff833fd1f98f328ae56db1d32594688cfc8",
+          "archived_end_s": 1.0000039999982029,
+          "actual_common_relaxation_end_s": 0.6299878596531937,
+          "actual_complete_turn_counts": [
+            0,
+            0,
+            0
+          ],
+          "actual_all_flags_complete_turn_times_s": {
+            "1": null,
+            "3": null,
+            "6": null
+          },
+          "forecast": [
+            {
+              "window_s": [
+                0.04,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.332546058150635,
+                4.118647131434335,
+                4.216422183381117
+              ],
+              "net_turns_at_window_end": [
+                0.5279441051738628,
+                0.5086943743563825,
+                0.5179814124090512
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.4820862817456917,
+                "first_complete_turn_each": 0.724884455050659,
+                "third_complete_turn_each": 1.2104808016605935,
+                "sixth_complete_turn_each": 1.9388753215754955
+              }
+            },
+            {
+              "window_s": [
+                0.08,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.320784682609852,
+                3.9677962761366974,
+                4.124747366795007
+              ],
+              "net_turns_at_window_end": [
+                0.5279441051738628,
+                0.5086943743563825,
+                0.5179814124090512
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.4958523678780325,
+                "first_complete_turn_each": 0.7478814365109776,
+                "third_complete_turn_each": 1.251939573776868,
+                "sixth_complete_turn_each": 2.0080267796757036
+              }
+            }
+          ],
+          "first_turn_optimism_s": null,
+          "forecast_before_end_but_first_turn_unseen": [
+            0.724884455050659,
+            0.7478814365109776
+          ]
+        }
+      }
+    },
+    "one46": {
+      "stage": "one46",
+      "fixed_commit": "823f81873aa601e7a12ad026c80234db16f7fc2d",
+      "records": {
+        "nf03__slots024__J_bfoff_control": {
+          "rotation_sha256": "4e5afa9701f22846e3b4fe77316c606f241791b2fae82e6e31c8347f10bbe5e5",
+          "archived_end_s": 1.0000039999982029,
+          "actual_common_relaxation_end_s": 0.541101713276627,
+          "actual_complete_turn_counts": [
+            0,
+            1,
+            0
+          ],
+          "actual_all_flags_complete_turn_times_s": {
+            "1": null,
+            "3": null,
+            "6": null
+          },
+          "forecast": [
+            {
+              "window_s": [
+                0.04,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.448609504384563,
+                4.236877450825113,
+                4.391073397534794
+              ],
+              "net_turns_at_window_end": [
+                0.540858653553935,
+                0.5225693736977922,
+                0.5362065060392421
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.4687074250907316,
+                "first_complete_turn_each": 0.7047303008067272,
+                "third_complete_turn_each": 1.1767760522387185,
+                "sixth_complete_turn_each": 1.8848446793867053
+              }
+            },
+            {
+              "window_s": [
+                0.08,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.449453806750418,
+                4.082008760554128,
+                4.312477758639427
+              ],
+              "net_turns_at_window_end": [
+                0.540858653553935,
+                0.5225693736977922,
+                0.5362065060392421
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.4819371522616841,
+                "first_complete_turn_each": 0.7269145784895129,
+                "third_complete_turn_each": 1.2168694309451706,
+                "sixth_complete_turn_each": 1.9518017096286573
+              }
+            }
+          ],
+          "first_turn_optimism_s": null,
+          "forecast_before_end_but_first_turn_unseen": [
+            0.7047303008067272,
+            0.7269145784895129
+          ]
+        },
+        "nf03__slots024__J_bfon_control": {
+          "rotation_sha256": "367709cf6548d1a1997fe0bd002dff18cab41ee1adbe67fff0d6db241b7d5c99",
+          "archived_end_s": 1.0000039999982029,
+          "actual_common_relaxation_end_s": 0.6436296886400825,
+          "actual_complete_turn_counts": [
+            0,
+            0,
+            0
+          ],
+          "actual_all_flags_complete_turn_times_s": {
+            "1": null,
+            "3": null,
+            "6": null
+          },
+          "forecast": [
+            {
+              "window_s": [
+                0.04,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.423989379691625,
+                4.222165650793263,
+                4.377128281908641
+              ],
+              "net_turns_at_window_end": [
+                0.5388890435785001,
+                0.5213924296952442,
+                0.5350908967891499
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.47020122197880937,
+                "first_complete_turn_each": 0.7070465006125644,
+                "third_complete_turn_each": 1.1807370578800744,
+                "sixth_complete_turn_each": 1.8912728937813394
+              }
+            },
+            {
+              "window_s": [
+                0.08,
+                0.12
+              ],
+              "signed_rates_turns_per_s": [
+                4.400213557364544,
+                4.052585160490429,
+                4.284587527387122
+              ],
+              "net_turns_at_window_end": [
+                0.5388890435785001,
+                0.5213924296952442,
+                0.5350908967891499
+              ],
+              "forecast_s": {
+                "common_relaxation_end": 0.4848553976656767,
+                "first_complete_turn_each": 0.7316114707395325,
+                "third_complete_turn_each": 1.2251236168872441,
+                "sixth_complete_turn_each": 1.9653918361088116
+              }
+            }
+          ],
+          "first_turn_optimism_s": null,
+          "forecast_before_end_but_first_turn_unseen": [
+            0.7070465006125644,
+            0.7316114707395325
+          ]
+        }
+      }
+    }
+  },
+  "candidate_short_traces": {
+    "old fixed weights reservation 53": {
+      "rotation_sha256": "d436490bd36a824f468a459e4c940beffa77020c0e5a5433e98f30d01c9c2ac5",
+      "estimates": [
+        {
+          "window_s": [
+            0.04,
+            0.12
+          ],
+          "signed_rates_turns_per_s": [
+            6.547822020563512,
+            6.054278192886741,
+            4.9318146475597375
+          ],
+          "net_turns_at_window_end": [
+            0.7685943793665184,
+            0.760715106938017,
+            0.6097364380361433
+          ],
+          "forecast_s": {
+            "common_relaxation_end": 0.40189696112195933,
+            "first_complete_turn_each": 0.6046620833868036,
+            "third_complete_turn_each": 1.0101923279164922,
+            "sixth_complete_turn_each": 1.618487694711025
+          }
+        },
+        {
+          "window_s": [
+            0.08,
+            0.12
+          ],
+          "signed_rates_turns_per_s": [
+            6.521840890814646,
+            5.6704689445612,
+            4.865742144111804
+          ],
+          "net_turns_at_window_end": [
+            0.7685943793665184,
+            0.760715106938017,
+            0.6097364380361433
+          ],
+          "forecast_s": {
+            "common_relaxation_end": 0.405724874189287,
+            "first_complete_turn_each": 0.6112433686722166,
+            "third_complete_turn_each": 1.022280357638076,
+            "sixth_complete_turn_each": 1.6388358410868646
+          }
+        }
+      ]
+    },
+    "arm weighted local 24 ms": {
+      "rotation_sha256": "fde4a78a57c986c97545e1df1064da4a257b13cda9f0f3bd1bb707bfa824a011",
+      "estimates": [
+        {
+          "window_s": [
+            0.008,
+            0.024
+          ],
+          "signed_rates_turns_per_s": [
+            7.23440274960753,
+            7.9106667026117465,
+            6.254116453667158
+          ],
+          "net_turns_at_window_end": [
+            0.16585103353951533,
+            0.18326086233824948,
+            0.1493492635850366
+          ],
+          "forecast_s": {
+            "common_relaxation_end": 0.31990922236982294,
+            "first_complete_turn_each": 0.4798039105177613,
+            "third_complete_turn_each": 0.7995932868136378,
+            "sixth_complete_turn_each": 1.2792773512574527
+          }
+        },
+        {
+          "window_s": [
+            0.016,
+            0.024
+          ],
+          "signed_rates_turns_per_s": [
+            7.271921383070278,
+            8.091292957646486,
+            6.232877331998157
+          ],
+          "net_turns_at_window_end": [
+            0.16585103353951533,
+            0.18326086233824948,
+            0.1493492635850366
+          ],
+          "forecast_s": {
+            "common_relaxation_end": 0.32091756115817466,
+            "first_complete_turn_each": 0.48135710564691825,
+            "third_complete_turn_each": 0.8022361946244055,
+            "sixth_complete_turn_each": 1.2835548280906364
+          }
+        }
+      ]
+    }
+  },
+  "active_hours_if_q53_steps_per_second": {
+    "reference_steps_per_s": 16.084277423260048,
+    "source_performance_sha256": "cbbca53b5084396382d686145c4048596cc6a5edaab83536683e0977cabfdb85",
+    "active_hours_by_integration_us_and_physical_s": {
+      "2": {
+        "0.04": 0.34540286823960575,
+        "0.12": 1.0362086047188173,
+        "1.0": 8.635071705990145,
+        "3.5": 30.222750970965503
+      },
+      "1": {
+        "0.04": 0.6908057364792115,
+        "0.12": 2.0724172094376345,
+        "1.0": 17.27014341198029,
+        "3.5": 60.445501941931006
+      }
+    }
+  },
+  "historical_cross_checks": {
+    "one_second_conditions_with_early_forecast_but_no_first_complete_turns": 6,
+    "one_second_conditions_early_forecast_range_s": [
+      0.7047303008067272,
+      0.7478814365109776
+    ],
+    "long_first_turn_actual_minus_forecast_from_012s_s": [
+      0.09361587557729756,
+      0.4392100025159693
+    ],
+    "long_first_turn_actual_minus_forecast_from_1s_s": [
+      -2.464638991905838,
+      0.023314568919699186
+    ]
+  }
+}

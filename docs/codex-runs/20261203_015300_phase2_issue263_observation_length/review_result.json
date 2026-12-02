@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "緩和後の完全回転の観測時間を短期軌道から見積もり、過去の1秒・3.5秒の観測と比較した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "短い窓の速度を一定とする見積もり。予約54の実測速度と仕事収支、実際の回転数を使って更新する。",
+    "稼働時間は予約53の実測ステップ速度を仮に使用。待ち時間、転送、停止・再試行は含めない。"
+  ],
+  "tests_reviewed": [
+    "予約42・44・46の固定コミットと既存の材料回転レポートのSHA-256を照合し、回転系列から共通緩和の時刻、各周期の境界を再計算した。",
+    "予約53の回転系列と実測速度のSHA-256、局所24 msと予約53の各鎖の終点位相を記録と照合した。",
+    "共通QCを通った1秒6条件・3.5秒3条件で短期外挿の結果を実際の軌道と比較した。",
+    "JSON構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_015300_phase2_issue263_observation_length/evidence.json"
+  ],
+  "user_review_points": [
+    "1秒と条件付き延長の判断を実測周期数・束維持・共通QCに基づける。"
+  ],
+  "adr_required": false,
+  "adr_reason": "保存軌道の期間見積もりを検算した記録。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54の各条件の実測値で0.12秒以降の観測時間を更新する。"
+  ]
+}
