@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "固定1 µsの単一軌道で192 msまで後方束を確認し、開始から3本それぞれの初回1周を観測した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "幅の最小余裕は約0.98 nm。緩和後に各1周を含む判定窓と位相摂動の長い比較は保留。",
+    "正式な0.12秒の同一刻み2条件比較は待機中。"
+  ],
+  "tests_reviewed": [
+    "固定1 µsの24,000ステップ、共通QC、168 msの保存状態との完全一致、全4,801保存姿勢と仕事収支。",
+    "共通の材料回転判定で3本の初回転を確認。3本目の1周の前後で束が成立する時間と鎖間距離を照合。",
+    "同じ共通区間のRMS幅を2本間距離と3本目から中点までの距離から再構成し、チェックサムと差分を検査。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_081300_phase2_issue263_guard_192ms/evidence.json"
+  ],
+  "user_review_points": [
+    "3本目の初回転前後での束長、幅の余裕、菌体側と遠位側で開く位置。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の固定1 µsの実装による続行と保存軌道の評価である。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "216 msまで進め、連続束の狭い余裕が回転中に残るか、特定の1本の距離が広がり続けるかを確認する。",
+    "正式な0.12秒の2条件比較と緩和後の周期・初期位相摂動を評価する。"
+  ]
+}
