@@ -128,9 +128,11 @@ def _overlap_metrics(points, shared_um, rear, body_end, pair_angle, rear_angle, 
     for i, j in combinations(range(len(points[0])), 2):
         first = (points[0, i] - points[0, j]) * 1e6
         shift = delta_um[i] - delta_um[j]
-        result[f"distal_pair_{i}_{j}_shared_max_um"] = float(
-            max(np.linalg.norm(first), np.linalg.norm(first + shift))
-        )
+        proximal = float(np.linalg.norm(first))
+        distal = float(np.linalg.norm(first + shift))
+        result[f"distal_pair_{i}_{j}_shared_proximal_um"] = proximal
+        result[f"distal_pair_{i}_{j}_shared_distal_um"] = distal
+        result[f"distal_pair_{i}_{j}_shared_max_um"] = max(proximal, distal)
         result[f"distal_pair_{i}_{j}_rear_bundle_max_um"] = (
             float(max(np.linalg.norm(first + u * shift) for u in rear_section))
             if rear_section is not None
@@ -166,6 +168,8 @@ def distal_bundle_geometry(positions, indices, rear_direction, limits, *, body_i
             distal_rear_bundle_within_limits=False,
         )
         for i, j in combinations(range(len(chains)), 2):
+            result[f"distal_pair_{i}_{j}_shared_proximal_um"] = np.nan
+            result[f"distal_pair_{i}_{j}_shared_distal_um"] = np.nan
             result[f"distal_pair_{i}_{j}_shared_max_um"] = np.nan
             result[f"distal_pair_{i}_{j}_rear_bundle_max_um"] = np.nan
     if len(chains) < 2 or any(len(chain) < 2 for chain in chains):

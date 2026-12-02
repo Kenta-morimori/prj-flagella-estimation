@@ -768,6 +768,7 @@ def analyze(
                             {
                                 "bundle_persistence_file": "bundle_persistence.json",
                                 "bundle_persistence_definition": "Shared relaxation ends after two same-direction material turns per flag. Time is supported where both adjacent saved poses meet the posterior overlap and angle limits. Transition intervals are reported separately. Axial displacement is diagnostic.",
+                                "shared_pair_distances_definition": "For each pair of fitted axes, Euclidean distances in the proximal and distal endpoint planes of the full common axial interval, before width and rear-plane clipping. Indices follow the recorded flag order.",
                             }
                             if distal_bundle.min_overlap_um is not None
                             else {}

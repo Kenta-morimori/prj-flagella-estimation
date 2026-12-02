@@ -63,11 +63,13 @@ def test_invalid_geometry_never_counts_as_concordant(second):
         q,
         np.arange(6).reshape(2, 3),
         [1.0, 0, 0],
-        DistalBundleLimits(0, 4, 180, 180),
+        DistalBundleLimits(0, 4, 180, 180, min_overlap_um=1),
         body_indices=[0],
     )
     assert not result["distal_geometry_valid"] and not result["distal_within_limits"]
     assert np.isnan(result["distal_axis_spread_max_um"])
+    assert np.isnan(result["distal_pair_0_1_shared_proximal_um"])
+    assert np.isnan(result["distal_pair_0_1_shared_distal_um"])
 
 
 def test_cycle_geometry_interpolates_only_resolved_valid_boundaries():
@@ -113,6 +115,8 @@ def test_width_qualified_overlap_can_pass_when_the_full_span_is_too_wide():
     assert result["distal_width_qualified_length_um"] == pytest.approx(2.5)
     assert result["distal_rear_bundle_start_um"] == pytest.approx(3.5)
     assert result["distal_rear_bundle_end_um"] == pytest.approx(6.0)
+    assert result["distal_pair_0_2_shared_proximal_um"] == pytest.approx(1.2)
+    assert result["distal_pair_0_2_shared_distal_um"] == pytest.approx(0.4)
     assert result["distal_pair_0_2_shared_max_um"] == pytest.approx(1.2)
     assert result["distal_pair_0_2_rear_bundle_max_um"] == pytest.approx(0.8)
     assert result["distal_rear_bundle_within_limits"]
