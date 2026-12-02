@@ -457,6 +457,7 @@ class BendPotentialParams:
     kb_over_T: float = 20.0
     theta0_deg: dict[str, float] | None = None
     root_response: str = "cosine"
+    root_stiffness_scale: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -1117,6 +1118,10 @@ class SimulationConfig:
             dynamics["root_bend_tangent_reference"] = (
                 "kb*sin(normal_rest_angle)^2; fixed root natural angles"
             )
+        if self.potentials.bend.root_stiffness_scale != 1.0:
+            dynamics["root_bend_stiffness_scale"] = (
+                self.potentials.bend.root_stiffness_scale
+            )
         manifest = {
             "dynamics": dynamics,
             "geometry": {"implementation_status": "implemented"},
@@ -1498,6 +1503,11 @@ class SimulationConfig:
             "potentials.bend.root_response",
             self.potentials.bend.root_response,
             "cosine",
+        )
+        add(
+            "potentials.bend.root_stiffness_scale",
+            self.potentials.bend.root_stiffness_scale,
+            1.0,
         )
         add(
             "potentials.torsion.root_response",
@@ -2016,6 +2026,7 @@ class SimulationConfig:
                 {"normal": 142.0, "semicoiled": 90.0, "curly1": 105.0},
             ),
             root_response=str(bend_raw.get("root_response", "cosine")),
+            root_stiffness_scale=float(bend_raw.get("root_stiffness_scale", 1.0)),
         )
         if bend.root_response not in {"cosine", "normalized_tangent"}:
             raise ValueError(
@@ -2027,6 +2038,20 @@ class SimulationConfig:
         ):
             raise ValueError(
                 "normalized_tangent requires fixed axis_transition_rear root references"
+            )
+        if (
+            not math.isfinite(bend.root_stiffness_scale)
+            or bend.root_stiffness_scale <= 0.0
+        ):
+            raise ValueError(
+                "potentials.bend.root_stiffness_scale must be finite and positive"
+            )
+        if (
+            bend.root_stiffness_scale != 1.0
+            and flagella.initial_bundle_mode != "axis_transition_rear"
+        ):
+            raise ValueError(
+                "root_stiffness_scale requires fixed axis_transition_rear root references"
             )
 
         torsion_raw = (raw.get("potentials", {}) or {}).get("torsion", {}) or {}

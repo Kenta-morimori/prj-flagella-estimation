@@ -14,7 +14,10 @@ from sim_swim.analysis.multi_run_campaign import (
 )
 from sim_swim.analysis.online_run_summary import OnlineRunSummary
 from sim_swim.dynamics.engine import DynamicsEngine
-from sim_swim.dynamics.forces import _zero_net_force_vector_torque_drive
+from sim_swim.dynamics.forces import (
+    _zero_net_force_vector_torque_drive,
+    compute_bending_forces,
+)
 from sim_swim.model.builder import ModelBuilder
 from sim_swim.sim.debug_summary import (
     BodyConstraintDiagnosticsRecorder,
@@ -363,3 +366,36 @@ def test_invalid_root_response_and_phase_reaction_modes_reject():
                 },
             }
         )
+
+
+def test_root_stiffness_scale_changes_only_fixed_root_bending():
+    cfg = configurations()[0]
+    scaled = cfg.with_overrides({"potentials": {"bend": {"root_stiffness_scale": 0.1}}})
+    model = ModelBuilder(cfg).build()
+    scaled_model = ModelBuilder(scaled).build()
+    base_engine = DynamicsEngine(model, cfg)
+    scaled_engine = DynamicsEngine(scaled_model, scaled)
+    position = model.positions_m.copy()
+    position[model.flagella_indices[0][2]] += [0.0, 3e-10, -2e-10]
+    model.positions_m = position.copy()
+    scaled_model.positions_m = position.copy()
+    root_rows = np.asarray(list(model.root_bending_rest_rad))
+    theta, _ = base_engine._state_angles_rad()
+    root_forces = compute_bending_forces(
+        position,
+        model.bending_triplets[root_rows],
+        theta[root_rows],
+        base_engine.k_bend,
+    )
+    assert np.linalg.norm(root_forces) > 0.0
+    original = base_engine.step(0)
+    result = scaled_engine.step(0)
+    np.testing.assert_allclose(
+        result.bend_forces - original.bend_forces, -0.9 * root_forces, atol=1e-25
+    )
+    np.testing.assert_array_equal(result.motor_forces, original.motor_forces)
+    assert (
+        scaled.implementation_manifest()["dynamics"]["root_bend_stiffness_scale"] == 0.1
+    )
+    with pytest.raises(ValueError, match="root_stiffness_scale must be finite"):
+        cfg.with_overrides({"potentials": {"bend": {"root_stiffness_scale": 0.0}}})

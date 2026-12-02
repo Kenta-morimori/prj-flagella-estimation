@@ -145,19 +145,28 @@ class DynamicsEngine:
         self.spring_formulation = cfg.potentials.spring.formulation
         self.b_m = b_m
         self.k_bend = cfg.potentials.bend.kb_over_T * torque
+        bend = cfg.potentials.bend
         self.root_bend_factors = None
-        if cfg.potentials.bend.root_response == "normalized_tangent":
+        if (
+            bend.root_response == "normalized_tangent"
+            or bend.root_stiffness_scale != 1.0
+        ):
             if not model.root_bending_rest_rad:
-                raise ValueError("Normalized root bend needs fixed natural root angles")
-            normal = math.radians(cfg.potentials.bend.theta0_deg["normal"])
+                raise ValueError(
+                    "Root bend calibration needs fixed natural root angles"
+                )
             self.root_bend_factors = np.ones(len(model.bending_triplets))
+            for row in model.root_bending_rest_rad:
+                self.root_bend_factors[row] = bend.root_stiffness_scale
+        if bend.root_response == "normalized_tangent":
+            normal = math.radians(bend.theta0_deg["normal"])
             for row, target in model.root_bending_rest_rad.items():
                 denominator = math.sin(target) ** 2
                 if denominator <= 1e-8:
                     raise ValueError(
                         "Normalized root bend has a degenerate natural angle"
                     )
-                self.root_bend_factors[row] = math.sin(normal) ** 2 / denominator
+                self.root_bend_factors[row] *= math.sin(normal) ** 2 / denominator
         self.k_torsion = cfg.potentials.torsion.kt_over_T * torque
         self.torsion_fd_eps_m = max(cfg.potentials.torsion.fd_eps_over_b * b_m, 1e-12)
         self.k_hook = cfg.hook.kb_over_T * torque
