@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "根元を解き直す影響を初期位相差から分離し、固定モデル上で後方束の短縮を検算した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "全3条件は完全回転より前に束の幾何基準を外れた。根元の曲げ剛性を変えた分岐は進行中。"
+  ],
+  "tests_reviewed": [
+    "保存座標、初期姿勢、固定commit、全鎖の材料回転、束形状指標を独立に照合した。",
+    "基準位相の保存点から4/2 µs刻みで同じ最初の幾何不足を確認した。",
+    "共通評価の240 µsの集計、同じ姿勢での力と流体相互作用の寄与、同じ回転量でのトルク比較を確認した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261202_231950_phase2_issue263_phase_match/evidence.json"
+  ],
+  "user_review_points": ["位相条件の比較をやり直した理由と、正式な0.12秒検証を保留した根拠を確認する。"],
+  "adr_required": false,
+  "adr_reason": "固定モデルの保存姿勢を比較する診断であり、正式設定、QC、物理モデルの変更を含まない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["進行中の根元曲げ剛性の分岐を、束と回転量の双方で評価する。"]
+}
