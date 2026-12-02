@@ -405,8 +405,8 @@ def geometry_preflight(
     """Build every selected geometry without integrating any simulation steps.
 
     This is intentionally shared by direct generic campaigns and parallel-job
-    planning so invalid attachment topologies fail before any output root or
-    worker is created.
+    planning so invalid simulation settings and attachment topologies fail
+    before any output root or worker is created.
     """
     base_config_path = Path(str(campaign["base_config"]))
     base_cfg = load_yaml(base_config_path)
@@ -424,6 +424,7 @@ def geometry_preflight(
                 condition["config_overrides"]
             )
             cfg.validate_execution_supported()
+            cfg.validate_time_scaling()
             model = ModelBuilder(cfg).build()
             from sim_swim.model.segment_contacts import (
                 segment_clearance_metrics,

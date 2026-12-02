@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "共通の事前検査にSimulatorと同じ時間・基準トルクの検査を追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [],
+  "tests_reviewed": [
+    "予約53の入力から明示的なトルク分離の許可を外すと、並列計画が条件名付きで拒否し、出力先を作らないことを確認した。",
+    "実行中の予約53と同じ許可付き設定は2条件の計画を作れることを確認した。",
+    "並列job、sweep profile、cs10 qualification、Phase 2 qualificationの対象テスト84件。",
+    "git diff --check、Ruff check、Ruff format --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["tests/test_phase2_parallel_job.py"],
+  "user_review_points": ["時間とトルクの設定不整合をワーカー始動前に検出する。"],
+  "adr_required": false,
+  "adr_reason": "すでに実行時に必須の検査を事前計画にも適用する。物理モデル、合格基準および予約53の実行契約は維持する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約53は開始済みの固定commitから、保存された正式検証結果を評価する。"]
+}
