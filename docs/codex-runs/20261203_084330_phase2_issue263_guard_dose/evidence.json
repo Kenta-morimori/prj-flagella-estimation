@@ -1,0 +1,1925 @@
+{
+  "source_issue": 263,
+  "scope": "同じ192 ms座標とモーター状態から固定1 µsで20 nmと30 nmを比較。初期姿勢の再計算は別の証拠。",
+  "model_source_commit": "f6ab48182cd7c1ff1a23882199f187c33c377d7d",
+  "common_source_checkpoint_sha256": "24ec089a539273c4b8b257bd125c67f610ec5f718185e91f4ef0868a56609b25",
+  "timing": {
+    "guard10": {
+      "start_us": 192000,
+      "terminal_time_us": 200551,
+      "attempted_steps": 8552,
+      "accepted_steps": 8551,
+      "dt_us": 1,
+      "motor_placement": "root_three",
+      "local_twist_spread_rate_s_inverse": null,
+      "common_qc": "pass",
+      "error": "Discrete contact has no resolved midpoint normal",
+      "motor_lever_guard_nm": 10.0,
+      "root_scale": 0.1,
+      "native_lever_guard": true,
+      "terminal_relative_turns": [
+        0.04766960386270833,
+        0.0407580260118696,
+        0.04223347379911942
+      ],
+      "work_residual_ratio": 0.00048495082200057475,
+      "partitions": [],
+      "wall_s": 374.02913883299334,
+      "source_checkpoint_sha256": "24ec089a539273c4b8b257bd125c67f610ec5f718185e91f4ef0868a56609b25"
+    },
+    "guard20": {
+      "start_us": 192000,
+      "terminal_time_us": 204000,
+      "attempted_steps": 12000,
+      "accepted_steps": 12000,
+      "dt_us": 1,
+      "motor_placement": "root_three",
+      "local_twist_spread_rate_s_inverse": null,
+      "common_qc": "pass",
+      "error": null,
+      "motor_lever_guard_nm": 20.0,
+      "root_scale": 0.1,
+      "native_lever_guard": true,
+      "terminal_relative_turns": [
+        0.06950768232963427,
+        0.05850833112790101,
+        0.047757833022698336
+      ],
+      "work_residual_ratio": 0.00035441808913958645,
+      "partitions": [],
+      "wall_s": 388.97907412500354,
+      "source_checkpoint_sha256": "24ec089a539273c4b8b257bd125c67f610ec5f718185e91f4ef0868a56609b25"
+    },
+    "guard30_short": {
+      "start_us": 192000,
+      "terminal_time_us": 196000,
+      "attempted_steps": 4000,
+      "accepted_steps": 4000,
+      "dt_us": 1,
+      "motor_placement": "root_three",
+      "local_twist_spread_rate_s_inverse": null,
+      "common_qc": "pass",
+      "error": null,
+      "motor_lever_guard_nm": 30.0,
+      "root_scale": 0.1,
+      "native_lever_guard": true,
+      "terminal_relative_turns": [
+        0.02311152136671711,
+        0.018848254344097256,
+        0.01648593009577762
+      ],
+      "work_residual_ratio": 0.00037816544889279573,
+      "partitions": [],
+      "wall_s": 137.03863099997398,
+      "source_checkpoint_sha256": "24ec089a539273c4b8b257bd125c67f610ec5f718185e91f4ef0868a56609b25"
+    },
+    "guard30_follow": {
+      "start_us": 196000,
+      "terminal_time_us": 204000,
+      "attempted_steps": 8000,
+      "accepted_steps": 8000,
+      "dt_us": 1,
+      "motor_placement": "root_three",
+      "local_twist_spread_rate_s_inverse": null,
+      "common_qc": "pass",
+      "error": null,
+      "motor_lever_guard_nm": 30.0,
+      "root_scale": 0.1,
+      "native_lever_guard": true,
+      "terminal_relative_turns": [
+        0.048301778087247754,
+        0.04025853847836088,
+        0.034042277021517346
+      ],
+      "work_residual_ratio": 0.00026920630780418364,
+      "partitions": [],
+      "wall_s": 201.46553120802855,
+      "source_checkpoint_sha256": "844a2c1a7a66766de4b8f84614f94d15f491be986738da0e52c5dd7afdff42f4"
+    },
+    "arm_weighted_follow": {
+      "start_us": 193000,
+      "terminal_time_us": 204000,
+      "attempted_steps": 11000,
+      "accepted_steps": 11000,
+      "dt_us": 1,
+      "motor_placement": "root_three",
+      "local_twist_spread_rate_s_inverse": null,
+      "common_qc": "pass",
+      "error": null,
+      "motor_lever_guard_nm": null,
+      "root_scale": 0.1,
+      "native_lever_guard": false,
+      "terminal_relative_turns": [
+        0.07219789683516765,
+        0.07014135979030288,
+        0.059141752482325324
+      ],
+      "work_residual_ratio": 0.00012797323934910196,
+      "partitions": [],
+      "wall_s": 203.25263408297906,
+      "source_checkpoint_sha256": "fd5332bfcef1e22a90cbfeeefa5e3de6e5e1e83d7a4bec6ec0a29e42d32a751c"
+    }
+  },
+  "measurements": {
+    "guard30_geometry_margins": {
+      "start_us": 196000,
+      "end_us": 204000,
+      "saved_poses": 201,
+      "gate_coverage": {
+        "sufficient_rear_reach": {
+          "first_miss_us": null,
+          "qualifying_saved_poses": 201,
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "sufficient_width": {
+          "first_miss_us": 202640,
+          "qualifying_saved_poses": 166,
+          "fraction_supported_by_both_poses": 0.8250000000000021,
+          "fraction_including_transitions": 0.8300000000000002
+        },
+        "pair_aligned": {
+          "first_miss_us": null,
+          "qualifying_saved_poses": 201,
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "rear_aligned": {
+          "first_miss_us": null,
+          "qualifying_saved_poses": 201,
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "trio": {
+          "first_miss_us": 202640,
+          "qualifying_saved_poses": 166,
+          "fraction_supported_by_both_poses": 0.8250000000000021,
+          "fraction_including_transitions": 0.8300000000000002
+        }
+      },
+      "lowest_margins": {
+        "rear_reach_nm": {
+          "time_us": 196040,
+          "value": 798.1911886823178
+        },
+        "width_nm": {
+          "time_us": 203960,
+          "value": -0.85601967931076
+        },
+        "overlap_length_nm": {
+          "time_us": 203960,
+          "value": -17.489273371476433
+        },
+        "pair_angle_deg": {
+          "time_us": 204000,
+          "value": 1.4726388508342154
+        },
+        "rear_axis_angle_deg": {
+          "time_us": 200480,
+          "value": 2.8306217313110764
+        }
+      },
+      "max_pair_angles_deg": {
+        "0-2": {
+          "time_us": 196120,
+          "value": 12.311477145502852
+        },
+        "0-4": {
+          "time_us": 204000,
+          "value": 12.719932203912986
+        },
+        "2-4": {
+          "time_us": 204000,
+          "value": 18.527361149165785
+        }
+      },
+      "selected_poses": {
+        "196000": {
+          "time_us": 196000,
+          "turns": [
+            1.270682852481127,
+            1.1823184799603907,
+            1.0317333854282613
+          ],
+          "margins": {
+            "rear_reach_nm": 798.3207641524301,
+            "width_nm": 2.0989894348957816,
+            "overlap_length_nm": 41.7657601477095,
+            "pair_angle_deg": 2.4989826362395178,
+            "rear_axis_angle_deg": 2.9529909235039415
+          },
+          "gate": {
+            "sufficient_rear_reach": true,
+            "sufficient_width": true,
+            "pair_aligned": true,
+            "rear_aligned": true
+          },
+          "pair_angles_deg": {
+            "0-2": 12.310245237480444,
+            "0-4": 11.55912554972075,
+            "2-4": 17.501017363760482
+          },
+          "posterior_geometry_qualified": true,
+          "bundle_length_um": 2.5417657601477095,
+          "common_interval_tip_width_um": 0.3646577910721055,
+          "common_interval_body_side_width_um": 0.28610006276401584
+        },
+        "196040": {
+          "time_us": 196040,
+          "turns": [
+            1.2702675371128185,
+            1.1833966978039427,
+            1.0315427174765428
+          ],
+          "margins": {
+            "rear_reach_nm": 798.1911886823178,
+            "width_nm": 2.126531899788231,
+            "overlap_length_nm": 41.87417418583195,
+            "pair_angle_deg": 2.5023027652574754,
+            "rear_axis_angle_deg": 2.943928073388001
+          },
+          "gate": {
+            "sufficient_rear_reach": true,
+            "sufficient_width": true,
+            "pair_aligned": true,
+            "rear_aligned": true
+          },
+          "pair_angles_deg": {
+            "0-2": 12.302291001243479,
+            "0-4": 11.563252285415526,
+            "2-4": 17.497697234742525
+          },
+          "posterior_geometry_qualified": true,
+          "bundle_length_um": 2.541874174185832,
+          "common_interval_tip_width_um": 0.3646179503216123,
+          "common_interval_body_side_width_um": 0.28605379230501393
+        },
+        "200480": {
+          "time_us": 200480,
+          "turns": [
+            1.2968008703579839,
+            1.2057000465914116,
+            1.0501468390381532
+          ],
+          "margins": {
+            "rear_reach_nm": 810.7298055218322,
+            "width_nm": 1.1504252150138505,
+            "overlap_length_nm": 24.497144209725263,
+            "pair_angle_deg": 1.9848327392773548,
+            "rear_axis_angle_deg": 2.8306217313110764
+          },
+          "gate": {
+            "sufficient_rear_reach": true,
+            "sufficient_width": true,
+            "pair_aligned": true,
+            "rear_aligned": true
+          },
+          "pair_angles_deg": {
+            "0-2": 12.235740823449373,
+            "0-4": 12.102640046712466,
+            "2-4": 18.015167260722645
+          },
+          "posterior_geometry_qualified": true,
+          "bundle_length_um": 2.5244971442097253,
+          "common_interval_tip_width_um": 0.3681360087968403,
+          "common_interval_body_side_width_um": 0.2889825292065958
+        },
+        "202640": {
+          "time_us": 202640,
+          "turns": [
+            1.3097994397163824,
+            1.2167956098485126,
+            1.0589445389170393
+          ],
+          "margins": {
+            "rear_reach_nm": 808.2791713359638,
+            "width_nm": -0.012998257614360575,
+            "overlap_length_nm": -0.2699159365939785,
+            "pair_angle_deg": 1.6756417575327767,
+            "rear_axis_angle_deg": 2.840365478773302
+          },
+          "gate": {
+            "sufficient_rear_reach": true,
+            "sufficient_width": false,
+            "pair_aligned": true,
+            "rear_aligned": true
+          },
+          "pair_angles_deg": {
+            "0-2": 12.214564058094412,
+            "0-4": 12.475023777275943,
+            "2-4": 18.324358242467223
+          },
+          "posterior_geometry_qualified": false,
+          "bundle_length_um": 2.499730084063406,
+          "common_interval_tip_width_um": 0.3702427421652026,
+          "common_interval_body_side_width_um": 0.2909695588212954
+        },
+        "203960": {
+          "time_us": 203960,
+          "turns": [
+            1.318675442562403,
+            1.2229837325189923,
+            1.0646476973117704
+          ],
+          "margins": {
+            "rear_reach_nm": 806.2343425226848,
+            "width_nm": -0.85601967931076,
+            "overlap_length_nm": -17.489273371476433,
+            "pair_angle_deg": 1.475131763355126,
+            "rear_axis_angle_deg": 2.8812336246827943
+          },
+          "gate": {
+            "sufficient_rear_reach": true,
+            "sufficient_width": false,
+            "pair_aligned": true,
+            "rear_aligned": true
+          },
+          "pair_angles_deg": {
+            "0-2": 12.215853681449683,
+            "0-4": 12.714087458527397,
+            "2-4": 18.524868236644874
+          },
+          "posterior_geometry_qualified": false,
+          "bundle_length_um": 2.4825107266285236,
+          "common_interval_tip_width_um": 0.3716546588303778,
+          "common_interval_body_side_width_um": 0.29236495950118263
+        },
+        "204000": {
+          "time_us": 204000,
+          "turns": [
+            1.3189846305683746,
+            1.2225770184387517,
+            1.0657756624497787
+          ],
+          "margins": {
+            "rear_reach_nm": 806.0523838552949,
+            "width_nm": -0.8548404026148537,
+            "overlap_length_nm": -17.458253941621482,
+            "pair_angle_deg": 1.4726388508342154,
+            "rear_axis_angle_deg": 2.8770557285749963
+          },
+          "gate": {
+            "sufficient_rear_reach": true,
+            "sufficient_width": false,
+            "pair_aligned": true,
+            "rear_aligned": true
+          },
+          "pair_angles_deg": {
+            "0-2": 12.216221741775959,
+            "0-4": 12.719932203912986,
+            "2-4": 18.527361149165785
+          },
+          "posterior_geometry_qualified": false,
+          "bundle_length_um": 2.4825417460583785,
+          "common_interval_tip_width_um": 0.371702856853293,
+          "common_interval_body_side_width_um": 0.2923309066226241
+        }
+      },
+      "input_archive_sha256": "27e18a01f37c0bdce77059ab073baa7310caaa37547fc2b52164d0ecae17f2f2",
+      "prior_summary_sha256": "c184bd317b7afbe58279ae9bdfe49097ebd4c04a972ed6443e472f8d24fde142"
+    },
+    "guard30_whole_contact_clearance": {
+      "scope": "The parameter change starts at the shared 192 ms pose.",
+      "archives": {
+        "guard10": "4e517b941515458f4b822d8c895c17d9b697aa3d1500c77f31edd929dc0b5c65",
+        "guard30": [
+          "3f85a498e6ef48423dd5efe9771c40d0793dadc86cfb23d9efd65f04ad9b9a77",
+          "27e18a01f37c0bdce77059ab073baa7310caaa37547fc2b52164d0ecae17f2f2"
+        ]
+      },
+      "runtime_pair_counts": {
+        "body_flagella_enabled": true,
+        "flagella_flagella_enabled": true,
+        "all_non_neighbor": 8367,
+        "body_body_excluded": 4527,
+        "body_flagella_candidate": 3342,
+        "flagella_flagella_candidate": 498,
+        "body_flagella_active": 3342,
+        "flagella_flagella_active": 498,
+        "active_total": 3840
+      },
+      "last_matched_pose_time_us": 200520,
+      "sampled_poses": {
+        "guard10": 215,
+        "guard30": 301
+      },
+      "summary": {
+        "guard10": {
+          "start": {
+            "time_us": 192000,
+            "original_pair": {
+              "witness_u": 0.5798610284507355,
+              "witness_v": 0.6486860201307268,
+              "centerline_gap_nm": 14.762288379156416,
+              "signed_infinite_line_separation_nm": 14.762288379156425,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 14.762288379156416,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 251.0836677322753,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "end": {
+            "time_us": 200551,
+            "original_pair": {
+              "witness_u": 0.5801473823885464,
+              "witness_v": 0.6476809476224895,
+              "centerline_gap_nm": 0.015962888954431285,
+              "signed_infinite_line_separation_nm": 0.015962888954428805,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 0.015962888954431285,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 233.83962149661656,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "last_matched": {
+            "time_us": 200520,
+            "original_pair": {
+              "witness_u": 0.5792968228532999,
+              "witness_v": 0.6476271663397635,
+              "centerline_gap_nm": 0.08851711666313936,
+              "signed_infinite_line_separation_nm": 0.08851711666315686,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 0.08851711666313936,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 233.93775385282652,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "minimum_per_pair_group": {
+            "body_flagellum": {
+              "time_us": 200551,
+              "original_pair": {
+                "witness_u": 0.5801473823885464,
+                "witness_v": 0.6476809476224895,
+                "centerline_gap_nm": 0.015962888954431285,
+                "signed_infinite_line_separation_nm": 0.015962888954428805,
+                "interior_witnesses": true
+              },
+              "body_flagellum": {
+                "separation_nm": 0.015962888954431285,
+                "beads": [
+                  3,
+                  4,
+                  53,
+                  54
+                ]
+              },
+              "between_nonbody_segments": {
+                "separation_nm": 233.83962149661656,
+                "beads": [
+                  33,
+                  34,
+                  55,
+                  56
+                ]
+              }
+            },
+            "between_nonbody_segments": {
+              "time_us": 200480,
+              "original_pair": {
+                "witness_u": 0.5804517964170363,
+                "witness_v": 0.6488675665848543,
+                "centerline_gap_nm": 0.723032117056277,
+                "signed_infinite_line_separation_nm": 0.7230321170562682,
+                "interior_witnesses": true
+              },
+              "body_flagellum": {
+                "separation_nm": 0.723032117056277,
+                "beads": [
+                  3,
+                  4,
+                  53,
+                  54
+                ]
+              },
+              "between_nonbody_segments": {
+                "separation_nm": 233.78928002133483,
+                "beads": [
+                  33,
+                  34,
+                  55,
+                  56
+                ]
+              }
+            }
+          },
+          "minimum_original_pair": {
+            "time_us": 200551,
+            "original_pair": {
+              "witness_u": 0.5801473823885464,
+              "witness_v": 0.6476809476224895,
+              "centerline_gap_nm": 0.015962888954431285,
+              "signed_infinite_line_separation_nm": 0.015962888954428805,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 0.015962888954431285,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 233.83962149661656,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          }
+        },
+        "guard30": {
+          "start": {
+            "time_us": 192000,
+            "original_pair": {
+              "witness_u": 0.5798610284507355,
+              "witness_v": 0.6486860201307268,
+              "centerline_gap_nm": 14.762288379156416,
+              "signed_infinite_line_separation_nm": 14.762288379156425,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 14.762288379156416,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 251.0836677322753,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "end": {
+            "time_us": 204000,
+            "original_pair": {
+              "witness_u": 0.3711726265457099,
+              "witness_v": 0.6512095542570666,
+              "centerline_gap_nm": 185.44557106626513,
+              "signed_infinite_line_separation_nm": 185.4455710662651,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 129.95675583944833,
+              "beads": [
+                1,
+                2,
+                42,
+                43
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 224.7528868318258,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "last_matched": {
+            "time_us": 200520,
+            "original_pair": {
+              "witness_u": 0.45745377992081476,
+              "witness_v": 0.6193664450392862,
+              "centerline_gap_nm": 161.25873621128562,
+              "signed_infinite_line_separation_nm": 161.25873621128565,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 129.87238070818356,
+              "beads": [
+                1,
+                2,
+                42,
+                43
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 231.49373897322965,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "minimum_per_pair_group": {
+            "body_flagellum": {
+              "time_us": 192000,
+              "original_pair": {
+                "witness_u": 0.5798610284507355,
+                "witness_v": 0.6486860201307268,
+                "centerline_gap_nm": 14.762288379156416,
+                "signed_infinite_line_separation_nm": 14.762288379156425,
+                "interior_witnesses": true
+              },
+              "body_flagellum": {
+                "separation_nm": 14.762288379156416,
+                "beads": [
+                  3,
+                  4,
+                  53,
+                  54
+                ]
+              },
+              "between_nonbody_segments": {
+                "separation_nm": 251.0836677322753,
+                "beads": [
+                  33,
+                  34,
+                  55,
+                  56
+                ]
+              }
+            },
+            "between_nonbody_segments": {
+              "time_us": 204000,
+              "original_pair": {
+                "witness_u": 0.3711726265457099,
+                "witness_v": 0.6512095542570666,
+                "centerline_gap_nm": 185.44557106626513,
+                "signed_infinite_line_separation_nm": 185.4455710662651,
+                "interior_witnesses": true
+              },
+              "body_flagellum": {
+                "separation_nm": 129.95675583944833,
+                "beads": [
+                  1,
+                  2,
+                  42,
+                  43
+                ]
+              },
+              "between_nonbody_segments": {
+                "separation_nm": 224.7528868318258,
+                "beads": [
+                  33,
+                  34,
+                  55,
+                  56
+                ]
+              }
+            }
+          },
+          "minimum_original_pair": {
+            "time_us": 192000,
+            "original_pair": {
+              "witness_u": 0.5798610284507355,
+              "witness_v": 0.6486860201307268,
+              "centerline_gap_nm": 14.762288379156416,
+              "signed_infinite_line_separation_nm": 14.762288379156425,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 14.762288379156416,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 251.0836677322753,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          }
+        }
+      }
+    },
+    "guard20_geometry_margins": {
+      "start_us": 192000,
+      "end_us": 204000,
+      "saved_poses": 301,
+      "gate_coverage": {
+        "sufficient_rear_reach": {
+          "first_miss_us": null,
+          "qualifying_saved_poses": 301,
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "sufficient_width": {
+          "first_miss_us": null,
+          "qualifying_saved_poses": 301,
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "pair_aligned": {
+          "first_miss_us": null,
+          "qualifying_saved_poses": 301,
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "rear_aligned": {
+          "first_miss_us": null,
+          "qualifying_saved_poses": 301,
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "trio": {
+          "first_miss_us": null,
+          "qualifying_saved_poses": 301,
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        }
+      },
+      "lowest_margins": {
+        "rear_reach_nm": {
+          "time_us": 195880,
+          "value": 794.8975781806587
+        },
+        "width_nm": {
+          "time_us": 204000,
+          "value": 1.1130732125680942
+        },
+        "overlap_length_nm": {
+          "time_us": 204000,
+          "value": 22.98643493220487
+        },
+        "pair_angle_deg": {
+          "time_us": 204000,
+          "value": 1.6692534210564745
+        },
+        "rear_axis_angle_deg": {
+          "time_us": 202800,
+          "value": 2.64084316585007
+        }
+      },
+      "max_pair_angles_deg": {
+        "0-2": {
+          "time_us": 194840,
+          "value": 12.366904453631724
+        },
+        "0-4": {
+          "time_us": 204000,
+          "value": 12.407610636554121
+        },
+        "2-4": {
+          "time_us": 204000,
+          "value": 18.330746578943526
+        }
+      },
+      "selected_poses": {
+        "192000": {
+          "time_us": 192000,
+          "turns": [
+            1.2475713311144099,
+            1.1634702256162934,
+            1.0152474553324837
+          ],
+          "margins": {
+            "rear_reach_nm": 796.2440276587923,
+            "width_nm": 1.4434879480813567,
+            "overlap_length_nm": 33.11695681679217,
+            "pair_angle_deg": 2.8051762027976537,
+            "rear_axis_angle_deg": 3.262271990278121
+          },
+          "gate": {
+            "sufficient_rear_reach": true,
+            "sufficient_width": true,
+            "pair_aligned": true,
+            "rear_aligned": true
+          },
+          "pair_angles_deg": {
+            "0-2": 12.350006453934128,
+            "0-4": 11.290742585837277,
+            "2-4": 17.194823797202346
+          },
+          "posterior_geometry_qualified": true,
+          "bundle_length_um": 2.533116956816792,
+          "common_interval_tip_width_um": 0.36210346473316063,
+          "common_interval_body_side_width_um": 0.2874173643678416
+        },
+        "195880": {
+          "time_us": 195880,
+          "turns": [
+            1.2690618578949353,
+            1.1820645304549986,
+            1.0309170248504909
+          ],
+          "margins": {
+            "rear_reach_nm": 794.8975781806587,
+            "width_nm": 2.138508017248908,
+            "overlap_length_nm": 38.26525962393745,
+            "pair_angle_deg": 2.5207638758675053,
+            "rear_axis_angle_deg": 2.9690325865918314
+          },
+          "gate": {
+            "sufficient_rear_reach": true,
+            "sufficient_width": true,
+            "pair_aligned": true,
+            "rear_aligned": true
+          },
+          "pair_angles_deg": {
+            "0-2": 12.350832773627568,
+            "0-4": 11.540140043020225,
+            "2-4": 17.479236124132495
+          },
+          "posterior_geometry_qualified": true,
+          "bundle_length_um": 2.5382652596239375,
+          "common_interval_tip_width_um": 0.3646601520836409,
+          "common_interval_body_side_width_um": 0.28570479746655586
+        },
+        "202800": {
+          "time_us": 202800,
+          "turns": [
+            1.3090634233775158,
+            1.2161210122200794,
+            1.0581575520535416
+          ],
+          "margins": {
+            "rear_reach_nm": 808.4012269667302,
+            "width_nm": 1.7450971287961692,
+            "overlap_length_nm": 36.55884891146633,
+            "pair_angle_deg": 1.8488438401086071,
+            "rear_axis_angle_deg": 2.64084316585007
+          },
+          "gate": {
+            "sufficient_rear_reach": true,
+            "sufficient_width": true,
+            "pair_aligned": true,
+            "rear_aligned": true
+          },
+          "pair_angles_deg": {
+            "0-2": 12.248082008538075,
+            "0-4": 12.212305710058542,
+            "2-4": 18.151156159891393
+          },
+          "posterior_geometry_qualified": true,
+          "bundle_length_um": 2.5365588489114663,
+          "common_interval_tip_width_um": 0.3695819132528309,
+          "common_interval_body_side_width_um": 0.28744193007656427
+        },
+        "204000": {
+          "time_us": 204000,
+          "turns": [
+            1.3170790134440442,
+            1.2219785567441945,
+            1.0630052883551822
+          ],
+          "margins": {
+            "rear_reach_nm": 810.0643633109335,
+            "width_nm": 1.1130732125680942,
+            "overlap_length_nm": 22.98643493220487,
+            "pair_angle_deg": 1.6692534210564745,
+            "rear_axis_angle_deg": 2.664017311161331
+          },
+          "gate": {
+            "sufficient_rear_reach": true,
+            "sufficient_width": true,
+            "pair_aligned": true,
+            "rear_aligned": true
+          },
+          "pair_angles_deg": {
+            "0-2": 12.24507956480723,
+            "0-4": 12.407610636554121,
+            "2-4": 18.330746578943526
+          },
+          "posterior_geometry_qualified": true,
+          "bundle_length_um": 2.522986434932205,
+          "common_interval_tip_width_um": 0.37082369382851427,
+          "common_interval_body_side_width_um": 0.28877885888121196
+        }
+      },
+      "input_archive_sha256": "fad6a122e96f2718b5446e7cd1429b76cd20e875ea3d2d7eb036cf999fe1de86",
+      "prior_summary_sha256": "e7713d37253277e9f74317e1871850c8983ed1daa35e0f6258500fc05a863ca3"
+    },
+    "guard20_whole_contact_clearance": {
+      "scope": "The parameter change starts at the shared 192 ms pose.",
+      "archives": {
+        "guard10": "4e517b941515458f4b822d8c895c17d9b697aa3d1500c77f31edd929dc0b5c65",
+        "guard20": [
+          "fad6a122e96f2718b5446e7cd1429b76cd20e875ea3d2d7eb036cf999fe1de86"
+        ]
+      },
+      "runtime_pair_counts": {
+        "body_flagella_enabled": true,
+        "flagella_flagella_enabled": true,
+        "all_non_neighbor": 8367,
+        "body_body_excluded": 4527,
+        "body_flagella_candidate": 3342,
+        "flagella_flagella_candidate": 498,
+        "body_flagella_active": 3342,
+        "flagella_flagella_active": 498,
+        "active_total": 3840
+      },
+      "last_matched_pose_time_us": 200520,
+      "sampled_poses": {
+        "guard10": 215,
+        "guard20": 301
+      },
+      "summary": {
+        "guard10": {
+          "start": {
+            "time_us": 192000,
+            "original_pair": {
+              "witness_u": 0.5798610284507355,
+              "witness_v": 0.6486860201307268,
+              "centerline_gap_nm": 14.762288379156416,
+              "signed_infinite_line_separation_nm": 14.762288379156425,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 14.762288379156416,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 251.0836677322753,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "end": {
+            "time_us": 200551,
+            "original_pair": {
+              "witness_u": 0.5801473823885464,
+              "witness_v": 0.6476809476224895,
+              "centerline_gap_nm": 0.015962888954431285,
+              "signed_infinite_line_separation_nm": 0.015962888954428805,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 0.015962888954431285,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 233.83962149661656,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "last_matched": {
+            "time_us": 200520,
+            "original_pair": {
+              "witness_u": 0.5792968228532999,
+              "witness_v": 0.6476271663397635,
+              "centerline_gap_nm": 0.08851711666313936,
+              "signed_infinite_line_separation_nm": 0.08851711666315686,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 0.08851711666313936,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 233.93775385282652,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "minimum_per_pair_group": {
+            "body_flagellum": {
+              "time_us": 200551,
+              "original_pair": {
+                "witness_u": 0.5801473823885464,
+                "witness_v": 0.6476809476224895,
+                "centerline_gap_nm": 0.015962888954431285,
+                "signed_infinite_line_separation_nm": 0.015962888954428805,
+                "interior_witnesses": true
+              },
+              "body_flagellum": {
+                "separation_nm": 0.015962888954431285,
+                "beads": [
+                  3,
+                  4,
+                  53,
+                  54
+                ]
+              },
+              "between_nonbody_segments": {
+                "separation_nm": 233.83962149661656,
+                "beads": [
+                  33,
+                  34,
+                  55,
+                  56
+                ]
+              }
+            },
+            "between_nonbody_segments": {
+              "time_us": 200480,
+              "original_pair": {
+                "witness_u": 0.5804517964170363,
+                "witness_v": 0.6488675665848543,
+                "centerline_gap_nm": 0.723032117056277,
+                "signed_infinite_line_separation_nm": 0.7230321170562682,
+                "interior_witnesses": true
+              },
+              "body_flagellum": {
+                "separation_nm": 0.723032117056277,
+                "beads": [
+                  3,
+                  4,
+                  53,
+                  54
+                ]
+              },
+              "between_nonbody_segments": {
+                "separation_nm": 233.78928002133483,
+                "beads": [
+                  33,
+                  34,
+                  55,
+                  56
+                ]
+              }
+            }
+          },
+          "minimum_original_pair": {
+            "time_us": 200551,
+            "original_pair": {
+              "witness_u": 0.5801473823885464,
+              "witness_v": 0.6476809476224895,
+              "centerline_gap_nm": 0.015962888954431285,
+              "signed_infinite_line_separation_nm": 0.015962888954428805,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 0.015962888954431285,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 233.83962149661656,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          }
+        },
+        "guard20": {
+          "start": {
+            "time_us": 192000,
+            "original_pair": {
+              "witness_u": 0.5798610284507355,
+              "witness_v": 0.6486860201307268,
+              "centerline_gap_nm": 14.762288379156416,
+              "signed_infinite_line_separation_nm": 14.762288379156425,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 14.762288379156416,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 251.0836677322753,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "end": {
+            "time_us": 204000,
+            "original_pair": {
+              "witness_u": 0.4372936063986284,
+              "witness_v": 0.6214740679252894,
+              "centerline_gap_nm": 169.90737754274306,
+              "signed_infinite_line_separation_nm": 169.90737754274306,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 127.07370833132839,
+              "beads": [
+                1,
+                2,
+                42,
+                43
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 224.69477926934763,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "last_matched": {
+            "time_us": 200520,
+            "original_pair": {
+              "witness_u": 0.5170969444430772,
+              "witness_v": 0.635427568650244,
+              "centerline_gap_nm": 124.08667330811771,
+              "signed_infinite_line_separation_nm": 124.08667330811774,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 124.08667330811771,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 232.75348409062985,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          },
+          "minimum_per_pair_group": {
+            "body_flagellum": {
+              "time_us": 192000,
+              "original_pair": {
+                "witness_u": 0.5798610284507355,
+                "witness_v": 0.6486860201307268,
+                "centerline_gap_nm": 14.762288379156416,
+                "signed_infinite_line_separation_nm": 14.762288379156425,
+                "interior_witnesses": true
+              },
+              "body_flagellum": {
+                "separation_nm": 14.762288379156416,
+                "beads": [
+                  3,
+                  4,
+                  53,
+                  54
+                ]
+              },
+              "between_nonbody_segments": {
+                "separation_nm": 251.0836677322753,
+                "beads": [
+                  33,
+                  34,
+                  55,
+                  56
+                ]
+              }
+            },
+            "between_nonbody_segments": {
+              "time_us": 204000,
+              "original_pair": {
+                "witness_u": 0.4372936063986284,
+                "witness_v": 0.6214740679252894,
+                "centerline_gap_nm": 169.90737754274306,
+                "signed_infinite_line_separation_nm": 169.90737754274306,
+                "interior_witnesses": true
+              },
+              "body_flagellum": {
+                "separation_nm": 127.07370833132839,
+                "beads": [
+                  1,
+                  2,
+                  42,
+                  43
+                ]
+              },
+              "between_nonbody_segments": {
+                "separation_nm": 224.69477926934763,
+                "beads": [
+                  33,
+                  34,
+                  55,
+                  56
+                ]
+              }
+            }
+          },
+          "minimum_original_pair": {
+            "time_us": 192000,
+            "original_pair": {
+              "witness_u": 0.5798610284507355,
+              "witness_v": 0.6486860201307268,
+              "centerline_gap_nm": 14.762288379156416,
+              "signed_infinite_line_separation_nm": 14.762288379156425,
+              "interior_witnesses": true
+            },
+            "body_flagellum": {
+              "separation_nm": 14.762288379156416,
+              "beads": [
+                3,
+                4,
+                53,
+                54
+              ]
+            },
+            "between_nonbody_segments": {
+              "separation_nm": 251.0836677322753,
+              "beads": [
+                33,
+                34,
+                55,
+                56
+              ]
+            }
+          }
+        }
+      }
+    },
+    "guard20_bundle_turns": {
+      "input_join_exact": true,
+      "start_us": 192000,
+      "end_us": 204000,
+      "saved_poses": 301,
+      "qualifying_poses": 301,
+      "first_geometry_miss_us": null,
+      "end_widths": {
+        "proximal": {
+          "min_um": 0.2848574643210916,
+          "max_um": 0.28877885888121196,
+          "crossings": [
+            {
+              "time_us": 194040,
+              "within_width": true
+            },
+            {
+              "time_us": 201840,
+              "within_width": false
+            },
+            {
+              "time_us": 201920,
+              "within_width": true
+            },
+            {
+              "time_us": 201960,
+              "within_width": false
+            }
+          ]
+        },
+        "tip": {
+          "min_um": 0.36210346473316063,
+          "max_um": 0.37082369382851427,
+          "crossings": []
+        }
+      },
+      "min_bundle_length_um": 2.522986434932205,
+      "max_required_width_for_one_pitch_um": 0.2854299267874319,
+      "total_saved_since_initial": 5101,
+      "total_qualifying_since_initial": 5101,
+      "first_complete_turn_by_slot": {
+        "0": {
+          "first_saved_us": 151040,
+          "interpolated_us": 151034.7223922106,
+          "bundle_length_at_first_saved_um": 2.6131447846144824,
+          "geometry_supports_both_bracketing_poses": true
+        },
+        "2": {
+          "first_saved_us": 161120,
+          "interpolated_us": 161115.12131895128,
+          "bundle_length_at_first_saved_um": 2.5747124140317066,
+          "geometry_supports_both_bracketing_poses": true
+        },
+        "4": {
+          "first_saved_us": 189040,
+          "interpolated_us": 189022.58974257583,
+          "bundle_length_at_first_saved_um": 2.527011789481499,
+          "geometry_supports_both_bracketing_poses": true
+        }
+      },
+      "failure_intervals": [],
+      "qualifying_pairs_during_trio_misses": {
+        "0-2": [],
+        "0-4": [],
+        "2-4": []
+      },
+      "max_pair_angle_deg": 18.330746578943486,
+      "max_rear_angle_deg": 12.35915683414993,
+      "all_saved_since_initial_qualified": true,
+      "contact_run_view": {
+        "start_us": 192000,
+        "terminal_time_us": 204000,
+        "attempted_steps": 12000,
+        "accepted_steps": 12000,
+        "dt_us": 1,
+        "motor_placement": "root_three",
+        "local_twist_spread_rate_s_inverse": null,
+        "common_qc": "pass",
+        "error": null,
+        "motor_lever_guard_nm": 20.0,
+        "root_scale": 0.1,
+        "native_lever_guard": true,
+        "terminal_relative_turns": [
+          0.06950768232963427,
+          0.05850833112790101,
+          0.047757833022698336
+        ],
+        "work_residual_ratio": 0.00035441808913958645,
+        "partitions": [],
+        "wall_s": 388.97907412500354,
+        "source_checkpoint_sha256": "24ec089a539273c4b8b257bd125c67f610ec5f718185e91f4ef0868a56609b25"
+      },
+      "cycle_status": "pending_turn_coverage",
+      "selected_poses": {
+        "192000": {
+          "distal_rear_bundle_length_um": 2.533116956816792,
+          "distal_rear_bundle_start_um": 0.6263616478828966,
+          "distal_rear_bundle_end_um": 3.1064283844518883,
+          "distal_shared_length_um": 3.2962440276587923,
+          "distal_width_proximal_um": 0.2874173643678416,
+          "distal_width_tip_um": 0.36210346473316063,
+          "distal_pair_angle_max_deg": 17.194823797202346,
+          "distal_bundle_rear_angle_deg": 11.737728009721879,
+          "distal_rear_bundle_within_limits": true,
+          "material_turns": [
+            1.2475713311144099,
+            1.1634702256162934,
+            1.0152474553324837
+          ],
+          "minimum_width_for_one_pitch_um": 0.28509951205191864
+        },
+        "194000": {
+          "distal_rear_bundle_length_um": 2.5401316186969733,
+          "distal_rear_bundle_start_um": 0.613879000677075,
+          "distal_rear_bundle_end_um": 3.0995539222496924,
+          "distal_shared_length_um": 3.295853976302753,
+          "distal_width_proximal_um": 0.2865734497454187,
+          "distal_width_tip_um": 0.3635487500602234,
+          "distal_pair_angle_max_deg": 17.35467627078086,
+          "distal_bundle_rear_angle_deg": 11.875893892484891,
+          "distal_rear_bundle_within_limits": true,
+          "material_turns": [
+            1.2596388766231665,
+            1.172276573792389,
+            1.0240255584431408
+          ],
+          "minimum_width_for_one_pitch_um": 0.28476304640254
+        },
+        "196000": {
+          "distal_rear_bundle_length_um": 2.5381586440292754,
+          "distal_rear_bundle_start_um": 0.61157368212817,
+          "distal_rear_bundle_end_um": 3.0938034823241467,
+          "distal_shared_length_um": 3.2949126937165407,
+          "distal_width_proximal_um": 0.2856615197099847,
+          "distal_width_tip_um": 0.3647408637834011,
+          "distal_pair_angle_max_deg": 17.488345931862106,
+          "distal_bundle_rear_angle_deg": 12.040067175245524,
+          "distal_rear_bundle_within_limits": true,
+          "material_turns": [
+            1.2697942728993057,
+            1.1825165825771924,
+            1.0313840057567996
+          ],
+          "minimum_width_for_one_pitch_um": 0.2843860547936462
+        },
+        "198000": {
+          "distal_rear_bundle_length_um": 2.538055284896843,
+          "distal_rear_bundle_start_um": 0.608381630917563,
+          "distal_rear_bundle_end_um": 3.0890634223221447,
+          "distal_shared_length_um": 3.296338703791432,
+          "distal_width_proximal_um": 0.28497143970251143,
+          "distal_width_tip_um": 0.3659465914758643,
+          "distal_pair_angle_max_deg": 17.629534202213865,
+          "distal_bundle_rear_angle_deg": 12.194795526767836,
+          "distal_rear_bundle_within_limits": true,
+          "material_turns": [
+            1.281294767047241,
+            1.1920757597686173,
+            1.0381870893865317
+          ],
+          "minimum_width_for_one_pitch_um": 0.28402100738836294
+        },
+        "200000": {
+          "distal_rear_bundle_length_um": 2.54004103726327,
+          "distal_rear_bundle_start_um": 0.5986840221384657,
+          "distal_rear_bundle_end_um": 3.0801967795700143,
+          "distal_shared_length_um": 3.2996621323968673,
+          "distal_width_proximal_um": 0.28509779864341195,
+          "distal_width_tip_um": 0.367209602967968,
+          "distal_pair_angle_max_deg": 17.802656309337703,
+          "distal_bundle_rear_angle_deg": 12.31177333664605,
+          "distal_rear_bundle_within_limits": true,
+          "material_turns": [
+            1.2925052121484886,
+            1.2022358911455295,
+            1.0462912546111274
+          ],
+          "minimum_width_for_one_pitch_um": 0.28396484412344986
+        },
+        "202000": {
+          "distal_rear_bundle_length_um": 2.543079817351165,
+          "distal_rear_bundle_start_um": 0.5912877703799623,
+          "distal_rear_bundle_end_um": 3.0755911020091737,
+          "distal_shared_length_um": 3.3069971818742734,
+          "distal_width_proximal_um": 0.2867372998863286,
+          "distal_width_tip_um": 0.36892227377415976,
+          "distal_pair_angle_max_deg": 18.05313637751856,
+          "distal_bundle_rear_angle_deg": 12.32938510367158,
+          "distal_rear_bundle_within_limits": true,
+          "material_turns": [
+            1.3054126758099975,
+            1.2116510942774024,
+            1.0547069505584004
+          ],
+          "minimum_width_for_one_pitch_um": 0.28450334981925446
+        },
+        "204000": {
+          "distal_rear_bundle_length_um": 2.522986434932205,
+          "distal_rear_bundle_start_um": 0.6056938214081155,
+          "distal_rear_bundle_end_um": 3.07029145604927,
+          "distal_shared_length_um": 3.3100643633109335,
+          "distal_width_proximal_um": 0.28877885888121196,
+          "distal_width_tip_um": 0.37082369382851427,
+          "distal_pair_angle_max_deg": 18.330746578943486,
+          "distal_bundle_rear_angle_deg": 12.33598268883867,
+          "distal_rear_bundle_within_limits": true,
+          "material_turns": [
+            1.3170790134440442,
+            1.2219785567441945,
+            1.0630052883551822
+          ],
+          "minimum_width_for_one_pitch_um": 0.2854299267874319
+        }
+      },
+      "windows": {
+        "192000-204000 us": {
+          "distal_rear_bundle_fraction_supported_by_both_poses": 1.0,
+          "distal_rear_bundle_fraction_including_transitions": 1.0,
+          "distal_axis_spread_max_um_median": 0.36596023781770315,
+          "distal_width_qualified_length_um_median": 2.538536217081175,
+          "distal_width_qualified_rear_start_um_median": 0.606384475025715,
+          "distal_width_qualified_rear_end_um_median": 3.087301541019402,
+          "distal_rear_bundle_length_um_median": 2.538536217081175,
+          "distal_rear_bundle_start_um_median": 0.606384475025715,
+          "distal_rear_bundle_end_um_median": 3.087301541019402,
+          "distal_pair_0_1_shared_proximal_um_median": 0.5602419142637075,
+          "distal_pair_0_1_shared_distal_um_median": 0.5434934975542792,
+          "distal_pair_0_1_shared_max_um_median": 0.5602419142637075,
+          "distal_pair_0_1_rear_bundle_max_um_median": 0.5602419142637075,
+          "distal_pair_0_2_shared_proximal_um_median": 0.32272140760162743,
+          "distal_pair_0_2_shared_distal_um_median": 0.6436210664072335,
+          "distal_pair_0_2_shared_max_um_median": 0.6436210664072335,
+          "distal_pair_0_2_rear_bundle_max_um_median": 0.511665603091086,
+          "distal_pair_1_2_shared_proximal_um_median": 0.5593374505545465,
+          "distal_pair_1_2_shared_distal_um_median": 0.7038812734431946,
+          "distal_pair_1_2_shared_max_um_median": 0.7038812734431946,
+          "distal_pair_1_2_rear_bundle_max_um_median": 0.5593374505545465,
+          "relative_phase_0_1_start_rad": -0.5284228303833256,
+          "relative_phase_0_1_end_rad": -0.5975337922425634,
+          "relative_phase_0_1_range_rad": 0.0738101033788583,
+          "relative_phase_0_2_start_rad": -1.4597339628200139,
+          "relative_phase_0_2_end_rad": -1.5963922964187232,
+          "relative_phase_0_2_range_rad": 0.1370509070342969,
+          "relative_phase_1_2_start_rad": -0.9313111324366883,
+          "relative_phase_1_2_end_rad": -0.9988585041761597,
+          "relative_phase_1_2_range_rad": 0.0759452452968219,
+          "work_residual_ratio": 0.00035441808913958645,
+          "signed_axial_displacement_um": -0.011955614786447548,
+          "material_turns_per_second": [
+            5.792306860802861,
+            4.875694260658425,
+            3.979819418558202
+          ],
+          "longest_two_of_three_only_ms": {
+            "0-2": 0.0,
+            "0-4": 0.0,
+            "2-4": 0.0
+          }
+        },
+        "192000-196000 us": {
+          "distal_rear_bundle_fraction_supported_by_both_poses": 1.0,
+          "distal_rear_bundle_fraction_including_transitions": 1.0,
+          "distal_axis_spread_max_um_median": 0.36349050582629405,
+          "distal_width_qualified_length_um_median": 2.5386292889321957,
+          "distal_width_qualified_rear_start_um_median": 0.61540515765089,
+          "distal_width_qualified_rear_end_um_median": 3.10029275927347,
+          "distal_rear_bundle_length_um_median": 2.5386292889321957,
+          "distal_rear_bundle_start_um_median": 0.61540515765089,
+          "distal_rear_bundle_end_um_median": 3.10029275927347,
+          "distal_pair_0_1_shared_proximal_um_median": 0.5664646406956266,
+          "distal_pair_0_1_shared_distal_um_median": 0.5436505473246478,
+          "distal_pair_0_1_shared_max_um_median": 0.5664646406956266,
+          "distal_pair_0_1_rear_bundle_max_um_median": 0.5664646406956266,
+          "distal_pair_0_2_shared_proximal_um_median": 0.3309100254535027,
+          "distal_pair_0_2_shared_distal_um_median": 0.6372557932175428,
+          "distal_pair_0_2_shared_max_um_median": 0.6372557932175428,
+          "distal_pair_0_2_rear_bundle_max_um_median": 0.5106376967739444,
+          "distal_pair_1_2_shared_proximal_um_median": 0.5555113744988522,
+          "distal_pair_1_2_shared_distal_um_median": 0.6982576866506633,
+          "distal_pair_1_2_shared_max_um_median": 0.6982576866506633,
+          "distal_pair_1_2_rear_bundle_max_um_median": 0.5554334682647084,
+          "relative_phase_0_1_start_rad": -0.5284228303833256,
+          "relative_phase_0_1_end_rad": -0.5483819014764721,
+          "relative_phase_0_1_range_rad": 0.03175235657207853,
+          "relative_phase_0_2_start_rad": -1.4597339628200139,
+          "relative_phase_0_2_end_rad": -1.497975887590555,
+          "relative_phase_0_2_range_rad": 0.044294767443797234,
+          "relative_phase_1_2_start_rad": -0.9313111324366883,
+          "relative_phase_1_2_end_rad": -0.949593986114083,
+          "relative_phase_1_2_range_rad": 0.02377427687227396,
+          "work_residual_ratio": 0.000456168616072383,
+          "signed_axial_displacement_um": -0.0027530430431371086,
+          "material_turns_per_second": [
+            5.555735446223952,
+            4.7615892402247395,
+            4.034137606078958
+          ],
+          "longest_two_of_three_only_ms": {
+            "0-2": 0.0,
+            "0-4": 0.0,
+            "2-4": 0.0
+          }
+        },
+        "196000-200000 us": {
+          "distal_rear_bundle_fraction_supported_by_both_poses": 1.0,
+          "distal_rear_bundle_fraction_including_transitions": 1.0,
+          "distal_axis_spread_max_um_median": 0.36596023781770315,
+          "distal_width_qualified_length_um_median": 2.5381586440292754,
+          "distal_width_qualified_rear_start_um_median": 0.606384475025715,
+          "distal_width_qualified_rear_end_um_median": 3.087301541019402,
+          "distal_rear_bundle_length_um_median": 2.5381586440292754,
+          "distal_rear_bundle_start_um_median": 0.606384475025715,
+          "distal_rear_bundle_end_um_median": 3.087301541019402,
+          "distal_pair_0_1_shared_proximal_um_median": 0.5602419142637075,
+          "distal_pair_0_1_shared_distal_um_median": 0.5437279633492654,
+          "distal_pair_0_1_shared_max_um_median": 0.5602419142637075,
+          "distal_pair_0_1_rear_bundle_max_um_median": 0.5602419142637075,
+          "distal_pair_0_2_shared_proximal_um_median": 0.32272140760162743,
+          "distal_pair_0_2_shared_distal_um_median": 0.6436210664072335,
+          "distal_pair_0_2_shared_max_um_median": 0.6436210664072335,
+          "distal_pair_0_2_rear_bundle_max_um_median": 0.511665603091086,
+          "distal_pair_1_2_shared_proximal_um_median": 0.5593374505545465,
+          "distal_pair_1_2_shared_distal_um_median": 0.7038812734431946,
+          "distal_pair_1_2_shared_max_um_median": 0.7038812734431946,
+          "distal_pair_1_2_rear_bundle_max_um_median": 0.5593374505545465,
+          "relative_phase_0_1_start_rad": -0.5483819014764721,
+          "relative_phase_0_1_end_rad": -0.5671788714148702,
+          "relative_phase_0_1_range_rad": 0.03236599859074207,
+          "relative_phase_0_2_start_rad": -1.497975887590555,
+          "relative_phase_0_2_end_rad": -1.5470079204212865,
+          "relative_phase_0_2_range_rad": 0.05383501369574706,
+          "relative_phase_1_2_start_rad": -0.949593986114083,
+          "relative_phase_1_2_end_rad": -0.9798290490064163,
+          "relative_phase_1_2_range_rad": 0.03483530415215341,
+          "work_residual_ratio": 0.0003225333335307721,
+          "signed_axial_displacement_um": -0.0033483919960732474,
+          "material_turns_per_second": [
+            5.6777348122957205,
+            4.929827142084286,
+            3.7268122135819537
+          ],
+          "longest_two_of_three_only_ms": {
+            "0-2": 0.0,
+            "0-4": 0.0,
+            "2-4": 0.0
+          }
+        },
+        "200000-204000 us": {
+          "distal_rear_bundle_fraction_supported_by_both_poses": 1.0,
+          "distal_rear_bundle_fraction_including_transitions": 1.0,
+          "distal_axis_spread_max_um_median": 0.3689087321442152,
+          "distal_width_qualified_length_um_median": 2.540615778295733,
+          "distal_width_qualified_rear_start_um_median": 0.5941460025846966,
+          "distal_width_qualified_rear_end_um_median": 3.073525083142599,
+          "distal_rear_bundle_length_um_median": 2.540615778295733,
+          "distal_rear_bundle_start_um_median": 0.5941460025846966,
+          "distal_rear_bundle_end_um_median": 3.073525083142599,
+          "distal_pair_0_1_shared_proximal_um_median": 0.5561260695992449,
+          "distal_pair_0_1_shared_distal_um_median": 0.5427192197436296,
+          "distal_pair_0_1_shared_max_um_median": 0.5561260695992449,
+          "distal_pair_0_1_rear_bundle_max_um_median": 0.5559851400728301,
+          "distal_pair_0_2_shared_proximal_um_median": 0.317537634033923,
+          "distal_pair_0_2_shared_distal_um_median": 0.6526412161211272,
+          "distal_pair_0_2_shared_max_um_median": 0.6526412161211272,
+          "distal_pair_0_2_rear_bundle_max_um_median": 0.5131389018394326,
+          "distal_pair_1_2_shared_proximal_um_median": 0.5741537911847242,
+          "distal_pair_1_2_shared_distal_um_median": 0.7100738445066506,
+          "distal_pair_1_2_shared_max_um_median": 0.7100738445066506,
+          "distal_pair_1_2_rear_bundle_max_um_median": 0.5736962012069612,
+          "relative_phase_0_1_start_rad": -0.5671788714148702,
+          "relative_phase_0_1_end_rad": -0.5975337922425634,
+          "relative_phase_0_1_range_rad": 0.03429408416961355,
+          "relative_phase_0_2_start_rad": -1.5470079204212865,
+          "relative_phase_0_2_end_rad": -1.5963922964187232,
+          "relative_phase_0_2_range_rad": 0.049384375997436614,
+          "relative_phase_1_2_start_rad": -0.9798290490064163,
+          "relative_phase_1_2_end_rad": -0.9988585041761597,
+          "relative_phase_1_2_range_rad": 0.03175537357026226,
+          "work_residual_ratio": 0.0002673299294842546,
+          "signed_axial_displacement_um": -0.0058541797472371915,
+          "material_turns_per_second": [
+            6.14345032388891,
+            4.93566639966625,
+            4.178508436013694
+          ],
+          "longest_two_of_three_only_ms": {
+            "0-2": 0.0,
+            "0-4": 0.0,
+            "2-4": 0.0
+          }
+        }
+      },
+      "width_sensitivity": {
+        "saved_samples": 301,
+        "median_required_rms_width_um_given_sufficient_rear_reach": 0.2844313597587113,
+        "reach_limit": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "angle_limit": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "joint_reach_and_angle_limit": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "smallest_width_supporting_90_percent_um": 0.285055721798999,
+        "time_coverage_at_widths": {
+          "0.266543": {
+            "fraction_supported_by_both_poses": 0.0,
+            "fraction_including_transitions": 0.0
+          },
+          "0.276543": {
+            "fraction_supported_by_both_poses": 0.0,
+            "fraction_including_transitions": 0.0
+          },
+          "0.286543": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "0.296543": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "0.306543": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          }
+        }
+      },
+      "distal_distance_by_slot_pair": {
+        "0-2": {
+          "start_um": 0.5432137512038063,
+          "end_um": 0.5424905858898137
+        },
+        "0-4": {
+          "start_um": 0.633936527034571,
+          "end_um": 0.6586740985431679
+        },
+        "2-4": {
+          "start_um": 0.695063718474982,
+          "end_um": 0.7137536712836471
+        }
+      },
+      "constant_rate_observation_projection": {
+        "reference_window_us": [
+          200000,
+          204000
+        ],
+        "rates_turns_per_s": [
+          6.14345032388891,
+          4.93566639966625,
+          4.178508436013694
+        ],
+        "first_complete_turn_of_all_s": 0.204,
+        "two_turn_relaxation_plus_one_turn_s": 0.6675612782183862,
+        "scope": "Constant late-window rates for scheduling only; continuity of these rates was not tested."
+      },
+      "runtime_focus": {
+        "over_one_second_steps": 0,
+        "median_s": 0.02614839599118568,
+        "p95_s": 0.04682407498476095,
+        "max_s": 0.1533285839832388,
+        "consecutive_slow_steps_separated_by_125_us": 0,
+        "over_one_second_steps_with_accepted_partition": 0
+      },
+      "distal_width_squared_change_by_slot_pair_um2": {
+        "0-2": -8.72381908708333e-05,
+        "0-4": 0.0035528941981112783,
+        "2-4": 0.0029256367256239343
+      },
+      "distal_width_squared_change_by_geometry_terms_um2": {
+        "proximal_um2": 0.0007844879965782925,
+        "position_direction_cross_um2": -0.020895916343036613,
+        "change_of_direction_um2": 0.026502721079322666
+      },
+      "input_archive_sha256": "874782485525b0802c2a74a58bdd475f05916870a80b26027ad086c975acca08",
+      "new_archive_sha256": "fad6a122e96f2718b5446e7cd1429b76cd20e875ea3d2d7eb036cf999fe1de86",
+      "plot_sha256": "4dafe5d92885f155461707f1cda5cc7bdcaf404dab5b1dc95ec6d7f86ff2279e"
+    },
+    "matched_comparison": {
+      "scope": "Same saved 192 ms state; changed settings apply after that state.",
+      "common_pose_time_us": 200520,
+      "conditions": {
+        "10 nm": {
+          "start_us": 192000,
+          "end_us": 200551,
+          "minimum_bundle_um": 2.5296153609106833,
+          "minimum_bundle_time_us": 200551,
+          "endpoint_bundle_um": 2.5296153609106833,
+          "first_geometry_miss_us": null,
+          "endpoint_separation_nm": 0.015962888954431285,
+          "matched_separation_nm": 0.08851711666313936,
+          "matched_bundle_um": 2.529690612300593,
+          "nominal_width_slack_at_end_nm": 2.771559257725542,
+          "geometry_coverage": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "archive_sha256": [
+            "4e517b941515458f4b822d8c895c17d9b697aa3d1500c77f31edd929dc0b5c65"
+          ]
+        },
+        "20 nm": {
+          "start_us": 192000,
+          "end_us": 204000,
+          "minimum_bundle_um": 2.522986434932205,
+          "minimum_bundle_time_us": 204000,
+          "endpoint_bundle_um": 2.522986434932205,
+          "first_geometry_miss_us": null,
+          "endpoint_separation_nm": 169.90737754274306,
+          "matched_separation_nm": 124.08667330811771,
+          "matched_bundle_um": 2.541506981906699,
+          "nominal_width_slack_at_end_nm": 1.1130732125681497,
+          "geometry_coverage": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "archive_sha256": [
+            "fad6a122e96f2718b5446e7cd1429b76cd20e875ea3d2d7eb036cf999fe1de86"
+          ]
+        },
+        "30 nm": {
+          "start_us": 192000,
+          "end_us": 204000,
+          "minimum_bundle_um": 2.4825107266285236,
+          "minimum_bundle_time_us": 203960,
+          "endpoint_bundle_um": 2.4825417460583785,
+          "first_geometry_miss_us": 202640,
+          "endpoint_separation_nm": 185.44557106626513,
+          "matched_separation_nm": 161.25873621128562,
+          "matched_bundle_um": 2.5234814215301618,
+          "nominal_width_slack_at_end_nm": -0.8548404026148537,
+          "geometry_coverage": {
+            "fraction_supported_by_both_poses": 0.8833333333333344,
+            "fraction_including_transitions": 0.8866666666666665
+          },
+          "archive_sha256": [
+            "3f85a498e6ef48423dd5efe9771c40d0793dadc86cfb23d9efd65f04ad9b9a77",
+            "27e18a01f37c0bdce77059ab073baa7310caaa37547fc2b52164d0ecae17f2f2"
+          ]
+        },
+        "Arm-weighted": {
+          "start_us": 192000,
+          "end_us": 204000,
+          "minimum_bundle_um": 2.378520123256843,
+          "minimum_bundle_time_us": 204000,
+          "endpoint_bundle_um": 2.378520123256843,
+          "first_geometry_miss_us": 196920,
+          "endpoint_separation_nm": 194.06779467130988,
+          "matched_separation_nm": 192.81363740362116,
+          "matched_bundle_um": 2.438379398718059,
+          "nominal_width_slack_at_end_nm": -6.0750338122254055,
+          "geometry_coverage": {
+            "fraction_supported_by_both_poses": 0.40666666666666684,
+            "fraction_including_transitions": 0.4099999999999989
+          },
+          "archive_sha256": [
+            "1383e5cd30c515bef53608b38439e1d0de4e307e712d803fe747ce170ba9b53a",
+            "a103070fe15a1e46f23d3b7b4b51712f7549c07b2ed0e0a4246cb792770a145e"
+          ]
+        }
+      },
+      "plot_sha256": "e3e784922934d559fab8d0cb652c214df24559b3d937705a8d1e772fd0359b81"
+    },
+    "independent_initial_pose": {
+      "scope": "Independent work from the initial pose; matched to the initial 10 nm geometry.",
+      "source_10nm_archive_sha256": "1355001558353f591f592b39000bf5a467ab864931e002005eaa40786f687c8e",
+      "formal_campaign_sha256": "06a02cfca1bbfdceb726387f2a08f72ef1647028c6a0229a0c6831559a543879",
+      "replay_campaign_sha256": "dab248b432677e1c0cb8712e0d80c9524d81770dae35e1b94f84e64ca2b841d7",
+      "ignored_time_fields": [
+        "duration_s",
+        "duration_value"
+      ],
+      "replay_duration_s": 0.039999999999999994,
+      "formal_duration_s": 0.11999999999999998,
+      "output_sha256": {
+        "terminal_state.npz": "31da6ec0b3e4a39aa77d86b1077b2f74d7378545bed6cc08fcbdc16ffe2ed632"
+      }
+    }
+  },
+  "local_file_sha256": {
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms/production_root_three_guard_30_native_local_follow_to_204000us/guard_geometry_margins.json": "eb38964a59e523048044c4c4054cc48bc7c387d304300665de41e2931863a9e0",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms/production_root_three_guard_30_native_local_follow_to_204000us/guard_arm_runtime_contact_clearance.json": "3fa5b229762868c3f0a40f0017230acf9a1aefe2f727d5b2406d4639209b11e6",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms/production_root_three_guard_20_native_local_from_192000us_to_204000us/guard_geometry_margins.json": "e95b9fc75804969de4da08128626460368c47bcceaebfe54684470611ee22ba9",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms/production_root_three_guard_20_native_local_from_192000us_to_204000us/guard20_runtime_contact_clearance.json": "cc2b1dcccd155ce7e73e42e195e78c6bfbe8590f89a7158d15c44193bcdb498f",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms/production_root_three_guard_20_native_local_from_192000us_to_204000us/guard_192_204ms_summary.json": "c0fa5b8cf1742ff326445ab2684c2d41da7212d7f6929622f3756f7e8571e4ef",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/contact_guard_compare_20_30/guard_contact_bundle_comparison.json": "aeb4ad5b8627ce6f00e9d8d90426ac1bc3b2af0c39f514739eb31a5c15a48425",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/matched_guard_initial_state/manifest.json": "75cdffd13b893ad6d53ddb06cbd41dc96a95ab15453765e4f013586882434b44",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/package_guard_dose_comparison.py": "ec808bac1e500c414ab9a946c18a07fd2ebf5ac3f1b8e62d9c3880726af3f963",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/matched_guard_initial_state/terminal_state.npz": "31da6ec0b3e4a39aa77d86b1077b2f74d7378545bed6cc08fcbdc16ffe2ed632",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/contact_guard_compare_20_30/guard_contact_bundle_comparison.png": "e3e784922934d559fab8d0cb652c214df24559b3d937705a8d1e772fd0359b81",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms/production_root_three_guard_20_native_local_from_192000us_to_204000us/manifest.json": "08db890bae82bc7bd6ea7552db3b69b40c11bca395e9390d6085bc3d6d662898",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms/production_root_three_guard_30_native_local_from_192000us_to_196000us/manifest.json": "2b49bcc69ef00dc4d2db4257c069dad76bcc3b0fc06b39b0479359a43b683182",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms/production_root_three_guard_30_native_local_follow_to_204000us/manifest.json": "90a59b28ada0b3fd4a8c3c8bf60f2749c39688fd846aeef60efdb52b87330744",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms/production_root_three_guard_10_native_1us_partition8_post_first_to_216000us/manifest.json": "44e96e6bcbaed16f23a620d2dd033c6cba2dbd3fdd0eb2e256c3acfb2ccf8163",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms/production_root_three_arm_weighted_192ms_follow_to_204000us/manifest.json": "4d4a2684ae448ce89968f71ae97fd661943dd4569a1655ce56f94993bd8c3db2",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms/production_root_three_guard_10_native_1us_partition8_follow_to_192000us/manifest.json": "776e614139394e8580da1ae596c42f4c38d40c868146717035455a3578be8134",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/prepare_guard_initial_pose.py": "e9c7e3ae51ce4bdb2341ab215f9701a9297b76ee7b0896c3ce197e1ae1f832e9",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/review_guard_weighting_comparison_plot.py": "0fc85720f808eb78fbc5c495d2f036220e15731479855f66fd8c32b73135539a",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/review_guard_geometry_margins.py": "5074c4f4dd9a990fc95dd3239cdc473e121c9f8917a8d8fc322b51452c4f6cbe",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/review_guard_contact_clearance.py": "13ea50569c6ef73c15e9cfbbaaf2bbe9dea8d2f10bea450ac5a552d3a89a5678"
+  }
+}
