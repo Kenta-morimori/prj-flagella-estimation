@@ -1,0 +1,253 @@
+{
+  "body_convex_hull": {
+    "vector_352p5": {
+      "closest_to_body_convex_hull": {
+        "t_us": 31960,
+        "distance_um": 0.19090435031322095,
+        "lower_um": 0.19090435031322073,
+        "slot": 4,
+        "segment": [
+          52,
+          53
+        ],
+        "idx": 20,
+        "nonbonded_body_flag_bead_um": 0.2775308200998668
+      },
+      "initial": {
+        "t_us": 0,
+        "distance_um": 0.2049999999999998,
+        "lower_um": 0.20499999999999974,
+        "slot": 4,
+        "segment": [
+          52,
+          53
+        ],
+        "idx": 20,
+        "nonbonded_body_flag_bead_um": 0.2598463981073148
+      },
+      "end": {
+        "t_us": 31960,
+        "distance_um": 0.19090435031322095,
+        "lower_um": 0.19090435031322073,
+        "slot": 4,
+        "segment": [
+          52,
+          53
+        ],
+        "idx": 20,
+        "nonbonded_body_flag_bead_um": 0.2775308200998668
+      },
+      "independent_qp_um": 0.19090435031322617,
+      "observed_inside_hull_sample_count": 0,
+      "minimum_nonbonded_body_flag_bead": {
+        "t_us": 17400,
+        "distance_um": 0.19509276164126596,
+        "lower_um": 0.19509276164126532,
+        "slot": 4,
+        "segment": [
+          52,
+          53
+        ],
+        "idx": 20,
+        "nonbonded_body_flag_bead_um": 0.2561234785111422
+      },
+      "sample_count": 801
+    },
+    "root_three_352p5": {
+      "closest_to_body_convex_hull": {
+        "t_us": 5880,
+        "distance_um": 0.14376477183039915,
+        "lower_um": 0.14376477183039138,
+        "slot": 2,
+        "segment": [
+          41,
+          42
+        ],
+        "idx": 10,
+        "nonbonded_body_flag_bead_um": 0.25052550373996274
+      },
+      "initial": {
+        "t_us": 0,
+        "distance_um": 0.2049999999999998,
+        "lower_um": 0.20499999999999974,
+        "slot": 4,
+        "segment": [
+          52,
+          53
+        ],
+        "idx": 20,
+        "nonbonded_body_flag_bead_um": 0.2598463981073148
+      },
+      "end": {
+        "t_us": 40000,
+        "distance_um": 0.1772452330880473,
+        "lower_um": 0.17724523308804702,
+        "slot": 0,
+        "segment": [
+          30,
+          31
+        ],
+        "idx": 0,
+        "nonbonded_body_flag_bead_um": 0.2553356709852045
+      },
+      "independent_qp_um": 0.14376477183039443,
+      "observed_inside_hull_sample_count": 0,
+      "minimum_nonbonded_body_flag_bead": {
+        "t_us": 5960,
+        "distance_um": 0.14935317461327652,
+        "lower_um": 0.14935317461327607,
+        "slot": 2,
+        "segment": [
+          41,
+          42
+        ],
+        "idx": 10,
+        "nonbonded_body_flag_bead_um": 0.2410070550779358
+      },
+      "sample_count": 1002
+    },
+    "root_three_0": {
+      "closest_to_body_convex_hull": {
+        "t_us": 5880,
+        "distance_um": 0.1417328471588765,
+        "lower_um": 0.14173284715887546,
+        "slot": 2,
+        "segment": [
+          41,
+          42
+        ],
+        "idx": 10,
+        "nonbonded_body_flag_bead_um": 0.2438098109167726
+      },
+      "initial": {
+        "t_us": 0,
+        "distance_um": 0.20499999999999968,
+        "lower_um": 0.20499999999999968,
+        "slot": 4,
+        "segment": [
+          52,
+          53
+        ],
+        "idx": 20,
+        "nonbonded_body_flag_bead_um": 0.25983751701065616
+      },
+      "end": {
+        "t_us": 40000,
+        "distance_um": 0.16950893496822006,
+        "lower_um": 0.1695089349682133,
+        "slot": 4,
+        "segment": [
+          52,
+          53
+        ],
+        "idx": 20,
+        "nonbonded_body_flag_bead_um": 0.26043072197791406
+      },
+      "independent_qp_um": 0.14173284715887707,
+      "observed_inside_hull_sample_count": 0,
+      "minimum_nonbonded_body_flag_bead": {
+        "t_us": 6560,
+        "distance_um": 0.18311809141956958,
+        "lower_um": 0.1831180914195737,
+        "slot": 0,
+        "segment": [
+          30,
+          31
+        ],
+        "idx": 0,
+        "nonbonded_body_flag_bead_um": 0.24166407514379476
+      },
+      "sample_count": 1002
+    }
+  },
+  "time_step_replay": {
+    "interval_us": [
+      3400,
+      3920
+    ],
+    "runs": {
+      "4": {
+        "minimum_um": 0.1644030308245796,
+        "time_of_minimum_us": 3632,
+        "segment_ids": [
+          [
+            2,
+            8
+          ],
+          [
+            41,
+            42
+          ]
+        ],
+        "at_3640us_um": 0.16441541681197114,
+        "max_archived_position_difference_m": 0.0,
+        "max_archived_twist_difference_rad": 0.0
+      },
+      "2": {
+        "minimum_um": 0.16444163656007213,
+        "time_of_minimum_us": 3632,
+        "segment_ids": [
+          [
+            2,
+            8
+          ],
+          [
+            41,
+            42
+          ]
+        ],
+        "at_3640us_um": 0.1644584454723574,
+        "end_position_difference_vs_4us_nm": 1.0615856170950706
+      },
+      "1": {
+        "minimum_um": 0.16446093869262465,
+        "time_of_minimum_us": 3632,
+        "segment_ids": [
+          [
+            2,
+            8
+          ],
+          [
+            41,
+            42
+          ]
+        ],
+        "at_3640us_um": 0.16447997199236852,
+        "end_position_difference_vs_4us_nm": 1.603119092520667
+      }
+    }
+  },
+  "repulsion_sensitivity": {
+    "interval_us": [
+      3400,
+      4400
+    ],
+    "same_initial_position_and_local_twist": true,
+    "runs": {
+      "1.0": {
+        "equilibrium_solution_not_tested": true,
+        "observed_minimum_centerline_um": 0.1644030308245796,
+        "terminal_centerline_um": 0.17336221188585632,
+        "terminal_bundle_um": 3.3383222081973583,
+        "terminal_body_side_um": 0.6918208943807279,
+        "repulsion_amplitude_over_T": 1.0
+      },
+      "1.5": {
+        "equilibrium_solution_not_tested": true,
+        "observed_minimum_centerline_um": 0.16976174884384812,
+        "terminal_centerline_um": 0.17984986785884458,
+        "terminal_bundle_um": 3.338944761075632,
+        "terminal_body_side_um": 0.690885045477719,
+        "repulsion_amplitude_over_T": 1.5
+      },
+      "2.0": {
+        "equilibrium_solution_not_tested": true,
+        "observed_minimum_centerline_um": 0.17314534606950768,
+        "terminal_centerline_um": 0.1840640847541845,
+        "terminal_bundle_um": 3.339389665125928,
+        "terminal_body_side_um": 0.6902143768759617,
+        "repulsion_amplitude_over_T": 2.0
+      }
+    }
+  }
+}
