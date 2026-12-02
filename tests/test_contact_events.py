@@ -11,7 +11,11 @@ from sim_swim.analysis.multi_run_campaign import (
     load_yaml,
     normalize_campaign_config,
 )
-from sim_swim.dynamics.contact_event_bounds import _gradient_bounds, _verify_separation
+from sim_swim.dynamics.contact_event_bounds import (
+    _gradient_bounds,
+    _projected_reactions,
+    _verify_separation,
+)
 from sim_swim.dynamics.contact_events import _FrozenContacts
 from sim_swim.dynamics.contact_integration import (
     _distance_gradient,
@@ -22,6 +26,20 @@ from sim_swim.model.builder import ModelBuilder
 from sim_swim.sim.params import SimulationConfig
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_almost_dependent_contact_reactions_keep_the_small_normal_direction():
+    weighted = np.array(
+        [[[1.0, 0.0, 0.0], [1.0, 1.0, 0.0]], [[1.0, 0.0, 0.0], [1.0, 4e-11, 0.0]]]
+    )
+    singular = np.linalg.svd(weighted, compute_uv=False)
+    assert np.linalg.det(weighted[1] @ weighted[1].T) == 0
+    expected = np.array([[0.2, 0.4], [0.3, 0.6]])
+    scale = 2.0
+    force = -scale * np.einsum("bij,bi->bj", weighted, expected)
+    np.testing.assert_allclose(
+        _projected_reactions(weighted, singular, force, scale), expected, atol=1e-14
+    )
 
 
 def test_batched_contact_rows_match_individual_pairs():

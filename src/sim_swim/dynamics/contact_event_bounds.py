@@ -320,6 +320,27 @@ def _gradient_bounds(controls, positions, pairs):
     )
 
 
+def _projected_reactions(weighted, singular, force, scale):
+    """Solve for the reaction without forming normal equations near rank loss."""
+    reaction = np.empty(weighted.shape[:2])
+    # Forming W W.T squares the condition number of W. Use the orthogonal
+    # basis of W.T before that product loses its smallest singular direction.
+    gram_roundoff = weighted.shape[-1] * np.finfo(weighted.dtype).eps
+    near_dependent = singular[:, -1] <= np.sqrt(gram_roundoff) * singular[:, 0]
+    use_qr = np.any(near_dependent)
+    ordinary_rows = ~near_dependent if use_qr else slice(None)
+    ordinary = weighted[ordinary_rows]
+    if len(ordinary):
+        gram = ordinary @ ordinary.transpose(0, 2, 1)
+        rhs = -np.einsum("bij,bj->bi", ordinary, force[ordinary_rows]) / scale
+        reaction[ordinary_rows] = np.linalg.solve(gram, rhs[..., None])[..., 0]
+    if use_qr:
+        basis, upper = np.linalg.qr(weighted[near_dependent].transpose(0, 2, 1))
+        rhs = -np.einsum("bji,bj->bi", basis, force[near_dependent]) / scale
+        reaction[near_dependent] = np.linalg.solve(upper, rhs[..., None])[..., 0]
+    return reaction
+
+
 def _reaction_intervals(system, controls, faces, inside, mobility_norm):
     pairs = system.pairs[np.r_[faces, inside]]
     keys, gradients, change = _gradient_bounds(controls, system.positions, pairs)
@@ -373,12 +394,9 @@ def _reaction_intervals(system, controls, faces, inside, mobility_norm):
             x[independent]
             for x in (normals, normal_change, weighted, singular, variation)
         )
-        gram = weighted @ weighted.transpose(0, 2, 1)
-        rhs = (
-            -np.einsum("bij,bj->bi", weighted, force[rows] @ system.mobility_factor)
-            / reaction_scale
+        reaction = _projected_reactions(
+            weighted, singular, force[rows] @ system.mobility_factor, reaction_scale
         )
-        reaction = np.linalg.solve(gram, rhs[..., None])[..., 0]
         velocity = (
             force[rows] + reaction_scale * np.einsum("bij,bi->bj", normals, reaction)
         ) @ system.mobility

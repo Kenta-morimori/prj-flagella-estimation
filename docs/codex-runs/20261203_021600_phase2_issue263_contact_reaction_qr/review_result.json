@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "ほぼ従属する接触反力方向で正規方程式が特異になる例を確認し、既存の経路判定に渡す反力をQR分解で計算するよう修正した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "2 µsの同一保存点再生は、反力の細分化上限で引き続き止まる。",
+    "保存点からの細刻み再生の範囲は32 µs。初期状態からの候補比較は保留。",
+    "cs10の既存予約54は別の固定コミットで、今回の修正を含まない。"
+  ],
+  "tests_reviewed": [
+    "実軌道の近接した接触2方向で特異値の比と正規方程式の負の最小固有値を確認した。",
+    "通常の入力と正規方程式が丸めで特異になる入力を混在させ、各反力が理論値に一致することを確認した。",
+    "停止点から2、1、0.5、0.25 µsで32 µsを試した。細刻みの受理ステップ、束長、最小離隔が改修前の値と一致した。",
+    "接触関連の対象テスト33件、Ruff check、Ruff format、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_021600_phase2_issue263_contact_reaction_qr/evidence.json"
+  ],
+  "user_review_points": [
+    "反力計算の数値安定化と、2 µsの経路証明が引き続き保留であることを確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "同一の反力方程式の解法を丸めに強い値へ修正した。経路判定は共通の基準を使用する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54の固定版で2 µsと1 µsの効果を比較し、追加の実機条件を決める。"
+  ]
+}
