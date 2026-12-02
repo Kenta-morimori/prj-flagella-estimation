@@ -128,7 +128,7 @@ def test_batched_contact_rows_match_individual_pairs():
         system.gradients(positions, indices)
 
 
-def test_contact_and_release_with_separated_endpoints():
+def test_contact_and_release_with_separated_endpoints(monkeypatch):
     cutoff, decay, fc, mobility, dt = 1e-7, 5e-8, 1e-12, 1e9, 4e-4
     q = cutoff * np.array([[-2, 0, 0], [2, 0, 0], [0, -2, 1.04], [0, 2, 1.04]])
     normal = np.array([-0.5, -0.5, 0.5, 0.5])[:, None] * np.array([0, 0, 1])
@@ -149,6 +149,22 @@ def test_contact_and_release_with_separated_endpoints():
         64 * np.finfo(float).eps * abs(q).max(),
     )
     displacement, loss = system.solve(0.0, max_step=0.25)
+    partition_trials = []
+
+    def decline_partition():
+        partition_trials.append(True)
+        return None
+
+    with monkeypatch.context() as patch:
+        patch.setattr(
+            "sim_swim.dynamics.contact_event_bounds._PARTITION_TRIAL_INTERVALS", 1
+        )
+        resumed_displacement, resumed_loss = system.solve(
+            0.0, max_step=0.25, try_partition=decline_partition
+        )
+    assert partition_trials == [True]
+    np.testing.assert_array_equal(resumed_displacement, displacement)
+    assert resumed_loss == loss
 
     # In units of dt and M*Fc*dt, before contact the sum of the two modal
     # displacements obeys S'=a+b-2*k*S; their difference obeys D'=a-b.

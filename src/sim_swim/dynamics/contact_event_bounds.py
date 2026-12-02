@@ -8,6 +8,10 @@ from math import comb
 
 import numpy as np
 
+# Work threshold for trying the alternative path. A declined partition
+# leaves the ordinary subdivision budget available.
+_PARTITION_TRIAL_INTERVALS = 1024
+
 
 class UnresolvedEventPath(RuntimeError):
     """The dense position curve could not be enclosed in its assigned cutoff region."""
@@ -425,8 +429,8 @@ def _reaction_intervals(system, controls, faces, inside, mobility_norm):
     return verified
 
 
-def verify_event_path(system, arcs):
-    """Bound the dense trajectory's cutoff signs and the sliding reactions on each arc."""
+def verify_event_path(system, arcs, *, try_partition=None):
+    """Certify the dense path, or return a separately certified partition."""
     regions = defaultdict(list)
     for solution, modes in arcs:
         for dense, right in zip(
@@ -457,6 +461,11 @@ def verify_event_path(system, arcs):
         examined = 0
         for _ in range(31):
             examined += len(controls)
+            if try_partition is not None and examined > _PARTITION_TRIAL_INTERVALS:
+                partition = try_partition()
+                try_partition = None
+                if partition is not None:
+                    return partition
             if examined > 150000:
                 break
             accepted = _reaction_intervals(

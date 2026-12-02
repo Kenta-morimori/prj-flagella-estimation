@@ -258,7 +258,7 @@ class _FrozenContacts:
             raise RuntimeError("Unresolved contact transition")
         return new
 
-    def solve(self, initial_potential, max_step):
+    def solve(self, initial_potential, max_step, *, try_partition=None):
         state = np.zeros(self.positions.size + 1)
         dx = self.displacement(state)
         gaps = np.array([self.gap(dx, pair) for pair in self.pairs])
@@ -303,7 +303,9 @@ class _FrozenContacts:
         dx = self.displacement(state)
         loss = float(state[-1] * self.energy_unit)
         self.verify_work(dx, loss, initial_potential)
-        verify_event_path(self, arcs)
+        partition = verify_event_path(self, arcs, try_partition=try_partition)
+        if partition is not None:
+            return partition
         return dx, loss
 
     def verify_work(self, dx, loss, initial_potential):
@@ -459,17 +461,14 @@ def _resolve_event_step(
                 travel,
                 eps,
             )
-            # An entry and exit can lie between two ODE nodes. Localize again
-            # at finer internal resolution if the whole-path check detects this.
-            try:
-                for max_step in (0.25, 0.0625):
-                    try:
-                        return system.solve(initial_potential, max_step=max_step)
-                    except UnresolvedEventPath:
-                        continue
-                return system.solve(initial_potential, max_step=0.015625)
-            except UncertifiedSlidingReactions:
-                recovered = _partition_frozen_step(
+            partition_attempted = False
+
+            def try_partition():
+                nonlocal partition_attempted
+                if partition_attempted:
+                    return None
+                partition_attempted = True
+                return _partition_frozen_step(
                     system,
                     initial_potential,
                     initial_repulsion,
@@ -477,6 +476,22 @@ def _resolve_event_step(
                     segment_pairs,
                     amplitude,
                 )
+
+            # An entry and exit can lie between two ODE nodes. Localize again
+            # at finer internal resolution if the whole-path check detects this.
+            try:
+                for max_step in (0.25, 0.0625):
+                    try:
+                        return system.solve(
+                            initial_potential, max_step, try_partition=try_partition
+                        )
+                    except UnresolvedEventPath:
+                        continue
+                return system.solve(
+                    initial_potential, 0.015625, try_partition=try_partition
+                )
+            except UncertifiedSlidingReactions:
+                recovered = try_partition()
                 if recovered is None:
                     raise
                 return recovered
