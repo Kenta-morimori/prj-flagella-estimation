@@ -275,6 +275,11 @@ class _FrozenContacts:
         while start < 1:
             signature = (start, tuple(modes))
             if signature in visited or len(visited) > 100:
+                # A finite-precision release can re-enter at the same time.
+                if try_partition is not None:
+                    partition = try_partition()
+                    if partition is not None:
+                        return partition
                 raise RuntimeError("Unresolved sequence of contact events")
             visited.add(signature)
             arc, event = self.integrate_arc(start, state, modes, max_step, release_gap)

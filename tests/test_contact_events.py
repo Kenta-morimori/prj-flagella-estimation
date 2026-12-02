@@ -1,6 +1,7 @@
 """Fixed-clock finite-segment contact events and the whole-interval checks."""
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -75,6 +76,46 @@ def test_partition_keeps_outer_stiffness_and_disallows_an_out_of_reach_endpoint(
         is None
     )
     np.testing.assert_array_equal(system.positions, initial)
+
+
+@pytest.mark.parametrize("partition_succeeds", [True, False])
+def test_zero_time_contact_cycle_tries_the_verified_partition(
+    monkeypatch, partition_succeeds
+):
+    positions = np.array([[0, 0, 0], [1, 0, 0], [0, 2, 0], [1, 2, 0]], dtype=float)
+    system = _FrozenContacts(
+        positions,
+        np.eye(12),
+        np.empty((0, 12)),
+        np.zeros(12),
+        0.1,
+        0.1,
+        1.0,
+        0.2,
+        np.arange(4).reshape(1, 4),
+        np.full(4, 0.2),
+        1e-14,
+    )
+    monkeypatch.setattr(system, "gap", lambda *_: system.eps / 2)
+
+    def zero_time_arc(start, state, modes, _max_step, _release_gap):
+        next_mode = 0 if modes[0] == 1 else 1
+        return SimpleNamespace(t=[start], y=state[:, None]), (0, next_mode)
+
+    monkeypatch.setattr(system, "integrate_arc", zero_time_arc)
+    verified = (np.zeros_like(positions), 0.0)
+    attempts = []
+
+    def try_partition():
+        attempts.append(True)
+        return verified if partition_succeeds else None
+
+    if partition_succeeds:
+        assert system.solve(0.0, 0.25, try_partition=try_partition) is verified
+    else:
+        with pytest.raises(RuntimeError, match="Unresolved sequence of contact events"):
+            system.solve(0.0, 0.25, try_partition=try_partition)
+    assert attempts == [True]
 
 
 def test_batched_contact_rows_match_individual_pairs():
