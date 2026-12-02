@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "24 msの同じ保存状態からの刻み依存と、初期位相摂動の起動条件を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "刻み比較の区間は24–25 ms。初期条件からの40 ms比較は予約54で行う。",
+    "位相摂動の確認は局所の240 µs。固定した実行設定と複数周期の観測が残る。"
+  ],
+  "tests_reviewed": [
+    "同じ保存座標とモーター状態から2 µsで500ステップ、1 µsで1,000ステップを再開し、束長、個々の座標、材料位相、仕事収支を照合した。",
+    "既存の位相オフセット設定を3付着slotで±2°・±5°について確認した。",
+    "元の自然形状を保持した局所検証で基準と第2鎖±5°の共通QCを確認した。",
+    "評価済みの予約53軌道を合成的に時間変更し、同時刻と同じ材料回転量で比較する手順を照合した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261203_012600_phase2_issue263_checkpoint_step_probe/evidence.json"
+  ],
+  "user_review_points": ["局所の座標差、束全体の幾何差と、初期位相摂動の適用条件を確認する。"],
+  "adr_required": false,
+  "adr_reason": "固定条件の局所検証記録。物理設定、出力契約、共通QCは維持する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約54の40 msを比較し、0.12秒へ進める条件と位相摂動の実行入力を確定する。"]
+}

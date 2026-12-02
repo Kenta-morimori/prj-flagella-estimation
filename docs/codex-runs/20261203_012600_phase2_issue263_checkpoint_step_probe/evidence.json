@@ -1,0 +1,226 @@
+{
+  "fixed_reservation": 54,
+  "fixed_commit": "48fd4b64c20bc8d4ec76df9042510f2dca567294",
+  "checkpoint_replay": {
+    "archive_sha256": "c27ec66b920de3faed97aa988723f61bae7501689764ffeeb27f9c07072b0389",
+    "checkpoint_s": 0.023999999999997683,
+    "horizon_us": 1000,
+    "common_sample_us": 1000,
+    "max_coordinate_error_nm": 60.127809653608374,
+    "max_overlap_error_nm": 4.268410886444585,
+    "coordinate_error_witness": {
+      "offset_us": 800,
+      "bead": 42,
+      "flag_id": 1,
+      "endpoint_error_nm": 41.20480954238488
+    },
+    "peak_coordinate_error_by_flag_nm": {
+      "0": 58.01338040947892,
+      "1": 60.127809653608374,
+      "2": 58.11713898186903
+    },
+    "runs": {
+      "2": {
+        "condition_id": "nf03_g1_arm_weighted_dt2us",
+        "delta_energy_J": 1.6096786485476885e-21,
+        "error": null,
+        "executed_us": 1000,
+        "final_geometry": [
+          2.7887112213828793,
+          1.229603750235208,
+          4.015958329668913,
+          1.1213206146328278,
+          2.355667132392187
+        ],
+        "flagella_turns": [
+          0.006335036773197354,
+          0.009084396041314696,
+          0.005468266147860131
+        ],
+        "flagella_phase_valid": [
+          true,
+          true,
+          true
+        ],
+        "minimum_body_flagellum_gap_um": 0.18580692738455643,
+        "wall_s": 7.285905124968849,
+        "work_residual_ratio": 0.00025242098678847645
+      },
+      "1": {
+        "condition_id": "nf03_g1_arm_weighted_dt1us",
+        "delta_energy_J": 3.5671765482200114e-22,
+        "error": null,
+        "executed_us": 1000,
+        "final_geometry": [
+          2.78786838807026,
+          1.2320957733646483,
+          4.017577265895241,
+          1.1270794658827945,
+          2.371100045952762
+        ],
+        "flagella_turns": [
+          0.006437872239308563,
+          0.008850527585347993,
+          0.006326596022220631
+        ],
+        "flagella_phase_valid": [
+          true,
+          true,
+          true
+        ],
+        "minimum_body_flagellum_gap_um": 0.1865457660081175,
+        "wall_s": 13.62700399995083,
+        "work_residual_ratio": 0.00012619559752632934
+      }
+    }
+  },
+  "phase_setting_preflight": {
+    "scope": "configuration preflight only",
+    "configured_geometry": "conf/phase2_initial/2010_hex_nf3_g1_proximal_pivot.json",
+    "rows": [
+      {
+        "slot": 0,
+        "offset_deg": -5,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      },
+      {
+        "slot": 0,
+        "offset_deg": -2,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      },
+      {
+        "slot": 0,
+        "offset_deg": 2,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      },
+      {
+        "slot": 0,
+        "offset_deg": 5,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      },
+      {
+        "slot": 2,
+        "offset_deg": -5,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      },
+      {
+        "slot": 2,
+        "offset_deg": -2,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      },
+      {
+        "slot": 2,
+        "offset_deg": 2,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      },
+      {
+        "slot": 2,
+        "offset_deg": 5,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      },
+      {
+        "slot": 4,
+        "offset_deg": -5,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      },
+      {
+        "slot": 4,
+        "offset_deg": -2,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      },
+      {
+        "slot": 4,
+        "offset_deg": 2,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      },
+      {
+        "slot": 4,
+        "offset_deg": 5,
+        "accepted": false,
+        "cause": "Physical phase offset requires a coaxial attachment"
+      }
+    ]
+  },
+  "phase_local_startup": {
+    "phase_positions_sha256": "b15fc5946d992d2794964887d2aa8867820892ea9dce67185a6822735c1526bc",
+    "results": {
+      "0": {
+        "status": "pass",
+        "scope": "fixed rest state, local coordinate substitution where offset is nonzero",
+        "steps": 120,
+        "error": null,
+        "final_s": 0.00023999999999999963,
+        "turns": [
+          0.002921461742138781,
+          0.00307111951376432,
+          0.0026403424789823264
+        ],
+        "final_bundle_geometry": [
+          3.3445006141218103,
+          0.6913285438540487,
+          4.033604659049157,
+          0.00932133626579166,
+          2.0898358018072907
+        ],
+        "initial_min_active_segment_distance_um": null
+      },
+      "-5": {
+        "status": "pass",
+        "scope": "fixed rest state, local coordinate substitution where offset is nonzero",
+        "steps": 120,
+        "error": null,
+        "final_s": 0.00023999999999999963,
+        "turns": [
+          0.002926328125588014,
+          0.0031465743828770366,
+          0.0026443392310943905
+        ],
+        "final_bundle_geometry": [
+          3.343918421763197,
+          0.6918886994273734,
+          4.0335871537886305,
+          0.1891437989177386,
+          2.0878876355743197
+        ],
+        "initial_min_active_segment_distance_um": 0.20050012765237385
+      },
+      "5": {
+        "status": "pass",
+        "scope": "fixed rest state, local coordinate substitution where offset is nonzero",
+        "steps": 120,
+        "error": null,
+        "final_s": 0.00023999999999999963,
+        "turns": [
+          0.002917192875267444,
+          0.002997933095005862,
+          0.00263659180585033
+        ],
+        "final_bundle_geometry": [
+          3.345053450584333,
+          0.6908135946690296,
+          4.0336449040678515,
+          0.17904228892040763,
+          2.0885552540235572
+        ],
+        "initial_min_active_segment_distance_um": 0.2049999999999998
+      }
+    }
+  },
+  "comparison_check": {
+    "source": "reservation 53 root-three common-QC pass trajectory",
+    "retiming_factor": 1.2,
+    "same_rotation_max_bundle_error_um": 0.0,
+    "same_time_max_bundle_error_um": 0.2351589564749239
+  }
+}
