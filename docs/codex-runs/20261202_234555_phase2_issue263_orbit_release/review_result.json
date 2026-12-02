@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "軸角と駆動の効果を同じ回転量で比較し、既存の指定周期経路から自由再生した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "周期経路から自由にした分岐は完全回転より先に長さ基準を外れた。3本の横ずれを戻した分岐でも維持時間は延びなかった。"
+  ],
+  "tests_reviewed": [
+    "既存の座標ファイルのSHA-256を確認し、新しい束指標で経路の768姿勢と区間下限を再計算した。",
+    "駆動と曲げ剛性を指定して自由再生の姿勢を照合し、352.5°からの最初の基準不足を4/2 µs刻みで再現した。",
+    "初期240 µsの共通QC、同じ回転量での束長、保存姿勢の位相と重心のずれを確認した。",
+    "24 msの保存姿勢で3本の重心を戻した分岐を同じ駆動で再生し、最初の長さ不足を照合した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261202_234555_phase2_issue263_orbit_release/evidence.json"
+  ],
+  "user_review_points": ["指定経路の幾何の成立と、自由再生における束の開きを区別して確認する。"],
+  "adr_required": false,
+  "adr_reason": "既存モデルの局所診断であり、正式な物理設定、選定基準、実行先は更新していない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["実行中の根元曲げ剛性0.1倍の352.5°と270°について、束の開きと回転量を比較する。"]
+}
