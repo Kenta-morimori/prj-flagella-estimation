@@ -1,0 +1,818 @@
+{
+  "source_commit": "3a9b38f662c56329d7e1f3e1dbfbc129de6cf24a",
+  "archive_sha256": "e2a2e5eab5938c43159d7d18aa1e4e2a8d6b0c700d514ebe68a93fe8dba5fadd",
+  "common_checkpoint_us": 8138,
+  "checkpoint_twist_sha256": "777652cab0686e927200612515959e62327ec8393580c0dba532d38b9db34504",
+  "base_trace_scope": "Dense arcs of the rejected trial step. Verification intercepted after the work balance check.",
+  "original_slide_trial_arcs": [
+    {
+      "arc_start_us": 0.0,
+      "arc_end_us": 0.11086513446460573,
+      "new_transition": [
+        0,
+        0
+      ],
+      "initial": {
+        "indices": [],
+        "no_sliding_faces": true
+      },
+      "end": {
+        "indices": [],
+        "no_sliding_faces": true
+      }
+    },
+    {
+      "arc_start_us": 0.11086513446460573,
+      "arc_end_us": 0.9633708439125068,
+      "new_transition": [
+        0,
+        1
+      ],
+      "initial": {
+        "indices": [
+          0,
+          5,
+          6
+        ],
+        "contact_pairs": [
+          [
+            0,
+            1,
+            31,
+            32
+          ],
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ]
+        ],
+        "unbounded": [
+          0.6106391207393518,
+          0.6106391207393516,
+          0.6106391207393516
+        ],
+        "bounded": [
+          0.6106391207393518,
+          0.6106391207393516,
+          0.6106391207393516
+        ],
+        "raw_normal_m_per_s": [
+          -5.421010862427522e-20,
+          -5.421010862427522e-20,
+          -1.2874900798265365e-19
+        ],
+        "bounded_normal_m_per_s": [
+          -5.421010862427522e-20,
+          -5.421010862427522e-20,
+          -1.2874900798265365e-19
+        ],
+        "select_faces_tolerance_m_per_s": 8.537568330519757e-14,
+        "raw_velocity_inf_m_per_s": 0.0008537568330519757,
+        "bounded_velocity_inf_m_per_s": 0.0008537568330519757,
+        "normalized_singular_values": [
+          1.0,
+          1.2344488630542675e-16,
+          3.437527034190468e-17
+        ]
+      },
+      "end": {
+        "indices": [
+          0,
+          5,
+          6
+        ],
+        "contact_pairs": [
+          [
+            0,
+            1,
+            31,
+            32
+          ],
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ]
+        ],
+        "unbounded": [
+          0.6123580756890704,
+          0.6123580756881668,
+          0.6123580756890705
+        ],
+        "bounded": [
+          0.6123580756890704,
+          0.6123580756881668,
+          0.6123580756890705
+        ],
+        "raw_normal_m_per_s": [
+          3.050809388102649e-16,
+          -6.101076675119055e-16,
+          3.0501317617448453e-16
+        ],
+        "bounded_normal_m_per_s": [
+          3.050809388102649e-16,
+          -6.101076675119055e-16,
+          3.0501317617448453e-16
+        ],
+        "select_faces_tolerance_m_per_s": 8.537485675965496e-14,
+        "raw_velocity_inf_m_per_s": 0.0008537485675965495,
+        "bounded_velocity_inf_m_per_s": 0.0008537485675965495,
+        "normalized_singular_values": [
+          1.0,
+          9.99748456391526e-13,
+          1.3289294405637522e-16
+        ]
+      }
+    },
+    {
+      "arc_start_us": 0.9633708439125068,
+      "arc_end_us": 0.9633708439125068,
+      "new_transition": [
+        0,
+        0
+      ],
+      "initial": {
+        "indices": [
+          5,
+          6
+        ],
+        "contact_pairs": [
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ]
+        ],
+        "unbounded": [
+          8547126835976.523,
+          -8547126835962.074
+        ],
+        "bounded": [
+          1.0,
+          0.8370742270540668
+        ],
+        "raw_normal_m_per_s": [
+          3.687156123069544e-08,
+          3.6871561230742876e-08
+        ],
+        "bounded_normal_m_per_s": [
+          -9.15134396213546e-16,
+          -2.0328790734103208e-20
+        ],
+        "select_faces_tolerance_m_per_s": 8.537485675965494e-14,
+        "raw_velocity_inf_m_per_s": 0.0008489515467489941,
+        "bounded_velocity_inf_m_per_s": 0.0008537485675965494,
+        "normalized_singular_values": [
+          1.0,
+          1.0603451348955094e-12
+        ]
+      },
+      "end": {
+        "indices": [
+          5,
+          6
+        ],
+        "contact_pairs": [
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ]
+        ],
+        "unbounded": [
+          8547126835976.523,
+          -8547126835962.074
+        ],
+        "bounded": [
+          1.0,
+          0.8370742270540668
+        ],
+        "raw_normal_m_per_s": [
+          3.687156123069544e-08,
+          3.6871561230742876e-08
+        ],
+        "bounded_normal_m_per_s": [
+          -9.15134396213546e-16,
+          -2.0328790734103208e-20
+        ],
+        "select_faces_tolerance_m_per_s": 8.537485675965494e-14,
+        "raw_velocity_inf_m_per_s": 0.0008489515467489941,
+        "bounded_velocity_inf_m_per_s": 0.0008537485675965494,
+        "normalized_singular_values": [
+          1.0,
+          1.0603451348955094e-12
+        ]
+      }
+    },
+    {
+      "arc_start_us": 0.9633708439125068,
+      "arc_end_us": 0.9633708439125095,
+      "new_transition": [
+        0,
+        1
+      ],
+      "initial": {
+        "indices": [
+          0,
+          5,
+          6
+        ],
+        "contact_pairs": [
+          [
+            0,
+            1,
+            31,
+            32
+          ],
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ]
+        ],
+        "unbounded": [
+          0.6123580756890704,
+          0.6123580756881668,
+          0.6123580756890705
+        ],
+        "bounded": [
+          0.6123580756890704,
+          0.6123580756881668,
+          0.6123580756890705
+        ],
+        "raw_normal_m_per_s": [
+          3.050809388102649e-16,
+          -6.101076675119055e-16,
+          3.0501317617448453e-16
+        ],
+        "bounded_normal_m_per_s": [
+          3.050809388102649e-16,
+          -6.101076675119055e-16,
+          3.0501317617448453e-16
+        ],
+        "select_faces_tolerance_m_per_s": 8.537485675965496e-14,
+        "raw_velocity_inf_m_per_s": 0.0008537485675965495,
+        "bounded_velocity_inf_m_per_s": 0.0008537485675965495,
+        "normalized_singular_values": [
+          1.0,
+          9.99748456391526e-13,
+          1.3289294405637522e-16
+        ]
+      },
+      "end": {
+        "indices": [
+          0,
+          5,
+          6
+        ],
+        "contact_pairs": [
+          [
+            0,
+            1,
+            31,
+            32
+          ],
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ]
+        ],
+        "unbounded": [
+          0.6123580756890704,
+          0.6123580756881668,
+          0.6123580756890705
+        ],
+        "bounded": [
+          0.6123580756890704,
+          0.6123580756881668,
+          0.6123580756890705
+        ],
+        "raw_normal_m_per_s": [
+          3.050809388102649e-16,
+          -6.101076675119055e-16,
+          3.0501317617448453e-16
+        ],
+        "bounded_normal_m_per_s": [
+          3.050809388102649e-16,
+          -6.101076675119055e-16,
+          3.0501317617448453e-16
+        ],
+        "select_faces_tolerance_m_per_s": 8.537485675965496e-14,
+        "raw_velocity_inf_m_per_s": 0.0008537485675965495,
+        "bounded_velocity_inf_m_per_s": 0.0008537485675965495,
+        "normalized_singular_values": [
+          1.0,
+          9.99748456391526e-13,
+          1.3289294405637522e-16
+        ]
+      }
+    },
+    {
+      "arc_start_us": 0.9633708439125095,
+      "arc_end_us": 0.9633779456928854,
+      "new_transition": [
+        0,
+        0
+      ],
+      "initial": {
+        "indices": [
+          5,
+          6
+        ],
+        "contact_pairs": [
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ]
+        ],
+        "unbounded": [
+          8547126835976.523,
+          -8547126835962.074
+        ],
+        "bounded": [
+          1.0,
+          0.8370742270540668
+        ],
+        "raw_normal_m_per_s": [
+          3.687156123069544e-08,
+          3.6871561230742876e-08
+        ],
+        "bounded_normal_m_per_s": [
+          -9.15134396213546e-16,
+          -2.0328790734103208e-20
+        ],
+        "select_faces_tolerance_m_per_s": 8.537485675965494e-14,
+        "raw_velocity_inf_m_per_s": 0.0008489515467489941,
+        "bounded_velocity_inf_m_per_s": 0.0008537485675965494,
+        "normalized_singular_values": [
+          1.0,
+          1.0603451348955094e-12
+        ]
+      },
+      "end": {
+        "indices": [
+          5,
+          6
+        ],
+        "contact_pairs": [
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ]
+        ],
+        "unbounded": [
+          54439035312.845634,
+          -54439035298.40108
+        ],
+        "bounded": [
+          1.0,
+          0.8370742549661088
+        ],
+        "raw_normal_m_per_s": [
+          9.951949390035785e-10,
+          9.951949392407477e-10
+        ],
+        "bounded_normal_m_per_s": [
+          -1.4370044054429904e-13,
+          -7.453889935837843e-20
+        ],
+        "select_faces_tolerance_m_per_s": 8.537485675269632e-14,
+        "raw_velocity_inf_m_per_s": 0.0008489505736370288,
+        "bounded_velocity_inf_m_per_s": 0.0008537485675269631,
+        "normalized_singular_values": [
+          1.0,
+          1.6649372958160352e-10
+        ]
+      }
+    },
+    {
+      "arc_start_us": 0.9633779456928854,
+      "arc_end_us": 2.0,
+      "new_transition": null,
+      "initial": {
+        "indices": [
+          0,
+          6
+        ],
+        "contact_pairs": [
+          [
+            0,
+            1,
+            31,
+            32
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ]
+        ],
+        "unbounded": [
+          0.41853712748305366,
+          0.4185371274830536
+        ],
+        "bounded": [
+          0.41853712748305366,
+          0.4185371274830536
+        ],
+        "raw_normal_m_per_s": [
+          3.3881317890172014e-20,
+          -1.1519648082658485e-19
+        ],
+        "bounded_normal_m_per_s": [
+          3.3881317890172014e-20,
+          -1.1519648082658485e-19
+        ],
+        "select_faces_tolerance_m_per_s": 8.537485675269632e-14,
+        "raw_velocity_inf_m_per_s": 0.0008537485675269631,
+        "bounded_velocity_inf_m_per_s": 0.0008537485675269631,
+        "normalized_singular_values": [
+          1.0,
+          1.892159506878181e-16
+        ]
+      },
+      "end": {
+        "indices": [
+          0,
+          6
+        ],
+        "contact_pairs": [
+          [
+            0,
+            1,
+            31,
+            32
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ]
+        ],
+        "unbounded": [
+          0.4386280708812897,
+          0.43862807088128986
+        ],
+        "bounded": [
+          0.4386280708812897,
+          0.43862807088128986
+        ],
+        "raw_normal_m_per_s": [
+          -2.0328790734103208e-20,
+          -2.0328790734103208e-20
+        ],
+        "bounded_normal_m_per_s": [
+          -2.0328790734103208e-20,
+          -2.0328790734103208e-20
+        ],
+        "select_faces_tolerance_m_per_s": 8.537256131690577e-14,
+        "raw_velocity_inf_m_per_s": 0.0008537256131690576,
+        "bounded_velocity_inf_m_per_s": 0.0008537256131690576,
+        "normalized_singular_values": [
+          1.0,
+          1.6641279218642739e-16
+        ]
+      }
+    }
+  ],
+  "baseline_reference_proof": {
+    "accepted_steps": 0,
+    "requested_steps": 1,
+    "dt_us": 2,
+    "error": "RuntimeError: Sliding contact reaction subdivision limit",
+    "terminal_bundle_um": 3.338419974929322,
+    "total_intervals_examined": 119700,
+    "wall_s": 45.26297091698507,
+    "by_face_count": {
+      "3": {
+        "calls": 20,
+        "examined": 119700,
+        "certified": 28227
+      }
+    }
+  },
+  "prototype_change_only_face_selection": {
+    "checkpoint_us": 8138,
+    "source_archive_sha256": "e2a2e5eab5938c43159d7d18aa1e4e2a8d6b0c700d514ebe68a93fe8dba5fadd",
+    "twist_sha256": "777652cab0686e927200612515959e62327ec8393580c0dba532d38b9db34504",
+    "choices": [
+      {
+        "mode_selection_before": [
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          0,
+          0,
+          -1,
+          -1,
+          1,
+          -1
+        ],
+        "point_raw": [
+          0.0,
+          1.0339647488283294,
+          1.0087529151811232,
+          0.0,
+          0.0,
+          8547126835976.523,
+          -8547126835962.074,
+          1.0128423879024822,
+          1.005352379520251,
+          0.0,
+          1.0160980323698736
+        ],
+        "point_box_reaction": [
+          0.0,
+          1.0339647488283294,
+          1.0087529151811232,
+          0.0,
+          0.0,
+          1.0,
+          0.8370742270540668,
+          1.0128423879024822,
+          1.005352379520251,
+          0.0,
+          1.0160980323698736
+        ],
+        "point_box_speed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -9.15134396213546e-16,
+          -2.0328790734103208e-20,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sign_floor_m_per_s": 2.8663023825669825e-16,
+        "changed": [
+          5
+        ],
+        "mode_selection_after": [
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          0,
+          -1,
+          -1,
+          1,
+          -1
+        ]
+      },
+      {
+        "mode_selection_before": [
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          0,
+          0,
+          -1,
+          -1,
+          1,
+          -1
+        ],
+        "point_raw": [
+          0.0,
+          1.033964748827305,
+          1.0087529151815169,
+          0.0,
+          0.0,
+          8546403838419.004,
+          -8546403838404.565,
+          1.012842387895384,
+          1.0053523795143227,
+          0.0,
+          1.0160980323712308
+        ],
+        "point_box_reaction": [
+          0.0,
+          1.033964748827305,
+          1.0087529151815169,
+          0.0,
+          0.0,
+          1.0,
+          0.8370742270953582,
+          1.012842387895384,
+          1.0053523795143227,
+          0.0,
+          1.0160980323712308
+        ],
+        "point_box_speed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -9.155341957646501e-16,
+          2.0328790734103208e-20,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sign_floor_m_per_s": 2.8663023825666384e-16,
+        "changed": [
+          5
+        ],
+        "mode_selection_after": [
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          0,
+          -1,
+          -1,
+          1,
+          -1
+        ]
+      }
+    ],
+    "result": {
+      "accepted_steps": 0,
+      "requested_steps": 1,
+      "dt_us": 2.0,
+      "error": "RuntimeError: Sliding contact reaction subdivision limit",
+      "terminal_bundle_um": 3.338419974929322,
+      "terminal_pose_sha256": "5dd10e000796330750efc5d3a13389bf9cedb717ddb495c7511e5a9d47c82667",
+      "total_intervals_examined": 119697,
+      "wall_s": 43.70457424997585,
+      "by_face_count": {
+        "3": {
+          "calls": 20,
+          "examined": 119697,
+          "certified": 28225
+        }
+      }
+    },
+    "proof_unchanged": true,
+    "experiment": "Refine saturated-mode selection only if the unconstrained sliding reaction is outside the proof box."
+  },
+  "prototype_bound_reactions_and_speed_events": {
+    "checkpoint_us": 8138,
+    "source_archive_sha256": "e2a2e5eab5938c43159d7d18aa1e4e2a8d6b0c700d514ebe68a93fe8dba5fadd",
+    "twist_sha256": "777652cab0686e927200612515959e62327ec8393580c0dba532d38b9db34504",
+    "arcs": [
+      {
+        "start_us": 0.0,
+        "end_us": 0.11086513446460573,
+        "transition": [
+          0,
+          0
+        ],
+        "faces": []
+      },
+      {
+        "start_us": 0.11086513446460573,
+        "end_us": 0.9633708340385541,
+        "transition": [
+          5,
+          -1
+        ],
+        "faces": [
+          0,
+          5,
+          6
+        ]
+      },
+      {
+        "start_us": 0.9633708340385541,
+        "end_us": 2.0,
+        "transition": null,
+        "faces": [
+          0,
+          6
+        ]
+      }
+    ],
+    "result": {
+      "accepted_steps": 0,
+      "requested_steps": 1,
+      "dt_us": 2.0,
+      "error": "RuntimeError: Cannot bound the sliding contact reactions",
+      "terminal_bundle_um": 3.338419974929322,
+      "terminal_pose_sha256": "5dd10e000796330750efc5d3a13389bf9cedb717ddb495c7511e5a9d47c82667",
+      "total_intervals_examined": 312,
+      "wall_s": 0.5797072499990463,
+      "by_face_count": {
+        "3": {
+          "calls": 31,
+          "examined": 312,
+          "certified": 76
+        }
+      }
+    },
+    "proof_classification": {
+      "rank_not_certified": 236,
+      "point_reaction_outside_range": 0,
+      "interval_reaction_uncertified": 0,
+      "certified": 76
+    },
+    "proof_witnesses": {
+      "latest_rank_witness": {
+        "distance_to_arc_endpoints_m": [
+          [
+            1,
+            1.213537651693313e-09,
+            1.0203744115695048e-21
+          ],
+          [
+            2,
+            1.0203744115695048e-21,
+            1.4754893996518869e-09
+          ]
+        ],
+        "control_polygon_displacement_m": 1.0199899620962805e-21,
+        "signature": [
+          -1,
+          1985,
+          6,
+          1985,
+          -1,
+          1985
+        ]
+      }
+    },
+    "proof_unchanged": true,
+    "experiment": "The sliding derivative uses box reactions; saturated faces trigger events by the normal velocity sign."
+  },
+  "raw_probe_sha256": {
+    "sliding_arc_trace.json": "9d96a2b00cbe0a51a0acc8a24d661755b262ede015501b31c8537af1931b94c0",
+    "contact_mode_trial.json": "33cde1e376e17284b42a4cfa35e30083515bea9a6c1d6290b0c3d10006dab36e",
+    "bounded_sliding_arc_trial.json": "2e89aae8d4aa79d7af165692572d4ae081f00264fb61de80400eb1b7f67510b2"
+  },
+  "physical_scope": "Single 2 \u00b5s trial from the same local reconstructed checkpoint. All tested variants were rejected and rolled back."
+}
