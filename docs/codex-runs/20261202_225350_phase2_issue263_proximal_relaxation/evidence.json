@@ -1,0 +1,1399 @@
+{
+  "scope": "Fixed q52 model at t=120 ms, diagnostic branches from one verified saved pose.",
+  "fixed_commit": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+  "archive_sha256": "7b30ca14e4891ecf9690961e5a6364efa8cd3c64c642cf96ea10d2a60501f39a",
+  "geometry_order": [
+    "posterior_overlap_um",
+    "near_endpoint_um",
+    "far_endpoint_um",
+    "pair_angle_deg",
+    "rear_angle_deg"
+  ],
+  "timeline_sample_interval_us": 40,
+  "artifact_hashes": {
+    "q52_proximal_relaxation.npz": "2283a20a3d6dd0f0cf8d4b44a0cd457d186d2741f0102ed9a14130c13223533a",
+    "q52_tilt_screen.npz": "5a8f8959b0d55c98925a0cf6cd5c4e44ee95d27ba175fedd5d75555139f4ead4",
+    "q52_tilt_interpolation.npz": "a8cebd89ede78071f118d5e7da19033089a612e7e8bf5fa65dc4338bf492eb3e"
+  },
+  "proximal_conditions": {
+    "slots2_and4_with_clearance": {
+      "relax": {
+        "energy_before_T": 1.6531817452773439,
+        "energy_after_T": 1.3071770912545932,
+        "max_proximal_bond_error_um": 2.8196133761149156e-09,
+        "direction_gradient_abs_error_T_per_um": 4.824074473219753e-10,
+        "optimizer_status": "Optimization terminated successfully",
+        "clearance": {
+          "status": "PASS",
+          "minimum_required_m": 1.9999999999999996e-07,
+          "roundoff_tolerance_m": 8.484946933889447e-20,
+          "groups": {
+            "body_flagella": {
+              "pair_count": 3342,
+              "overlap_count": 0,
+              "min_distance_m": 2.0000009994637933e-07,
+              "witness": {
+                "segment_rows": [
+                  5,
+                  104
+                ],
+                "bead_indices": [
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    31,
+                    32
+                  ]
+                ]
+              }
+            },
+            "flagella_flagella": {
+              "pair_count": 498,
+              "overlap_count": 0,
+              "min_distance_m": 2.0000100000005735e-07,
+              "witness": {
+                "segment_rows": [
+                  111,
+                  122
+                ],
+                "bead_indices": [
+                  [
+                    38,
+                    39
+                  ],
+                  [
+                    49,
+                    50
+                  ]
+                ]
+              }
+            }
+          },
+          "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+        }
+      },
+      "local_4us": {
+        "before": {
+          "on_4us": {
+            "change_in_length_nm": -0.5374841102194772
+          },
+          "on_2us": {
+            "change_in_length_nm": -0.5369031064117458
+          },
+          "off_4us": {
+            "change_in_length_nm": -0.5061103701087255
+          },
+          "off_2us": {
+            "change_in_length_nm": -0.5054452745967275
+          }
+        },
+        "after": {
+          "on_4us": {
+            "change_in_length_nm": -0.46065418805829594
+          },
+          "on_2us": {
+            "change_in_length_nm": -0.4602571380454279
+          },
+          "off_4us": {
+            "change_in_length_nm": -0.4283699156824028
+          },
+          "off_2us": {
+            "change_in_length_nm": -0.4278889377800077
+          }
+        }
+      },
+      "branch_400us": {}
+    },
+    "all_with_clearance": {
+      "relax": {
+        "energy_before_T": 1.3767664140120184,
+        "energy_after_T": 0.8537756607592819,
+        "max_proximal_bond_error_um": 2.5644585899264882e-09,
+        "direction_gradient_abs_error_T_per_um": 4.509148610054581e-10,
+        "optimizer_status": "Optimization terminated successfully",
+        "clearance": {
+          "status": "PASS",
+          "minimum_required_m": 1.9999999999999996e-07,
+          "roundoff_tolerance_m": 8.506627811094652e-20,
+          "groups": {
+            "body_flagella": {
+              "pair_count": 3342,
+              "overlap_count": 0,
+              "min_distance_m": 2.0000009991411185e-07,
+              "witness": {
+                "segment_rows": [
+                  1,
+                  115
+                ],
+                "bead_indices": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    42,
+                    43
+                  ]
+                ]
+              }
+            },
+            "flagella_flagella": {
+              "pair_count": 498,
+              "overlap_count": 0,
+              "min_distance_m": 2.0769200638964344e-07,
+              "witness": {
+                "segment_rows": [
+                  108,
+                  130
+                ],
+                "bead_indices": [
+                  [
+                    35,
+                    36
+                  ],
+                  [
+                    57,
+                    58
+                  ]
+                ]
+              }
+            }
+          },
+          "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+        }
+      },
+      "local_4us": {
+        "before": {
+          "on_4us": {
+            "change_in_length_nm": -0.273493539152625
+          },
+          "on_2us": {
+            "change_in_length_nm": -0.2732624947356932
+          },
+          "off_4us": {
+            "change_in_length_nm": -0.25194494995384176
+          },
+          "off_2us": {
+            "change_in_length_nm": -0.2517052109656248
+          }
+        },
+        "after": {
+          "on_4us": {
+            "change_in_length_nm": -0.2284827592622385
+          },
+          "on_2us": {
+            "change_in_length_nm": -0.22826633846584343
+          },
+          "off_4us": {
+            "change_in_length_nm": -0.20750011150871828
+          },
+          "off_2us": {
+            "change_in_length_nm": -0.20727639421380673
+          }
+        }
+      },
+      "branch_400us": {
+        "before_on": {
+          "start": [
+            2.500000063675555,
+            1.4386949032685366,
+            3.914251580551097,
+            18.855741318342897,
+            8.011685268679244
+          ],
+          "last": {
+            "elapsed_us": 400,
+            "geometry": [
+              2.477319821533888,
+              1.4598631061221743,
+              3.9130016134389543,
+              19.130248279121915,
+              8.004642862517839
+            ],
+            "minimum_runtime_segment_distance_um": 0.19797361522034768,
+            "elastic_T": 0.754921839183459
+          },
+          "first_miss": {
+            "elapsed_us": 4,
+            "geometry": [
+              2.4997265701364024,
+              1.4389690668902968,
+              3.9142560733836635,
+              18.859012250032116,
+              8.01149320705464
+            ],
+            "minimum_runtime_segment_distance_um": 0.19997873398312607,
+            "elastic_T": 1.3701768357899224
+          },
+          "stop_reason": null,
+          "numerical_error": null,
+          "minimum_observed_clearance_um": 0.19797361522034768,
+          "selected_samples": []
+        },
+        "before_off": {
+          "start": [
+            2.500000063675555,
+            1.4386949032685366,
+            3.914251580551097,
+            18.855741318342897,
+            8.011685268679244
+          ],
+          "last": {
+            "elapsed_us": 400,
+            "geometry": [
+              2.479497754886829,
+              1.458203174265203,
+              3.9135245637212233,
+              19.108002800695544,
+              8.000293094568868
+            ],
+            "minimum_runtime_segment_distance_um": 0.19854819501136056,
+            "elastic_T": 0.7485056239812521
+          },
+          "first_miss": {
+            "elapsed_us": 4,
+            "geometry": [
+              2.499748118725601,
+              1.438951507752576,
+              3.9142601134746187,
+              18.858780681553476,
+              8.01145032611361
+            ],
+            "minimum_runtime_segment_distance_um": 0.19998108541880147,
+            "elastic_T": 1.3701118554113416
+          },
+          "stop_reason": null,
+          "numerical_error": null,
+          "minimum_observed_clearance_um": 0.19854819501136056,
+          "selected_samples": []
+        },
+        "after_on": {
+          "start": [
+            2.500000063675555,
+            1.4386949032685366,
+            3.914251580551097,
+            18.855741318342897,
+            8.011685268679244
+          ],
+          "last": {
+            "elapsed_us": 400,
+            "geometry": [
+              2.4811324714300658,
+              1.456310718709253,
+              3.913141564462876,
+              19.0906732126606,
+              8.018143130902418
+            ],
+            "minimum_runtime_segment_distance_um": 0.19905700870214169,
+            "elastic_T": 0.6065787986121727
+          },
+          "first_miss": {
+            "elapsed_us": 4,
+            "geometry": [
+              2.499771580916293,
+              1.4389169037123875,
+              3.9142470042143187,
+              18.858631493790377,
+              8.011731975187212
+            ],
+            "minimum_runtime_segment_distance_um": 0.19998574864770868,
+            "elastic_T": 0.8544021847099662
+          },
+          "stop_reason": null,
+          "numerical_error": null,
+          "minimum_observed_clearance_um": 0.19905700870214169,
+          "selected_samples": []
+        },
+        "after_off": {
+          "start": [
+            2.500000063675555,
+            1.4386949032685366,
+            3.914251580551097,
+            18.855741318342897,
+            8.011685268679244
+          ],
+          "last": {
+            "elapsed_us": 400,
+            "geometry": [
+              2.483222950590242,
+              1.4546352086857537,
+              3.9135765595769008,
+              19.067083063376934,
+              8.011455313266977
+            ],
+            "minimum_runtime_segment_distance_um": 0.19982076817144406,
+            "elastic_T": 0.5983039815080342
+          },
+          "first_miss": {
+            "elapsed_us": 4,
+            "geometry": [
+              2.4997925635640463,
+              1.438899083010784,
+              3.914250328415848,
+              18.858388150178147,
+              8.011671713811525
+            ],
+            "minimum_runtime_segment_distance_um": 0.19998995421682503,
+            "elastic_T": 0.8543212201124786
+          },
+          "stop_reason": null,
+          "numerical_error": null,
+          "minimum_observed_clearance_um": 0.1997802762912001,
+          "selected_samples": []
+        }
+      }
+    },
+    "length_margin_three_slots": {
+      "relax": {
+        "energy_before_T": 1.4013784017906106,
+        "energy_after_T": 0.9153975142074384,
+        "max_proximal_bond_error_um": 1.4671597270421444e-13,
+        "direction_gradient_abs_error_T_per_um": 3.291003025651662e-10,
+        "optimizer_status": "Optimization terminated successfully",
+        "clearance": {
+          "status": "PASS",
+          "minimum_required_m": 1.9999999999999996e-07,
+          "roundoff_tolerance_m": 8.50802518906702e-20,
+          "groups": {
+            "body_flagella": {
+              "pair_count": 3342,
+              "overlap_count": 0,
+              "min_distance_m": 2.0000009999997028e-07,
+              "witness": {
+                "segment_rows": [
+                  5,
+                  104
+                ],
+                "bead_indices": [
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    31,
+                    32
+                  ]
+                ]
+              }
+            },
+            "flagella_flagella": {
+              "pair_count": 498,
+              "overlap_count": 0,
+              "min_distance_m": 2.009854297731439e-07,
+              "witness": {
+                "segment_rows": [
+                  108,
+                  130
+                ],
+                "bead_indices": [
+                  [
+                    35,
+                    36
+                  ],
+                  [
+                    57,
+                    58
+                  ]
+                ]
+              }
+            }
+          },
+          "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+        }
+      },
+      "local_4us": {
+        "before": {
+          "on_4us": {
+            "change_in_length_nm": -0.29195125132641664
+          },
+          "on_2us": {
+            "change_in_length_nm": -0.2916785763527052
+          },
+          "off_4us": {
+            "change_in_length_nm": -0.27005580326955325
+          },
+          "off_2us": {
+            "change_in_length_nm": -0.2697725539722029
+          }
+        },
+        "after": {
+          "on_4us": {
+            "change_in_length_nm": -0.2436929164075785
+          },
+          "on_2us": {
+            "change_in_length_nm": -0.24345490006671966
+          },
+          "off_4us": {
+            "change_in_length_nm": -0.22259159456350375
+          },
+          "off_2us": {
+            "change_in_length_nm": -0.22234770092355305
+          }
+        }
+      },
+      "branch_400us": {}
+    },
+    "width_margin_three_slots": {
+      "relax": {
+        "energy_before_T": 1.3903768400754513,
+        "energy_after_T": 0.9344513034464574,
+        "max_proximal_bond_error_um": 3.433475226355398e-09,
+        "direction_gradient_abs_error_T_per_um": 6.346874137364011e-10,
+        "optimizer_status": "Optimization terminated successfully",
+        "clearance": {
+          "status": "PASS",
+          "minimum_required_m": 1.9999999999999996e-07,
+          "roundoff_tolerance_m": 8.507514709582171e-20,
+          "groups": {
+            "body_flagella": {
+              "pair_count": 3342,
+              "overlap_count": 0,
+              "min_distance_m": 2.000000999450396e-07,
+              "witness": {
+                "segment_rows": [
+                  5,
+                  104
+                ],
+                "bead_indices": [
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    31,
+                    32
+                  ]
+                ]
+              }
+            },
+            "flagella_flagella": {
+              "pair_count": 498,
+              "overlap_count": 0,
+              "min_distance_m": 2.0000100000050234e-07,
+              "witness": {
+                "segment_rows": [
+                  108,
+                  130
+                ],
+                "bead_indices": [
+                  [
+                    35,
+                    36
+                  ],
+                  [
+                    57,
+                    58
+                  ]
+                ]
+              }
+            }
+          },
+          "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+        }
+      },
+      "local_4us": {
+        "before": {
+          "on_4us": {
+            "change_in_length_nm": -0.3007372312202605
+          },
+          "on_2us": {
+            "change_in_length_nm": -0.3004738252929684
+          },
+          "off_4us": {
+            "change_in_length_nm": -0.27882293450831597
+          },
+          "off_2us": {
+            "change_in_length_nm": -0.2785514273959677
+          }
+        },
+        "after": {
+          "on_4us": {
+            "change_in_length_nm": -0.24748202508373396
+          },
+          "on_2us": {
+            "change_in_length_nm": -0.24723802459281075
+          },
+          "off_4us": {
+            "change_in_length_nm": -0.2261439451376468
+          },
+          "off_2us": {
+            "change_in_length_nm": -0.2258941523298752
+          }
+        }
+      },
+      "branch_400us": {
+        "before_on": {
+          "start": [
+            2.563184968507778,
+            1.3761277707839004,
+            3.914251571697212,
+            18.855741318342876,
+            8.011685268679244
+          ],
+          "last": {
+            "elapsed_us": 400,
+            "geometry": [
+              2.5384065874834403,
+              1.3994601620936054,
+              3.9130453788430017,
+              19.147697207131092,
+              8.011586146439253
+            ],
+            "minimum_runtime_segment_distance_um": 0.1976947415062767,
+            "elastic_T": 0.7784398003448977
+          },
+          "first_miss": null,
+          "stop_reason": null,
+          "numerical_error": null,
+          "minimum_observed_clearance_um": 0.1976947415062767,
+          "selected_samples": []
+        },
+        "before_off": {
+          "start": [
+            2.563184968507778,
+            1.3761277707839004,
+            3.914251571697212,
+            18.855741318342876,
+            8.011685268679244
+          ],
+          "last": {
+            "elapsed_us": 400,
+            "geometry": [
+              2.540606211075587,
+              1.3977809419901988,
+              3.913570267863689,
+              19.125217679528348,
+              8.007380673778522
+            ],
+            "minimum_runtime_segment_distance_um": 0.19829814824409012,
+            "elastic_T": 0.7715238589666197
+          },
+          "first_miss": null,
+          "stop_reason": null,
+          "numerical_error": null,
+          "minimum_observed_clearance_um": 0.19829814824409012,
+          "selected_samples": []
+        },
+        "after_on": {
+          "start": [
+            2.563184968507778,
+            1.3761277707839004,
+            3.914251571697212,
+            18.855741318342876,
+            8.011685268679244
+          ],
+          "last": {
+            "elapsed_us": 400,
+            "geometry": [
+              2.5429157810201186,
+              1.3949740054233442,
+              3.9129589740975277,
+              19.106514863420713,
+              8.02191624948526
+            ],
+            "minimum_runtime_segment_distance_um": 0.19866727590713334,
+            "elastic_T": 0.6604652840621686
+          },
+          "first_miss": null,
+          "stop_reason": null,
+          "numerical_error": null,
+          "minimum_observed_clearance_um": 0.19866727590713334,
+          "selected_samples": []
+        },
+        "after_off": {
+          "start": [
+            2.563184968507778,
+            1.3761277707839004,
+            3.914251571697212,
+            18.855741318342876,
+            8.011685268679244
+          ],
+          "last": {
+            "elapsed_us": 400,
+            "geometry": [
+              2.5450313912313867,
+              1.393261172499054,
+              3.913382379516199,
+              19.08294562387725,
+              8.015252340154749
+            ],
+            "minimum_runtime_segment_distance_um": 0.19943312644039285,
+            "elastic_T": 0.6520396702122448
+          },
+          "first_miss": null,
+          "stop_reason": null,
+          "numerical_error": null,
+          "minimum_observed_clearance_um": 0.19943312644039285,
+          "selected_samples": []
+        }
+      }
+    }
+  },
+  "fixed_axes_margin_2ms": {
+    "on_4us": {
+      "start": [
+        2.563184968507778,
+        1.3761277707839004,
+        3.914251571697212,
+        18.855741318342876,
+        8.011685268679244
+      ],
+      "last": {
+        "elapsed_us": 2000,
+        "geometry": [
+          2.497669324117997,
+          1.4371093044726324,
+          3.91018603108318,
+          19.667699489136737,
+          8.03780030804279
+        ],
+        "minimum_runtime_segment_distance_um": 0.1986803675744615,
+        "elastic_T": 0.4698147455999351
+      },
+      "first_miss": {
+        "elapsed_us": 1920,
+        "geometry": [
+          2.4993892142222913,
+          1.4354772613461109,
+          3.910259178993987,
+          19.646318717402316,
+          8.037475689134617
+        ],
+        "minimum_runtime_segment_distance_um": 0.19859994345820992,
+        "elastic_T": 0.47354670817973266
+      },
+      "stop_reason": null,
+      "numerical_error": null,
+      "minimum_observed_clearance_um": 0.19810294526386768,
+      "selected_samples": []
+    },
+    "off_4us": {
+      "start": [
+        2.563184968507778,
+        1.3761277707839004,
+        3.914251571697212,
+        18.855741318342876,
+        8.011685268679244
+      ],
+      "last": {
+        "elapsed_us": 2000,
+        "geometry": [
+          2.508746625712126,
+          1.4281117877602814,
+          3.912310889103363,
+          19.553350699094658,
+          8.012581189159947
+        ],
+        "minimum_runtime_segment_distance_um": 0.1999999883881122,
+        "elastic_T": 0.4346985268605662
+      },
+      "first_miss": null,
+      "stop_reason": null,
+      "numerical_error": null,
+      "minimum_observed_clearance_um": 0.19943312644039285,
+      "selected_samples": []
+    },
+    "on_2us": {
+      "start": [
+        2.563184968507778,
+        1.3761277707839004,
+        3.914251571697212,
+        18.855741318342876,
+        8.011685268679244
+      ],
+      "last": {
+        "elapsed_us": 2000,
+        "geometry": [
+          2.497675636534112,
+          1.4371033895125762,
+          3.9101865511488008,
+          19.667590040930673,
+          8.037770407793413
+        ],
+        "minimum_runtime_segment_distance_um": 0.1986824696642628,
+        "elastic_T": 0.46984926466746296
+      },
+      "first_miss": {
+        "elapsed_us": 1920,
+        "geometry": [
+          2.4993959016793386,
+          1.4354710182203785,
+          3.910259738465824,
+          19.646205282045994,
+          8.037446444807859
+        ],
+        "minimum_runtime_segment_distance_um": 0.19860209227715406,
+        "elastic_T": 0.4735828424243754
+      },
+      "stop_reason": null,
+      "numerical_error": null,
+      "minimum_observed_clearance_um": 0.19810577546620883,
+      "selected_samples": []
+    }
+  },
+  "tilt_condition": {
+    "target": {
+      "width_um": 0.266543,
+      "length_um": 2.7,
+      "pair_deg": 15,
+      "rear_deg": 12
+    },
+    "maximum_distal_rotation_deg": 4.694590835167917,
+    "shifts_um": [
+      0.11108184177253422,
+      0.11580905794997823,
+      0.11716679715586227
+    ],
+    "initial": [
+      2.9411035003659656,
+      1.0073015030041683,
+      3.9196970681203993,
+      12.609146521225927,
+      8.011858179992855
+    ],
+    "relax": {
+      "energy_before_T": 3.099349872524292,
+      "energy_after_T": 2.3896161835218366,
+      "max_proximal_bond_error_um": 1.4201694265025822e-09,
+      "direction_gradient_abs_error_T_per_um": 5.338858244385847e-10,
+      "optimizer_status": "Optimization terminated successfully",
+      "clearance": {
+        "status": "PASS",
+        "minimum_required_m": 1.9999999999999996e-07,
+        "roundoff_tolerance_m": 8.514310463481722e-20,
+        "groups": {
+          "body_flagella": {
+            "pair_count": 3342,
+            "overlap_count": 0,
+            "min_distance_m": 2.0000009970776636e-07,
+            "witness": {
+              "segment_rows": [
+                1,
+                115
+              ],
+              "bead_indices": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  42,
+                  43
+                ]
+              ]
+            }
+          },
+          "flagella_flagella": {
+            "pair_count": 498,
+            "overlap_count": 0,
+            "min_distance_m": 2.1323113004456188e-07,
+            "witness": {
+              "segment_rows": [
+                108,
+                130
+              ],
+              "bead_indices": [
+                [
+                  35,
+                  36
+                ],
+                [
+                  57,
+                  58
+                ]
+              ]
+            }
+          }
+        },
+        "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+      }
+    },
+    "local_4us": {
+      "as_reconstructed": {
+        "on_4us": {
+          "change_in_length_nm": -0.9714910926970077
+        },
+        "on_2us": {
+          "change_in_length_nm": -0.9702104778654963
+        },
+        "off_4us": {
+          "change_in_length_nm": -0.9256777015993478
+        },
+        "off_2us": {
+          "change_in_length_nm": -0.9243756982337814
+        }
+      },
+      "relaxed": {
+        "on_4us": {
+          "change_in_length_nm": -0.8749471186018098
+        },
+        "on_2us": {
+          "change_in_length_nm": -0.8737657172641633
+        },
+        "off_4us": {
+          "change_in_length_nm": -0.8304969875805313
+        },
+        "off_2us": {
+          "change_in_length_nm": -0.829296322517159
+        }
+      }
+    },
+    "branches_5ms": {
+      "on_4us": {
+        "start": [
+          2.9411035003659656,
+          1.0073015030041683,
+          3.9196970681203993,
+          12.609146521225927,
+          8.011858179992855
+        ],
+        "last": {
+          "elapsed_us": 5000,
+          "geometry": [
+            2.5995118982496828,
+            1.3351352633007096,
+            3.9059264694557694,
+            15.073958696001318,
+            8.524562871236482
+          ],
+          "minimum_runtime_segment_distance_um": 0.1949891069400463,
+          "elastic_T": 0.6522270606510202
+        },
+        "first_miss": null,
+        "stop_reason": null,
+        "numerical_error": null,
+        "minimum_observed_clearance_um": 0.1913642718533131,
+        "selected_samples": []
+      },
+      "off_4us": {
+        "start": [
+          2.9411035003659656,
+          1.0073015030041683,
+          3.9196970681203993,
+          12.609146521225927,
+          8.011858179992855
+        ],
+        "last": {
+          "elapsed_us": 5000,
+          "geometry": [
+            2.654326816689439,
+            1.2883331079230997,
+            3.913479009232898,
+            14.562272444327347,
+            8.502877760663205
+          ],
+          "minimum_runtime_segment_distance_um": 0.19823651493722866,
+          "elastic_T": 0.559281199902067
+        },
+        "first_miss": null,
+        "stop_reason": null,
+        "numerical_error": null,
+        "minimum_observed_clearance_um": 0.1914857325847772,
+        "selected_samples": []
+      },
+      "on_2us": {
+        "start": [
+          2.9411035003659656,
+          1.0073015030041683,
+          3.9196970681203993,
+          12.609146521225927,
+          8.011858179992855
+        ],
+        "last": {
+          "elapsed_us": 5000,
+          "geometry": [
+            2.5995112810849963,
+            1.3351349769458951,
+            3.905926595384352,
+            15.073863208277363,
+            8.524410621299534
+          ],
+          "minimum_runtime_segment_distance_um": 0.19498898100188683,
+          "elastic_T": 0.6522520087129006
+        },
+        "first_miss": null,
+        "stop_reason": null,
+        "numerical_error": null,
+        "minimum_observed_clearance_um": 0.1913660316371048,
+        "selected_samples": []
+      }
+    },
+    "adaptive_branches": {
+      "on_4us": {
+        "start": [
+          2.9411035003659656,
+          1.0073015030041683,
+          3.9196970681203993,
+          12.609146521225927,
+          8.011858179992855
+        ],
+        "last": {
+          "elapsed_us": 8240,
+          "geometry": [
+            2.4874681373771157,
+            1.4424705705176812,
+            3.9009804771691248,
+            16.151029152575877,
+            8.751305426408178
+          ],
+          "minimum_runtime_segment_distance_um": 0.196841930261952,
+          "elastic_T": 0.5707201455438502,
+          "work": {
+            "passive_change_J": -4.4644425669622736e-20,
+            "input_J": 1.0969459197965798e-20,
+            "dissipation_J": 5.572381257969697e-20,
+            "residual_J": 1.0992771210843178e-22,
+            "residual_over_gross_motor_input": 0.010021251743095688
+          }
+        },
+        "first_miss": {
+          "elapsed_us": 7880,
+          "geometry": [
+            2.498820866493126,
+            1.4316345161905757,
+            3.9015220946452156,
+            16.0346791229861,
+            8.72752542547836
+          ],
+          "minimum_runtime_segment_distance_um": 0.19666617880728768,
+          "elastic_T": 0.5772874256244025,
+          "work": {
+            "passive_change_J": -4.446284918660153e-20,
+            "input_J": 1.0460303038177206e-20,
+            "dissipation_J": 5.503305864393518e-20,
+            "residual_J": 1.0990641915644179e-22,
+            "residual_over_gross_motor_input": 0.010507001446833216
+          }
+        },
+        "stop_reason": "repeated_geometry_breach",
+        "numerical_error": null,
+        "minimum_observed_clearance_um": 0.1913642718533131,
+        "selected_samples": [
+          {
+            "elapsed_us": 1000,
+            "geometry": [
+              2.8086093186424446,
+              1.1345021919959752,
+              3.914615368131584,
+              13.470411418373693,
+              8.168528875333505
+            ],
+            "minimum_runtime_segment_distance_um": 0.1914457929495023,
+            "elastic_T": 1.0674659682582086,
+            "work": {
+              "passive_change_J": -3.195748759086755e-20,
+              "input_J": 1.245760631882122e-21,
+              "dissipation_J": 3.3305844430192437e-20,
+              "residual_J": 1.0259620744276538e-22,
+              "residual_over_gross_motor_input": 0.08235627681359686
+            }
+          },
+          {
+            "elapsed_us": 5000,
+            "geometry": [
+              2.5995118982496828,
+              1.3351352633007096,
+              3.9059264694557694,
+              15.073958696001318,
+              8.524562871236482
+            ],
+            "minimum_runtime_segment_distance_um": 0.1949891069400463,
+            "elastic_T": 0.6522270606510202,
+            "work": {
+              "passive_change_J": -4.2406802564565826e-20,
+              "input_J": 6.49218264028155e-21,
+              "dissipation_J": 4.900853724425846e-20,
+              "residual_J": 1.0955203941108603e-22,
+              "residual_over_gross_motor_input": 0.016874454321626268
+            }
+          },
+          {
+            "elapsed_us": 7840,
+            "geometry": [
+              2.5000968043076126,
+              1.4304159567507069,
+              3.9015822567386316,
+              16.02171042892195,
+              8.724865617578143
+            ],
+            "minimum_runtime_segment_distance_um": 0.1966462287903657,
+            "elastic_T": 0.578041734066395,
+            "work": {
+              "passive_change_J": -4.444201097677664e-20,
+              "input_J": 1.0403855436763267e-20,
+              "dissipation_J": 5.495577025041421e-20,
+              "residual_J": 1.099038368742999e-22,
+              "residual_over_gross_motor_input": 0.010563760477288214
+            }
+          },
+          {
+            "elapsed_us": 7880,
+            "geometry": [
+              2.498820866493126,
+              1.4316345161905757,
+              3.9015220946452156,
+              16.0346791229861,
+              8.72752542547836
+            ],
+            "minimum_runtime_segment_distance_um": 0.19666617880728768,
+            "elastic_T": 0.5772874256244025,
+            "work": {
+              "passive_change_J": -4.446284918660153e-20,
+              "input_J": 1.0460303038177206e-20,
+              "dissipation_J": 5.503305864393518e-20,
+              "residual_J": 1.0990641915644179e-22,
+              "residual_over_gross_motor_input": 0.010507001446833216
+            }
+          },
+          {
+            "elapsed_us": 8240,
+            "geometry": [
+              2.4874681373771157,
+              1.4424705705176812,
+              3.9009804771691248,
+              16.151029152575877,
+              8.751305426408178
+            ],
+            "minimum_runtime_segment_distance_um": 0.196841930261952,
+            "elastic_T": 0.5707201455438502,
+            "work": {
+              "passive_change_J": -4.4644425669622736e-20,
+              "input_J": 1.0969459197965798e-20,
+              "dissipation_J": 5.572381257969697e-20,
+              "residual_J": 1.0992771210843178e-22,
+              "residual_over_gross_motor_input": 0.010021251743095688
+            }
+          }
+        ]
+      },
+      "off_4us": {
+        "start": [
+          2.9411035003659656,
+          1.0073015030041683,
+          3.9196970681203993,
+          12.609146521225927,
+          8.011858179992855
+        ],
+        "last": {
+          "elapsed_us": 12000,
+          "geometry": [
+            2.5028031518596534,
+            1.4406759750497546,
+            3.9129701986572627,
+            15.937317365628761,
+            8.95383960270721
+          ],
+          "minimum_runtime_segment_distance_um": 0.20000000179631366,
+          "elastic_T": 0.3639624274945899,
+          "work": {
+            "passive_change_J": -5.217494041099247e-20,
+            "input_J": 0.0,
+            "dissipation_J": 5.228784381284151e-20,
+            "residual_J": 1.129034018490382e-22,
+            "residual_over_gross_motor_input": null
+          }
+        },
+        "first_miss": null,
+        "stop_reason": null,
+        "numerical_error": null,
+        "minimum_observed_clearance_um": 0.1914857325847772,
+        "selected_samples": [
+          {
+            "elapsed_us": 1000,
+            "geometry": [
+              2.8193764748204893,
+              1.1252861664931761,
+              3.9160304611258234,
+              13.378505505400542,
+              8.172313932353875
+            ],
+            "minimum_runtime_segment_distance_um": 0.19158978826827897,
+            "elastic_T": 1.0373896430134422,
+            "work": {
+              "passive_change_J": -3.37806030376294e-20,
+              "input_J": 0.0,
+              "dissipation_J": 3.388474005116823e-20,
+              "residual_J": 1.0413701353883177e-22,
+              "residual_over_gross_motor_input": null
+            }
+          },
+          {
+            "elapsed_us": 5000,
+            "geometry": [
+              2.654326816689439,
+              1.2883331079230997,
+              3.913479009232898,
+              14.562272444327347,
+              8.502877760663205
+            ],
+            "minimum_runtime_segment_distance_um": 0.19823651493722866,
+            "elastic_T": 0.559281199902067,
+            "work": {
+              "passive_change_J": -4.677641291118833e-20,
+              "input_J": 0.0,
+              "dissipation_J": 4.688852047819296e-20,
+              "residual_J": 1.1210756700463038e-22,
+              "residual_over_gross_motor_input": null
+            }
+          },
+          {
+            "elapsed_us": 7840,
+            "geometry": [
+              2.5833270743667733,
+              1.3597242606519442,
+              3.913345469936637,
+              15.1767759266814,
+              8.696240029362343
+            ],
+            "minimum_runtime_segment_distance_um": 0.20000000333776158,
+            "elastic_T": 0.4555680744319726,
+            "work": {
+              "passive_change_J": -4.968378689259902e-20,
+              "input_J": 0.0,
+              "dissipation_J": 4.979643012029879e-20,
+              "residual_J": 1.126432276997661e-22,
+              "residual_over_gross_motor_input": null
+            }
+          },
+          {
+            "elapsed_us": 7880,
+            "geometry": [
+              2.5824408070549705,
+              1.3606154739911578,
+              3.9133424232884018,
+              15.184761583014254,
+              8.698904015938739
+            ],
+            "minimum_runtime_segment_distance_um": 0.20000000332357798,
+            "elastic_T": 0.4544386542619713,
+            "work": {
+              "passive_change_J": -4.971463401406609e-20,
+              "input_J": 0.0,
+              "dissipation_J": 4.9827281540482156e-20,
+              "residual_J": 1.1264752641606918e-22,
+              "residual_over_gross_motor_input": null
+            }
+          },
+          {
+            "elapsed_us": 8240,
+            "geometry": [
+              2.5745801419971057,
+              1.3685197627470316,
+              3.91331433362078,
+              15.255942552446072,
+              8.722697116866717
+            ],
+            "minimum_runtime_segment_distance_um": 0.20000000320228414,
+            "elastic_T": 0.4445719564884272,
+            "work": {
+              "passive_change_J": -4.998396142234027e-20,
+              "input_J": 0.0,
+              "dissipation_J": 5.009664518660998e-20,
+              "residual_J": 1.126837642697111e-22,
+              "residual_over_gross_motor_input": null
+            }
+          },
+          {
+            "elapsed_us": 12000,
+            "geometry": [
+              2.5028031518596534,
+              1.4406759750497546,
+              3.9129701986572627,
+              15.937317365628761,
+              8.95383960270721
+            ],
+            "minimum_runtime_segment_distance_um": 0.20000000179631366,
+            "elastic_T": 0.3639624274945899,
+            "work": {
+              "passive_change_J": -5.217494041099247e-20,
+              "input_J": 0.0,
+              "dissipation_J": 5.228784381284151e-20,
+              "residual_J": 1.129034018490382e-22,
+              "residual_over_gross_motor_input": null
+            }
+          }
+        ]
+      }
+    },
+    "work_refine_1ms": {
+      "2": {
+        "start": [
+          2.9411035003659656,
+          1.0073015030041683,
+          3.9196970681203993,
+          12.609146521225927,
+          8.011858179992855
+        ],
+        "last": {
+          "elapsed_us": 1000,
+          "geometry": [
+            2.8086487549216606,
+            1.1344639867725044,
+            3.914616658571997,
+            13.470052603989886,
+            8.168462683080609
+          ],
+          "minimum_runtime_segment_distance_um": 0.1914472069129306,
+          "elastic_T": 1.0677167392644586,
+          "work": {
+            "passive_change_J": -3.1952166002434775e-20,
+            "input_J": 1.2459012651578948e-21,
+            "dissipation_J": 3.3249221742777067e-20,
+            "residual_J": 5.1154475184396444e-23,
+            "residual_over_gross_motor_input": 0.04105820951864397
+          }
+        },
+        "first_miss": null,
+        "stop_reason": null,
+        "numerical_error": null,
+        "minimum_observed_clearance_um": 0.1913660316371048,
+        "selected_samples": []
+      },
+      "1": {
+        "start": [
+          2.9411035003659656,
+          1.0073015030041683,
+          3.9196970681203993,
+          12.609146521225927,
+          8.011858179992855
+        ],
+        "last": {
+          "elapsed_us": 1000,
+          "geometry": [
+            2.8086684517935683,
+            1.1344449080350587,
+            3.9146173084209743,
+            13.469873397974304,
+            8.16842932845211
+          ],
+          "minimum_runtime_segment_distance_um": 0.19144803606156433,
+          "elastic_T": 1.0678423418770537,
+          "work": {
+            "passive_change_J": -3.1949503600787065e-20,
+            "input_J": 1.2459706912195182e-21,
+            "dissipation_J": 3.322101578590846e-20,
+            "residual_J": 2.5541493901874656e-23,
+            "residual_over_gross_motor_input": 0.020499273443483183
+          }
+        },
+        "first_miss": null,
+        "stop_reason": null,
+        "numerical_error": null,
+        "minimum_observed_clearance_um": 0.19136714057446233,
+        "selected_samples": []
+      }
+    }
+  },
+  "fractional_tilt": {
+    "0.25": {
+      "initial": [
+        2.6244838200651475,
+        1.3212424154693296,
+        3.92007895014808,
+        17.067454611682813,
+        8.011940579138042
+      ],
+      "energy_after_T": 1.2335495649492703,
+      "driven_2ms": {
+        "start": [
+          2.6244838200651475,
+          1.3212424154693296,
+          3.92007895014808,
+          17.067454611682813,
+          8.011940579138042
+        ],
+        "last": {
+          "elapsed_us": 2000,
+          "geometry": [
+            2.537902116988152,
+            1.401553531456133,
+            3.91413890710216,
+            17.99032771891995,
+            8.093094933698083
+          ],
+          "minimum_runtime_segment_distance_um": 0.1951362219899566,
+          "elastic_T": 0.5570472102530708
+        },
+        "first_miss": null,
+        "stop_reason": null,
+        "numerical_error": null,
+        "minimum_observed_clearance_um": 0.19486231108432453,
+        "selected_samples": []
+      }
+    },
+    "0.5": {
+      "initial": [
+        2.697981599296217,
+        1.2489994181872353,
+        3.9206273073733424,
+        15.406952143336571,
+        8.0120491390595
+      ],
+      "energy_after_T": 1.5758508670573912,
+      "driven_2ms": {
+        "start": [
+          2.697981599296217,
+          1.2489994181872353,
+          3.9206273073733424,
+          15.406952143336571,
+          8.0120491390595
+        ],
+        "last": {
+          "elapsed_us": 2000,
+          "geometry": [
+            2.5846975507850685,
+            1.3553650098031398,
+            3.9139734004703883,
+            16.519556037047067,
+            8.143363812321725
+          ],
+          "minimum_runtime_segment_distance_um": 0.19460215581560564,
+          "elastic_T": 0.6517331081586667
+        },
+        "first_miss": null,
+        "stop_reason": null,
+        "numerical_error": null,
+        "minimum_observed_clearance_um": 0.19348488334533484,
+        "selected_samples": []
+      }
+    },
+    "0.75": {
+      "initial": [
+        2.7979030248813785,
+        1.1499160294848538,
+        3.9204998823880093,
+        13.944266537962378,
+        8.012019080593168
+      ],
+      "energy_after_T": 1.9585916007391844,
+      "driven_2ms": {
+        "start": [
+          2.7979030248813785,
+          1.1499160294848538,
+          3.9204998823880093,
+          13.944266537962378,
+          8.012019080593168
+        ],
+        "last": {
+          "elapsed_us": 2000,
+          "geometry": [
+            2.647895322200567,
+            1.2922693629067772,
+            3.9130596198597885,
+            15.174403961746965,
+            8.2029487645766
+          ],
+          "minimum_runtime_segment_distance_um": 0.19377897591618065,
+          "elastic_T": 0.7519881967438913
+        },
+        "first_miss": null,
+        "stop_reason": null,
+        "numerical_error": null,
+        "minimum_observed_clearance_um": 0.19262481745583687,
+        "selected_samples": []
+      }
+    }
+  }
+}
