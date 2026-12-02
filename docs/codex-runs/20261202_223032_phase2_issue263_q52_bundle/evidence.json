@@ -1,0 +1,1216 @@
+{
+  "reservation52_fixed_commit": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+  "queue_state": "failed (mixed completion); paused with no queued reservations",
+  "completed_condition": "nf03__slots024__D_relaxed",
+  "common_qc": "pass",
+  "source_file_sha256": {
+    "root": {
+      "run_manifest.json": "c0f39ceff95861f642908a2bc1a39d5af92050fb8e2db6e951d83e42dd30e771",
+      "manifest.json": "1bd953aa974d465846288fe5dfbc9e82d29c66b1591a2a9ab2de726593528d0f",
+      "summary.csv": "61a69cf326922234485084036ae194ecbb592e15c8a347f42730cce36051dbab",
+      "campaign_completion.json": "76d70a1f3c544fa976e4c1b0577e0677b58088167972382008a5d2900bb38276"
+    },
+    "condition": {
+      "run_summary.json": "383761d5f87ea7c7379e36ea95d8b5e602d42b5fd2f1f2c65653d4b79f9401e2",
+      "state_archive.npz": "7b30ca14e4891ecf9690961e5a6364efa8cd3c64c642cf96ea10d2a60501f39a",
+      "trajectory.csv": "9ebba88d346debfa11d7e6e48aaf748cba42afab8b52f48804ad7dbcdc746846",
+      "diagnostic_samples.csv": "2b75bd75de0760d6d1ea8fa73e5c971fccb70bc3bac1fef79574961917af05e2",
+      "performance.json": "7d54031e3572bf6e25f2a2b1d79789fbdcd9ea73e403117a2fc2da1199bc6142",
+      "initial_geometry_summary.json": "5742f5832a9b8c5333753006a46a7fe7f9883a015c58a0c286887d41c7868b4d",
+      "rotation_diagnostics.csv": "373bb2298ea1797ac78ff4842de92947404b8e1014655d259a5c45a015e20a70",
+      "rotation_diagnostics_manifest.json": "ffddf6ba4f6019472bd2628b13842300f3db3e7610acbce5ff072b3caa83ce4c"
+    }
+  },
+  "qc_summary_sha256": "55483cfabe1e4d763faf79bd70a64278b793f45808f342753f62586446cd521d",
+  "work_residual_ratio": [
+    {
+      "window_s": [
+        0.0,
+        0.12
+      ],
+      "passive_change_J": 6.266043119457608e-21,
+      "dissipation_J": 2.3446161152017316e-19,
+      "signed_work_J": 2.4072597822236536e-19,
+      "absolute_work_J": 2.4072597822236536e-19,
+      "residual_ratio": 6.964006451581659e-06
+    },
+    {
+      "window_s": [
+        0.0,
+        0.04
+      ],
+      "passive_change_J": 2.481923529236309e-21,
+      "dissipation_J": 8.455774175016231e-20,
+      "signed_work_J": 8.703808534418795e-20,
+      "absolute_work_J": 8.703808534418795e-20,
+      "residual_ratio": 1.8152228469003558e-05
+    },
+    {
+      "window_s": [
+        0.04,
+        0.08
+      ],
+      "passive_change_J": 1.7062775109338144e-21,
+      "dissipation_J": 7.787215438416326e-20,
+      "signed_work_J": 7.957834032306442e-20,
+      "absolute_work_J": 7.957834032306442e-20,
+      "residual_ratio": 1.1507155373465904e-06
+    },
+    {
+      "window_s": [
+        0.08,
+        0.12
+      ],
+      "passive_change_J": 2.0778420792874843e-21,
+      "dissipation_J": 7.203171538584759e-20,
+      "signed_work_J": 7.410955255511299e-20,
+      "absolute_work_J": 7.410955255511299e-20,
+      "residual_ratio": 6.625356538041452e-08
+    }
+  ],
+  "fixed_camera": {
+    "physical_range_s": [
+      0,
+      0.12
+    ],
+    "observed_frames": [
+      0,
+      20,
+      40
+    ],
+    "frame_count": 41,
+    "3d_sha256": "637eb80c1d3504f17fc97fb2fc2c2fd83bc4b89d2ed97e32c423bc70e04413d1",
+    "2d_sha256": "adb23da6c20b8a92f7eff7380202122e82d5312d8614f1057ee3b27bbf1a2344"
+  },
+  "bundle_windows": [
+    {
+      "window_s": [
+        0.04,
+        0.08
+      ],
+      "median_contiguous_rear_bundle_um": 1.9015433701792603,
+      "median_rear_extent_um": [
+        2.0972285350587736,
+        3.9880505675258457
+      ],
+      "median_legacy_max_width_um": 0.3673444184435108,
+      "rear_bundle_time_supported_fraction": 0.0,
+      "pair_axis_max_distance_median_um": {
+        "0-2": 0.680754749855678,
+        "0-4": 0.6146485600956042,
+        "2-4": 0.6109479633943831
+      },
+      "relative_phase_drift_range_rad": {
+        "0-2": 0.10163009230970355,
+        "0-4": 0.13176459274588903,
+        "2-4": 0.030134500436185485
+      },
+      "net_material_turns": [
+        0.1824114123777576,
+        0.1662364808197827,
+        0.1614404261177589
+      ],
+      "forward_diagnostic_nm": -3.5559217847822038
+    },
+    {
+      "window_s": [
+        0.08,
+        0.12
+      ],
+      "median_contiguous_rear_bundle_um": 1.5090742055881794,
+      "median_rear_extent_um": [
+        2.445008787695267,
+        3.9390602632710183
+      ],
+      "median_legacy_max_width_um": 0.4902747593926585,
+      "rear_bundle_time_supported_fraction": 0.0,
+      "pair_axis_max_distance_median_um": {
+        "0-2": 0.8683379252840769,
+        "0-4": 0.8092707285118873,
+        "2-4": 0.8685586870010268
+      },
+      "relative_phase_drift_range_rad": {
+        "0-2": 0.15875265012584538,
+        "0-4": 0.14409220043562554,
+        "2-4": 0.01576563648317597
+      },
+      "net_material_turns": [
+        0.17539027603620969,
+        0.15012400703978954,
+        0.15245729007592776
+      ],
+      "forward_diagnostic_nm": -15.160261445899064
+    }
+  ],
+  "whole_net_turns": [
+    0.539159299201826,
+    0.5000630196545877,
+    0.48070165811599497
+  ],
+  "cycle_status": "pending_turn_coverage",
+  "observation_length_s_if_late_rates_constant": {
+    "first_complete_turn_after_common_relaxation": 0.7860991881685699,
+    "common_relaxation": 0.5196527963573108,
+    "rates_per_s": [
+      4.384756900905242,
+      3.753100175994738,
+      3.811432251898194
+    ]
+  },
+  "partial_positional": {
+    "evidence": {
+      "source_sha256": {
+        "run_summary.json": "bc4407b4b0079066e53d29a7e37d52cc14e1a58684fdd589ad81a4494b23f649",
+        "failure_record.json": "0c934add45e7de66f5bf00eb37310c9e6ce19568e668b3ba0ec11a1cd83f69b1",
+        "progress.json": "ad1ae5eb338bc83592773c70d48040e8635e308244ad072c7a8926646b13b0cc",
+        "performance.json": "41d114308531aebfd46170abbf6c8b93cff754c0c71e5e429801d77ddff25fee",
+        "state_archive.partial.npz": "ad015f435b3faf549af9bab4703d89ccb7e86781825e9fff85c3d4f8630ff541",
+        "trajectory.partial.csv": "c64066019e80c732e0aeb05f3c9fba240b7e3ae588ccd89ba8de5d44d4974fc0",
+        "rotation_diagnostics.csv": "bb30db34f1523c6d115d494407af0a4ad9ba4ed27ba68414fbcdaf6db1de4957",
+        "rotation_diagnostics_manifest.json": "ffddf6ba4f6019472bd2628b13842300f3db3e7610acbce5ff072b3caa83ce4c",
+        "initial_geometry_summary.json": "73887f43636f49b54c1f8c20c60160531a455c9ee9d1bbb35bf36fdae12266b0",
+        "diagnostic_samples.csv": "00866727e7bd987f0c931843c0ca8d5a72f458d2d2e157c084acec8a20657ea6"
+      },
+      "fixed_commit": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+      "execution": {
+        "status": "partial",
+        "row_count": 27426,
+        "step_indices_contiguous_from_zero": true,
+        "observed_first_t_s": 0.0,
+        "observed_final_t_s": 0.10970400000005451,
+        "expected_total_steps": 30000,
+        "expected_final_step_summary_t_s": 0.11999999999999998,
+        "reason": "exception: RuntimeError: Unresolved frozen torsion update at beads [54, 55, 56, 57]: endpoint increment -3.14144 rad, linearized increment 2.04683e-05 rad"
+      },
+      "error": "Unresolved frozen torsion update at beads [54, 55, 56, 57]: endpoint increment -3.14144 rad, linearized increment 2.04683e-05 rad"
+    },
+    "local_replay": {
+      "source_fixed_commit": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+      "archive_sha256": "ad015f435b3faf549af9bab4703d89ccb7e86781825e9fff85c3d4f8630ff541",
+      "last_saved_s": 0.10900000000000008,
+      "last_accepted_us": 109704,
+      "failure": {
+        "attempted_end_us": 109708,
+        "reason": "Unresolved frozen torsion update at beads [54, 55, 56, 57]: endpoint increment -3.14144 rad, linearized increment 2.04683e-05 rad"
+      },
+      "four_beads": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "sin_bond_angles_at_last_accepted_state": [
+        2.6041660818352976e-05,
+        0.5927015226944371
+      ],
+      "elapsed_wall_s": 6.48948637500871
+    },
+    "step_refinement": [
+      {
+        "dt_us": 4,
+        "last_accepted_us": 109704,
+        "error": "Unresolved frozen torsion update at beads [54, 55, 56, 57]: endpoint increment -3.14144 rad, linearized increment 2.04683e-05 rad"
+      },
+      {
+        "dt_us": 2,
+        "last_accepted_us": 109706,
+        "error": "Unresolved frozen torsion update at beads [54, 55, 56, 57]: endpoint increment -3.14149 rad, linearized increment -3.81915e-06 rad"
+      },
+      {
+        "dt_us": 1,
+        "last_accepted_us": 109707,
+        "error": "Unresolved frozen torsion update at beads [54, 55, 56, 57]: endpoint increment -3.14158 rad, linearized increment 2.86937e-06 rad"
+      },
+      {
+        "dt_us": 0.5,
+        "last_accepted_us": 109707.5,
+        "error": "Unresolved frozen torsion update at beads [54, 55, 56, 57]: endpoint increment -3.14159 rad, linearized increment 1.56878e-05 rad"
+      },
+      {
+        "dt_us": 0.25,
+        "last_accepted_us": 109707.5,
+        "error": "Unresolved frozen torsion update at beads [54, 55, 56, 57]: endpoint increment -3.14159 rad, linearized increment 2.3527e-06 rad"
+      }
+    ],
+    "observed_bundle_windows": [
+      {
+        "distal_rear_bundle_fraction_supported_by_both_poses": 0.0,
+        "distal_rear_bundle_fraction_including_transitions": 0.0,
+        "distal_axis_spread_max_um_median": 0.4051551255015268,
+        "distal_width_qualified_length_um_median": 1.6979019577531047,
+        "distal_width_qualified_rear_start_um_median": 2.30832182868605,
+        "distal_width_qualified_rear_end_um_median": 4.002315016254722,
+        "distal_rear_bundle_length_um_median": 1.6979019577531047,
+        "distal_rear_bundle_start_um_median": 2.30832182868605,
+        "distal_rear_bundle_end_um_median": 4.002315016254722,
+        "distal_pair_0_1_shared_max_um_median": 0.7622148026345587,
+        "distal_pair_0_1_rear_bundle_max_um_median": 0.5085667327299993,
+        "distal_pair_0_2_shared_max_um_median": 0.6828024353135752,
+        "distal_pair_0_2_rear_bundle_max_um_median": 0.5019375494329,
+        "distal_pair_1_2_shared_max_um_median": 0.6558700408282374,
+        "distal_pair_1_2_rear_bundle_max_um_median": 0.4819510001194512,
+        "relative_phase_0_1_start_rad": 0.03692760512268234,
+        "relative_phase_0_1_end_rad": 0.0990341681887541,
+        "relative_phase_0_1_range_rad": 0.06210656306607176,
+        "relative_phase_0_2_start_rad": -0.11226238315528347,
+        "relative_phase_0_2_end_rad": -0.23014167841636857,
+        "relative_phase_0_2_range_rad": 0.11787929526108509,
+        "relative_phase_1_2_start_rad": -0.1491899882779658,
+        "relative_phase_1_2_end_rad": -0.32917584660512267,
+        "relative_phase_1_2_range_rad": 0.17998585832715686,
+        "forward_diagnostic_nm": -2.034747963638636,
+        "legacy_full_width_median_um": 0.4051551255015268,
+        "net_material_turns": [
+          0.15194050389134847,
+          0.16182507040176228,
+          0.13317943136235774
+        ],
+        "requested_s": [
+          0.04,
+          0.08
+        ],
+        "observed_s": [
+          0.04,
+          0.08
+        ],
+        "status": "full"
+      },
+      {
+        "distal_rear_bundle_fraction_supported_by_both_poses": 0.0,
+        "distal_rear_bundle_fraction_including_transitions": 0.0,
+        "distal_axis_spread_max_um_median": 0.5477308472477296,
+        "distal_width_qualified_length_um_median": 1.3426571685931528,
+        "distal_width_qualified_rear_start_um_median": 2.63559289297889,
+        "distal_width_qualified_rear_end_um_median": 3.9728088991169557,
+        "distal_rear_bundle_length_um_median": 1.3426571685931528,
+        "distal_rear_bundle_start_um_median": 2.63559289297889,
+        "distal_rear_bundle_end_um_median": 3.9728088991169557,
+        "distal_pair_0_1_shared_max_um_median": 1.0247053586794586,
+        "distal_pair_0_1_rear_bundle_max_um_median": 0.5026928269153714,
+        "distal_pair_0_2_shared_max_um_median": 0.9054408162593708,
+        "distal_pair_0_2_rear_bundle_max_um_median": 0.5049532555575755,
+        "distal_pair_1_2_shared_max_um_median": 0.9111735845830449,
+        "distal_pair_1_2_rear_bundle_max_um_median": 0.480766610772802,
+        "relative_phase_0_1_start_rad": 0.0990341681887541,
+        "relative_phase_0_1_end_rad": 0.0929191467247854,
+        "relative_phase_0_1_range_rad": 0.010059613101213394,
+        "relative_phase_0_2_start_rad": -0.23014167841636857,
+        "relative_phase_0_2_end_rad": -0.2958145564012815,
+        "relative_phase_0_2_range_rad": 0.06567287798491295,
+        "relative_phase_1_2_start_rad": -0.32917584660512267,
+        "relative_phase_1_2_end_rad": -0.3887337031260669,
+        "relative_phase_1_2_range_rad": 0.05955785652094425,
+        "forward_diagnostic_nm": -15.977883323423844,
+        "legacy_full_width_median_um": 0.5477308472477296,
+        "net_material_turns": [
+          0.0747863256242417,
+          0.0738130897311381,
+          0.0643341624658719
+        ],
+        "requested_s": [
+          0.08,
+          0.12
+        ],
+        "observed_s": [
+          0.08,
+          0.10900000000000008
+        ],
+        "status": "truncated"
+      }
+    ]
+  },
+  "pair_only_diagnosis_relaxed": {
+    "archive_sha256": "7b30ca14e4891ecf9690961e5a6364efa8cd3c64c642cf96ea10d2a60501f39a",
+    "windows": [
+      {
+        "window_s": [
+          0.0,
+          0.04
+        ],
+        "pairs": {
+          "0-2": {
+            "remaining_slot": 4,
+            "pair_length_median_um": 3.344906119585574,
+            "duration_fraction_any_pair_supported": 1.0,
+            "duration_fraction_exactly_this_pair_supported_triplet_fails": 0.0,
+            "longest_exactly_this_pair_s": 0.0
+          },
+          "0-4": {
+            "remaining_slot": 2,
+            "pair_length_median_um": 3.3439129876755262,
+            "duration_fraction_any_pair_supported": 1.0,
+            "duration_fraction_exactly_this_pair_supported_triplet_fails": 0.0,
+            "longest_exactly_this_pair_s": 0.0
+          },
+          "2-4": {
+            "remaining_slot": 0,
+            "pair_length_median_um": 3.3310039322642515,
+            "duration_fraction_any_pair_supported": 1.0,
+            "duration_fraction_exactly_this_pair_supported_triplet_fails": 0.0,
+            "longest_exactly_this_pair_s": 0.0
+          }
+        }
+      },
+      {
+        "window_s": [
+          0.04,
+          0.08
+        ],
+        "pairs": {
+          "0-2": {
+            "remaining_slot": 4,
+            "pair_length_median_um": 2.4957756227037398,
+            "duration_fraction_any_pair_supported": 0.4750000000000011,
+            "duration_fraction_exactly_this_pair_supported_triplet_fails": 0.0,
+            "longest_exactly_this_pair_s": 0.0
+          },
+          "0-4": {
+            "remaining_slot": 2,
+            "pair_length_median_um": 2.8564583550844103,
+            "duration_fraction_any_pair_supported": 0.8500000000000013,
+            "duration_fraction_exactly_this_pair_supported_triplet_fails": 0.0,
+            "longest_exactly_this_pair_s": 0.0
+          },
+          "2-4": {
+            "remaining_slot": 0,
+            "pair_length_median_um": 2.9547836385042214,
+            "duration_fraction_any_pair_supported": 0.8250000000000013,
+            "duration_fraction_exactly_this_pair_supported_triplet_fails": 0.0,
+            "longest_exactly_this_pair_s": 0.0
+          }
+        }
+      },
+      {
+        "window_s": [
+          0.08,
+          0.12
+        ],
+        "pairs": {
+          "0-2": {
+            "remaining_slot": 4,
+            "pair_length_median_um": 1.9399371629198559,
+            "duration_fraction_any_pair_supported": 0.0,
+            "duration_fraction_exactly_this_pair_supported_triplet_fails": 0.0,
+            "longest_exactly_this_pair_s": 0.0
+          },
+          "0-4": {
+            "remaining_slot": 2,
+            "pair_length_median_um": 2.062864225738323,
+            "duration_fraction_any_pair_supported": 0.0,
+            "duration_fraction_exactly_this_pair_supported_triplet_fails": 0.0,
+            "longest_exactly_this_pair_s": 0.0
+          },
+          "2-4": {
+            "remaining_slot": 0,
+            "pair_length_median_um": 1.963059751542392,
+            "duration_fraction_any_pair_supported": 0.0,
+            "duration_fraction_exactly_this_pair_supported_triplet_fails": 0.0,
+            "longest_exactly_this_pair_s": 0.0
+          }
+        }
+      }
+    ]
+  },
+  "longest_exclusive_pair_support_s_in_completed_reservation51": 0.006999999999999951,
+  "drive_probe": {
+    "geometry_order": [
+      "rear overlap length",
+      "proximal position",
+      "distal position"
+    ],
+    "scope": "Immediate 4 µs response on matched saved poses; not a prediction across a turn.",
+    "measurements": [
+      {
+        "condition": "nf03__slots024__D_coaxial_zero",
+        "time_s": 0.06,
+        "on_change_nm": [
+          -0.05336735985772556,
+          0.050218471049578994,
+          -0.0038749259667625324
+        ],
+        "off_change_nm": [
+          -0.012974288176703652,
+          0.01529582919701511,
+          0.0020481936822136504
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            2.1319903620309333e-05,
+            0.0001371211850731413
+          ],
+          "slot0": [
+            -0.012370315035203916,
+            0.009059418343060344,
+            -0.003414412955038415
+          ],
+          "slot2": [
+            -0.012769053487904358,
+            0.013708567326187193,
+            0.0008083136155967452
+          ],
+          "slot4": [
+            -0.028232471171563134,
+            0.027433808264198944,
+            -0.001405747666716195
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            0.0021171685502530124,
+            0.001953442724023091
+          ],
+          "slot0": [
+            0.00589057599076348,
+            -0.005921650322537886,
+            -0.00012185474052017753
+          ],
+          "slot2": [
+            -0.011473489671898207,
+            0.011726350232610372,
+            0.0002978590853963681
+          ],
+          "slot4": [
+            -0.0073915472027508144,
+            0.007374122595216193,
+            -8.126153261400759e-05
+          ]
+        }
+      },
+      {
+        "condition": "nf03__slots024__D_coaxial_zero",
+        "time_s": 0.08,
+        "on_change_nm": [
+          -0.03241486205851629,
+          0.028209700058123843,
+          -0.004743908563753507
+        ],
+        "off_change_nm": [
+          -0.011375607768204787,
+          0.011676067344978946,
+          6.467534108267614e-05
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            -0.0010194413286868098,
+            -0.0009025241518578753
+          ],
+          "slot0": [
+            -0.003739047790496386,
+            1.0616213241831929e-05,
+            -0.003751624170877932
+          ],
+          "slot2": [
+            -0.01280398843617192,
+            0.013901417279527095,
+            0.0011428692703319143
+          ],
+          "slot4": [
+            -0.015873817965639248,
+            0.01531927345599371,
+            -0.001232406903195482
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            0.0006122110520756507,
+            0.00040962805369915145
+          ],
+          "slot0": [
+            0.0030072400456493398,
+            -0.003592279509856411,
+            -0.0005879838926858838
+          ],
+          "slot2": [
+            -0.009106060288255335,
+            0.009430542288857424,
+            0.000433103062746909
+          ],
+          "slot4": [
+            -0.00527698863561632,
+            0.0052257811846700974,
+            -0.0001900805557397689
+          ]
+        }
+      },
+      {
+        "condition": "nf03__slots024__D_coaxial_zero",
+        "time_s": 0.099,
+        "on_change_nm": [
+          -0.02134092080186001,
+          0.016353492861664876,
+          -0.005064454765335569
+        ],
+        "off_change_nm": [
+          -0.009468404079004955,
+          0.008791410799791066,
+          -0.0007245695208268899
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            -0.0018753435369056604,
+            -0.0016450341377982625
+          ],
+          "slot0": [
+            -0.005423111648195089,
+            0.0014236282139812317,
+            -0.003743836761493924
+          ],
+          "slot2": [
+            -0.0075938432804179,
+            0.008840852896874196,
+            0.001369283549657041
+          ],
+          "slot4": [
+            -0.008325029630107394,
+            0.007965573857404706,
+            -0.001044645647318987
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            0.00040663718303690644,
+            0.00025686374760525155
+          ],
+          "slot0": [
+            -0.001216328109565623,
+            -6.767915827765592e-05,
+            -0.0010781443875451657
+          ],
+          "slot2": [
+            -0.005092959653785201,
+            0.0054883745987943655,
+            0.0005144315728955462
+          ],
+          "slot4": [
+            -0.003159323178181239,
+            0.002964262405757978,
+            -0.000417734543844972
+          ]
+        }
+      },
+      {
+        "condition": "nf03__slots024__D_coaxial_plus5",
+        "time_s": 0.06,
+        "on_change_nm": [
+          -0.050534668891710766,
+          0.04812304230128461,
+          -0.0030881294699192097
+        ],
+        "off_change_nm": [
+          -0.014315885097149206,
+          0.01523751218268643,
+          0.0006679324378033868
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            3.24620024194644e-05,
+            0.00012585748399018826
+          ],
+          "slot0": [
+            -0.009692343119205304,
+            0.009618117633447554,
+            -0.00018213591168603216
+          ],
+          "slot2": [
+            -0.01413977904718422,
+            0.013763609860273363,
+            -0.0004597590841370902
+          ],
+          "slot4": [
+            -0.026706872402249004,
+            0.024713217550598188,
+            -0.002572018686919364
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            0.0020682679311434526,
+            0.001905212899888653
+          ],
+          "slot0": [
+            0.0058083155494159655,
+            -0.005820436640657789,
+            -9.848481141716547e-05
+          ],
+          "slot2": [
+            -0.012475539463041585,
+            0.012333002740838594,
+            -8.573591880889353e-05
+          ],
+          "slot4": [
+            -0.007648861440001653,
+            0.006656858353437656,
+            -0.0010530768519423361
+          ]
+        }
+      },
+      {
+        "condition": "nf03__slots024__D_coaxial_plus5",
+        "time_s": 0.08,
+        "on_change_nm": [
+          -0.03118050164641062,
+          0.027057832010957128,
+          -0.0046312366031031615
+        ],
+        "off_change_nm": [
+          -0.011968123155181587,
+          0.011482800933215742,
+          -0.0007084528617085084
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            -0.0010501507285987088,
+            -0.000955950579140108
+          ],
+          "slot0": [
+            -0.0009275530097330176,
+            0.0009177835331719564,
+            -5.629461341527531e-05
+          ],
+          "slot2": [
+            -0.013577251182450567,
+            0.013095992165368386,
+            -0.0003946571696111789
+          ],
+          "slot4": [
+            -0.016677685386490282,
+            0.014096255089857124,
+            -0.0032242285779027213
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            0.0005762157573308002,
+            0.00037376357875373856
+          ],
+          "slot0": [
+            0.0034990380892718775,
+            -0.0034778557651549136,
+            1.0107537917747322e-05
+          ],
+          "slot2": [
+            -0.009851257914972322,
+            0.009690374582316252,
+            -3.608259069309838e-05
+          ],
+          "slot4": [
+            -0.005616127642271707,
+            0.00469426588178834,
+            -0.0010562610937014938
+          ]
+        }
+      },
+      {
+        "condition": "nf03__slots024__D_coaxial_plus5",
+        "time_s": 0.099,
+        "on_change_nm": [
+          -0.020812152160321062,
+          0.015287871587332802,
+          -0.005585387830020494
+        ],
+        "off_change_nm": [
+          -0.008859709018205209,
+          0.00819728853418411,
+          -0.0006911688097410718
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            -0.0018797342611343026,
+            -0.001655127252142563
+          ],
+          "slot0": [
+            -0.0017706786907822902,
+            0.0019184082398204794,
+            0.00034682236282890244
+          ],
+          "slot2": [
+            -0.008027648979780366,
+            0.007602742423618025,
+            -0.00027313426542718844
+          ],
+          "slot4": [
+            -0.011014869501613234,
+            0.007647574152613856,
+            -0.004003811378439082
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            0.0004335267060895376,
+            0.0003160809125546393
+          ],
+          "slot0": [
+            0.0002845901772019488,
+            -0.0001425380560249323,
+            0.00031681146017703554
+          ],
+          "slot2": [
+            -0.005307988013347753,
+            0.005203566395106662,
+            2.2034253532865478e-05
+          ],
+          "slot4": [
+            -0.0038365143983920547,
+            0.0027029067348749436,
+            -0.0013461159218408625
+          ]
+        }
+      },
+      {
+        "condition": "nf03__slots024__D_positional",
+        "time_s": 0.06,
+        "on_change_nm": [
+          -0.06054521334264429,
+          0.05977686891212031,
+          -0.0009397928586452053
+        ],
+        "off_change_nm": [
+          -0.029202080495283056,
+          0.03573399591205728,
+          0.0068845461029809485
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            0.0016836323020186228,
+            0.0018728818913515966
+          ],
+          "slot0": [
+            -0.036928956326232054,
+            0.034632791813038466,
+            -0.0024000202651919267
+          ],
+          "slot2": [
+            -0.004436966250631613,
+            0.0052884964749644325,
+            0.0009673139489407845
+          ],
+          "slot4": [
+            -0.019185744840610752,
+            0.01817848333018901,
+            -0.0013798745381876643
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            0.004549626058558687,
+            0.004580498095485552
+          ],
+          "slot0": [
+            -0.009763622367042757,
+            0.011086371643376225,
+            0.0014181627463472068
+          ],
+          "slot2": [
+            -0.014162498150449565,
+            0.01473723853040454,
+            0.0007763890650380745
+          ],
+          "slot4": [
+            -0.005277153439564586,
+            0.005361958199223693,
+            0.00010951464624042728
+          ]
+        }
+      },
+      {
+        "condition": "nf03__slots024__D_positional",
+        "time_s": 0.08,
+        "on_change_nm": [
+          -0.03683512666308175,
+          0.03338531491348107,
+          -0.0036171115609384685
+        ],
+        "off_change_nm": [
+          -0.02217102642343427,
+          0.025012379963662568,
+          0.0032668875484809234
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            -0.0016420110520165565,
+            -0.0015327631706085754
+          ],
+          "slot0": [
+            -0.019072626897154166,
+            0.01718769249947627,
+            -0.001990680546182233
+          ],
+          "slot2": [
+            -0.00664959638352336,
+            0.0075989768282269665,
+            0.0011637600416669613
+          ],
+          "slot4": [
+            -0.011115753525858807,
+            0.010243585209845918,
+            -0.001257333029247576
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            0.0002885144771980208,
+            0.0002598985293644773
+          ],
+          "slot0": [
+            -0.0059844842281719934,
+            0.007710738720856369,
+            0.0018890699164941793
+          ],
+          "slot2": [
+            -0.01029304115940377,
+            0.010990927632459346,
+            0.0009631944797305891
+          ],
+          "slot4": [
+            -0.005894308397369485,
+            0.006023041666303186,
+            0.00015477810144659543
+          ]
+        }
+      },
+      {
+        "condition": "nf03__slots024__D_positional",
+        "time_s": 0.099,
+        "on_change_nm": [
+          -0.023024750555711293,
+          0.016558934986310447,
+          -0.006682138162794615
+        ],
+        "off_change_nm": [
+          -0.014311981584747002,
+          0.013675717040140256,
+          -0.00025173266537947825
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            -0.004332000953066739,
+            -0.004257636172955159
+          ],
+          "slot0": [
+            -0.013644958876790625,
+            0.011493769782155994,
+            -0.0021728557588751585
+          ],
+          "slot2": [
+            -0.0032906060298820705,
+            0.004104898168488802,
+            0.0009726591119196826
+          ],
+          "slot4": [
+            -0.0060904757588353675,
+            0.005293648179360844,
+            -0.0012241898792453298
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            -0.0025068173599152033,
+            -0.002605255069010326
+          ],
+          "slot0": [
+            -0.004716370657575908,
+            0.005917992247361781,
+            0.0014937937433678883
+          ],
+          "slot2": [
+            -0.004963212776321058,
+            0.005569867304267007,
+            0.0008088845628861918
+          ],
+          "slot4": [
+            -0.004632809914806302,
+            0.004695110061181396,
+            5.088770294037204e-05
+          ]
+        }
+      },
+      {
+        "condition": "nf03__slots024__D_relaxed",
+        "time_s": 0.06,
+        "on_change_nm": [
+          -0.06070429943605404,
+          0.05737456907972671,
+          -0.003931825669489797
+        ],
+        "off_change_nm": [
+          -0.015895849114100358,
+          0.018604642552322304,
+          0.0025486011971942446
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            -1.8310261751253165e-05,
+            0.00016023548132793053
+          ],
+          "slot0": [
+            -0.013039044211904383,
+            0.009820587009823356,
+            -0.003326006632775602
+          ],
+          "slot2": [
+            -0.006638681230963783,
+            0.0075317556538223585,
+            0.000766098348758959
+          ],
+          "slot4": [
+            -0.041032191054002354,
+            0.040046310533004004,
+            -0.001531958114586729
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            0.002271595901159884,
+            0.002145964542066281
+          ],
+          "slot0": [
+            0.006333567901695147,
+            -0.006125960826608434,
+            0.00013222637651466584
+          ],
+          "slot2": [
+            -0.012613961947849361,
+            0.012886686000523895,
+            0.0003465461340113052
+          ],
+          "slot4": [
+            -0.00961568740498464,
+            0.009572543346436646,
+            -7.614397690147712e-05
+          ]
+        }
+      },
+      {
+        "condition": "nf03__slots024__D_relaxed",
+        "time_s": 0.08,
+        "on_change_nm": [
+          -0.03833909632033894,
+          0.03364509150660666,
+          -0.005199516900589174
+        ],
+        "off_change_nm": [
+          -0.01513685308984769,
+          0.015332716063909402,
+          9.009984314189978e-06
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            -0.0012611076463109328,
+            -0.0012483159257392629
+          ],
+          "slot0": [
+            -0.0026915001822835904,
+            -0.0010100474785446067,
+            -0.003730362252429842
+          ],
+          "slot2": [
+            -0.013808735788822801,
+            0.014866441378824646,
+            0.0011943039668338429
+          ],
+          "slot4": [
+            -0.021841640851505417,
+            0.021052742868121754,
+            -0.0014149353062542502
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            0.0003049468100257968,
+            1.0449587861671716e-06
+          ],
+          "slot0": [
+            0.0037134534851546164,
+            -0.004127252492658329,
+            -0.0003985560308450431
+          ],
+          "slot2": [
+            -0.012606329811815087,
+            0.012986592258457108,
+            0.0005814547927585068
+          ],
+          "slot4": [
+            -0.0062443204480455705,
+            0.00616875823489238,
+            -0.0001749433637954212
+          ]
+        }
+      },
+      {
+        "condition": "nf03__slots024__D_relaxed",
+        "time_s": 0.099,
+        "on_change_nm": [
+          -0.024195328076626055,
+          0.01902107349049942,
+          -0.005146833128133466
+        ],
+        "off_change_nm": [
+          -0.010924897159370062,
+          0.010571471771303464,
+          -0.0002731362735985954
+        ],
+        "centered_on_by_group_nm": {
+          "body": [
+            0.0,
+            -0.001871743128045722,
+            -0.0016839415160063709
+          ],
+          "slot0": [
+            -0.0045889319242320425,
+            0.0006814540127741964,
+            -0.003654400698493987
+          ],
+          "slot2": [
+            -0.00870302755062724,
+            0.009914775076058646,
+            0.0014425430610032208
+          ],
+          "slot4": [
+            -0.01090479341492312,
+            0.010298151899679198,
+            -0.001250830012011761
+          ]
+        },
+        "centered_off_by_group_nm": {
+          "body": [
+            0.0,
+            0.00042799163946227736,
+            0.00025797501779223353
+          ],
+          "slot0": [
+            -0.0005734200365647979,
+            -0.0004808640614584192,
+            -0.0008301826710521709
+          ],
+          "slot2": [
+            -0.007022371602438682,
+            0.007497243846188439,
+            0.0006805571435286595
+          ],
+          "slot4": [
+            -0.0033294019328167224,
+            0.0031273703209322434,
+            -0.0003815016977881669
+          ]
+        }
+      }
+    ],
+    "source_sha256": [
+      "329e1ae67cf9ac403ae52d128eafc352a06cbee87ffca03ddf10bc73218ddee1",
+      "1080f5daec24cf10e2c210ac047040a84996e1ebb27b1349ed3a4b8ac47c2a04"
+    ],
+    "centered_group_sum_max_discrepancy_nm": 1.532107773982716e-10,
+    "largest_proximal_position_contribution_at_60_80_99ms": {
+      "nf03__slots024__D_coaxial_zero": [
+        "slot4",
+        "slot4",
+        "slot2"
+      ],
+      "nf03__slots024__D_coaxial_plus5": [
+        "slot4",
+        "slot4",
+        "slot4"
+      ],
+      "nf03__slots024__D_positional": [
+        "slot0",
+        "slot0",
+        "slot0"
+      ],
+      "nf03__slots024__D_relaxed": [
+        "slot4",
+        "slot4",
+        "slot4"
+      ]
+    }
+  },
+  "historical_m_drive_same_geometry_40ms": {
+    "M_positional": {
+      "source_proof": "ccca6ba4ea316e956013218716f0f83dbc5ddfa70de17e027f2a81440cb13299",
+      "end_length_um": 1.9669987361101933,
+      "first_miss_ms": 27.808,
+      "full_window": {
+        "fraction_supported_by_both_poses": 0.6943999999999999,
+        "fraction_including_transitions": 0.6951999999999999
+      },
+      "late_window": {
+        "fraction_supported_by_both_poses": 0.0,
+        "fraction_including_transitions": 0.0
+      },
+      "median_late_length_um": 2.096130836292935,
+      "end_pair_deg": 6.740916015308197
+    },
+    "M_relaxed": {
+      "source_proof": "e0c5e9287efff25bff0d23a71feb34b94aec28354459ed573afb9bc676c16e8e",
+      "end_length_um": 2.0913876431513083,
+      "first_miss_ms": 30.656,
+      "full_window": {
+        "fraction_supported_by_both_poses": 0.7656,
+        "fraction_including_transitions": 0.7664
+      },
+      "late_window": {
+        "fraction_supported_by_both_poses": 0.0,
+        "fraction_including_transitions": 0.0
+      },
+      "median_late_length_um": 2.235814750629537,
+      "end_pair_deg": 5.607632840157678
+    }
+  },
+  "comparison_figure": {
+    "sha256": "2494203a806fd8cda2162beee370687027aed1140531c023d145abee76c3c5ca",
+    "source_archives": {
+      "fixed_commits": {
+        "51": "004a529f9e45296968fbe0a771a540ebff21096d",
+        "52": "44948f9772222720ba56bb8605e8fb8e6ca48c18"
+      },
+      "conditions": {
+        "51_phase_0": {
+          "sha256": "0ed61372685396fa80f0c69d831f93fcf0cdd4c9b935e534d3ca599426206c43",
+          "last_archived_ms": 120.00000000007624,
+          "known_numerical_stop": false
+        },
+        "51_phase_5": {
+          "sha256": "3fbf94119dea0c246324be862b05367faaceaa82667cf0ce53c9496cca803312",
+          "last_archived_ms": 120.00000000007624,
+          "known_numerical_stop": false
+        },
+        "51_phase_-5": {
+          "sha256": "0140994435c8445f59e7e1e4ff457ad13773c1b0e5bd28768f7217ec849ac3ae",
+          "last_archived_ms": 44.000000000000036,
+          "known_numerical_stop": true
+        },
+        "52_D_positional": {
+          "sha256": "ad015f435b3faf549af9bab4703d89ccb7e86781825e9fff85c3d4f8630ff541",
+          "last_archived_ms": 109.00000000000009,
+          "known_numerical_stop": true
+        },
+        "52_D_relaxed": {
+          "sha256": "7b30ca14e4891ecf9690961e5a6364efa8cd3c64c642cf96ea10d2a60501f39a",
+          "last_archived_ms": 120.00000000007624,
+          "known_numerical_stop": false
+        }
+      }
+    }
+  }
+}
