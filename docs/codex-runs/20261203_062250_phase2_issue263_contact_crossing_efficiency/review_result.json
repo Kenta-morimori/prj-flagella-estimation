@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "位相摂動で時間を使う接触境界通過を特定し、同じ方程式を解く高速化を固定1 µsの実データで検証した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "32 ms試験は旧版で途中保存した。新版で32 ms全体の時間と束維持を確認する。"
+  ],
+  "tests_reviewed": [
+    "端点の力・仕事・トルク、接触経路とフォールバック、テレメトリの対象54件。",
+    "両方向の浅いカットオフ通過について、一般のBrent法と同じ解を返す回帰テスト。",
+    "同じ2.4 ms保存姿勢の−5°・+5°で各128固定ステップ、座標とステップ散逸を照合。",
+    "2,400件の接触ギャップと1,172件の高速分岐、保存済み途中軌道、SHA-256、差分チェックとコミット時の軽量チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_062250_phase2_issue263_contact_crossing_efficiency/evidence.json"
+  ],
+  "user_review_points": [
+    "同じ固定刻み・力の試行での計算時間、座標・散逸の差、途中終了と32 msの保留。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の接触方程式と受理検査を用いた計算時間の改善である。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "新版の固定1 µsで−5°と+5°を32 msまで監視し、共通QCと基準位相との差を評価する。"
+  ]
+}

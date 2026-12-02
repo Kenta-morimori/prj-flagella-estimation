@@ -7,6 +7,7 @@ coupled position update. All distances and impulses are in SI units.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from decimal import Decimal, localcontext
 
@@ -332,6 +333,47 @@ def _verify_sweep(path, ids, cutoff, eps):
 _MAX_EXPONENT = np.log(np.finfo(float).max)
 
 
+def _positive_quadratic_root(linear: float, constant: float) -> float:
+    """Positive root of x² + linear*x - constant = 0 without cancellation."""
+    discriminant = math.hypot(linear, 2 * math.sqrt(constant))
+    if linear < 0:
+        return (discriminant - linear) / 2
+    denominator = discriminant + linear
+    return 2 * constant / denominator if denominator else 0.0
+
+
+def _crossing_prox_gap(g0, y, compliance, decay, eps) -> float | None:
+    """Try the shallow cutoff-crossing solution before the general bracket."""
+    g0, y, compliance, decay = map(float, (g0, y, compliance, decay))
+    if g0 < -eps and -g0 < 0.05 * decay:
+        span = decay * math.expm1(-g0 / decay)
+        # The secant is span / (x - g0) on the exterior side.
+        if y + compliance * span / (-g0) > eps:
+            shift = _positive_quadratic_root(y - g0, compliance * span)
+            endpoint = y + shift
+            if endpoint > eps:
+                magnitude = (endpoint - y) / compliance
+                secant = span / (endpoint - g0)
+                if abs(magnitude - secant) <= 2e-13 * max(1.0, secant):
+                    return magnitude
+    elif g0 > eps and -0.05 * decay < y < 0:
+        inward = -y
+        # A locally linear potential gives an initial upper bound on depth.
+        depth = _positive_quadratic_root(g0 + compliance - inward, g0 * inward)
+        for _ in range(4):
+            if not 0 < depth < inward:
+                break
+            secant = decay * math.expm1(depth / decay) / (g0 + depth)
+            magnitude = (inward - depth) / compliance
+            if abs(magnitude - secant) <= 2e-13 * max(1.0, secant):
+                return magnitude
+            derivative = (math.exp(depth / decay) - secant) / (g0 + depth)
+            depth -= (depth + compliance * secant - inward) / (
+                1 + compliance * derivative
+            )
+    return None
+
+
 def _prox_gap(g0, y, compliance, decay, eps):
     """Magnitude for x = y + compliance * force(x); gaps use SI throughout."""
     if abs(g0) <= eps and -compliance <= y <= 0:
@@ -346,6 +388,9 @@ def _prox_gap(g0, y, compliance, decay, eps):
     # actual segment separation. Its scalar bracket must be representable.
     if y < min(g0, -decay * _MAX_EXPONENT):
         raise ContactEventRequired("Trial contact gap exceeds the exponential range")
+    crossing = _crossing_prox_gap(g0, y, compliance, decay, eps)
+    if crossing is not None:
+        return crossing
     upper = y + compliance * max(1.0, np.exp(-min(g0, y, 0.0) / decay)) * 1.1
     if equation(y) >= 0:
         return 0.0

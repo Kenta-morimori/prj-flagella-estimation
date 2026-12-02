@@ -349,6 +349,30 @@ def test_subpicometer_cutoff_crossing_matches_scalar_force_balance():
     np.testing.assert_allclose(loss, np.sum(expected * displacement), rtol=2e-10)
 
 
+@pytest.mark.parametrize(
+    ("initial_gap", "free_gap", "end_sign"),
+    [(-4.3e-15, 4.85e-11, 1), (-8e-15, -7e-12, 1), (8e-15, -6e-11, -1)],
+)
+def test_shallow_cutoff_crossing_matches_general_bracket(
+    monkeypatch, initial_gap, free_gap, end_sign
+):
+    from sim_swim.dynamics import contact_integration
+
+    compliance = 2.37e-11
+    eps = 7.2e-20
+    with monkeypatch.context() as reference:
+        reference.setattr(contact_integration, "_crossing_prox_gap", lambda *_: None)
+        expected = _prox_gap(initial_gap, free_gap, compliance, DECAY, eps)
+
+    def unexpected_bracket(*_args, **_kwargs):
+        pytest.fail("Shallow cutoff crossing fell back to Brent iteration")
+
+    monkeypatch.setattr(contact_integration, "brentq", unexpected_bracket)
+    actual = _prox_gap(initial_gap, free_gap, compliance, DECAY, eps)
+    assert end_sign * (free_gap + compliance * actual) > 0
+    assert actual == pytest.approx(expected, rel=1e-10, abs=2e-13)
+
+
 def test_two_coupled_shared_vertex_contacts_agree_with_refined_step():
     from pathlib import Path
 
