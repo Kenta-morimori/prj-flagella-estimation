@@ -104,11 +104,11 @@ def test_unresolved_contact_event_tries_the_verified_partition(
         1e-14,
     )
 
-    def zero_time_arc(start, state, modes, _max_step, _release_gap):
+    def zero_time_arc(start, state, modes, _max_step, _release_gap, *, check_effort):
         next_mode = 0 if modes[0] == 1 else 1
         return SimpleNamespace(t=[start], y=state[:, None]), (0, next_mode)
 
-    def release_arc(start, state, _modes, _max_step, _release_gap):
+    def release_arc(start, state, _modes, _max_step, _release_gap, *, check_effort):
         endpoint = state.copy()
         endpoint[0] = 1.0
         return SimpleNamespace(t=[start + 0.25], y=endpoint[:, None]), (0, 1)
@@ -221,6 +221,22 @@ def test_contact_and_release_with_separated_endpoints(monkeypatch):
         )
         resumed_displacement, resumed_loss = system.solve(
             0.0, max_step=0.25, try_partition=decline_partition
+        )
+    assert partition_trials == [True]
+    np.testing.assert_array_equal(resumed_displacement, displacement)
+    assert resumed_loss == loss
+
+    partition_trials.clear()
+    verified = displacement, loss
+    with monkeypatch.context() as patch:
+        patch.setattr(
+            "sim_swim.dynamics.contact_events._PARTITION_TRIAL_RHS_EVALUATIONS", 1
+        )
+        resumed_displacement, resumed_loss = system.solve(
+            0.0, max_step=0.25, try_partition=decline_partition
+        )
+        assert (
+            system.solve(0.0, max_step=0.25, try_partition=lambda: verified) is verified
         )
     assert partition_trials == [True]
     np.testing.assert_array_equal(resumed_displacement, displacement)

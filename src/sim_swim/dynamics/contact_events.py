@@ -27,6 +27,15 @@ from sim_swim.dynamics.time_integration import (
 )
 
 _OUTSIDE, _FACE, _INSIDE = 1, 0, -1
+_PARTITION_TRIAL_RHS_EVALUATIONS = 2048
+
+
+class _ContactPartitionAccepted(Exception):
+    """Unwind the adaptive integrator when the full-step partition is valid."""
+
+    def __init__(self, result: tuple[np.ndarray, float]):
+        super().__init__()
+        self.result = result
 
 
 class _FrozenContacts:
@@ -146,7 +155,9 @@ class _FrozenContacts:
             modes[enter] = _INSIDE
         raise RuntimeError("Cannot resolve simultaneous contact transitions")
 
-    def integrate_arc(self, start, initial, modes, max_step, release_gap):
+    def integrate_arc(
+        self, start, initial, modes, max_step, release_gap, *, check_effort=None
+    ):
         # SciPy requests both the derivative and several reaction events at the same state.
         cached_state = None
         cached_fields = None
@@ -159,6 +170,8 @@ class _FrozenContacts:
             return cached_fields
 
         def rhs(_, state):
+            if check_effort is not None:
+                check_effort()
             velocity, _, _, power = fields(state)
             return np.r_[
                 velocity * self.dt / self.length_unit,
@@ -272,6 +285,17 @@ class _FrozenContacts:
         release_gap = np.zeros(len(self.pairs))
         visited = set()
         arcs = []
+        rhs_evaluations = 0
+
+        def check_effort():
+            nonlocal rhs_evaluations
+            rhs_evaluations += 1
+            if rhs_evaluations == _PARTITION_TRIAL_RHS_EVALUATIONS:
+                # A rejected partition leaves the active arc untouched.
+                partition = try_partition()
+                if partition is not None:
+                    raise _ContactPartitionAccepted(partition)
+
         while start < 1:
             signature = (start, tuple(modes))
             if signature in visited or len(visited) > 100:
@@ -282,7 +306,17 @@ class _FrozenContacts:
                         return partition
                 raise RuntimeError("Unresolved sequence of contact events")
             visited.add(signature)
-            arc, event = self.integrate_arc(start, state, modes, max_step, release_gap)
+            try:
+                arc, event = self.integrate_arc(
+                    start,
+                    state,
+                    modes,
+                    max_step,
+                    release_gap,
+                    check_effort=check_effort if try_partition is not None else None,
+                )
+            except _ContactPartitionAccepted as recovered:
+                return recovered.result
             if arc.t[-1] > start:
                 arcs.append((arc, modes))
             start = float(arc.t[-1])
