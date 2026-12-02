@@ -1,0 +1,74 @@
+{
+  "same_state_replay": {
+    "archived_source_sha256": "3b25df5e1797e680b9c5fe669da797f47e6e587e405fd94e13d3af86c14676f3",
+    "time_window_us": [
+      112000,
+      113000
+    ],
+    "step_us": 2,
+    "fixed_segment_weight": {
+      "step_us": 2,
+      "net_j": 7.156448354873719e-18,
+      "gross_j": 7.156448354873719e-18,
+      "dissipation_j": 7.557401212664901e-18,
+      "stored_energy_change_j": -1.0173946510521494e-20,
+      "residual_relative": 0.05460514656191596,
+      "max_transverse_torque_ratio": 68.72611094958792,
+      "max_force_norm_N": 8.566258792389993e-12,
+      "minimum_body_flagellum_um": 0.13448475116427488,
+      "position_difference_vs_cs10_nm": 40.32154959932609,
+      "max_work_step": [
+        112598,
+        9.93946680239447e-20,
+        57.972274778555935,
+        8.566258792389993e-12,
+        0.14131630397543776
+      ]
+    },
+    "arm_weighted": {
+      "step_us": 2,
+      "net_j": 4.920150754245971e-18,
+      "gross_j": 4.920150754245971e-18,
+      "dissipation_j": 4.940756559295329e-18,
+      "stored_energy_change_j": -1.822301650498499e-20,
+      "residual_relative": 0.00048429177547402313,
+      "max_transverse_torque_ratio": 0.7051767390908975,
+      "max_force_norm_N": 2.5008935620834155e-12,
+      "minimum_body_flagellum_um": 0.15531506591885358,
+      "position_difference_vs_cs10_nm": 70.18305557762176,
+      "max_work_step": [
+        112016,
+        1.1185776261288763e-20,
+        0.6845530925466857,
+        2.4952645221677548e-12,
+        0.15584993538118372
+      ]
+    },
+    "scope": "one millisecond from the same old archived position and reconstructed motor state",
+    "steps_per_condition": 500,
+    "source_reservation": 53,
+    "source_fixed_commit": "c8c7d704485945bf2e72135f5fa3a36e161be14c"
+  },
+  "failure_prefix_check": {
+    "source_reservation": 53,
+    "source_condition": "nf03__slots024__D_soft_root",
+    "source_file_sha256": {
+      "progress.json": "4445c5f0a55557ef66aa9a13780112fb0c7fb636800f61916de1b1868a7216a7",
+      "state_archive.partial.npz": "5b6a9b0f19016434657e380cdb7d2ca6cdc0fd3caafdc286c1b78a2b0aa39672",
+      "rotation_diagnostics.csv": "831e11c28c98626ea3d847accd77325991fa39cf9d1b419b212ceee762ac5e91",
+      "campaign_completion.json": "feb0464736ae2aaf55519c6d86a2f562978b53309d39f3ad5124e0befe8d3d75",
+      "job_manifest.json": "7310fb6017e38761d31807d5c5159f497f6f28198446983203d7d8dae039ee13"
+    },
+    "accepted_steps": 25793,
+    "last_accepted_s": 0.10317200000004073,
+    "last_saved_geometry_s": 0.10300000000000008,
+    "last_saved_rotation_s": 0.10300000000004036,
+    "length_median_um_by_observed_window": {
+      "0-40 ms": 3.2181472052239406,
+      "40-80 ms": 1.800983869531221,
+      "80-103 ms": 1.524369549081952
+    },
+    "empty_directory_supported": true,
+    "length_agreement_tolerance_um": 1e-12
+  }
+}
