@@ -12,6 +12,7 @@ from sim_swim.analysis.multi_run_campaign import (
     load_yaml,
     normalize_campaign_config,
 )
+from sim_swim.dynamics import contact_events
 from sim_swim.dynamics.contact_event_bounds import (
     _gradient_bounds,
     _projected_reactions,
@@ -43,7 +44,10 @@ def test_almost_dependent_contact_reactions_keep_the_small_normal_direction():
     )
 
 
-def test_partition_keeps_outer_stiffness_and_disallows_an_out_of_reach_endpoint():
+@pytest.mark.parametrize("required_partition", [2, 8])
+def test_partition_keeps_outer_stiffness_and_disallows_an_out_of_reach_endpoint(
+    monkeypatch, required_partition
+):
     positions = np.array([[0, 0, 0], [1, 0, 0], [0, 2, 0], [1, 2, 0]], dtype=float)
     pairs = np.arange(4).reshape(1, 4)
     system = _FrozenContacts(
@@ -62,12 +66,25 @@ def test_partition_keeps_outer_stiffness_and_disallows_an_out_of_reach_endpoint(
     springs = pairs.reshape(2, 2)
     segments = np.array([[0, 1]])
     repulsion = np.zeros_like(positions)
+    solve = contact_events.discrete_contact_step
+    subdivisions = []
+
+    def solve_short_substep(*args, **kwargs):
+        count = round(system.dt / args[-1])
+        subdivisions.append(count)
+        if count < required_partition:
+            raise RuntimeError("Sweep requires a shorter partition")
+        return solve(*args, **kwargs)
+
+    monkeypatch.setattr(contact_events, "discrete_contact_step", solve_short_substep)
     delta, loss = _partition_frozen_step(
         system, 0.0, repulsion, springs, segments, 0.1 * np.e
     )
     expected = -np.expm1(-0.8) / 4
     np.testing.assert_allclose(delta.ravel(), expected * np.eye(12)[0], atol=1e-14)
     assert loss == pytest.approx(expected - 2 * expected**2, rel=1e-12)
+    rejected = [count for count in (2, 4) if count < required_partition]
+    assert subdivisions == rejected + [required_partition] * required_partition
 
     initial = positions.copy()
     system.travel[:] = 1e-4

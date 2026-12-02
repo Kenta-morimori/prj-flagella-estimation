@@ -387,7 +387,7 @@ def _partition_frozen_step(
     response = _Response.from_basis(system.basis, system.mobility)
     empty_quads = np.empty((0, 4), dtype=int)
     empty_stiffness = np.empty(0)
-    for count in (2, 4):
+    for count in (2, 4, 8):
         position = system.positions
         repulsion = initial_repulsion
         displacement = np.zeros_like(position)
