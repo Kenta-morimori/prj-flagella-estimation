@@ -1,0 +1,499 @@
+{
+  "reservation51_fixed_commit": "004a529f9e45296968fbe0a771a540ebff21096d",
+  "completed_common_qc": {
+    "pass": 2,
+    "fail": 0
+  },
+  "qc_summary_sha256": "b804d2a12b8dd19b6a51bc8d272b58587ce6f246bbb1de165ac9044100acd4e0",
+  "short_stage_thresholds": {
+    "length_um": 2.5,
+    "width_um": 0.286543,
+    "pair_deg": 20,
+    "rear_deg": 15,
+    "minimum_time_fraction": 0.9
+  },
+  "completed_conditions": {
+    "nf03__slots024__D_coaxial_plus5": {
+      "whole_turns": [
+        0.5343196247947853,
+        0.48801887471287886,
+        0.48687356841905854
+      ],
+      "short_stage": "pending_turn_coverage",
+      "windows": [
+        {
+          "range_s": [
+            0.04,
+            0.08
+          ],
+          "median_contiguous_rear_bundle_um": 1.8233204721817062,
+          "median_rear_extent_um": [
+            2.1802231283984352,
+            3.993532098027599
+          ],
+          "median_legacy_max_width_um": 0.38411085600790695,
+          "pair_max_distances_median_um": {
+            "0-2": 0.7707434421371149,
+            "0-4": 0.6221344124635361,
+            "2-4": 0.5888749158857304
+          },
+          "relative_phase_range_rad": {
+            "0-2": 0.11816389723571596,
+            "0-4": 0.11039990146177048,
+            "2-4": 0.011043129594339618
+          },
+          "rear_bundle_time_supported_fraction": 0.0,
+          "rear_bundle_time_including_transitions": 0.0,
+          "net_material_turns": [
+            0.18062014195456036,
+            0.16181377361449345,
+            0.16304945192006146
+          ],
+          "forward_diagnostic_nm": -2.0521678922231117
+        },
+        {
+          "range_s": [
+            0.08,
+            0.12
+          ],
+          "median_contiguous_rear_bundle_um": 1.49836900664022,
+          "median_rear_extent_um": [
+            2.465486004048674,
+            3.949390432984669
+          ],
+          "median_legacy_max_width_um": 0.50403569318792,
+          "pair_max_distances_median_um": {
+            "0-2": 0.9573814775675207,
+            "0-4": 0.8190629640013332,
+            "2-4": 0.8360767832435158
+          },
+          "relative_phase_range_rad": {
+            "0-2": 0.18804651687645668,
+            "0-4": 0.1244005978699656,
+            "2-4": 0.06364591900649108
+          },
+          "rear_bundle_time_supported_fraction": 0.0,
+          "rear_bundle_time_including_transitions": 0.0,
+          "net_material_turns": [
+            0.17477655319331215,
+            0.1448480205012697,
+            0.15497758311875054
+          ],
+          "forward_diagnostic_nm": -15.010463740408232
+        }
+      ],
+      "work_residual_ratio_by_window": [
+        {
+          "window_s": [
+            0.0,
+            0.12
+          ],
+          "passive_change_J": 6.3284658127205196e-21,
+          "dissipation_J": 2.3267214925656236e-19,
+          "signed_work_J": 2.389989624713418e-19,
+          "absolute_work_J": 2.389989624713418e-19,
+          "residual_ratio": 6.9146657540450335e-06
+        },
+        {
+          "window_s": [
+            0.0,
+            0.04
+          ],
+          "passive_change_J": 2.504710790578409e-21,
+          "dissipation_J": 8.41552743361722e-20,
+          "signed_work_J": 8.665840075393944e-20,
+          "absolute_work_J": 8.665840075393944e-20,
+          "residual_ratio": 1.8282968499141927e-05
+        },
+        {
+          "window_s": [
+            0.04,
+            0.08
+          ],
+          "passive_change_J": 1.629222864954873e-21,
+          "dissipation_J": 7.723350743585013e-20,
+          "signed_work_J": 7.886265686967759e-20,
+          "absolute_work_J": 7.886265686967759e-20,
+          "residual_ratio": 9.311267249693534e-07
+        },
+        {
+          "window_s": [
+            0.08,
+            0.12
+          ],
+          "passive_change_J": 2.1945321571872378e-21,
+          "dissipation_J": 7.128336748454003e-20,
+          "signed_work_J": 7.347790484772478e-20,
+          "absolute_work_J": 7.347790484772478e-20,
+          "residual_ratio": -7.085119709941527e-08
+        }
+      ],
+      "source_file_sha256": {
+        "root": {
+          "run_manifest.json": "8667d4b1910ee9832b8a99a85742f43eeec7a8cf737f5192bfcfd579f160d9c5",
+          "manifest.json": "5f9717cf8bba6c9585af1127d924f887be5ec5a8cafc096c8c297c243880ea75",
+          "summary.csv": "de1ebdce8386ada812594176b6d8e0087abc25875a553ce521fefe4297367b71",
+          "campaign_completion.json": "b437f8211759edc52b0561f14b5f70f84a28d94bc030bfcd4089d5fb52061b1d"
+        },
+        "condition": {
+          "run_summary.json": "dd93725dea44e1e4b2042214b0751bb43777a17cd95f2a564736fca0da0d35c1",
+          "state_archive.npz": "3fbf94119dea0c246324be862b05367faaceaa82667cf0ce53c9496cca803312",
+          "trajectory.csv": "f5f935ab3c67aff291f8d18e3fc3b6dd5b4ee7690df0a22ee7453357e9a69d64",
+          "diagnostic_samples.csv": "c30f82e3a4c1a831686d293e02be67c28e453144d1b73726123771cd8a68fb99",
+          "performance.json": "5c9266046aad84007fb078b83eb351a117ca04a4acab23e18c29e51be0efef20",
+          "initial_geometry_summary.json": "91fa1485a12d79eeeed3e949203e0727c40dd8dfe942804773e3d4633e943881",
+          "rotation_diagnostics.csv": "a841f4e7353d83fdce07a56cf02160ee7952949b45283433cd9f0e324248cd38",
+          "rotation_diagnostics_manifest.json": "ffddf6ba4f6019472bd2628b13842300f3db3e7610acbce5ff072b3caa83ce4c"
+        }
+      },
+      "timeseries_sha256": "b3ca1a7d609cb5a63f233cbce7de511761626d0353e8a19571d311161dd67a6b"
+    },
+    "nf03__slots024__D_coaxial_zero": {
+      "whole_turns": [
+        0.5343289786147019,
+        0.48797024143752227,
+        0.48926902090240254
+      ],
+      "short_stage": "pending_turn_coverage",
+      "windows": [
+        {
+          "range_s": [
+            0.04,
+            0.08
+          ],
+          "median_contiguous_rear_bundle_um": 1.8481425884430434,
+          "median_rear_extent_um": [
+            2.155504514817147,
+            3.992446461612276
+          ],
+          "median_legacy_max_width_um": 0.3793519633317561,
+          "pair_max_distances_median_um": {
+            "0-2": 0.7597339147157003,
+            "0-4": 0.6216235529538182,
+            "2-4": 0.575812248911701
+          },
+          "relative_phase_range_rad": {
+            "0-2": 0.1198618327609704,
+            "0-4": 0.10561245409356768,
+            "2-4": 0.016603770120019457
+          },
+          "rear_bundle_time_supported_fraction": 0.0,
+          "rear_bundle_time_including_transitions": 0.0,
+          "net_material_turns": [
+            0.1808936882820355,
+            0.16181708511007303,
+            0.16408494416097838
+          ],
+          "forward_diagnostic_nm": -1.882376608188568
+        },
+        {
+          "range_s": [
+            0.08,
+            0.12
+          ],
+          "median_contiguous_rear_bundle_um": 1.5091271026075985,
+          "median_rear_extent_um": [
+            2.454369137471795,
+            3.9474895943739
+          ],
+          "median_legacy_max_width_um": 0.49753046308054594,
+          "pair_max_distances_median_um": {
+            "0-2": 0.948256585670417,
+            "0-4": 0.8183965191861929,
+            "2-4": 0.8117053901230965
+          },
+          "relative_phase_range_rad": {
+            "0-2": 0.1906039900371015,
+            "0-4": 0.11713727151575659,
+            "2-4": 0.0734667185213449
+          },
+          "rear_bundle_time_supported_fraction": 0.0,
+          "rear_bundle_time_including_transitions": 0.0,
+          "net_material_turns": [
+            0.17429932548384897,
+            0.14396375829646801,
+            0.15565634970184739
+          ],
+          "forward_diagnostic_nm": -15.370478420554864
+        }
+      ],
+      "work_residual_ratio_by_window": [
+        {
+          "window_s": [
+            0.0,
+            0.12
+          ],
+          "passive_change_J": 6.2367373049088564e-21,
+          "dissipation_J": 2.33106183615832e-19,
+          "signed_work_J": 2.393412728275381e-19,
+          "absolute_work_J": 2.393412728275381e-19,
+          "residual_ratio": 6.8859548680723925e-06
+        },
+        {
+          "window_s": [
+            0.0,
+            0.04
+          ],
+          "passive_change_J": 2.4725706262930973e-21,
+          "dissipation_J": 8.446724887928175e-20,
+          "signed_work_J": 8.693824422995976e-20,
+          "absolute_work_J": 8.693824422995976e-20,
+          "residual_ratio": 1.8119478131074467e-05
+        },
+        {
+          "window_s": [
+            0.04,
+            0.08
+          ],
+          "passive_change_J": 1.5425975627711924e-21,
+          "dissipation_J": 7.752692386160513e-20,
+          "signed_work_J": 7.906944653116589e-20,
+          "absolute_work_J": 7.906944653116589e-20,
+          "residual_ratio": 9.471826818734993e-07
+        },
+        {
+          "window_s": [
+            0.08,
+            0.12
+          ],
+          "passive_change_J": 2.2215691158445667e-21,
+          "dissipation_J": 7.111201087494514e-20,
+          "signed_work_J": 7.333358206641246e-20,
+          "absolute_work_J": 7.333358206641246e-20,
+          "residual_ratio": -2.8303850630649793e-08
+        }
+      ],
+      "source_file_sha256": {
+        "root": {
+          "run_manifest.json": "68a69d8ee2a149f72fe2e2cb7fa83a6038ece45e2eebd1b0109c4827cef8c09f",
+          "manifest.json": "6859b8f62eee37ab5774cf0e50ba8a025c0c3c98eaa3dfe7f6499de6cca82dba",
+          "summary.csv": "4cd9e334a576900ada24c35b109c2608b838d934a7f979b14b658adff203054d",
+          "campaign_completion.json": "8ca32e8715338e9bae96b798932d2ade5de3d5ce5d31ecd0067f0bdb7504b2c0"
+        },
+        "condition": {
+          "run_summary.json": "77c048700d37fc8b8d023299afd52a5b4a84b68cb2c319687d267949be0cda77",
+          "state_archive.npz": "0ed61372685396fa80f0c69d831f93fcf0cdd4c9b935e534d3ca599426206c43",
+          "trajectory.csv": "a3a717b75a3a283a11e1a36458669d6d34b978867bbea39e33d59ad525f2d5b5",
+          "diagnostic_samples.csv": "a9b6f109fe30249b8e6994ef23b0b28ce3f896f43d7357b87143e19aa5f93646",
+          "performance.json": "933c140556fc782c2b94ff83276136b99e2dd8ff71975ddca3459e805404f07b",
+          "initial_geometry_summary.json": "ad91d305a13fa498ac53dfbbee8f5bfa4351e44b39b5ecbaadf9ba5d342d503d",
+          "rotation_diagnostics.csv": "d2aaf2bcb3a546dc346bbc8ba0cd292b57f1de1de71fc83c96cd4606b7f0e9f2",
+          "rotation_diagnostics_manifest.json": "ffddf6ba4f6019472bd2628b13842300f3db3e7610acbce5ff072b3caa83ce4c"
+        }
+      },
+      "timeseries_sha256": "27c5a444f509be4b2a9dfa7ea4f59bef9bcba6c633f1c35a5232eacfd18f3615"
+    }
+  },
+  "failed_condition": {
+    "id": "nf03__slots024__D_coaxial_minus5",
+    "evidence": {
+      "source_sha256": {
+        "run_summary.json": "0094352af6f50fc549f907a506635b34bd20bb1e0bad34e19ad8af0f7be107c4",
+        "failure_record.json": "87839f915be5840dc9eb9f2f121f301bfd7680ba7a41f18965801c8d516ce5f6",
+        "progress.json": "89252128e69f7dfd7ba0177f073af3a35a80bdf254fbe2c4382d6e07625a6117",
+        "performance.json": "22c721d955e56323f73e702d810406d64a1f42f039a2631d7c05cc617794ab2a",
+        "state_archive.partial.npz": "0140994435c8445f59e7e1e4ff457ad13773c1b0e5bd28768f7217ec849ac3ae",
+        "trajectory.partial.csv": "5128f9256c14e426158de29efd1a186fd96a5ad4e85e3cb865dd2c7a60914e78",
+        "rotation_diagnostics.csv": "83377371733a94f39cd950969d68717ab947a2c7346fab3e6ffc7aef6eec4f85",
+        "rotation_diagnostics_manifest.json": "ffddf6ba4f6019472bd2628b13842300f3db3e7610acbce5ff072b3caa83ce4c",
+        "initial_geometry_summary.json": "bc04b9145100e928c03efdeb0146e44b5bb16f7710d76c9f2f6b83859a2c1de3",
+        "diagnostic_samples.csv": "2508d3eae6f99a134c90ad614334b955845a9a8060baf8a19b3dfe0b5cdd399d"
+      },
+      "fixed_commit": "004a529f9e45296968fbe0a771a540ebff21096d",
+      "execution": {
+        "status": "partial",
+        "row_count": 11028,
+        "step_indices_contiguous_from_zero": true,
+        "observed_first_t_s": 0.0,
+        "observed_final_t_s": 0.04411199999999579,
+        "expected_total_steps": 30000,
+        "expected_final_step_summary_t_s": 0.11999999999999998,
+        "reason": "exception: RuntimeError: Unresolved sequence of contact events"
+      },
+      "error": "Unresolved sequence of contact events"
+    },
+    "replay": {
+      "last_accepted_us": 44112,
+      "failure": {
+        "attempted_end_us": 44116,
+        "reason": "Unresolved sequence of contact events"
+      },
+      "contact_event_trace": {
+        "start_fraction": 0.2048321450337856,
+        "visited_states": 5,
+        "duplicate_signature": true,
+        "signature": [
+          -1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "recent": [
+          [
+            0.0,
+            [
+              -1,
+              -1,
+              1,
+              -1,
+              -1,
+              -1
+            ]
+          ],
+          [
+            6.309187887137472e-15,
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            7.761290004014889e-13,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            0.2048321450337856,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            0.2048321450337856,
+            [
+              -1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          ]
+        ],
+        "pairs": [
+          [
+            1,
+            2,
+            42,
+            43
+          ],
+          [
+            2,
+            3,
+            42,
+            43
+          ],
+          [
+            5,
+            0,
+            31,
+            32
+          ],
+          [
+            2,
+            8,
+            42,
+            43
+          ],
+          [
+            2,
+            7,
+            42,
+            43
+          ],
+          [
+            2,
+            9,
+            42,
+            43
+          ]
+        ]
+      }
+    },
+    "partial_bundle_windows": [
+      {
+        "distal_rear_bundle_fraction_supported_by_both_poses": 0.0,
+        "distal_rear_bundle_fraction_including_transitions": 0.0,
+        "distal_width_qualified_length_um_median": 2.229636855119447,
+        "distal_width_qualified_rear_start_um_median": 1.7864446625947508,
+        "distal_width_qualified_rear_end_um_median": 4.00735399653199,
+        "distal_rear_bundle_length_um_median": 2.229636855119447,
+        "distal_rear_bundle_start_um_median": 1.7864446625947508,
+        "distal_rear_bundle_end_um_median": 4.00735399653199,
+        "distal_pair_0_1_shared_max_um_median": 0.6518613533164815,
+        "distal_pair_0_1_rear_bundle_max_um_median": 0.5622417200047243,
+        "distal_pair_0_2_shared_max_um_median": 0.5587009120775341,
+        "distal_pair_0_2_rear_bundle_max_um_median": 0.497886243107397,
+        "distal_pair_1_2_shared_max_um_median": 0.47977520156057335,
+        "distal_pair_1_2_rear_bundle_max_um_median": 0.41827688778072697,
+        "relative_phase_0_1_start_rad": 0.02254079151792099,
+        "relative_phase_0_1_end_rad": 0.015888344531398202,
+        "relative_phase_0_1_range_rad": 0.006652446986522786,
+        "relative_phase_0_2_start_rad": -0.05792665860383983,
+        "relative_phase_0_2_end_rad": -0.0660814710984956,
+        "relative_phase_0_2_range_rad": 0.008154812494655772,
+        "relative_phase_1_2_start_rad": -0.08046745012176082,
+        "relative_phase_1_2_end_rad": -0.0819698156298938,
+        "relative_phase_1_2_range_rad": 0.0015023655081329856,
+        "forward_diagnostic_nm": -0.020506272856464197,
+        "legacy_full_width_median_um": 0.3278302706408967,
+        "net_material_turns": [
+          0.017991485249766643,
+          0.016932715428204723,
+          0.01669360653125459
+        ],
+        "requested_s": [
+          0.04,
+          0.08
+        ],
+        "observed_s": [
+          0.04,
+          0.04400000000000003
+        ],
+        "status": "truncated"
+      },
+      {
+        "requested_s": [
+          0.08,
+          0.12
+        ],
+        "status": "unavailable"
+      }
+    ]
+  },
+  "fixed_camera": {
+    "observed_frames": [
+      0,
+      20,
+      40
+    ],
+    "frame_count": 41,
+    "physical_range_s": [
+      0,
+      0.12
+    ],
+    "3d_sha256": "fc502c76ee0c6e7c372e3ba236505edc6215b53b60b2f2a3ada87494c02390f7",
+    "2d_sha256": "cd85643a2fd2918bfa1e827971eb538737fffc9dc96b22f033fbe2f797133f51"
+  },
+  "reservation52_start": {
+    "commit": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+    "started_jst": "2026-12-02T21:50:37+09:00"
+  }
+}

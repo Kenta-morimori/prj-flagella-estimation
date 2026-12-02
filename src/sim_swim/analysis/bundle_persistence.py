@@ -27,9 +27,12 @@ def overlap_window_metrics(times, qualifies, window, start_s, end_s):
     coverage = overlap_time_fraction(times, qualifies, start_s, end_s)
     metrics = {f"distal_rear_bundle_{name}": value for name, value in coverage.items()}
     for name in window[0]:
-        if name.startswith(
-            ("distal_width_qualified_", "distal_rear_bundle_", "distal_pair_")
-        ) and name.endswith("_um"):
+        if name == "distal_axis_spread_max_um" or (
+            name.startswith(
+                ("distal_width_qualified_", "distal_rear_bundle_", "distal_pair_")
+            )
+            and name.endswith("_um")
+        ):
             values = np.array([row.get(name, np.nan) for row in window])
             valid = values[np.isfinite(values)]
             metrics[name + "_median"] = (
