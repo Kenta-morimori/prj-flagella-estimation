@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "固定1 µsの10 nm補正を80 msまで確認し、40–80 msの後方束、仕事収支と材料回転を記録した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "0.12秒の2条件は計画のみ。80–120 msでの回復、完全回転と初期位相摂動は未確認。"
+  ],
+  "tests_reviewed": [
+    "32–72 msの40,000ステップと72–80 msの8,000ステップ、共通QC、保存点の座標とSHA-256、窓別の仕事収支と幾何診断。",
+    "通常CLIで1 µsの40ステップを完走し、設定値の記録、共通QC、固定視点2D・3D各41フレームを確認。",
+    "0.12秒の設定差分が凡例のみであること、2条件の初期離隔、固定1 µs、120,000ステップ、並列と分離された保存先。",
+    "JSON構文、追跡ファイルの参照、git diff --check、コミット時の軽量チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_054300_phase2_issue263_native_guard_80ms/evidence.json"
+  ],
+  "user_review_points": [
+    "連続束長の回復、残る菌体側の開き、完全回転の判定保留。"
+  ],
+  "adr_required": false,
+  "adr_reason": "物理実装への変更はなく、既存候補の検証結果と凡例を更新した。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "同じ固定1 µsで80–120 msを含む0.12秒の比較を行い、幾何の回復、仕事収支と位相差を確認する。"
+  ]
+}

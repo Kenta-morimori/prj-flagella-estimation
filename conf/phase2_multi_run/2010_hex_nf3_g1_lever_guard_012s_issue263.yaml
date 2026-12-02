@@ -104,8 +104,8 @@ sweep:
       - nf03_g1_lever_guard_10nm_dt1us
       - nf03_g1_arm_weighted_dt1us
       labels:
-      - 根元3点の10 nm補正
-      - 根元3点の力腕重み付け
+      - Root-three, 10 nm guard
+      - Root-three, arm weighted
 output:
   base_dir: outputs
   timestamp_subdir: true
