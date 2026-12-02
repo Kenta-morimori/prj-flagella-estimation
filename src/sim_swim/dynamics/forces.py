@@ -1258,10 +1258,16 @@ def compute_root_torque_segment_couples_forces(
     segment_torque_correction: str = "none",
     segment_torque_distribution: str = "fixed_weights",
     segment_force_placement: str = "distributed",
+    segment_torque_lever_guard_m: float = 0.0,
 ) -> tuple[np.ndarray, MotorForceDiagnostics]:
     """root torque を segment ごとの local force couple として分配する。"""
 
     forces = np.zeros_like(positions_m)
+    guard_m = segment_torque_lever_guard_m
+    if not math.isfinite(guard_m) or guard_m < 0.0:
+        raise ValueError("Segment torque lever guard must be finite and nonnegative")
+    if guard_m and segment_torque_distribution != "fixed_weights":
+        raise ValueError("Segment torque lever guard requires fixed weights")
     if segment_force_placement not in {"distributed", "root_three"}:
         raise ValueError("Unknown segment force placement")
     if segment_force_placement == "root_three" and (
@@ -1336,6 +1342,28 @@ def compute_root_torque_segment_couples_forces(
         if float(np.sum(seg_w)) <= 1e-12:
             seg_w = np.ones((seg_count,), dtype=float)
         seg_w = seg_w / max(float(np.sum(seg_w)), 1e-12)
+
+        if guard_m:
+            lever = flag_pts[:-1] - flag_pts[1:]
+            perpendicular = lever - (lever @ axis)[:, None] * axis
+            lever2 = np.einsum("ij,ij->i", perpendicular, perpendicular)
+            usable = lever2 > 1e-30
+            # A common factor cancels in the normalization. Factoring it out
+            # for large guard lengths keeps their squares from overflowing.
+            denominator = (
+                1.0 + lever2 / guard_m / guard_m
+                if guard_m > 1.0
+                else lever2 + guard_m**2
+            )
+            weighted = np.divide(
+                seg_w * lever2, denominator, out=np.zeros_like(seg_w), where=usable
+            )
+            total = float(weighted.sum())
+            if total <= 0.0:
+                raise RuntimeError(
+                    f"Guarded segment torque has no usable arm for flagellum {f_id}"
+                )
+            seg_w = weighted / total
 
         if segment_torque_distribution == "arm_weighted_minimum_norm":
             arm_perp2_by_segment = np.empty(seg_count, dtype=float)

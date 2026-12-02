@@ -422,6 +422,7 @@ class MotorParams:
     attach_frame_reaction: str = "legacy"
     segment_torque_correction: str = "none"
     segment_torque_distribution: str = "fixed_weights"
+    segment_torque_lever_guard_m: float = 0.0
     segment_force_placement: str = "distributed"
     torque_distribution_profile: str = MOTOR_TORQUE_DISTRIBUTION_PROFILE_DEFAULT
     reverse_n_flagella: int = 1
@@ -1035,6 +1036,10 @@ class SimulationConfig:
         if self.motor.segment_torque_distribution != "fixed_weights":
             dynamics["segment_torque_distribution"] = (
                 self.motor.segment_torque_distribution
+            )
+        if self.motor.segment_torque_lever_guard_m:
+            dynamics["segment_torque_lever_guard_m"] = (
+                self.motor.segment_torque_lever_guard_m
             )
         if self.motor.segment_force_placement != "distributed":
             dynamics["segment_force_placement"] = self.motor.segment_force_placement
@@ -1813,6 +1818,9 @@ class SimulationConfig:
             segment_torque_distribution=str(
                 _get(motor_raw, "segment_torque_distribution", "fixed_weights")
             ),
+            segment_torque_lever_guard_m=float(
+                _get(motor_raw, "segment_torque_lever_guard_m", 0.0)
+            ),
             segment_force_placement=str(
                 _get(motor_raw, "segment_force_placement", "distributed")
             ),
@@ -1913,6 +1921,18 @@ class SimulationConfig:
             raise ValueError(
                 "motor.segment_torque_distribution must be fixed_weights or "
                 "arm_weighted_minimum_norm"
+            )
+        guard_m = motor.segment_torque_lever_guard_m
+        if not math.isfinite(guard_m) or guard_m < 0.0:
+            raise ValueError(
+                "motor.segment_torque_lever_guard_m must be finite and nonnegative"
+            )
+        if guard_m and (
+            motor.force_distribution != "root_torque_segment_couples"
+            or motor.segment_torque_distribution != "fixed_weights"
+        ):
+            raise ValueError(
+                "motor.segment_torque_lever_guard_m requires fixed-weight segment couples"
             )
         if motor.segment_torque_distribution != "fixed_weights" and (
             motor.force_distribution != "root_torque_segment_couples"

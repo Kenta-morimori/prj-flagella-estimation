@@ -1223,6 +1223,7 @@ class DynamicsEngine:
                     segment_torque_distribution=(
                         self.cfg.motor.segment_torque_distribution
                     ),
+                    segment_torque_lever_guard_m=self.cfg.motor.segment_torque_lever_guard_m,
                     segment_force_placement=self.cfg.motor.segment_force_placement,
                     flagella_attach_body_indices=(
                         self.model.flagella_attach_body_indices

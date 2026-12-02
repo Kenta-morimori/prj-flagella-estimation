@@ -16,6 +16,7 @@ from sim_swim.analysis.multi_run_campaign import (
 from sim_swim.analysis.parallel_job import load_parallel_job, resolve_execution
 from sim_swim.dynamics.engine import DynamicsEngine
 from sim_swim.dynamics.forces import (
+    _principal_axis_or_none,
     compute_root_torque_segment_couples_forces,
     compute_segment_repulsion_forces,
     continuous_segment_repulsion_potential,
@@ -79,9 +80,16 @@ def test_five_independent_controls_and_duration_only_extension():
 
 
 @pytest.mark.parametrize("deformed", [False, True])
-@pytest.mark.parametrize("distribution", ["fixed_weights", "arm_weighted_minimum_norm"])
+@pytest.mark.parametrize(
+    ("distribution", "guard_m"),
+    [
+        ("fixed_weights", 0.0),
+        ("arm_weighted_minimum_norm", 0.0),
+        ("fixed_weights", 1e-8),
+    ],
+)
 def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(
-    deformed, distribution
+    deformed, distribution, guard_m
 ):
     _, _, cfgs = configs()
     cfg = cfgs[0].with_overrides(
@@ -89,6 +97,7 @@ def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(
             "motor": {
                 "segment_force_placement": "root_three",
                 "segment_torque_distribution": distribution,
+                "segment_torque_lever_guard_m": guard_m,
             }
         }
     )
@@ -111,6 +120,7 @@ def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(
         body_ring_edges=m.body_ring_edges,
         body_vertical_edges=m.body_vertical_edges,
         segment_torque_distribution=cfg.motor.segment_torque_distribution,
+        segment_torque_lever_guard_m=cfg.motor.segment_torque_lever_guard_m,
     )
     baseline, _ = compute_root_torque_segment_couples_forces(**kwargs)
     local, diag = compute_root_torque_segment_couples_forces(
@@ -118,12 +128,20 @@ def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(
     )
     np.testing.assert_array_equal(local[m.body_indices], baseline[m.body_indices])
     for ids in m.flagella_indices:
+        axis = _principal_axis_or_none(p[ids])
+        assert axis is not None
+        if axis @ (p[ids[-1]] - p[ids[0]]) < 0:
+            axis = -axis
         np.testing.assert_array_equal(local[ids[3:]], 0.0)
+        local_torque = np.cross(p[ids] - p[ids[0]], local[ids]).sum(0)
         np.testing.assert_allclose(
-            np.cross(p[ids] - p[ids[0]], local[ids]).sum(0),
+            local_torque,
             np.cross(p[ids] - p[ids[0]], baseline[ids]).sum(0),
             rtol=1e-12,
             atol=1e-32,
+        )
+        assert local_torque @ axis == pytest.approx(
+            cfg.motor_torque_Nm, rel=1e-10, abs=0
         )
         assert np.linalg.norm(local[ids].sum(0)) < 1e-25
     assert np.linalg.norm(np.cross(p, local).sum(0)) < 1e-31
@@ -132,6 +150,23 @@ def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(
         dict(diag.drive_metrics)["motor_root_localization_torque_error_ratio_max"]
         < 1e-12
     )
+
+
+def test_lever_guard_is_opt_in_and_rejects_incompatible_motor_options():
+    _, _, cfgs = configs()
+    base = cfgs[1]
+    field = "segment_torque_lever_guard_m"
+    assert base.motor.segment_torque_lever_guard_m == 0.0
+    assert field not in base.implementation_manifest()["dynamics"]
+    guarded = base.with_overrides({"motor": {field: 1e-8}})
+    assert guarded.implementation_manifest()["dynamics"][field] == 1e-8
+    with pytest.raises(ValueError, match="requires fixed-weight segment couples"):
+        guarded.with_overrides(
+            {"motor": {"segment_torque_distribution": "arm_weighted_minimum_norm"}}
+        )
+    for invalid in (-1e-8, float("nan"), float("inf")):
+        with pytest.raises(ValueError, match="finite and nonnegative"):
+            base.with_overrides({"motor": {field: invalid}})
 
 
 def test_degenerate_local_root_fails_instead_of_changing_torque_or_support():

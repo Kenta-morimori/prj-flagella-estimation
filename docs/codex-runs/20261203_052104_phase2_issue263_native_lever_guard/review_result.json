@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "短い力腕の補正を設定に追加して試作との一致を検証し、1 µsの32 ms再生と0.12秒の並列計画を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "0.12秒の2条件は計画のみ。",
+    "完全回転、緩和後の幾何、初期位相摂動は未確認。"
+  ],
+  "tests_reviewed": [
+    "設定、力・反力、モータ保存則、接触と既存プロファイルの対象テスト74件。",
+    "通常設定と試作で同一状態から40ステップの駆動力、全座標、散逸の一致。",
+    "12–32 msの20,000ステップ、共通QC、0–32 msの801姿勢、仕事と同じ回転量での束長。",
+    "0.12秒の2条件の離隔、固定1 µs、120,000ステップ、並列と分離された保存先、JSON構文、ハッシュとgit diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_052104_phase2_issue263_native_lever_guard/evidence.json"
+  ],
+  "user_review_points": [
+    "通常設定と試作の一致、0–32 msの束維持と完全回転の保留。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既定の力を保ったまま試作の短い力腕の補正を選択可能にした。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "0.12秒の同刻み比較で開始からの束長、両端、仕事収支と材料回転を検査する。"
+  ]
+}
