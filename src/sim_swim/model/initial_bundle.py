@@ -46,12 +46,53 @@ def segment_distance_squared(p, q, r, s):
     return np.minimum.reduce([interior, one, two, three, four])
 
 
+def _validate_phase_perturbation(reference, points, offsets, axes, distal_start):
+    """Verify the archived phase shift and keep all unperturbed chains fixed."""
+    if points.shape != reference.shape or not np.isfinite(points).all():
+        raise ValueError(
+            "Initial bundle phase perturbation coordinate shape/finite check failed"
+        )
+    for original, moved, offset, axis in zip(
+        reference, points, offsets, axes, strict=True
+    ):
+        if not offset:
+            if not np.array_equal(original, moved):
+                raise ValueError(
+                    "Initial bundle phase perturbation moved an unselected chain"
+                )
+            continue
+        if not np.allclose(moved[0], original[0], rtol=0, atol=1e-10):
+            raise ValueError(
+                "Initial bundle phase perturbation moved the first hook bead"
+            )
+        distal = original[distal_start:]
+        chords = distal[1:3] - distal[0]
+        chords -= np.outer(chords @ axis, axis)
+        # The first three projected beads define the screw-axis centre.
+        offset_to_axis = np.linalg.solve(
+            np.vstack((chords, axis)), np.r_[np.sum(chords**2, axis=1) / 2, 0.0]
+        )
+        arm = distal - (distal[0] + offset_to_axis)
+        radial = arm - np.outer(arm @ axis, axis)
+        angle = np.deg2rad(offset)
+        expected = (
+            distal
+            + (np.cos(angle) - 1) * radial
+            + np.sin(angle) * np.cross(axis, radial)
+        )
+        if not np.allclose(moved[distal_start:], expected, rtol=0, atol=1e-9):
+            raise ValueError(
+                "Initial bundle phase perturbation does not match the specified screw rotation"
+            )
+
+
 def load_initial_bundle(cfg, body_um, original_chains_um, attach_ids, body_edges):
     """Load a fixed state with verified topology, bond lengths and clearances.
 
     Coordinates are normalized by b. The initial state file is a runtime input,
     with its SHA-256 retained in the common geometry preflight. No optimization,
     change of equilibrium angles, or change of spring rest lengths occurs here.
+    An archived phase shift also returns the unperturbed chains for root rest angles.
     """
     if not cfg.flagella.initial_bundle_state_path:
         raise ValueError("phase_aligned_rear requires initial_bundle_state_path")
@@ -137,28 +178,59 @@ def load_initial_bundle(cfg, body_um, original_chains_um, attach_ids, body_edges
     axes /= lengths[:, None]
     axes *= np.sign(np.sum(axes * (distal[:, -1] - distal[:, 0]), axis=1))[:, None]
     offsets = cfg.flagella.initial_phase_offsets_deg or ()
+    root_reference_um = None
     if any(offsets):
         if cfg.flagella.initial_bundle_mode != "axis_transition_rear":
             raise ValueError("Physical phase offset requires an axis transition")
-        for i, angle_deg in enumerate(offsets):
-            if angle_deg == 0:
-                continue
-            # A rotation about the attachment preserves the hook and the screw line
-            # simultaneously only when the attachment lies on that line.
-            pivot = body[attach_ids[i]]
-            arm = points[i] - pivot
-            axial = np.outer(arm @ axes[i], axes[i])
-            radial = arm - axial
-            radii = np.linalg.norm(radial[start:], axis=1)
-            if np.ptp(radii) > 1e-9:
-                raise ValueError("Physical phase offset requires a coaxial attachment")
-            angle = np.deg2rad(angle_deg)
-            points[i] = (
-                pivot
-                + axial
-                + np.cos(angle) * radial
-                + np.sin(angle) * np.cross(axes[i], radial)
+        archived = [
+            case
+            for case in record.get("phase_perturbations", ())
+            if tuple(case["phase_offsets_deg"]) == offsets
+        ]
+        if len(archived) > 1:
+            raise ValueError(
+                "Initial bundle has duplicate archived phase perturbations"
             )
+        if archived:
+            if cfg.flagella.initial_root_tangent_angle_deg:
+                raise ValueError(
+                    "Archived phase perturbation requires the reference root tangent"
+                )
+            moved = np.asarray(archived[0]["flagella_positions_over_b"], dtype=float)
+            _validate_phase_perturbation(points, moved, offsets, axes, start)
+            if not np.allclose(
+                np.linalg.norm(np.diff(moved, axis=1), axis=-1),
+                old_bonds,
+                rtol=1e-8,
+                atol=1e-10,
+            ):
+                raise ValueError(
+                    "Initial bundle phase perturbation must preserve nominal shaft bond lengths"
+                )
+            root_reference_um = points * b_um
+            points[:] = moved
+        else:
+            for i, angle_deg in enumerate(offsets):
+                if angle_deg == 0:
+                    continue
+                # Rotation about the attachment preserves the hook and the screw
+                # line simultaneously when the attachment lies on that line.
+                pivot = body[attach_ids[i]]
+                arm = points[i] - pivot
+                axial = np.outer(arm @ axes[i], axes[i])
+                radial = arm - axial
+                radii = np.linalg.norm(radial[start:], axis=1)
+                if np.ptp(radii) > 1e-9:
+                    raise ValueError(
+                        "Physical phase offset requires a coaxial attachment"
+                    )
+                angle = np.deg2rad(angle_deg)
+                points[i] = (
+                    pivot
+                    + axial
+                    + np.cos(angle) * radial
+                    + np.sin(angle) * np.cross(axes[i], radial)
+                )
     diameter = 2 * cfg.bead_radius_m / cfg.b_m
     min_body_bead = float(
         np.linalg.norm(points[:, :, None] - body[None, None], axis=-1).min()
@@ -253,7 +325,12 @@ def load_initial_bundle(cfg, body_um, original_chains_um, attach_ids, body_edges
         metadata["distal_phase_shape_error_over_b"] = float(
             np.max(np.linalg.norm(rotated - rotated[0], axis=-1))
         )
-    return list(points * b_um), metadata
+    if root_reference_um is not None:
+        metadata["phase_perturbation_source"] = "archived_coordinates"
+        metadata["phase_perturbation_root_reference"] = (
+            "unperturbed_archived_coordinates"
+        )
+    return list(points * b_um), metadata, root_reference_um
 
 
 def initial_bundle_force_metrics(cfg, model):

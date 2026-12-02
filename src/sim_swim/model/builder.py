@@ -1267,6 +1267,7 @@ class ModelBuilder:
         bundle_mode = cfg.flagella.initial_bundle_mode
         initial_geometry_metadata = {}
         reference_positions_um = None
+        root_reference_chains_um = None
         offsets = cfg.flagella.initial_phase_offsets_deg
         if offsets is not None and (
             len(offsets) != n_flagella or not np.isfinite(offsets).all()
@@ -1307,12 +1308,14 @@ class ModelBuilder:
                     f"{bundle_mode} state already defines its physical phase"
                 )
             reference_positions_um = np.concatenate(points_all, axis=0)
-            selected, initial_geometry_metadata = load_initial_bundle(
-                cfg,
-                body_um,
-                points_all[1:],
-                np.asarray(attach_ids),
-                np.asarray([pair for pair in spring_pairs if max(pair) < n_body]),
+            selected, initial_geometry_metadata, root_reference_chains_um = (
+                load_initial_bundle(
+                    cfg,
+                    body_um,
+                    points_all[1:],
+                    np.asarray(attach_ids),
+                    np.asarray([pair for pair in spring_pairs if max(pair) < n_body]),
+                )
             )
             if bundle_mode == "axis_transition_rear":
                 initial_geometry_metadata.update(
@@ -1417,11 +1420,16 @@ class ModelBuilder:
         if bundle_mode == "axis_transition_rear":
             from sim_swim.dynamics.forces import _dihedral_angle
 
+            root_positions_m = positions_m
+            if root_reference_chains_um is not None:
+                root_positions_m = (
+                    np.concatenate((body_um, *root_reference_chains_um)) * UM_TO_M
+                )
             for row, (triplet, f_id) in enumerate(
                 zip(bending_triplets_arr, bending_flag_ids_arr)
             ):
                 if f_id >= 0 and triplet[0] < flagella_indices[f_id][3]:
-                    a, b, c = positions_m[triplet]
+                    a, b, c = root_positions_m[triplet]
                     u, v = a - b, c - b
                     root_bending_rest_rad[row] = float(
                         np.arccos(
@@ -1437,7 +1445,7 @@ class ModelBuilder:
             ):
                 if f_id >= 0 and quad[0] < flagella_indices[f_id][3]:
                     root_torsion_rest_rad[row] = float(
-                        _dihedral_angle(*positions_m[quad])
+                        _dihedral_angle(*root_positions_m[quad])
                     )
             initial_geometry_metadata["root_bending_rest_rad"] = root_bending_rest_rad
             initial_geometry_metadata["root_torsion_rest_rad"] = root_torsion_rest_rad

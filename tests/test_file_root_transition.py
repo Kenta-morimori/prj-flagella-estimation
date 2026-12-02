@@ -19,6 +19,9 @@ from sim_swim.sim.params import SimulationConfig
 CAMPAIGN = Path(
     "conf/phase2_multi_run/2010_hex_nf3_g1_proximal_pivot_012s_issue263.yaml"
 )
+PERTURBATIONS = Path(
+    "conf/phase2_initial/2010_hex_nf3_g1_proximal_pivot_phase_perturbations.json"
+)
 
 
 def conditions(path=CAMPAIGN):
@@ -141,4 +144,64 @@ def test_file_phase_rejects_rotation_around_an_off_axis_attachment():
         {"flagella": {"initial_phase_offsets_deg": [0, 5, 0]}}
     )
     with pytest.raises(ValueError, match="coaxial attachment"):
+        ModelBuilder(cfg).build()
+
+
+def _archived_phase(cfg, path, angle):
+    return cfg.with_overrides(
+        {
+            "flagella": {
+                "initial_bundle_state_path": str(path),
+                "initial_bundle_state_sha256": hashlib.sha256(
+                    path.read_bytes()
+                ).hexdigest(),
+                "initial_phase_offsets_deg": [0, angle, 0],
+            }
+        }
+    )
+
+
+@pytest.mark.parametrize("angle", [-5, 5])
+def test_archived_noncoaxial_phase_preserves_the_unperturbed_rest_state(angle):
+    # Use the retained-torsion condition so both kinds of rest angle are covered.
+    cfg = conditions()[0]
+    reference = ModelBuilder(cfg).build()
+    model = ModelBuilder(_archived_phase(cfg, PERTURBATIONS, angle)).build()
+    indices = model.flagella_indices[1]
+    other = np.setdiff1d(np.arange(len(model.positions_m)), indices)
+    np.testing.assert_array_equal(
+        model.positions_m[other], reference.positions_m[other]
+    )
+    np.testing.assert_array_equal(
+        model.positions_m[indices[0]], reference.positions_m[indices[0]]
+    )
+    assert not np.array_equal(
+        model.positions_m[indices[3:]], reference.positions_m[indices[3:]]
+    )
+    np.testing.assert_array_equal(
+        model.spring_rest_lengths_m, reference.spring_rest_lengths_m
+    )
+    assert model.root_bending_rest_rad == reference.root_bending_rest_rad
+    assert model.root_torsion_rest_rad == reference.root_torsion_rest_rad
+    np.testing.assert_allclose(
+        model.flagella_initial_phases_rad - reference.flagella_initial_phases_rad,
+        np.deg2rad([0, angle, 0]),
+        rtol=0,
+        atol=1e-15,
+    )
+    assert (
+        model.initial_geometry_metadata["phase_perturbation_source"]
+        == "archived_coordinates"
+    )
+    assert model.initial_geometry_metadata["min_body_segment_distance_um"] >= 0.2
+
+
+def test_archived_noncoaxial_phase_checks_that_coordinates_match_the_claim(tmp_path):
+    data = json.loads(PERTURBATIONS.read_text())
+    record = data["conditions"][0]["phase_perturbations"][0]
+    record["flagella_positions_over_b"][1][3][1] += 0.001
+    bad = tmp_path / "changed.json"
+    bad.write_text(json.dumps(data))
+    cfg = _archived_phase(conditions()[0], bad, -5)
+    with pytest.raises(ValueError, match="specified screw rotation"):
         ModelBuilder(cfg).build()
