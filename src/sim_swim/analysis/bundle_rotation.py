@@ -784,6 +784,12 @@ def analyze(
                         **(
                             {
                                 "bundle_persistence_file": "bundle_persistence.json",
+                                "bundle_persistence_source_sha256": hashlib.sha256(
+                                    Path(__file__)
+                                    .with_name("bundle_persistence.py")
+                                    .read_bytes()
+                                ).hexdigest(),
+                                "bundle_opening_definition": "Longest contiguous interval with both saved poses outside the bundle limits, and the bound obtained by also including transition intervals. Reported over the evaluation window and each resolved complete material turn.",
                                 "bundle_persistence_definition": "Shared relaxation ends after two same-direction material turns per flag. Time is supported where both adjacent saved poses meet the posterior overlap and angle limits. Transition intervals are reported separately. Axial displacement is diagnostic.",
                                 "shared_pair_distances_definition": "For each pair of fitted axes, Euclidean distances in the proximal and distal endpoint planes of the full common axial interval, before width and rear-plane clipping. Indices follow the recorded flag order.",
                             }

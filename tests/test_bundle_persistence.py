@@ -43,3 +43,47 @@ def test_three_post_relaxation_turns_can_be_resolved_during_backward_travel():
         assess_post_relaxation(times, np.zeros(len(times), dtype=bool), turns)["status"]
         == "pending_turn_coverage"
     )
+
+
+def test_opening_bounds_are_clipped_to_each_complete_turn_after_relaxation():
+    times = np.array([0.0, 2.0, 2.2, 2.5, 2.7, 3.0, 3.4, 4.0])
+    qualifies = np.array([False, True, True, False, False, True, True, True])
+    turns = {
+        "common_start_s": 2.1,
+        "flags": [
+            {
+                "direction": direction,
+                "cycles": [
+                    {
+                        "start_s": 2.1,
+                        "end_s": 2.6,
+                        "direction": direction,
+                        "geometry_phase_resolved": True,
+                    },
+                    {
+                        "start_s": 2.6,
+                        "end_s": 3.4,
+                        "direction": direction,
+                        "geometry_phase_resolved": direction == 1,
+                    },
+                ],
+            }
+            for direction in (-1, 1, 1)
+        ],
+    }
+    result = assess_post_relaxation(times, qualifies, turns)
+    assert result["status"] == "misses_provisional_criterion"
+    assert result["longest_opening_supported_by_both_poses_s"] == pytest.approx(0.2)
+    assert result["longest_opening_including_transitions_s"] == pytest.approx(0.8)
+    assert result["resolved_complete_turns"] == [1, 2, 2]
+    first, second = result["resolved_turns_by_flag"][1]
+    for turn, supported, possible, opening in (
+        (first, 0.2, 0.8, 0.1),
+        (second, 0.5, 0.875, 0.1),
+    ):
+        assert turn["fraction_supported_by_both_poses"] == pytest.approx(supported)
+        assert turn["fraction_including_transitions"] == pytest.approx(possible)
+        assert turn["longest_opening_supported_by_both_poses_s"] == pytest.approx(
+            opening
+        )
+        assert turn["longest_opening_including_transitions_s"] == pytest.approx(0.4)

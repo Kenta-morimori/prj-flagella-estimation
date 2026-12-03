@@ -12,6 +12,8 @@
 
 既存の `sim_swim.analysis.bundle_rotation` に `--distal-bundle 3 0.286543 20 15 --distal-bundle-min-overlap-um 2.5` を付けると、保存姿勢別・窓別の結果と `bundle_persistence.json` を出力する。最初に合格判定を行った後の定常性や採択は別の判断として記録する。[現行方針と予約の状態](https://github.com/Kenta-morimori/prj-flagella-estimation/issues/263)
 
+`bundle_persistence.json` では、緩和後の観測窓全体と各鎖の解像された完全回転について、束成立時間の割合と最長の開きを集計する。開きの長さは、両端の保存姿勢で束条件を外れた連続区間と、判定が切り替わった区間まで含めた場合の両方を示す。複数の周期で開きが出た時刻を鎖間距離と相対位相に重ね、同じ鎖の離脱が繰り返すかを確認する。暫定合否の90%は緩和後の観測窓全体に適用する。[保存済み対照での照合](../codex-runs/20261203_115600_phase2_issue263_bundle_cycle_openings/evidence.json)
+
 ### データ生成刻みでの比較
 
 通常刻みは `10^-4 τ` に固定する。参照トルク2.5×10⁻²⁰ N·mで参照τは0.04秒、通常刻みは4 µsとなる。初回は根元3点・20 nm補正・0°の同じ初期状態で、駆動トルクを4.4703、6.8774、9.2845×10⁻²⁰ N·mの3条件とする。倍率0.65、1.00、1.35は既往のトルク比較に合わせる。各40 msは10,000ステップで、独立ワーカーと保存先を割り当てる。3条件とも初期離隔の事前検査に合格した。[40 msの条件](../../conf/phase2_multi_run/2010_hex_nf3_g1_guard20_torque_004s_issue263.yaml)・[並列実行設定](../../conf/phase2_parallel/issue263_initial_bundle/nf3_g1_guard20_torque_004s_job.yaml)

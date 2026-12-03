@@ -23,6 +23,28 @@ def overlap_time_fraction(times, qualifies, start_s, end_s):
     }
 
 
+def _longest_opening(times, interval_mask, start_s, end_s):
+    edges = np.flatnonzero(np.diff(np.r_[False, interval_mask, False]))
+    starts = np.maximum(times[edges[::2]], start_s)
+    ends = np.minimum(times[edges[1::2]], end_s)
+    return float(np.max(ends - starts, initial=0.0))
+
+
+def _bundle_interval_diagnostics(times, qualifies, start_s, end_s):
+    fractions = overlap_time_fraction(times, qualifies, start_s, end_s)
+    confirmed_open = ~(qualifies[:-1] | qualifies[1:])
+    possibly_open = ~(qualifies[:-1] & qualifies[1:])
+    return {
+        **fractions,
+        "longest_opening_supported_by_both_poses_s": _longest_opening(
+            times, confirmed_open, start_s, end_s
+        ),
+        "longest_opening_including_transitions_s": _longest_opening(
+            times, possibly_open, start_s, end_s
+        ),
+    }
+
+
 def overlap_window_metrics(times, qualifies, window, start_s, end_s):
     coverage = overlap_time_fraction(times, qualifies, start_s, end_s)
     metrics = {f"distal_rear_bundle_{name}": value for name, value in coverage.items()}
@@ -69,16 +91,30 @@ def assess_post_relaxation(times, qualifies, turn_report, *, minimum_fraction=0.
             "reason": turn_report.get("status"),
             "phase_coverage": flags,
         }
-    counts = [
-        sum(cycle["geometry_phase_resolved"] for cycle in flag["cycles"])
+    resolved_turns = [
+        [
+            {
+                "start_s": cycle["start_s"],
+                "end_s": cycle["end_s"],
+                "direction": cycle["direction"],
+                **_bundle_interval_diagnostics(
+                    times, qualifies, cycle["start_s"], cycle["end_s"]
+                ),
+            }
+            for cycle in flag["cycles"]
+            if cycle["geometry_phase_resolved"]
+        ]
         for flag in flags
     ]
-    fractions = overlap_time_fraction(times, qualifies, start, float(times[-1]))
+    counts = [len(turns) for turns in resolved_turns]
+    diagnostics = _bundle_interval_diagnostics(
+        times, qualifies, start, float(times[-1])
+    )
     if min(counts) == 0:
         status = "pending_turn_coverage"
-    elif fractions["fraction_supported_by_both_poses"] >= minimum_fraction:
+    elif diagnostics["fraction_supported_by_both_poses"] >= minimum_fraction:
         status = "meets_provisional_criterion"
-    elif fractions["fraction_including_transitions"] < minimum_fraction:
+    elif diagnostics["fraction_including_transitions"] < minimum_fraction:
         status = "misses_provisional_criterion"
     else:
         status = "pending_transition_resolution"
@@ -88,17 +124,6 @@ def assess_post_relaxation(times, qualifies, turn_report, *, minimum_fraction=0.
         "minimum_fraction": minimum_fraction,
         "flag_directions": [flag["direction"] for flag in flags],
         "resolved_complete_turns": counts,
-        "resolved_turns_by_flag": [
-            [
-                {
-                    "start_s": cycle["start_s"],
-                    "end_s": cycle["end_s"],
-                    "direction": cycle["direction"],
-                }
-                for cycle in flag["cycles"]
-                if cycle["geometry_phase_resolved"]
-            ]
-            for flag in flags
-        ],
-        **fractions,
+        "resolved_turns_by_flag": resolved_turns,
+        **diagnostics,
     }
