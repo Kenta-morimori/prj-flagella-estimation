@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約56を固定版で起動し、cs10の最初の10 msを3位相で照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "2秒の計算は進行中。緩和後の完全回転、束成立時間、位相摂動の再現性は未判定。"
+  ],
+  "tests_reviewed": [
+    "予約56の固定コミットと設定のSHA-256、独立3ワーカー、予約55の待機状態。",
+    "各2,500ステップで共通QC、1 ms窓10個の仕事収支、指定軸トルクと合力・合トルク。",
+    "各位相の保存51姿勢で、Macとの座標照合と束の幾何基準。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_004347_phase2_issue263_reservation56_start/evidence.json"],
+  "user_review_points": ["cs10の開始時刻、10 msのQCと仕事収支、次回の確認時刻。"],
+  "adr_required": false,
+  "adr_reason": "既存の固定予約の初期観測を記録する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["実測速度とQCを進捗で更新し、完走後に固定視点の再生と緩和後の共通束を評価する。"]
+}
