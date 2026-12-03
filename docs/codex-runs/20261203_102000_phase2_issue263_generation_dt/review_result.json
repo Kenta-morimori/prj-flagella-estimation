@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "データ生成刻みを固定4 µsに変更し、参照τ一定・駆動トルク3条件の初期モデル一致と並列計画を検証した。細刻みの接触診断を184 msまで照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "4 µsの3条件は事前検査済み。短期実測、候補選定、緩和後の完全回転および長期検証は別途実施する。",
+    "1 µsの20 nm補正は184 ms時点で第3鎖の完全回転に達していない。"
+  ],
+  "tests_reviewed": [
+    "3条件の初期座標とモーター状態の完全一致、参照τ0.04秒、4 µs、10,000ステップ。",
+    "すべての初期離隔、cs10_qualifiedの3ワーカー、各1スレッド、分離した出力先。",
+    "184 msまでの連続保存状態、共通QC、0°の10 nm対照との比較、40 µsの再生と実軌道の照合。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_102000_phase2_issue263_generation_dt/evidence.json"
+  ],
+  "user_review_points": [
+    "4 µsの駆動トルク比較、回転・横トルク・仕事収支の評価、細刻み診断と長期候補の区別。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の時間設定と診断で候補選定の実行条件を具体化し、物理方程式や出力契約の改版を伴わない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "固定4 µsの3条件をMacで短期実行し、軸トルク、既存QC、仕事収支、束、実測時間を比較する。",
+    "短期で安定した4 µsの候補を正式実行に回し、長期で複数周期と初期位相摂動を検証する。"
+  ]
+}
