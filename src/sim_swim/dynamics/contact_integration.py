@@ -549,7 +549,7 @@ def _solve(
         if abs(
             magnitude * np.sum(local_gradient * proposed[ids]) - sec * (g1 - g0)
         ) > 8 * length_roundoff * max(1, abs(magnitude)):
-            raise RuntimeError("Discrete contact failed the energy secant")
+            raise _EndpointImpulseError("Discrete contact failed the energy secant")
         if (
             np.linalg.norm(np.cross(midpoint - midpoint.mean(0), local_gradient).sum(0))
             > 8 * length_roundoff
