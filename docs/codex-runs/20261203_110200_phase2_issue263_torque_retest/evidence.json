@@ -1,0 +1,315 @@
+{
+  "source_issue": 263,
+  "scope": "Mac fixed 4 \u00b5s three-torque short screen, plus the nominal 120 ms launch and matching prefix.",
+  "short_screen": {
+    "ref_tau_s": 0.04,
+    "timestep_us": 4,
+    "start_us": 0,
+    "end_us": 40000,
+    "conditions": {
+      "nf03_g1_guard20_torque_065": {
+        "status": "succeeded",
+        "failure": null,
+        "terminal_saved_us": 40000,
+        "terminal_turns": [
+          0.16323438102002225,
+          0.18710694078570186,
+          0.14742732643571663
+        ],
+        "qualify_time": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "qualified_pose_count": 1001,
+        "saved_pose_count": 1001,
+        "shortest_bundle_um": 2.542206668384558,
+        "end_bundle_um": 2.546570008790879,
+        "smallest_body_flag_gap_nm": 172.79157122918258,
+        "signed_axial_um": -0.016130989137005773,
+        "shortest_body_distance_reached_at_us": 5480,
+        "execution": {
+          "status": "completed",
+          "row_count": 10000,
+          "step_indices_contiguous_from_zero": true,
+          "observed_first_t_s": 0.0,
+          "observed_final_t_s": 0.03999999999999624,
+          "expected_total_steps": 10000,
+          "expected_final_step_summary_t_s": 0.039999999999999994,
+          "reason": "completed all planned steps"
+        },
+        "latest_all_step_maxima": {
+          "motor_drive_axial_error_ratio_max": 2.42340068728105e-15,
+          "motor_force_balance_residual_ratio": 2.2151139192728555e-15,
+          "motor_torque_balance_residual_ratio": 2.8506089213492276e-15,
+          "net_force_residual_ratio": 2.21057266036597e-15,
+          "net_torque_residual_ratio": 2.6762050455923614e-15,
+          "motor_drive_raw_transverse_ratio_max": 39.48978094937909
+        },
+        "qc_so_far": "pass",
+        "greatest_absolute_work_ratio_window": {
+          "start_us": 8000,
+          "end_us": 9000,
+          "work_ratio": 0.0019437619509899042,
+          "gross_J": 2.6340540045198778e-18,
+          "transverse_ratio_at_end": 11.950801435106193,
+          "minimum_distance_nm": 184.246191029034,
+          "minimum_bundle_um": 3.335589925883604
+        },
+        "saved_extent_work_ratio": 0.0006597064097474402,
+        "source_git_commit": "be9d07155954b368d557e197fa81a369470fba8f",
+        "performance": {
+          "wall_time_s": 248.9468811249826,
+          "steps_per_s": 40.1692118206516,
+          "total_steps": 10000,
+          "completed_steps": 10000,
+          "archive_sampling_interval_s": 4e-05,
+          "saved_state_count": 1001,
+          "output_policy": "compact"
+        }
+      },
+      "nf03_g1_guard20_torque_100": {
+        "status": "succeeded",
+        "failure": null,
+        "terminal_saved_us": 40000,
+        "terminal_turns": [
+          0.24498109305073942,
+          0.27494446984630483,
+          0.21324439179411822
+        ],
+        "qualify_time": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "qualified_pose_count": 1001,
+        "saved_pose_count": 1001,
+        "shortest_bundle_um": 2.7720138005891,
+        "end_bundle_um": 2.7720138005891,
+        "smallest_body_flag_gap_nm": 164.41613600431836,
+        "signed_axial_um": -0.019557040107049336,
+        "shortest_body_distance_reached_at_us": 3640,
+        "execution": {
+          "status": "completed",
+          "row_count": 10000,
+          "step_indices_contiguous_from_zero": true,
+          "observed_first_t_s": 0.0,
+          "observed_final_t_s": 0.03999999999999624,
+          "expected_total_steps": 10000,
+          "expected_final_step_summary_t_s": 0.039999999999999994,
+          "reason": "completed all planned steps"
+        },
+        "latest_all_step_maxima": {
+          "motor_drive_axial_error_ratio_max": 2.450327361584173e-15,
+          "motor_force_balance_residual_ratio": 2.8913795192826365e-15,
+          "motor_torque_balance_residual_ratio": 2.8178117778777275e-15,
+          "net_force_residual_ratio": 2.780746479586254e-15,
+          "net_torque_residual_ratio": 2.742927073481172e-15,
+          "motor_drive_raw_transverse_ratio_max": 52.43958691642562
+        },
+        "qc_so_far": "pass",
+        "greatest_absolute_work_ratio_window": {
+          "start_us": 5000,
+          "end_us": 6000,
+          "work_ratio": 0.0016868940094968104,
+          "gross_J": 2.006458652619625e-18,
+          "transverse_ratio_at_end": 26.625678561997272,
+          "minimum_distance_nm": 180.15219106838933,
+          "minimum_bundle_um": 3.3352272294964402
+        },
+        "saved_extent_work_ratio": 0.0006967995170870161,
+        "source_git_commit": "be9d07155954b368d557e197fa81a369470fba8f",
+        "performance": {
+          "wall_time_s": 276.0452019999502,
+          "steps_per_s": 36.2259511397043,
+          "total_steps": 10000,
+          "completed_steps": 10000,
+          "archive_sampling_interval_s": 4e-05,
+          "saved_state_count": 1001,
+          "output_policy": "compact"
+        }
+      },
+      "nf03_g1_guard20_torque_135": {
+        "status": "succeeded",
+        "failure": null,
+        "terminal_saved_us": 40000,
+        "terminal_turns": [
+          0.32758342340586166,
+          0.3581110008145493,
+          0.2813299402491283
+        ],
+        "qualify_time": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "qualified_pose_count": 1001,
+        "saved_pose_count": 1001,
+        "shortest_bundle_um": 3.0736983512169225,
+        "end_bundle_um": 3.074913389570302,
+        "smallest_body_flag_gap_nm": 158.1610238654226,
+        "signed_axial_um": -0.023272605654230036,
+        "shortest_body_distance_reached_at_us": 39120,
+        "execution": {
+          "status": "completed",
+          "row_count": 10000,
+          "step_indices_contiguous_from_zero": true,
+          "observed_first_t_s": 0.0,
+          "observed_final_t_s": 0.03999999999999624,
+          "expected_total_steps": 10000,
+          "expected_final_step_summary_t_s": 0.039999999999999994,
+          "reason": "completed all planned steps"
+        },
+        "latest_all_step_maxima": {
+          "motor_drive_axial_error_ratio_max": 3.111526808360854e-15,
+          "motor_force_balance_residual_ratio": 4.9526218899927686e-15,
+          "motor_torque_balance_residual_ratio": 4.9178477201916865e-15,
+          "net_force_residual_ratio": 4.685412747476458e-15,
+          "net_torque_residual_ratio": 4.69736175157046e-15,
+          "motor_drive_raw_transverse_ratio_max": 50.75605026498608
+        },
+        "qc_so_far": "pass",
+        "greatest_absolute_work_ratio_window": {
+          "start_us": 4000,
+          "end_us": 5000,
+          "work_ratio": 0.13816008161226537,
+          "gross_J": 5.5950094134341674e-18,
+          "transverse_ratio_at_end": 7.578640444273927,
+          "minimum_distance_nm": 178.06163822703195,
+          "minimum_bundle_um": 3.3341572538943702
+        },
+        "saved_extent_work_ratio": 0.004665916840678043,
+        "source_git_commit": "d683a8b4df0cceb48ff1b89a2d8296b8b7c73fc1",
+        "performance": {
+          "wall_time_s": 389.5517228329554,
+          "steps_per_s": 25.670532085640712,
+          "total_steps": 10000,
+          "completed_steps": 10000,
+          "archive_sampling_interval_s": 4e-05,
+          "saved_state_count": 1001,
+          "output_policy": "compact"
+        }
+      }
+    },
+    "phase_matched": {
+      "slowest_first_passage_turn": 0.14742732643571663,
+      "cases": {
+        "nf03_g1_guard20_torque_065": {
+          "time_us": 40000.0,
+          "bundle_um": 2.546570008790879
+        },
+        "nf03_g1_guard20_torque_100": {
+          "time_us": 26947.496802019712,
+          "bundle_um": 3.1209353164055282
+        },
+        "nf03_g1_guard20_torque_135": {
+          "time_us": 20549.5701969352,
+          "bundle_um": 3.322570438334304
+        }
+      }
+    }
+  },
+  "nominal_120ms_prefix": {
+    "observed_at": "2026-12-03T11:02:31.516331+09:00",
+    "case": "nf03_g1_guard20_torque_100",
+    "through_us": 40000,
+    "saved_poses": 1001,
+    "exactly_equal_positions_before_end": 1000,
+    "end_timestamp_s": [
+      0.03999999999999624,
+      0.03999999999999904
+    ],
+    "coordinate_difference_max_m": 2.823160813198583e-18,
+    "maximum_work_difference_j": 0.0,
+    "maximum_phase_difference_rad": 0.0
+  },
+  "nominal_120ms_session_id": 91733,
+  "nominal_120ms_plan": {
+    "observed_at": "2026-12-03T10:56:54.851037+09:00",
+    "scope": "Mac from initial pose, one nominal case, 4 \u00b5s and reference tau unchanged.",
+    "config": "conf/phase2_multi_run/2010_hex_nf3_g1_guard20_torque_004s_issue263.yaml",
+    "config_sha256": "9bf48d242b8d8a1d6e4009774ec868543c69fefaaf59df61fa52a50ba00ff71e",
+    "overrides": [
+      "time.integration.spring_tangent_activation_fraction=0.9",
+      "sweep.include_condition_ids=[nf03_g1_guard20_torque_100]",
+      "time.duration.value=3.0"
+    ],
+    "preflight_sha256": "3c8d0a397fee11afeb0b73726ab17cc563014cbe19ca24ab8e4f28372eb8e026",
+    "short_screen_record_sha256": "a5c2710ad50077a977384b96a932f8175bf706de564eb3cf1c2bb5a96cfd3e61",
+    "time": {
+      "duration_value": 3.0,
+      "duration_unit": "tau",
+      "duration_tau": 3.0,
+      "duration_s": 0.11999999999999998,
+      "dt_star": 0.0001,
+      "tau_s": 0.039999999999999994,
+      "dt_internal_s": 4e-06,
+      "integration_method": "torsion_event_contact",
+      "spring_tangent_activation_fraction": 0.9,
+      "total_steps": 30000,
+      "final_state_t_s": 0.11999999999999998,
+      "final_step_summary_t_s": 0.11999999999999998,
+      "time_scale_policy": "reference_torque",
+      "reference_torque_Nm": 2.5e-20,
+      "motor_enabled": true,
+      "motor_torque_Nm": 6.87740229227711e-20,
+      "torque_for_forces_Nm": 2.5e-20,
+      "torque_for_forces_source": "motor.reference_torque_Nm",
+      "material_coefficients": {
+        "spring_H_N_per_m": 2.5000000000000005e-13,
+        "bend_k_Nm": 5e-19,
+        "torsion_k_Nm": 2.5e-19,
+        "hook_bend_k_Nm": 5e-19,
+        "repulsion_A_Nm": 2.5e-20
+      },
+      "paper_notation": {
+        "t": {
+          "requested_s": 0.11999999999999998,
+          "final_state_s": 0.11999999999999998
+        },
+        "tau": {
+          "s": 0.039999999999999994
+        },
+        "delta_t": {
+          "s": 4e-06
+        },
+        "t_over_tau": {
+          "requested": 3.0
+        },
+        "delta_t_over_tau": {
+          "value": 0.0001
+        }
+      },
+      "time_schema_source": "canonical",
+      "legacy_time_keys_used": [
+        "time.dt_s"
+      ]
+    },
+    "previous_mac_40ms_wall_s": 276.0452019999502,
+    "mac_120ms_wall_s_at_same_rate": 828.1356059998507
+  },
+  "rationale": "1.00\u00d7 has low millisecond-window work error and a larger bundle margin than 0.65\u00d7; 1.35\u00d7 retains a high local work error.",
+  "local_file_sha256": {
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_full_evaluation/three_torque_summary.json": "b7cea275e256c8d7719661d6016907d57cee0dc6feac366cf756c9f9565903b9",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_full_evaluation/summary.csv": "73eadc3016f9c3f6157864f262c67b7d807ad92145431b64ad01450123a39f67",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_full_evaluation/evaluation_manifest.json": "08a87c92f9254c7087849bcb964fe0e1d315b38ee81c20ef40480e3c1bbc6931",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_135_retry_mac40/run_manifest.json": "03b27263cfbdf630059b2338d33ce9661e729f171db5ee11d460ded290ce2f11",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_135_retry_mac40/campaign_completion.json": "230d0988b02e802a67dc78e9eb4e1c7f06399b11c6bbc5737a1f5dd619c16485",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_spring_tangent_100_mac120_plan.json": "84a4087df82a0ed4b92d33b9693c2b2e76b682221baf46ff8180a7cb0bc490b3",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_spring_tangent_100_mac120_preflight.json": "3c8d0a397fee11afeb0b73726ab17cc563014cbe19ca24ab8e4f28372eb8e026",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_spring_tangent_100_mac120/short_prefix_crosscheck.json": "2838f96361c0672d69b4fbaef31b92a36a23ecd132eb66c67da533dae8e8bc84",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_full_evaluation.yaml": "69040ca8876e7f0c3725b85028e97debf406d808280e66da9affb252cc05b930",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_full_evaluation/replay/dt1e-04/nf03/grid_projection2d.mp4": "d93851a38a981121b59ff1411bca8621281886b8a8c06b4f41daebbfa7cda21a",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_full_evaluation/replay/dt1e-04/nf03/grid_swim3d.mp4": "da65fb13eef6d266a71c4b97ebae0876d2ce9e065675fb91284c239cba61d9ed",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_full_evaluation/replay/dt1e-04/nf03/preview_40ms.png": "28b5ccb598879832f50f0d26b9503e010622cd63042d46cdaa7d88e836598ef2",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/001_nf03_g1_guard20_torque_065/run/nf03_g1_guard20_torque_065/state_archive.npz": "cc472aabca332c559f24bf5e980630e4024cd63734d5008e8ac962a93f185b15",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/001_nf03_g1_guard20_torque_065/run/nf03_g1_guard20_torque_065/rotation_diagnostics.csv": "52544f21ec4a58cb2ed279cb0bd98e52543f9e6619859ad22de7aea353cc106f",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/001_nf03_g1_guard20_torque_065/run/nf03_g1_guard20_torque_065/run_summary.json": "3d8922f12c9f873a22134202defda1e1c7118f95229793b8667905b7f29e544e",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/001_nf03_g1_guard20_torque_065/run/nf03_g1_guard20_torque_065/performance.json": "6e44d500ab157bb1f26169e4d70472135b9d76620b80abf722de885cf687d0c1",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/002_nf03_g1_guard20_torque_100/run/nf03_g1_guard20_torque_100/state_archive.npz": "0f69ae7e226f3a02cf506fa5a29cb099f218670eb331ff8af05bce832dbb7a09",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/002_nf03_g1_guard20_torque_100/run/nf03_g1_guard20_torque_100/rotation_diagnostics.csv": "233c67e8cca5782e3db84ada0139f379a420edbaa4ea919be1ec5904f1bb5407",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/002_nf03_g1_guard20_torque_100/run/nf03_g1_guard20_torque_100/run_summary.json": "b9d42be41c5d49ed8b1f44c6d475108f5ef7922edd8b76bbe476f6ca22285817",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/002_nf03_g1_guard20_torque_100/run/nf03_g1_guard20_torque_100/performance.json": "c41bb5dfc7b76981de6e4ff54ac5f3960e407caccbad573525587226b7e7e57c",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_135_retry_mac40/nf03_g1_guard20_torque_135/state_archive.npz": "408a4e06ac6b7765cf78777d7c0eb532aa9e59fb9b583dd1ff87a89870150b24",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_135_retry_mac40/nf03_g1_guard20_torque_135/rotation_diagnostics.csv": "7be00201793584c9fc16159525b46e466d838eb0bcb41aa3d560c1c06419ee21",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_135_retry_mac40/nf03_g1_guard20_torque_135/run_summary.json": "71006d24f79f3d98828a67bf205af4108857d3536c48460cc824fed6c8c9e0b4",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_135_retry_mac40/nf03_g1_guard20_torque_135/performance.json": "ca2d9aef15abde9c597cd0c1c0f6cf6227282650b581317e7e293dda1ef5df59"
+  }
+}
