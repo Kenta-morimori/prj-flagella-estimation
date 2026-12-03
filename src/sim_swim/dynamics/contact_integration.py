@@ -180,6 +180,11 @@ class _Response:
         phi2 = phi2_negative(dt * self.rates)
         return dt * self.mobility - dt**2 * ((self.modes * phi2) @ self.modes.T)
 
+    def free_motion(self, force, dt):
+        delta = self.operator(dt) @ force
+        stiffness_work = 0.5 * np.linalg.norm(self.basis @ delta) ** 2
+        return delta, float(force @ delta) - stiffness_work
+
 
 class _Path:
     """The interpolated frozen step, including conservative bounds on its motion."""
@@ -595,12 +600,9 @@ def discrete_contact_step(
             delta, stiffness_work = torsion_exponential_step(
                 positions, quads, stiffness_J, mobility, drift, dt_s
             )
-        else:
-            delta = (frozen_response.operator(dt_s) @ force).reshape(positions.shape)
-            stiffness_work = (
-                0.5 * np.linalg.norm(frozen_response.basis @ delta.ravel()) ** 2
-            )
-        return delta, float(force @ delta.ravel()) - stiffness_work
+            return delta, float(force @ delta.ravel()) - stiffness_work
+        delta, dissipation = frozen_response.free_motion(force, dt_s)
+        return delta.reshape(positions.shape), dissipation
 
     if len(segment_pairs) == 0 or amplitude_J == 0 or cutoff_m <= 0:
         return free_motion()

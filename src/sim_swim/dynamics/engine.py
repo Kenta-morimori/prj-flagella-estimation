@@ -34,6 +34,7 @@ from sim_swim.dynamics.segment_contact_diagnostics import SegmentContactTracker
 from sim_swim.dynamics.time_integration import (
     torsion_exponential_step,
     verify_frozen_dihedral_increment,
+    weighted_spring_tangents,
 )
 from sim_swim.model.types import PolymorphState, SimModel
 from sim_swim.sim.hook_frame import (
@@ -43,6 +44,8 @@ from sim_swim.sim.hook_frame import (
     hook_frame_target_vectors,
 )
 from sim_swim.sim.params import SimulationConfig
+
+_SPRING_CLAMP_EPS = 1e-3
 
 
 def _triplet_angle_rad(r_i: np.ndarray, r_j: np.ndarray, r_k: np.ndarray) -> float:
@@ -915,79 +918,53 @@ class DynamicsEngine:
         pos_before = self.model.positions_m.copy()
         pos = pos_before
         motor_on = not self.cfg.is_motor_off_torque
-        spring_forces = np.zeros_like(pos)
-        if self.body_spring_rows.size > 0:
-            spring_forces += compute_spring_forces(
-                positions_m=pos,
-                spring_pairs=self.model.spring_pairs[self.body_spring_rows],
-                spring_rest_lengths_m=self.model.spring_rest_lengths_m[
-                    self.body_spring_rows
-                ],
-                h_const=self.spring_h * self.body_stiffness_scale,
-                s=self.spring_s,
-                b_m=self.b_m,
-                formulation=self.spring_formulation,
-                clamp_eps=1e-3,
-            )
-        if self.hook_spring_rows.size > 0:
-            hook_spring_scale = self.motor_local_spring_scale
-            hook_spring_scale *= self.motor_local_attach_first_spring_scale
-            spring_forces += compute_spring_forces(
-                positions_m=pos,
-                spring_pairs=self.model.spring_pairs[self.hook_spring_rows],
-                spring_rest_lengths_m=self.model.spring_rest_lengths_m[
-                    self.hook_spring_rows
-                ],
-                h_const=self.spring_h * (hook_spring_scale if motor_on else 1.0),
-                s=self.spring_s,
-                b_m=self.b_m,
-                formulation=self.spring_formulation,
-                clamp_eps=1e-3,
-            )
-        if self.flag_local_spring_rows.size > 0:
-            first_second_spring_scale = self.motor_local_spring_scale
-            first_second_spring_scale *= self.motor_local_first_second_spring_scale
-            spring_forces += compute_spring_forces(
-                positions_m=pos,
-                spring_pairs=self.model.spring_pairs[self.flag_local_spring_rows],
-                spring_rest_lengths_m=self.model.spring_rest_lengths_m[
-                    self.flag_local_spring_rows
-                ],
-                h_const=self.spring_h
+        tangent_threshold = self.cfg.time.spring_tangent_activation_fraction
+        spring_scales = (
+            np.zeros(len(self.model.spring_pairs))
+            if tangent_threshold is not None
+            else None
+        )
+        hook_scale = (
+            self.motor_local_spring_scale * self.motor_local_attach_first_spring_scale
+        )
+        local_scale = (
+            self.motor_local_spring_scale * self.motor_local_first_second_spring_scale
+        )
+        spring_groups = (
+            (self.body_spring_rows, self.spring_h * self.body_stiffness_scale),
+            (self.hook_spring_rows, self.spring_h * (hook_scale if motor_on else 1.0)),
+            (
+                self.flag_local_spring_rows,
+                self.spring_h
                 * self.flag_spring_stiffness_scale
-                * (first_second_spring_scale if motor_on else 1.0),
-                s=self.spring_s,
-                b_m=self.b_m,
-                formulation=self.spring_formulation,
-                clamp_eps=1e-3,
-            )
-        if self.flag_proximal_spring_rows.size > 0:
-            spring_forces += compute_spring_forces(
-                positions_m=pos,
-                spring_pairs=self.model.spring_pairs[self.flag_proximal_spring_rows],
-                spring_rest_lengths_m=self.model.spring_rest_lengths_m[
-                    self.flag_proximal_spring_rows
-                ],
-                h_const=self.spring_h
+                * (local_scale if motor_on else 1.0),
+            ),
+            (
+                self.flag_proximal_spring_rows,
+                self.spring_h
                 * self.flag_spring_stiffness_scale
                 * self.proximal_flag_spring_stiffness_scale,
-                s=self.spring_s,
-                b_m=self.b_m,
-                formulation=self.spring_formulation,
-                clamp_eps=1e-3,
-            )
-        if self.flag_nonlocal_spring_rows.size > 0:
+            ),
+            (
+                self.flag_nonlocal_spring_rows,
+                self.spring_h * self.flag_spring_stiffness_scale,
+            ),
+        )
+        spring_forces = np.zeros_like(pos)
+        for rows, force_scale in spring_groups:
+            if not rows.size:
+                continue
+            if spring_scales is not None:
+                spring_scales[rows] = force_scale
             spring_forces += compute_spring_forces(
                 positions_m=pos,
-                spring_pairs=self.model.spring_pairs[self.flag_nonlocal_spring_rows],
-                spring_rest_lengths_m=self.model.spring_rest_lengths_m[
-                    self.flag_nonlocal_spring_rows
-                ],
-                h_const=self.spring_h * self.flag_spring_stiffness_scale,
+                spring_pairs=self.model.spring_pairs[rows],
+                spring_rest_lengths_m=self.model.spring_rest_lengths_m[rows],
+                h_const=force_scale,
                 s=self.spring_s,
                 b_m=self.b_m,
                 formulation=self.spring_formulation,
-                clamp_eps=1e-3,
+                clamp_eps=_SPRING_CLAMP_EPS,
             )
         bend_forces = np.zeros_like(pos)
         if self.body_bending_rows.size > 0:
@@ -1299,6 +1276,17 @@ class DynamicsEngine:
                     discrete_contact_step as integrate_contact,
                 )
 
+            contact_options = {}
+            if spring_scales is not None and tangent_threshold is not None:
+                contact_options["spring_tangent_basis"] = weighted_spring_tangents(
+                    pos_before,
+                    self.model.spring_pairs,
+                    self.model.spring_rest_lengths_m,
+                    spring_scales,
+                    self.spring_s,
+                    tangent_threshold,
+                    clamp_eps=_SPRING_CLAMP_EPS,
+                )
             delta, contact_dissipation = integrate_contact(
                 pos_before,
                 self.integration_torsion_quads,
@@ -1314,6 +1302,7 @@ class DynamicsEngine:
                 ),  # Same decay floor as the instantaneous force.
                 self.repulsion_cutoff_m,
                 dt_s,
+                **contact_options,
             )
             pos_after = pos_before + delta
             if dt_s:

@@ -448,6 +448,8 @@ def _resolve_event_step(
     decay,
     cutoff,
     dt,
+    *,
+    frozen_response: _Response | None = None,
 ):
     """Localize contact events with noncontact loads and mobility frozen over the outer step."""
     if (
@@ -491,10 +493,15 @@ def _resolve_event_step(
         travel = np.sqrt(np.max(np.sum(abs(blocks), axis=2), axis=1)) * reach
         candidates = _candidate_indices(positions, all_pairs, travel + eps, cutoff, eps)
         if candidates:
+            basis = (
+                frozen_response.basis
+                if frozen_response is not None
+                else weighted_dihedral_gradients(positions, quads, stiffness)
+            )
             system = _FrozenContacts(
                 positions,
                 mobility,
-                weighted_dihedral_gradients(positions, quads, stiffness),
+                basis,
                 external,
                 cutoff,
                 decay,
@@ -542,6 +549,9 @@ def _resolve_event_step(
             raise RuntimeError(
                 "Initial repulsion disagrees with the event contact coverage"
             )
+    if frozen_response is not None:
+        delta, dissipation = frozen_response.free_motion(force, dt)
+        return delta.reshape(positions.shape), dissipation
     delta, stiffness_work = torsion_exponential_step(
         positions, quads, stiffness, mobility, mobility @ force, dt
     )
@@ -561,6 +571,8 @@ def event_contact_step(
     decay,
     cutoff,
     dt,
+    *,
+    spring_tangent_basis: np.ndarray | None = None,
 ):
     """Retain a valid endpoint solve, otherwise resolve contact events on the same clock."""
     args = (
@@ -577,7 +589,13 @@ def event_contact_step(
         cutoff,
         dt,
     )
+    frozen_response = None
+    if spring_tangent_basis is not None and len(spring_tangent_basis):
+        dihedrals = weighted_dihedral_gradients(positions, quads, stiffness)
+        frozen_response = _Response.from_basis(
+            np.vstack((dihedrals, spring_tangent_basis)), mobility
+        )
     try:
-        return discrete_contact_step(*args)
+        return discrete_contact_step(*args, frozen_response=frozen_response)
     except ContactEventRequired:
-        return _resolve_event_step(*args)
+        return _resolve_event_step(*args, frozen_response=frozen_response)

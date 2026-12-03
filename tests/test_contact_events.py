@@ -20,14 +20,56 @@ from sim_swim.dynamics.contact_event_bounds import (
 )
 from sim_swim.dynamics.contact_events import _FrozenContacts, _partition_frozen_step
 from sim_swim.dynamics.contact_integration import (
+    ContactEventRequired,
     _distance_gradient,
     _instantaneous_distance_gradient,
 )
 from sim_swim.dynamics.engine import DynamicsEngine
+from sim_swim.dynamics.time_integration import weighted_spring_tangents
 from sim_swim.model.builder import ModelBuilder
 from sim_swim.sim.params import SimulationConfig
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.mark.parametrize("fallback", [False, True])
+def test_axial_spring_tangent_relaxes_drift_over_the_full_contact_step(
+    monkeypatch, fallback
+):
+    positions = np.array([[0.0, 0.0, 0.0], [1.45, 0.0, 0.0]])
+    pairs = np.array([[0, 1]])
+    forces = np.array([[-1.0, 0.0, 0.0], [1.0, 0.0, 0.0]])
+    dt = 0.1
+    basis = weighted_spring_tangents(
+        positions, pairs, np.array([1.0]), np.array([2.0]), 0.5, 0.8, clamp_eps=1e-3
+    )
+    if fallback:
+
+        def require_event_solve(*args, **kwargs):
+            raise ContactEventRequired
+
+        monkeypatch.setattr(
+            contact_events, "discrete_contact_step", require_event_solve
+        )
+    delta, dissipated = contact_events.event_contact_step(
+        positions,
+        np.empty((0, 4), dtype=int),
+        np.empty(0),
+        np.eye(6),
+        forces,
+        np.zeros_like(forces),
+        pairs,
+        np.empty((0, 2), dtype=int),
+        0.0,
+        1.0,
+        1.0,
+        dt,
+        spring_tangent_basis=basis,
+    )
+    tangent = 2.0 * (1.0 + 0.9**2) / (1.0 - 0.9**2) ** 2
+    step = -np.expm1(-2.0 * tangent * dt) / (2.0 * tangent)
+    np.testing.assert_allclose(delta, forces * step, atol=1e-15)
+    assert dissipated == pytest.approx(2.0 * step - 2.0 * tangent * step**2)
 
 
 def test_almost_dependent_contact_reactions_keep_the_small_normal_direction():

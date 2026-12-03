@@ -22,6 +22,40 @@ def weighted_dihedral_gradients(
     return basis
 
 
+def weighted_spring_tangents(
+    positions_m: np.ndarray,
+    pairs: np.ndarray,
+    rest_lengths_m: np.ndarray,
+    force_scales_N: np.ndarray,
+    strain_limit: float,
+    activation_fraction: float,
+    *,
+    clamp_eps: float,
+) -> np.ndarray:
+    """Return the axial FENE-Fraenkel stiffness basis for near-limit springs."""
+    direction = positions_m[pairs[:, 1]] - positions_m[pairs[:, 0]]
+    lengths = np.maximum(np.linalg.norm(direction, axis=1), 1e-18)
+    rests = np.maximum(rest_lengths_m, 1e-30)
+    fraction = (lengths / rests - 1.0) / max(strain_limit, 1e-15)
+    magnitude = np.abs(fraction)
+    active = np.flatnonzero(
+        (magnitude >= activation_fraction)
+        & (magnitude < 1.0 - clamp_eps)
+        & (force_scales_N > 0.0)
+    )
+    squared = fraction[active] ** 2
+    tangent = (
+        force_scales_N[active] / rests[active] * (1.0 + squared) / (1.0 - squared) ** 2
+    )
+    vectors = direction[active] / lengths[active, None] * np.sqrt(tangent)[:, None]
+    basis = np.zeros((len(active), positions_m.size))
+    coordinates = 3 * pairs[active, :, None] + np.arange(3)
+    rows = np.arange(len(active))[:, None]
+    basis[rows, coordinates[:, 0, :]] = -vectors
+    basis[rows, coordinates[:, 1, :]] = vectors
+    return basis
+
+
 def phi2_negative(rates_dt: np.ndarray) -> np.ndarray:
     """Evaluate phi_2(-x), including the removable singularity at zero."""
     # phi_2(-x) = (exp(-x) - 1 + x) / x^2; use its series near zero.
