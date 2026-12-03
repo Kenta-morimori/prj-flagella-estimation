@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "20 nm補正の0°を初期姿勢から固定1 µsで120 msまで進め、共通QCと両評価窓の後方束を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "120 msの材料回転は0.803、0.775、0.631周。緩和後の完全回転、初期位相摂動の再現、1秒への移行は保留。",
+    "正式な0°・±5°比較は予約55の実行待ち。"
+  ],
+  "tests_reviewed": [
+    "96 msの保存状態のSHA-256と座標の一致、24,000追加ステップの共通QC、全3,001保存姿勢の暫定幾何基準。",
+    "40–80 msと80–120 msの束長、位置、鎖間距離、相対位相、従来幅、離隔と診断用軸変位。",
+    "95–96 msおよび112–113 msの仕事収支と同じ初期姿勢からの10 nm比較。予約51、52と非hex対照の保存記録の照合。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_093300_phase2_issue263_guard20_nominal120/evidence.json"
+  ],
+  "user_review_points": [
+    "菌体側端が縮む間に遠位側端が開く経過、両評価窓の束長、最遅鎖の回転。"
+  ],
+  "adr_required": false,
+  "adr_reason": "連続する保存軌道の評価で、物理実装や出力契約の変更を伴わない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "20 nm補正の0°を152 msまで続行し、束、回転、離隔を監視する。",
+    "予約55の0°・±5°を評価して回転観測の次の実行時間を決める。"
+  ]
+}
