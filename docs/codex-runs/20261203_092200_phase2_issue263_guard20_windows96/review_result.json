@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "20 nmを固定1 µsで96 msまで進め、40–80 msの全窓と80–96 msの途中窓で暫定幾何基準を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "96 msの最遅鎖は0.505周。緩和後の各鎖の完全回転、摂動再現、1秒への移行は保留。",
+    "予約55の0.12秒比較はキュー休止中。"
+  ],
+  "tests_reviewed": [
+    "64 ms保存状態との完全一致、共通QC、固定1 µsの追加32,000ステップと全2,401保存姿勢。",
+    "40–80 msと80–96 msの束・位置・旧幅・鎖間距離・相対位相・仕事収支・幅感度。",
+    "10 nmとの同じ初期座標からの比較、予約51・52と非hex対照の過去の同一基準の再集計、SHA-256と差分チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_092200_phase2_issue263_guard20_windows96/evidence.json"
+  ],
+  "user_review_points": [
+    "40–80 msの後方束、菌体側・遠位側の幅、0.12秒へ向けた離隔と回転。"
+  ],
+  "adr_required": false,
+  "adr_reason": "同じモデルによる続行と保存軌道の評価で、物理実装や出力契約の変更はない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "同じ0°を120 msまで進め、80–120 msの窓と旧仕事収支の異常箇所を同じ手順で確認する。",
+    "予約55の0°・±5°を評価し、緩和後の完全回転と1秒への移行を判断する。"
+  ]
+}
