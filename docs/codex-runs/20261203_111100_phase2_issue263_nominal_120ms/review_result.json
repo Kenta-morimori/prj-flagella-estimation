@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "1.00倍の固定4 µs基準位相を120 msまで検証し、第2鎖±5°の2条件を事前検査した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "120 ms時点の最遅鎖は0.606周。緩和後の完全回転による短期判定、定常性、長時間候補の採択は保留。"
+  ],
+  "tests_reviewed": [
+    "30,000連続ステップ、時間刻み4 µs、共通QC、保存軌道に基づく束と材料回転の評価。",
+    "95–96および112–113 msを含む1 ms窓の仕事収支、旧幅指標、軸変位の記録。",
+    "固定視点2D・3Dの各41フレームと3D終点の条件・時刻表示。",
+    "±5°の有効な実行条件、初期離隔、独立した保存先、cs10_qualifiedの2ワーカー設定。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261203_111100_phase2_issue263_nominal_120ms/evidence.json"],
+  "user_review_points": ["後方束の区間と幅、回転数不足、位相を変えた追加条件。"],
+  "adr_required": false,
+  "adr_reason": "既存の共通評価による比較。標準モデルと出力契約の採択は保留。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["固定4 µsの第2鎖初期位相±5°を120 msまで確認してから、長時間の予約条件を決定する。"]
+}

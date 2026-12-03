@@ -1,0 +1,15 @@
+schema_version: 1
+job_id: issue263_nf3_g1_guard20_spring_tangent_phase_012s
+configs:
+  - path: conf/phase2_multi_run/2010_hex_nf3_g1_guard20_phase_012s_issue263.yaml
+    overrides:
+      - time.integration.dt_star=1.0e-4
+      - time.integration.spring_tangent_activation_fraction=0.9
+      - base_overrides.output.checkpoint_interval_steps=250
+conditions:
+  - nf03_g1_guard20_slot2_minus5
+  - nf03_g1_guard20_slot2_plus5
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified
