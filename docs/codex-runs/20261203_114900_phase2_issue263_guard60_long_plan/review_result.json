@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "60 nm補正の固定4 µs・3位相の120 msを評価し、緩和後の周期と束を測る2秒の並列条件を検査した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "−5°で40–80 msの束成立時間が34.6%。73 ms付近に回復し、80–120 msの成立時間は100%。",
+    "全条件で120 msの最遅鎖は約0.60周。緩和後の周期判定とモデル採択は保留する。"
+  ],
+  "tests_reviewed": [
+    "固定4 µs・3位相で各30,000連続ステップ、共通QC、窓別の束・材料回転・仕事収支と固定視点再生。",
+    "20 nm軌道と保存時刻および最遅鎖の回転量をそろえた束の比較。",
+    "2秒で各500,000ステップ、cs10_qualifiedの3ワーカー、条件別出力、初期離隔の事前検査。",
+    "2秒の設定と0.12秒の設定で最初の250ステップの座標・モーター力を照合。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261203_114900_phase2_issue263_guard60_long_plan/evidence.json"],
+  "user_review_points": ["−5°の過渡的な開き、回復後の3本束、観測時間の延長。"],
+  "adr_required": false,
+  "adr_reason": "固定した検証条件と保存間隔の記録。モデルと出力契約の採択は保留。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["固定版で3位相2秒をcs10へ予約し、緩和後の束維持と回転を検証する。"]
+}
