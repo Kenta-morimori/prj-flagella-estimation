@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "20 nmを同じ初期姿勢から64 msまで検証し、49 msと40–64 msで3本の共通後方束を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "64 msの最遅鎖は0.340周。緩和後の各1周と摂動への再現性は保留。",
+    "予約55の0.12秒3条件はキュー休止中。"
+  ],
+  "tests_reviewed": [
+    "32 ms保存状態との完全一致、固定1 µsの32,000ステップ、共通QC、0–64 msの全1,601保存姿勢。",
+    "10 nmとの同じ初期姿勢と49 msの比較。32–64 msの長さ、位置、旧幅、鎖間距離、位相、仕事収支。",
+    "40–64 msでの幅感度、全対象線分対の離隔、JSON、SHA-256と差分チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_090850_phase2_issue263_guard20_follow64/evidence.json"
+  ],
+  "user_review_points": [
+    "菌体側端の開きと切り出した連続束長、64 msの回転、0.12秒予約の状態。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の固定1 µsのモデルによる軌道の続行と保存姿勢の評価である。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "96 msまで続行して40–80 msの窓と80–96 msを確認する。",
+    "0.12秒の正式な摂動比較と緩和後の完全回転の検証につなげる。"
+  ]
+}
