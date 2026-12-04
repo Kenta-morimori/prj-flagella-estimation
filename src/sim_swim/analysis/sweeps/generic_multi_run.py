@@ -300,10 +300,10 @@ def run_campaign(argv: list[str] | None = None) -> Path:
         )
     campaign = apply_campaign_cli_overrides(raw_campaign, passthrough)
     development = campaign.get("development_evaluation") or {}
-    short_screen = development.get("short_screen") or {}
+    stage = development.get("stage")
     stop_qc = None
-    if development.get("stage") == "short_screen" and _parse_bool(
-        short_screen.get("stop_on_common_qc_failure"), default=False
+    if stage in {"short_screen", "long_duration"} and _parse_bool(
+        (development.get(stage) or {}).get("stop_on_common_qc_failure"), default=False
     ):
         stop_qc = development.get("qc") or {}
         for name in MOTOR_QC_LIMIT_KEYS:

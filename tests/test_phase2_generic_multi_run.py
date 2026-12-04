@@ -1435,12 +1435,18 @@ def test_compact_summary_records_minimum_body_triangle_area_ratio() -> None:
 
 
 @pytest.mark.light
+@pytest.mark.parametrize("stage", ["short_screen", "long_duration"])
 @pytest.mark.parametrize(
     ("stop_enabled", "first_torsion_failure_step", "should_stop"),
     [(True, 2, True), (False, 2, False), (True, 3, False)],
 )
-def test_generic_short_screen_can_stop_for_common_qc_at_checkpoint(
-    tmp_path: Path, monkeypatch, stop_enabled, first_torsion_failure_step, should_stop
+def test_generic_development_stage_can_stop_for_common_qc_at_checkpoint(
+    tmp_path: Path,
+    monkeypatch,
+    stage,
+    stop_enabled,
+    first_torsion_failure_step,
+    should_stop,
 ) -> None:
     original_record = OnlineRunSummary.record
 
@@ -1467,7 +1473,8 @@ def test_generic_short_screen_can_stop_for_common_qc_at_checkpoint(
         "output.timestamp_subdir=false",
         "base_overrides.output.checkpoint_interval_steps=1",
         "time.duration.value=0.0003",
-        f"development_evaluation.short_screen.stop_on_common_qc_failure={stop_enabled}",
+        f"development_evaluation.stage={stage}",
+        f"development_evaluation.{stage}.stop_on_common_qc_failure={stop_enabled}",
     ]
     if should_stop:
         with pytest.raises(SystemExit) as stopped:
