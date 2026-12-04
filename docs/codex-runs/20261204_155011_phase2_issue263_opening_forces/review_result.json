@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約57の15窓を固定4 µsで照合し、後方束長の局所変化を力の種類・曲げ三点組・駆動の作用先別に分けた。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "保存状態の線形分解。力を除いた自由軌道や因果方向を直接測る試験ではない。"
+  ],
+  "tests_reviewed": [
+    "3条件の保存軌道のSHA-256、15窓の端点座標、力と変位の総和、曲げ・モーターの部分和、差分幅を半分にした感度を照合した。",
+    "4時点の図で変化の符号と条件ラベルを照合した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_155011_phase2_issue263_opening_forces/evidence.json"
+  ],
+  "user_review_points": [
+    "120 msの根元曲げと、離脱時のslotごとのモーター成分。"
+  ],
+  "adr_required": false,
+  "adr_reason": "保存軌道の局所診断で、物理設定・既存合否を変更しない。",
+  "commit_type": "complete",
+  "commit_hash": "09e0bba4827e85cd7295425b6071432b26257693",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約57の終端を照合し、候補が残る場合は短期検証で開き始め・離脱直前に異なる力の影響を比較する。"
+  ]
+}
