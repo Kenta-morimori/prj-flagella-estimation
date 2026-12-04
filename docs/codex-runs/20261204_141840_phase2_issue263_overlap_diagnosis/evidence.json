@@ -1,0 +1,1727 @@
+{
+  "source_issue": 263,
+  "source_reservation": 57,
+  "saved_archive_fixed_revision": "6f56c1cb05ddab1ddc6ec0962f5ed7777cfec2d2",
+  "comparison": {
+    "width_limit_um": 0.286543,
+    "overlap_min_um": 2.5,
+    "maximum_pair_angle_deg": 20,
+    "maximum_rear_angle_deg": 15,
+    "diagnostic": "Compute shared axial interval behind the cell body on the same fitted axes without imposing the width limit. Angles and physical pose remain fixed.",
+    "geometry": [
+      {
+        "condition": "nf03_g1_smooth_guard60",
+        "first_nonqualifying_pose_s": 0.19840000000000363,
+        "first_opening_evidence": {
+          "t_s": 0.19840000000000363,
+          "first_nonqualifying_pose": {
+            "proximal_slot": 4,
+            "distal_slot": 2,
+            "valid": true,
+            "qualifies": false,
+            "shared_um": 3.2797861794250336,
+            "reach_um": 3.2797861794250336,
+            "bundle_um": 2.4998248455267245,
+            "pair_angle_deg": 18.038114048694496,
+            "rear_angle_deg": 9.51093745161045,
+            "proximal_width_um": 0.28505527130620595,
+            "distal_width_um": 0.3672877530953307,
+            "proximal_crop_rear_projection_um": 0.0,
+            "distal_crop_rear_projection_um": 0.7692081463869456,
+            "width_shortening_um": 0.7799613338983091
+          },
+          "previous_saved_pose": {
+            "proximal_slot": 4,
+            "distal_slot": 2,
+            "valid": true,
+            "qualifies": true,
+            "shared_um": 3.281606970644688,
+            "reach_um": 3.281606970644688,
+            "bundle_um": 2.501206627630465,
+            "pair_angle_deg": 18.037890509441834,
+            "rear_angle_deg": 9.474384711184308,
+            "proximal_width_um": 0.285249478379943,
+            "distal_width_um": 0.3672784313066508,
+            "proximal_crop_rear_projection_um": 0.0,
+            "distal_crop_rear_projection_um": 0.7697234469185741,
+            "width_shortening_um": 0.780400343014223
+          }
+        },
+        "windows": [
+          {
+            "requested_window_s": [
+              0.17,
+              0.2
+            ],
+            "first_s": 0.17000000000000282,
+            "last_s": 0.20000000000000367,
+            "poses": 151,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 144,
+            "physical_axial_reach_below_pitch_poses": 0,
+            "common_fitted_axis_length_below_pitch_poses": 0,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 61,
+              "4": 90
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 151,
+              "4": 0
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 7,
+            "length_below_pitch_poses": 7,
+            "pair_angle_outside_poses": 0,
+            "rear_angle_outside_poses": 0,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 3.288433328590307,
+                "min": 3.279659776815004,
+                "max": 3.295978367466633
+              },
+              "reach_um": {
+                "median": 3.288433328590307,
+                "min": 3.279659776815004,
+                "max": 3.295978367466633
+              },
+              "bundle_um": {
+                "median": 2.521300943906507,
+                "min": 2.4985371183128335,
+                "max": 2.5282635936434668
+              },
+              "pair_angle_deg": {
+                "median": 16.962649660324264,
+                "min": 15.365645378957707,
+                "max": 18.17391159880795
+              },
+              "rear_angle_deg": {
+                "median": 8.971335435596782,
+                "min": 8.232483214597595,
+                "max": 9.538412195961772
+              },
+              "proximal_width_um": {
+                "median": 0.28559218110735224,
+                "min": 0.28176356828677834,
+                "max": 0.2865302514620946
+              },
+              "distal_width_um": {
+                "median": 0.35955538837062123,
+                "min": 0.3501832878649697,
+                "max": 0.3683597266942044
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.7616264962325201,
+                "min": 0.7493068773344844,
+                "max": 0.7708058692208697
+              },
+              "width_shortening_um": {
+                "median": 0.7710560731742149,
+                "min": 0.757180288642461,
+                "max": 0.7815899241579776
+              }
+            }
+          },
+          {
+            "requested_window_s": [
+              0.2,
+              0.28
+            ],
+            "first_s": 0.20000000000000367,
+            "last_s": 0.2800000000000018,
+            "poses": 401,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 0,
+            "physical_axial_reach_below_pitch_poses": 0,
+            "common_fitted_axis_length_below_pitch_poses": 0,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 0,
+              "4": 401
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 401,
+              "4": 0
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 401,
+            "length_below_pitch_poses": 401,
+            "pair_angle_outside_poses": 279,
+            "rear_angle_outside_poses": 0,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 3.245349951725736,
+                "min": 3.191476278657357,
+                "max": 3.2805413332190394
+              },
+              "reach_um": {
+                "median": 3.245349951725736,
+                "min": 3.191476278657357,
+                "max": 3.2805413332190394
+              },
+              "bundle_um": {
+                "median": 2.4190832001847347,
+                "min": 2.2523178655187226,
+                "max": 2.4985371183128335
+              },
+              "pair_angle_deg": {
+                "median": 21.18685820626187,
+                "min": 18.17391159880795,
+                "max": 25.173505184421387
+              },
+              "rear_angle_deg": {
+                "median": 9.70797294143181,
+                "min": 9.514193388621486,
+                "max": 10.622874447949934
+              },
+              "proximal_width_um": {
+                "median": 0.2888037641938427,
+                "min": 0.28497976057623964,
+                "max": 0.3054428020358385
+              },
+              "distal_width_um": {
+                "median": 0.3956056412518623,
+                "min": 0.368348277539769,
+                "max": 0.42939252540854767
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.01832665711404402,
+                "min": 0.0,
+                "max": 0.11503172976226139
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.7961805270618809,
+                "min": 0.770245765355059,
+                "max": 0.8097566016416504
+              },
+              "width_shortening_um": {
+                "median": 0.8263889915106271,
+                "min": 0.781109883744926,
+                "max": 0.9400820539108246
+              }
+            }
+          },
+          {
+            "requested_window_s": [
+              0.32,
+              0.42
+            ],
+            "first_s": 0.3199999999999974,
+            "last_s": 0.4199999999999864,
+            "poses": 501,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 0,
+            "physical_axial_reach_below_pitch_poses": 0,
+            "common_fitted_axis_length_below_pitch_poses": 0,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 132,
+              "2": 0,
+              "4": 369
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 501,
+              "4": 0
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 501,
+            "length_below_pitch_poses": 501,
+            "pair_angle_outside_poses": 501,
+            "rear_angle_outside_poses": 0,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 3.0762532448600397,
+                "min": 3.043007614118133,
+                "max": 3.1312205066633445
+              },
+              "reach_um": {
+                "median": 3.0762532448600397,
+                "min": 3.043007614118133,
+                "max": 3.1312205066633445
+              },
+              "bundle_um": {
+                "median": 1.9022607581939293,
+                "min": 1.7837464223163306,
+                "max": 2.0495916691913143
+              },
+              "pair_angle_deg": {
+                "median": 33.38762590898353,
+                "min": 29.32145812530251,
+                "max": 36.42825423845295
+              },
+              "rear_angle_deg": {
+                "median": 13.413559626807265,
+                "min": 11.881826440985341,
+                "max": 14.20903258619775
+              },
+              "proximal_width_um": {
+                "median": 0.3755176871672503,
+                "min": 0.33886327620019996,
+                "max": 0.41473593363890066
+              },
+              "distal_width_um": {
+                "median": 0.4837031749919314,
+                "min": 0.4561606770802298,
+                "max": 0.5063733585273426
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.35833928046927677,
+                "min": 0.2575865242103411,
+                "max": 0.4533373212315154
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.7767459879382743,
+                "min": 0.7671790773639358,
+                "max": 0.8005562721949993
+              },
+              "width_shortening_um": {
+                "median": 1.1680520155922727,
+                "min": 1.081074069935171,
+                "max": 1.2602110011224317
+              }
+            }
+          },
+          {
+            "requested_window_s": [
+              0.8,
+              1.0
+            ],
+            "first_s": 0.7999999999999445,
+            "last_s": 0.9997999999999225,
+            "poses": 1000,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 0,
+            "physical_axial_reach_below_pitch_poses": 984,
+            "common_fitted_axis_length_below_pitch_poses": 877,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 1000,
+              "2": 0,
+              "4": 0
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 1000,
+              "4": 0
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 16,
+            "length_below_pitch_poses": 1000,
+            "pair_angle_outside_poses": 1000,
+            "rear_angle_outside_poses": 1000,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 2.424122024919373,
+                "min": 2.2080956559502476,
+                "max": 2.5238928977495214
+              },
+              "reach_um": {
+                "median": 2.034088645255996,
+                "min": 1.1169982437389774,
+                "max": 2.511633671489377
+              },
+              "bundle_um": {
+                "median": 0.6543990655752945,
+                "min": 0.33659524665623947,
+                "max": 0.8725131158691711
+              },
+              "pair_angle_deg": {
+                "median": 50.63293841622108,
+                "min": 48.00890412165088,
+                "max": 53.945015543191104
+              },
+              "rear_angle_deg": {
+                "median": 57.45042682267014,
+                "min": 43.31433459528794,
+                "max": 69.26702041401123
+              },
+              "proximal_width_um": {
+                "median": 0.6305520909336222,
+                "min": 0.5605247289538549,
+                "max": 0.6801591264824469
+              },
+              "distal_width_um": {
+                "median": 0.5740370173447444,
+                "min": 0.5421353205745517,
+                "max": 0.5768351355548922
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.2950608598431323,
+                "min": 0.0004365485346404796,
+                "max": 0.5762556465490732
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.4288985012266402,
+                "min": 0.2558635192450624,
+                "max": 0.6067315884568212
+              },
+              "width_shortening_um": {
+                "median": 1.3796983829020744,
+                "min": 0.780402997082738,
+                "max": 1.6404721776257678
+              }
+            }
+          }
+        ]
+      },
+      {
+        "condition": "nf03_g1_smooth_guard80",
+        "first_nonqualifying_pose_s": 0.18220000000000316,
+        "first_opening_evidence": {
+          "t_s": 0.18220000000000316,
+          "first_nonqualifying_pose": {
+            "proximal_slot": 2,
+            "distal_slot": 2,
+            "valid": true,
+            "qualifies": false,
+            "shared_um": 3.2922694910498014,
+            "reach_um": 3.2922694910498014,
+            "bundle_um": 2.499253728738589,
+            "pair_angle_deg": 16.684126024271535,
+            "rear_angle_deg": 8.674513279090476,
+            "proximal_width_um": 0.2886724437318408,
+            "distal_width_um": 0.3571736547156865,
+            "proximal_crop_rear_projection_um": 0.026384527130447588,
+            "distal_crop_rear_projection_um": 0.7575375736504171,
+            "width_shortening_um": 0.7930157623112124
+          },
+          "previous_saved_pose": {
+            "proximal_slot": 2,
+            "distal_slot": 2,
+            "valid": true,
+            "qualifies": true,
+            "shared_um": 3.291728431123927,
+            "reach_um": 3.291728431123927,
+            "bundle_um": 2.501583661065834,
+            "pair_angle_deg": 16.656778247145418,
+            "rear_angle_deg": 8.659059073822535,
+            "proximal_width_um": 0.288445433890504,
+            "distal_width_um": 0.3570825130683308,
+            "proximal_crop_rear_projection_um": 0.023615872457395493,
+            "distal_crop_rear_projection_um": 0.7575005138571127,
+            "width_shortening_um": 0.790144770058093
+          }
+        },
+        "windows": [
+          {
+            "requested_window_s": [
+              0.17,
+              0.2
+            ],
+            "first_s": 0.17000000000000282,
+            "last_s": 0.20000000000000367,
+            "poses": 151,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 61,
+            "physical_axial_reach_below_pitch_poses": 0,
+            "common_fitted_axis_length_below_pitch_poses": 0,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 139,
+              "4": 12
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 151,
+              "4": 0
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 90,
+            "length_below_pitch_poses": 90,
+            "pair_angle_outside_poses": 0,
+            "rear_angle_outside_poses": 0,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 3.2930649814385333,
+                "min": 3.282914955382766,
+                "max": 3.294793349778976
+              },
+              "reach_um": {
+                "median": 3.2930649814385333,
+                "min": 3.282914955382766,
+                "max": 3.294793349778976
+              },
+              "bundle_um": {
+                "median": 2.488028762036837,
+                "min": 2.429376044471918,
+                "max": 2.527628407120049
+              },
+              "pair_angle_deg": {
+                "median": 16.95334124389157,
+                "min": 15.338770662209575,
+                "max": 18.277872051452746
+              },
+              "rear_angle_deg": {
+                "median": 8.749658820485632,
+                "min": 8.168643303043662,
+                "max": 8.912110763182488
+              },
+              "proximal_width_um": {
+                "median": 0.28957561346247057,
+                "min": 0.28275885848844146,
+                "max": 0.2945917493006281
+              },
+              "distal_width_um": {
+                "median": 0.35882770133058817,
+                "min": 0.34987342979135455,
+                "max": 0.36762102881064473
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.03675746248157419,
+                "min": 0.0,
+                "max": 0.08643224377908398
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.7592175728611483,
+                "min": 0.7478259294562903,
+                "max": 0.7680585184657525
+              },
+              "width_shortening_um": {
+                "median": 0.8053390751197798,
+                "min": 0.7555641489603477,
+                "max": 0.8645756249709904
+              }
+            }
+          },
+          {
+            "requested_window_s": [
+              0.2,
+              0.28
+            ],
+            "first_s": 0.20000000000000367,
+            "last_s": 0.2800000000000018,
+            "poses": 401,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 0,
+            "physical_axial_reach_below_pitch_poses": 0,
+            "common_fitted_axis_length_below_pitch_poses": 0,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 2,
+              "4": 399
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 401,
+              "4": 0
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 401,
+            "length_below_pitch_poses": 401,
+            "pair_angle_outside_poses": 295,
+            "rear_angle_outside_poses": 0,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 3.244840800346583,
+                "min": 3.1851981753627987,
+                "max": 3.293673820020781
+              },
+              "reach_um": {
+                "median": 3.244840800346583,
+                "min": 3.1851981753627987,
+                "max": 3.293673820020781
+              },
+              "bundle_um": {
+                "median": 2.3306810277800065,
+                "min": 2.1512740325157838,
+                "max": 2.430423459495163
+              },
+              "pair_angle_deg": {
+                "median": 21.619766160342788,
+                "min": 18.277872051452746,
+                "max": 25.935147380551363
+              },
+              "rear_angle_deg": {
+                "median": 9.043404901232876,
+                "min": 8.845515406355164,
+                "max": 10.090364566909455
+              },
+              "proximal_width_um": {
+                "median": 0.300225483338809,
+                "min": 0.29436164005306564,
+                "max": 0.32229784791120647
+              },
+              "distal_width_um": {
+                "median": 0.39598837746828847,
+                "min": 0.36762102881064473,
+                "max": 0.4293980676875836
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.10923383491147198,
+                "min": 0.08387934514190465,
+                "max": 0.21454331008428573
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.7938863218990084,
+                "min": 0.7677759633245977,
+                "max": 0.8055104805917894
+              },
+              "width_shortening_um": {
+                "median": 0.9146456054146896,
+                "min": 0.862278550231216,
+                "max": 1.0351801309707431
+              }
+            }
+          },
+          {
+            "requested_window_s": [
+              0.32,
+              0.42
+            ],
+            "first_s": 0.3199999999999974,
+            "last_s": 0.4199999999999864,
+            "poses": 501,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 0,
+            "physical_axial_reach_below_pitch_poses": 0,
+            "common_fitted_axis_length_below_pitch_poses": 0,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 188,
+              "2": 0,
+              "4": 313
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 501,
+              "4": 0
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 501,
+            "length_below_pitch_poses": 501,
+            "pair_angle_outside_poses": 501,
+            "rear_angle_outside_poses": 0,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 3.080495229980855,
+                "min": 3.0436936387614226,
+                "max": 3.1191051625543103
+              },
+              "reach_um": {
+                "median": 3.080495229980855,
+                "min": 3.0436936387614226,
+                "max": 3.1191051625543103
+              },
+              "bundle_um": {
+                "median": 1.866860238146365,
+                "min": 1.775697751390162,
+                "max": 2.001789921437076
+              },
+              "pair_angle_deg": {
+                "median": 33.55805769309056,
+                "min": 29.641053620348767,
+                "max": 36.192339824154985
+              },
+              "rear_angle_deg": {
+                "median": 12.194373654527325,
+                "min": 11.143144846983564,
+                "max": 13.209642088646435
+              },
+              "proximal_width_um": {
+                "median": 0.38728541510288633,
+                "min": 0.3475428558430323,
+                "max": 0.41663330457337194
+              },
+              "distal_width_um": {
+                "median": 0.4813602009064102,
+                "min": 0.45421565430559174,
+                "max": 0.5023883349825077
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.4083651278372977,
+                "min": 0.3008837602926596,
+                "max": 0.46895321396725903
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.7732449757158708,
+                "min": 0.7657841760021333,
+                "max": 0.7941624176395647
+              },
+              "width_shortening_um": {
+                "median": 1.2098207801686016,
+                "min": 1.1158285474826628,
+                "max": 1.2685600983312548
+              }
+            }
+          },
+          {
+            "requested_window_s": [
+              0.8,
+              1.0
+            ],
+            "first_s": 0.7999999999999445,
+            "last_s": 0.9999999999999225,
+            "poses": 1001,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 0,
+            "physical_axial_reach_below_pitch_poses": 737,
+            "common_fitted_axis_length_below_pitch_poses": 726,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 1001,
+              "2": 0,
+              "4": 0
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 198,
+              "4": 803
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 264,
+            "length_below_pitch_poses": 1001,
+            "pair_angle_outside_poses": 1001,
+            "rear_angle_outside_poses": 1001,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 2.411963423494396,
+                "min": 2.2785547669976784,
+                "max": 2.5761572424243258
+              },
+              "reach_um": {
+                "median": 2.3937349271241106,
+                "min": 2.1310816116989555,
+                "max": 2.5761572424243258
+              },
+              "bundle_um": {
+                "median": 0.7829293929659767,
+                "min": 0.5697538798934366,
+                "max": 1.0030715428296932
+              },
+              "pair_angle_deg": {
+                "median": 48.79211768091332,
+                "min": 46.7419654351441,
+                "max": 51.71151974269752
+              },
+              "rear_angle_deg": {
+                "median": 43.228700949213945,
+                "min": 35.846385868320255,
+                "max": 49.961952500135325
+              },
+              "proximal_width_um": {
+                "median": 0.5298904956714408,
+                "min": 0.5060593237956607,
+                "max": 0.5738078802219193
+              },
+              "distal_width_um": {
+                "median": 0.5991370005938886,
+                "min": 0.596209513814376,
+                "max": 0.6030321904761033
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.5088461225819724,
+                "min": 0.42725085001678426,
+                "max": 0.543535361390189
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.6515729596229498,
+                "min": 0.5618225028263655,
+                "max": 0.7293045191424115
+              },
+              "width_shortening_um": {
+                "median": 1.5989241923310407,
+                "min": 1.561026267989989,
+                "max": 1.612906583336354
+              }
+            }
+          }
+        ]
+      },
+      {
+        "condition": "nf03_g1_smooth_guard60_contact160",
+        "first_nonqualifying_pose_s": 0.17800000000000304,
+        "first_opening_evidence": {
+          "t_s": 0.17800000000000304,
+          "first_nonqualifying_pose": {
+            "proximal_slot": 2,
+            "distal_slot": 2,
+            "valid": true,
+            "qualifies": false,
+            "shared_um": 3.274904471920422,
+            "reach_um": 3.274904471920422,
+            "bundle_um": 2.499414868486938,
+            "pair_angle_deg": 15.78456882115023,
+            "rear_angle_deg": 8.667153617486122,
+            "proximal_width_um": 0.2876600935977871,
+            "distal_width_um": 0.3539751438086768,
+            "proximal_crop_rear_projection_um": 0.01448518768110374,
+            "distal_crop_rear_projection_um": 0.7521306611487866,
+            "width_shortening_um": 0.7754896034334839
+          },
+          "previous_saved_pose": {
+            "proximal_slot": 2,
+            "distal_slot": 2,
+            "valid": true,
+            "qualifies": true,
+            "shared_um": 3.2751366410355627,
+            "reach_um": 3.2751366410355627,
+            "bundle_um": 2.500295043569317,
+            "pair_angle_deg": 15.769927129430494,
+            "rear_angle_deg": 8.679317639837445,
+            "proximal_width_um": 0.2876264368137419,
+            "distal_width_um": 0.3538433412770889,
+            "proximal_crop_rear_projection_um": 0.014073791619078846,
+            "distal_crop_rear_projection_um": 0.751876609778587,
+            "width_shortening_um": 0.7748415974662457
+          }
+        },
+        "windows": [
+          {
+            "requested_window_s": [
+              0.17,
+              0.2
+            ],
+            "first_s": 0.17000000000000282,
+            "last_s": 0.20000000000000367,
+            "poses": 151,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 40,
+            "physical_axial_reach_below_pitch_poses": 0,
+            "common_fitted_axis_length_below_pitch_poses": 0,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 151,
+              "4": 0
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 151,
+              "4": 0
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 111,
+            "length_below_pitch_poses": 111,
+            "pair_angle_outside_poses": 0,
+            "rear_angle_outside_poses": 0,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 3.2754888798520394,
+                "min": 3.2749007859711194,
+                "max": 3.275998656948071
+              },
+              "reach_um": {
+                "median": 3.2754888798520394,
+                "min": 3.2749007859711194,
+                "max": 3.275998656948071
+              },
+              "bundle_um": {
+                "median": 2.408053856206876,
+                "min": 2.276034969777094,
+                "max": 2.523942518731032
+              },
+              "pair_angle_deg": {
+                "median": 16.636285943977807,
+                "min": 14.758878432323016,
+                "max": 18.312247204808646
+              },
+              "rear_angle_deg": {
+                "median": 8.693161023230616,
+                "min": 8.490194182545777,
+                "max": 8.734418357820317
+              },
+              "proximal_width_um": {
+                "median": 0.29495805226591904,
+                "min": 0.28067312265915056,
+                "max": 0.3083156276682978
+              },
+              "distal_width_um": {
+                "median": 0.3582124400882472,
+                "min": 0.34868958605646405,
+                "max": 0.36762557885581026
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.10115742205454259,
+                "min": 0.0,
+                "max": 0.22632402471976587
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.7561073637393978,
+                "min": 0.7436013899778557,
+                "max": 0.7624153565371117
+              },
+              "width_shortening_um": {
+                "median": 0.8670649794627279,
+                "min": 0.7518928809970964,
+                "max": 0.9999549215202665
+              }
+            }
+          },
+          {
+            "requested_window_s": [
+              0.2,
+              0.28
+            ],
+            "first_s": 0.20000000000000367,
+            "last_s": 0.2800000000000018,
+            "poses": 401,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 0,
+            "physical_axial_reach_below_pitch_poses": 0,
+            "common_fitted_axis_length_below_pitch_poses": 0,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 115,
+              "4": 286
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 401,
+              "4": 0
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 401,
+            "length_below_pitch_poses": 401,
+            "pair_angle_outside_poses": 319,
+            "rear_angle_outside_poses": 0,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 3.255772487681755,
+                "min": 3.1796237564549874,
+                "max": 3.282765055985413
+              },
+              "reach_um": {
+                "median": 3.255772487681755,
+                "min": 3.1796237564549874,
+                "max": 3.282765055985413
+              },
+              "bundle_um": {
+                "median": 2.1228587780554675,
+                "min": 1.9571125108699094,
+                "max": 2.2760541051881606
+              },
+              "pair_angle_deg": {
+                "median": 22.481142003139905,
+                "min": 18.31040979957116,
+                "max": 27.12834693330299
+              },
+              "rear_angle_deg": {
+                "median": 8.741752591157052,
+                "min": 8.613235057687687,
+                "max": 9.610159512957278
+              },
+              "proximal_width_um": {
+                "median": 0.3305212764996874,
+                "min": 0.3083156276682978,
+                "max": 0.3579317792154674
+              },
+              "distal_width_um": {
+                "median": 0.3973506445622731,
+                "min": 0.36761361096030853,
+                "max": 0.42736343758024004
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.33379781879253156,
+                "min": 0.22632402471976587,
+                "max": 0.4178117288072587
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.7861213018398048,
+                "min": 0.7619184405666046,
+                "max": 0.7916650308257229
+              },
+              "width_shortening_um": {
+                "median": 1.1333319580030872,
+                "min": 0.9997857391296758,
+                "max": 1.2236525175182686
+              }
+            }
+          },
+          {
+            "requested_window_s": [
+              0.32,
+              0.42
+            ],
+            "first_s": 0.3199999999999974,
+            "last_s": 0.4199999999999864,
+            "poses": 501,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 0,
+            "physical_axial_reach_below_pitch_poses": 0,
+            "common_fitted_axis_length_below_pitch_poses": 0,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 318,
+              "2": 0,
+              "4": 183
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 501,
+              "4": 0
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 501,
+            "length_below_pitch_poses": 501,
+            "pair_angle_outside_poses": 501,
+            "rear_angle_outside_poses": 0,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 3.09722716055141,
+                "min": 3.015416486890706,
+                "max": 3.1166993040929105
+              },
+              "reach_um": {
+                "median": 3.09722716055141,
+                "min": 3.015416486890706,
+                "max": 3.1166993040929105
+              },
+              "bundle_um": {
+                "median": 1.7531605441730225,
+                "min": 1.636082028293009,
+                "max": 1.866217587516408
+              },
+              "pair_angle_deg": {
+                "median": 33.7705439015002,
+                "min": 30.53814816657149,
+                "max": 37.63896815825376
+              },
+              "rear_angle_deg": {
+                "median": 10.375728273235453,
+                "min": 10.219862310674792,
+                "max": 11.282876678991002
+              },
+              "proximal_width_um": {
+                "median": 0.4221286883781738,
+                "min": 0.37836459566031716,
+                "max": 0.4560819560646621
+              },
+              "distal_width_um": {
+                "median": 0.4720236338543015,
+                "min": 0.45035563680593776,
+                "max": 0.495721502289102
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.56325717966654,
+                "min": 0.44721666467534904,
+                "max": 0.6077820236430704
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.7590138049648036,
+                "min": 0.7440581967176665,
+                "max": 0.7740825633444097
+              },
+              "width_shortening_um": {
+                "median": 1.344686236028138,
+                "min": 1.241176770877744,
+                "max": 1.379334458597697
+              }
+            }
+          },
+          {
+            "requested_window_s": [
+              0.8,
+              1.0
+            ],
+            "first_s": 0.7999999999999445,
+            "last_s": 0.9999999999999225,
+            "poses": 1001,
+            "invalid_geometry_poses": 0,
+            "qualified_poses": 0,
+            "physical_axial_reach_below_pitch_poses": 1001,
+            "common_fitted_axis_length_below_pitch_poses": 1001,
+            "proximal_shared_span_boundary_count_by_slot": {
+              "0": 1001,
+              "2": 0,
+              "4": 0
+            },
+            "distal_shared_span_boundary_count_by_slot": {
+              "0": 0,
+              "2": 0,
+              "4": 1001
+            },
+            "available_reach_trimmed_below_pitch_by_width_poses": 0,
+            "length_below_pitch_poses": 1001,
+            "pair_angle_outside_poses": 1001,
+            "rear_angle_outside_poses": 1001,
+            "continuous_measurements": {
+              "shared_um": {
+                "median": 2.2335157993787016,
+                "min": 2.024966434964396,
+                "max": 2.479058088636483
+              },
+              "reach_um": {
+                "median": 2.2335157993787016,
+                "min": 2.024966434964396,
+                "max": 2.479058088636483
+              },
+              "bundle_um": {
+                "median": 1.1351934447584344,
+                "min": 1.0281497038801106,
+                "max": 1.2214672550943797
+              },
+              "pair_angle_deg": {
+                "median": 39.92254657146621,
+                "min": 39.54772860144055,
+                "max": 40.08392176861096
+              },
+              "rear_angle_deg": {
+                "median": 23.97561700617166,
+                "min": 19.70645781480563,
+                "max": 30.198053761024184
+              },
+              "proximal_width_um": {
+                "median": 0.3874391254008889,
+                "min": 0.3627970213683966,
+                "max": 0.40854510219017964
+              },
+              "distal_width_um": {
+                "median": 0.46398549249042864,
+                "min": 0.44887795542981546,
+                "max": 0.49073096071113126
+              },
+              "proximal_crop_rear_projection_um": {
+                "median": 0.3758433119035643,
+                "min": 0.2903205833547032,
+                "max": 0.45568046329732476
+              },
+              "distal_crop_rear_projection_um": {
+                "median": 0.6252106811097486,
+                "min": 0.5667626466994129,
+                "max": 0.7287722489719144
+              },
+              "width_shortening_um": {
+                "median": 1.0977631722673713,
+                "min": 0.994774972407366,
+                "max": 1.2594779515679662
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "figure": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/q57_1000ms_overlap_budget.png",
+      "sha256": "0a3af05c8729072d46392d1002693718d144a82a7a9cbc6c384a107ac3338d27"
+    },
+    "sampled_data": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/q57_1000ms_overlap_budget.csv",
+      "sha256": "3f82c6461fc390d391274d75d1aada1d8576c1ee46df96f7c8bf17a9ad72de4b"
+    }
+  },
+  "paired_fixed_4us_2ms_replays": {
+    "archive_sha256": "8ec2c5d48028dc69098dbc78a0d6c2f154ab90d9e68d14d6ea4f3c4fc53b8f40",
+    "choices": {
+      "fixed_root": {},
+      "guard_40nm": {
+        "motor": {
+          "segment_torque_lever_guard_m": 4e-08
+        }
+      },
+      "root_torsion_positional": {
+        "potentials": {
+          "torsion": {
+            "root_response": "positional"
+          }
+        }
+      }
+    },
+    "results": [
+      {
+        "common_qc_on_replay": "pass",
+        "time_us": 160000,
+        "drive": "fixed_root",
+        "steps": 500,
+        "dt_s": 4e-06,
+        "torque_Nm": 6.87740229227711e-20,
+        "error": null,
+        "reference_coordinate_diff_m": 5.1967483017301055e-17,
+        "valid_by_slot": {
+          "0": true,
+          "2": true,
+          "4": true
+        },
+        "material_turns_by_slot": {
+          "0": 0.014459639957819058,
+          "2": 0.010424744320245599,
+          "4": 0.0100679826604303
+        },
+        "max_motor_metrics": {
+          "motor_force_balance_residual_ratio": 4.658583453004237e-16,
+          "motor_torque_balance_residual_ratio": 1.5612731253112522e-15,
+          "motor_drive_axial_error_ratio_max": 1.0501402978217883e-15,
+          "motor_drive_raw_transverse_ratio_max": 3.158090296011018
+        },
+        "before": {
+          "distal_rear_bundle_length_um": 2.5416592375636706,
+          "distal_rear_bundle_start_um": 0.6966910743276874,
+          "distal_rear_bundle_end_um": 3.2145678681622702,
+          "distal_pair_angle_max_deg": 13.992895780587665,
+          "distal_bundle_rear_angle_deg": 7.83844715379802,
+          "distal_pair_0_1_shared_proximal_um": 0.5685025164746093,
+          "distal_pair_0_2_shared_proximal_um": 0.3756426942086787,
+          "distal_pair_1_2_shared_proximal_um": 0.4703737493977774
+        },
+        "after": {
+          "distal_rear_bundle_length_um": 2.5370731723737663,
+          "distal_rear_bundle_start_um": 0.6924576697243054,
+          "distal_rear_bundle_end_um": 3.205490111424414,
+          "distal_pair_angle_max_deg": 14.283790975108534,
+          "distal_bundle_rear_angle_deg": 7.887718746411792,
+          "distal_pair_0_1_shared_proximal_um": 0.5712705583150007,
+          "distal_pair_0_2_shared_proximal_um": 0.37047658624129615,
+          "distal_pair_1_2_shared_proximal_um": 0.4764900323846265
+        },
+        "length_change_um": -0.0045860651899043425
+      },
+      {
+        "common_qc_on_replay": "pass",
+        "time_us": 160000,
+        "drive": "guard_40nm",
+        "steps": 500,
+        "dt_s": 4e-06,
+        "torque_Nm": 6.87740229227711e-20,
+        "error": null,
+        "reference_coordinate_diff_m": null,
+        "valid_by_slot": {
+          "0": true,
+          "2": true,
+          "4": true
+        },
+        "material_turns_by_slot": {
+          "0": 0.014436984599858317,
+          "2": 0.010499897457407311,
+          "4": 0.009583864809069158
+        },
+        "max_motor_metrics": {
+          "motor_force_balance_residual_ratio": 5.102305413530401e-16,
+          "motor_torque_balance_residual_ratio": 1.9244837064231305e-15,
+          "motor_drive_axial_error_ratio_max": 1.0501402978217883e-15,
+          "motor_drive_raw_transverse_ratio_max": 4.348820663748272
+        },
+        "before": {
+          "distal_rear_bundle_length_um": 2.5416592375636706,
+          "distal_rear_bundle_start_um": 0.6966910743276874,
+          "distal_rear_bundle_end_um": 3.2145678681622702,
+          "distal_pair_angle_max_deg": 13.992895780587665,
+          "distal_bundle_rear_angle_deg": 7.83844715379802,
+          "distal_pair_0_1_shared_proximal_um": 0.5685025164746093,
+          "distal_pair_0_2_shared_proximal_um": 0.3756426942086787,
+          "distal_pair_1_2_shared_proximal_um": 0.4703737493977774
+        },
+        "after": {
+          "distal_rear_bundle_length_um": 2.536950758339117,
+          "distal_rear_bundle_start_um": 0.6927156641719104,
+          "distal_rear_bundle_end_um": 3.2057138321788243,
+          "distal_pair_angle_max_deg": 14.283387706466067,
+          "distal_bundle_rear_angle_deg": 7.873417585453247,
+          "distal_pair_0_1_shared_proximal_um": 0.5713958694578651,
+          "distal_pair_0_2_shared_proximal_um": 0.37073100008396653,
+          "distal_pair_1_2_shared_proximal_um": 0.47627692121067733
+        },
+        "length_change_um": -0.004708479224553752
+      },
+      {
+        "common_qc_on_replay": "fail",
+        "time_us": 160000,
+        "drive": "root_torsion_positional",
+        "steps": 500,
+        "dt_s": 4e-06,
+        "torque_Nm": 6.87740229227711e-20,
+        "error": null,
+        "reference_coordinate_diff_m": null,
+        "valid_by_slot": {
+          "0": true,
+          "2": true,
+          "4": true
+        },
+        "material_turns_by_slot": {
+          "0": -0.0028101674152890255,
+          "2": -0.0007042506251967306,
+          "4": -2.832123011898131e-05
+        },
+        "max_motor_metrics": {
+          "motor_force_balance_residual_ratio": 1.1017116772413645e-15,
+          "motor_torque_balance_residual_ratio": 3.71352668464765e-15,
+          "motor_drive_axial_error_ratio_max": 1.2251636807920865e-15,
+          "motor_drive_raw_transverse_ratio_max": 2.81364158046321
+        },
+        "before": {
+          "distal_rear_bundle_length_um": 2.5416592375636706,
+          "distal_rear_bundle_start_um": 0.6966910743276874,
+          "distal_rear_bundle_end_um": 3.2145678681622702,
+          "distal_pair_angle_max_deg": 13.992895780587665,
+          "distal_bundle_rear_angle_deg": 7.83844715379802,
+          "distal_pair_0_1_shared_proximal_um": 0.5685025164746093,
+          "distal_pair_0_2_shared_proximal_um": 0.3756426942086787,
+          "distal_pair_1_2_shared_proximal_um": 0.4703737493977774
+        },
+        "after": {
+          "distal_rear_bundle_length_um": 2.436469291765299,
+          "distal_rear_bundle_start_um": 0.6991744253236662,
+          "distal_rear_bundle_end_um": 3.116723659778529,
+          "distal_pair_angle_max_deg": 16.534422789528367,
+          "distal_bundle_rear_angle_deg": 7.134611072266639,
+          "distal_pair_0_1_shared_proximal_um": 0.551801695025144,
+          "distal_pair_0_2_shared_proximal_um": 0.3471264024782535,
+          "distal_pair_1_2_shared_proximal_um": 0.4499882999730703
+        },
+        "length_change_um": -0.10518994579837182,
+        "shape_qc_maxima": {
+          "local_attach_first_rel_err": {
+            "value": 0.0921406004159023,
+            "t_s": 0.16000400000016063
+          },
+          "hook_len_rel_err_max": {
+            "value": 0.0958326025584377,
+            "t_s": 0.16027600000015998
+          },
+          "flag_bond_rel_err_max": {
+            "value": 0.0775266161860095,
+            "t_s": 0.16073200000015891
+          },
+          "flag_bend_err_max_deg": {
+            "value": 37.305758184917,
+            "t_s": 0.16200000000015596
+          },
+          "flag_torsion_err_max_deg": {
+            "value": 178.6605495464552,
+            "t_s": 0.1600480000001605
+          }
+        },
+        "first_nonbody_gate_failure": {
+          "step": 0,
+          "t_s": 0.16000400000016063,
+          "category": "flag",
+          "target": "nonbody",
+          "metrics": {
+            "flag_bond_rel_err_max": 0.027590300972608284,
+            "flag_bend_err_max_deg": 30.888638843632457,
+            "flag_torsion_err_max_deg": 128.02010816907423,
+            "flag_flag_repulsion_force_mean_N": 0.0,
+            "flag_flag_repulsion_force_max_N": 0.0,
+            "flag_flag_basal_repulsion_force_mean_N": 0.0,
+            "flag_flag_basal_repulsion_force_max_N": 0.0,
+            "F_repulsion_mean_body": 1.6288391905919538e-14,
+            "F_repulsion_mean_flag": 1.478474524588806e-14,
+            "local_F_repulsion_basal_region": 2.8518082543038385e-14,
+            "component_repulsion_force_x_N": -2.68212707775144e-29,
+            "component_repulsion_force_y_N": 1.262177448353619e-29,
+            "component_repulsion_force_z_N": 1.8932661725304283e-29,
+            "component_repulsion_force_norm_N": 3.517293614753814e-29,
+            "component_repulsion_torque_x_Nm": -9.027796614315168e-36,
+            "component_repulsion_torque_y_Nm": 1.3541694921472752e-35,
+            "component_repulsion_torque_z_Nm": -2.407412430484045e-35,
+            "component_repulsion_torque_norm_Nm": 2.9059285505679437e-35
+          }
+        }
+      },
+      {
+        "common_qc_on_replay": "pass",
+        "time_us": 240000,
+        "drive": "fixed_root",
+        "steps": 500,
+        "dt_s": 4e-06,
+        "torque_Nm": 6.87740229227711e-20,
+        "error": null,
+        "reference_coordinate_diff_m": 5.846856676659622e-18,
+        "valid_by_slot": {
+          "0": true,
+          "2": true,
+          "4": true
+        },
+        "material_turns_by_slot": {
+          "0": 0.012535973031368892,
+          "2": 0.004196151146212812,
+          "4": 0.01006297774842787
+        },
+        "max_motor_metrics": {
+          "motor_force_balance_residual_ratio": 5.790194635592184e-16,
+          "motor_torque_balance_residual_ratio": 2.213927656485465e-15,
+          "motor_drive_axial_error_ratio_max": 8.751169148514903e-16,
+          "motor_drive_raw_transverse_ratio_max": 1.3770423958615856
+        },
+        "before": {
+          "distal_rear_bundle_length_um": 2.4190832001847347,
+          "distal_rear_bundle_start_um": 0.6148231479366152,
+          "distal_rear_bundle_end_um": 2.998865578832828,
+          "distal_pair_angle_max_deg": 21.18534906354921,
+          "distal_bundle_rear_angle_deg": 9.731221766400088,
+          "distal_pair_0_1_shared_proximal_um": 0.4994148841141266,
+          "distal_pair_0_2_shared_proximal_um": 0.2958485058424965,
+          "distal_pair_1_2_shared_proximal_um": 0.6430472726797322
+        },
+        "after": {
+          "distal_rear_bundle_length_um": 2.4124918172218126,
+          "distal_rear_bundle_start_um": 0.614959447021846,
+          "distal_rear_bundle_end_um": 2.992528886127731,
+          "distal_pair_angle_max_deg": 21.375297844676723,
+          "distal_bundle_rear_angle_deg": 9.72699887533496,
+          "distal_pair_0_1_shared_proximal_um": 0.49721834924695224,
+          "distal_pair_0_2_shared_proximal_um": 0.2971661572170186,
+          "distal_pair_1_2_shared_proximal_um": 0.6455249744205578
+        },
+        "length_change_um": -0.006591382962922054
+      },
+      {
+        "common_qc_on_replay": "pass",
+        "time_us": 240000,
+        "drive": "guard_40nm",
+        "steps": 500,
+        "dt_s": 4e-06,
+        "torque_Nm": 6.87740229227711e-20,
+        "error": null,
+        "reference_coordinate_diff_m": null,
+        "valid_by_slot": {
+          "0": true,
+          "2": true,
+          "4": true
+        },
+        "material_turns_by_slot": {
+          "0": 0.012611102522211069,
+          "2": 0.004153802118271689,
+          "4": 0.009928320222542244
+        },
+        "max_motor_metrics": {
+          "motor_force_balance_residual_ratio": 5.5399835426264405e-16,
+          "motor_torque_balance_residual_ratio": 1.6130320587490026e-15,
+          "motor_drive_axial_error_ratio_max": 8.751169148514903e-16,
+          "motor_drive_raw_transverse_ratio_max": 1.4522211960104177
+        },
+        "before": {
+          "distal_rear_bundle_length_um": 2.4190832001847347,
+          "distal_rear_bundle_start_um": 0.6148231479366152,
+          "distal_rear_bundle_end_um": 2.998865578832828,
+          "distal_pair_angle_max_deg": 21.18534906354921,
+          "distal_bundle_rear_angle_deg": 9.731221766400088,
+          "distal_pair_0_1_shared_proximal_um": 0.4994148841141266,
+          "distal_pair_0_2_shared_proximal_um": 0.2958485058424965,
+          "distal_pair_1_2_shared_proximal_um": 0.6430472726797322
+        },
+        "after": {
+          "distal_rear_bundle_length_um": 2.4127295773218056,
+          "distal_rear_bundle_start_um": 0.6152766911171236,
+          "distal_rear_bundle_end_um": 2.9930580179845507,
+          "distal_pair_angle_max_deg": 21.371814502567574,
+          "distal_bundle_rear_angle_deg": 9.730163613833716,
+          "distal_pair_0_1_shared_proximal_um": 0.49715317409565596,
+          "distal_pair_0_2_shared_proximal_um": 0.29712054879323585,
+          "distal_pair_1_2_shared_proximal_um": 0.6453862896855238
+        },
+        "length_change_um": -0.006353622862929065
+      },
+      {
+        "common_qc_on_replay": "fail",
+        "time_us": 240000,
+        "drive": "root_torsion_positional",
+        "steps": 500,
+        "dt_s": 4e-06,
+        "torque_Nm": 6.87740229227711e-20,
+        "error": null,
+        "reference_coordinate_diff_m": null,
+        "valid_by_slot": {
+          "0": true,
+          "2": true,
+          "4": true
+        },
+        "material_turns_by_slot": {
+          "0": -0.0036200327429075294,
+          "2": 0.001058787926310298,
+          "4": -0.00956269457879376
+        },
+        "max_motor_metrics": {
+          "motor_force_balance_residual_ratio": 1.3201428575117101e-15,
+          "motor_torque_balance_residual_ratio": 4.4476768672772374e-15,
+          "motor_drive_axial_error_ratio_max": 7.000935318811922e-16,
+          "motor_drive_raw_transverse_ratio_max": 1.5355938469976032
+        },
+        "before": {
+          "distal_rear_bundle_length_um": 2.4190832001847347,
+          "distal_rear_bundle_start_um": 0.6148231479366152,
+          "distal_rear_bundle_end_um": 2.998865578832828,
+          "distal_pair_angle_max_deg": 21.18534906354921,
+          "distal_bundle_rear_angle_deg": 9.731221766400088,
+          "distal_pair_0_1_shared_proximal_um": 0.4994148841141266,
+          "distal_pair_0_2_shared_proximal_um": 0.2958485058424965,
+          "distal_pair_1_2_shared_proximal_um": 0.6430472726797322
+        },
+        "after": {
+          "distal_rear_bundle_length_um": 2.277637398067229,
+          "distal_rear_bundle_start_um": 0.6974745528896422,
+          "distal_rear_bundle_end_um": 2.949562055997807,
+          "distal_pair_angle_max_deg": 24.247426549436845,
+          "distal_bundle_rear_angle_deg": 8.54499420171999,
+          "distal_pair_0_1_shared_proximal_um": 0.48784333991052303,
+          "distal_pair_0_2_shared_proximal_um": 0.33171564541466164,
+          "distal_pair_1_2_shared_proximal_um": 0.6577645616634291
+        },
+        "length_change_um": -0.1414458021175058,
+        "shape_qc_maxima": {
+          "local_attach_first_rel_err": {
+            "value": 0.09476286462956537,
+            "t_s": 0.24089599999997208
+          },
+          "hook_len_rel_err_max": {
+            "value": 0.09605309770386875,
+            "t_s": 0.24027599999997354
+          },
+          "flag_bond_rel_err_max": {
+            "value": 0.09247479579438461,
+            "t_s": 0.24034799999997336
+          },
+          "flag_bend_err_max_deg": {
+            "value": 42.31049251977159,
+            "t_s": 0.2408439999999722
+          },
+          "flag_torsion_err_max_deg": {
+            "value": 147.31738117208988,
+            "t_s": 0.2416239999999704
+          }
+        },
+        "first_nonbody_gate_failure": {
+          "step": 151,
+          "t_s": 0.24060799999997276,
+          "category": "flag",
+          "target": "nonbody",
+          "metrics": {
+            "flag_bond_rel_err_max": 0.0894059913045905,
+            "flag_bend_err_max_deg": 41.21345821305024,
+            "flag_torsion_err_max_deg": 145.44941200664363,
+            "flag_flag_repulsion_force_mean_N": 0.0,
+            "flag_flag_repulsion_force_max_N": 0.0,
+            "flag_flag_basal_repulsion_force_mean_N": 0.0,
+            "flag_flag_basal_repulsion_force_max_N": 0.0,
+            "F_repulsion_mean_body": 1.8836815064458696e-14,
+            "F_repulsion_mean_flag": 1.698295302850648e-14,
+            "local_F_repulsion_basal_region": 3.221376234176663e-14,
+            "component_repulsion_force_x_N": -2.1102029214662066e-29,
+            "component_repulsion_force_y_N": 7.099748146989106e-30,
+            "component_repulsion_force_z_N": -4.417621069237666e-29,
+            "component_repulsion_force_norm_N": 4.9469583097741795e-29,
+            "component_repulsion_torque_x_Nm": 1.316553672920962e-35,
+            "component_repulsion_torque_y_Nm": -3.159728815010309e-35,
+            "component_repulsion_torque_z_Nm": 5.266214691683848e-36,
+            "component_repulsion_torque_norm_Nm": 3.463311988527339e-35
+          }
+        }
+      },
+      {
+        "common_qc_on_replay": "pass",
+        "time_us": 580000,
+        "drive": "fixed_root",
+        "steps": 500,
+        "dt_s": 4e-06,
+        "torque_Nm": 6.87740229227711e-20,
+        "error": null,
+        "reference_coordinate_diff_m": 3.304032534662282e-16,
+        "valid_by_slot": {
+          "0": true,
+          "2": true,
+          "4": true
+        },
+        "material_turns_by_slot": {
+          "0": 0.0097970593325063,
+          "2": 0.001663719401518312,
+          "4": -8.436272008706061e-05
+        },
+        "max_motor_metrics": {
+          "motor_force_balance_residual_ratio": 8.543911324261707e-16,
+          "motor_torque_balance_residual_ratio": 3.359805142692609e-15,
+          "motor_drive_axial_error_ratio_max": 7.000935318811922e-16,
+          "motor_drive_raw_transverse_ratio_max": 0.9940412650706154
+        },
+        "before": {
+          "distal_rear_bundle_length_um": 1.305880154577768,
+          "distal_rear_bundle_start_um": 1.00441592520163,
+          "distal_rear_bundle_end_um": 2.1653508582986967,
+          "distal_pair_angle_max_deg": 45.886946697361836,
+          "distal_bundle_rear_angle_deg": 26.900665554037516,
+          "distal_pair_0_1_shared_proximal_um": 0.4377002363251242,
+          "distal_pair_0_2_shared_proximal_um": 0.7921733362326285,
+          "distal_pair_1_2_shared_proximal_um": 1.2294729183093407
+        },
+        "after": {
+          "distal_rear_bundle_length_um": 1.302317468226916,
+          "distal_rear_bundle_start_um": 1.002870647288944,
+          "distal_rear_bundle_end_um": 2.1579307679916195,
+          "distal_pair_angle_max_deg": 45.91971538843457,
+          "distal_bundle_rear_angle_deg": 27.159065459697693,
+          "distal_pair_0_1_shared_proximal_um": 0.4383113137985043,
+          "distal_pair_0_2_shared_proximal_um": 0.7922137975016782,
+          "distal_pair_1_2_shared_proximal_um": 1.230002375665716
+        },
+        "length_change_um": -0.0035626863508519957
+      },
+      {
+        "common_qc_on_replay": "pass",
+        "time_us": 580000,
+        "drive": "guard_40nm",
+        "steps": 500,
+        "dt_s": 4e-06,
+        "torque_Nm": 6.87740229227711e-20,
+        "error": null,
+        "reference_coordinate_diff_m": null,
+        "valid_by_slot": {
+          "0": true,
+          "2": true,
+          "4": true
+        },
+        "material_turns_by_slot": {
+          "0": 0.00987887640367006,
+          "2": 0.0017442993409841308,
+          "4": -7.10674282809796e-05
+        },
+        "max_motor_metrics": {
+          "motor_force_balance_residual_ratio": 5.879001202930241e-16,
+          "motor_torque_balance_residual_ratio": 8.921593842889606e-16,
+          "motor_drive_axial_error_ratio_max": 8.751169148514903e-16,
+          "motor_drive_raw_transverse_ratio_max": 1.281071906721472
+        },
+        "before": {
+          "distal_rear_bundle_length_um": 1.305880154577768,
+          "distal_rear_bundle_start_um": 1.00441592520163,
+          "distal_rear_bundle_end_um": 2.1653508582986967,
+          "distal_pair_angle_max_deg": 45.886946697361836,
+          "distal_bundle_rear_angle_deg": 26.900665554037516,
+          "distal_pair_0_1_shared_proximal_um": 0.4377002363251242,
+          "distal_pair_0_2_shared_proximal_um": 0.7921733362326285,
+          "distal_pair_1_2_shared_proximal_um": 1.2294729183093407
+        },
+        "after": {
+          "distal_rear_bundle_length_um": 1.3023670622994372,
+          "distal_rear_bundle_start_um": 1.002803317323805,
+          "distal_rear_bundle_end_um": 2.1578558258141016,
+          "distal_pair_angle_max_deg": 45.91784672629628,
+          "distal_bundle_rear_angle_deg": 27.16405787872369,
+          "distal_pair_0_1_shared_proximal_um": 0.43833628150633275,
+          "distal_pair_0_2_shared_proximal_um": 0.7921113810497498,
+          "distal_pair_1_2_shared_proximal_um": 1.229922332721491
+        },
+        "length_change_um": -0.003513092278330854
+      },
+      {
+        "common_qc_on_replay": "fail",
+        "time_us": 580000,
+        "drive": "root_torsion_positional",
+        "steps": 500,
+        "dt_s": 4e-06,
+        "torque_Nm": 6.87740229227711e-20,
+        "error": null,
+        "reference_coordinate_diff_m": null,
+        "valid_by_slot": {
+          "0": true,
+          "2": true,
+          "4": true
+        },
+        "material_turns_by_slot": {
+          "0": 0.005073619513343993,
+          "2": -0.017151830526344506,
+          "4": -0.033500000509191726
+        },
+        "max_motor_metrics": {
+          "motor_force_balance_residual_ratio": 1.7228796462052958e-15,
+          "motor_torque_balance_residual_ratio": 7.541889343068367e-15,
+          "motor_drive_axial_error_ratio_max": 8.751169148514903e-16,
+          "motor_drive_raw_transverse_ratio_max": 0.9787546709361494
+        },
+        "before": {
+          "distal_rear_bundle_length_um": 1.305880154577768,
+          "distal_rear_bundle_start_um": 1.00441592520163,
+          "distal_rear_bundle_end_um": 2.1653508582986967,
+          "distal_pair_angle_max_deg": 45.886946697361836,
+          "distal_bundle_rear_angle_deg": 26.900665554037516,
+          "distal_pair_0_1_shared_proximal_um": 0.4377002363251242,
+          "distal_pair_0_2_shared_proximal_um": 0.7921733362326285,
+          "distal_pair_1_2_shared_proximal_um": 1.2294729183093407
+        },
+        "after": {
+          "distal_rear_bundle_length_um": 1.3702545694384944,
+          "distal_rear_bundle_start_um": 0.9084388756620609,
+          "distal_rear_bundle_end_um": 2.1267370644916386,
+          "distal_pair_angle_max_deg": 44.34804807508941,
+          "distal_bundle_rear_angle_deg": 26.838407460106183,
+          "distal_pair_0_1_shared_proximal_um": 0.2069037742860498,
+          "distal_pair_0_2_shared_proximal_um": 0.8573914396066029,
+          "distal_pair_1_2_shared_proximal_um": 1.0638694628488832
+        },
+        "length_change_um": 0.06437441486072637,
+        "shape_qc_maxima": {
+          "local_attach_first_rel_err": {
+            "value": 0.09735907411942876,
+            "t_s": 0.5803919999991808
+          },
+          "hook_len_rel_err_max": {
+            "value": 0.09808249890032339,
+            "t_s": 0.5802759999991811
+          },
+          "flag_bond_rel_err_max": {
+            "value": 0.09772346622607216,
+            "t_s": 0.5804439999991807
+          },
+          "flag_bend_err_max_deg": {
+            "value": 66.24090752559565,
+            "t_s": 0.5809879999991794
+          },
+          "flag_torsion_err_max_deg": {
+            "value": 178.6674404700703,
+            "t_s": 0.5800599999991816
+          }
+        },
+        "first_nonbody_gate_failure": {
+          "step": 0,
+          "t_s": 0.5800039999991817,
+          "category": "flag",
+          "target": "nonbody",
+          "metrics": {
+            "flag_bond_rel_err_max": 0.08463281615867597,
+            "flag_bend_err_max_deg": 38.07559919381921,
+            "flag_torsion_err_max_deg": 169.77921591476803,
+            "flag_flag_repulsion_force_mean_N": 0.0,
+            "flag_flag_repulsion_force_max_N": 0.0,
+            "flag_flag_basal_repulsion_force_mean_N": 0.0,
+            "flag_flag_basal_repulsion_force_max_N": 0.0,
+            "F_repulsion_mean_body": 1.3196128367803932e-14,
+            "F_repulsion_mean_flag": 1.3521806774158111e-14,
+            "local_F_repulsion_basal_region": 1.8939823105508524e-14,
+            "component_repulsion_force_x_N": 5.127595883936577e-30,
+            "component_repulsion_force_y_N": -3.1554436208840472e-30,
+            "component_repulsion_force_z_N": -1.1044052673094165e-29,
+            "component_repulsion_force_norm_N": 1.2578559672697806e-29,
+            "component_repulsion_torque_x_Nm": 3.065689266944526e-35,
+            "component_repulsion_torque_y_Nm": 1.0532429383367696e-35,
+            "component_repulsion_torque_z_Nm": -4.513898307157584e-35,
+            "component_repulsion_torque_norm_Nm": 5.557251955416025e-35
+          }
+        }
+      }
+    ]
+  },
+  "mixed_terminal_fixture": {
+    "mode": "repackage archived Mac fault-injection outputs, without executing a new simulation",
+    "states": {
+      "nf03_g1_smooth_guard60": "failed",
+      "nf03_g1_smooth_guard80": "succeeded"
+    },
+    "files_verified_by_sha256": 29,
+    "complete_case_common_qc": "pass",
+    "complete_case_material_turn_gate": {
+      "nf03_g1_smooth_guard80": {
+        "status": "pending_turn_coverage",
+        "reason": "insufficient coverage: not all flags completed two turns in one direction",
+        "phase_coverage": [
+          {
+            "flag": 0,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 0,
+            "whole_net_turns": 0.0009878288226008087,
+            "whole_max_retreat_turns": 0.0
+          },
+          {
+            "flag": 1,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 0,
+            "whole_net_turns": 0.0010371508475676093,
+            "whole_max_retreat_turns": 0.0
+          },
+          {
+            "flag": 2,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 0,
+            "whole_net_turns": 0.0008890382426524823,
+            "whole_max_retreat_turns": 0.0
+          }
+        ]
+      }
+    },
+    "complete_fixed_camera_video": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/terminal_transfer_smoke/staged/qc_eval/replay/dt1e-04/nf03/grid_swim3d.mp4",
+      "sha256": "d0a698938b9dc594767f7c628b6b86138d3c2c382762851dcf8a65afa7191cd2"
+    },
+    "failed_fixed_camera_video": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/terminal_transfer_smoke/staged/partial_render/grid_swim3d.mp4",
+      "sha256": "b902185ee56270ee4e9d9ecbf4ba12615c580331236b7595063e64e6aef4a184"
+    }
+  },
+  "decision": "evaluate the 2 s reference first, use proximal and distal width separately; no additional short or long launch from these replays"
+}
