@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "剛性0.025の初期姿勢から240 msの正式短期評価と固定視点再生。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "最遅鎖は1.223周。緩和後の束維持を判断するには観測が足りない。"
+  ],
+  "tests_reviewed": [
+    "60,000受理ステップ、共通QC、6,001保存姿勢、仕事収支、既存0.1・0.075との同じ時刻と同じ最遅材料回転での比較。",
+    "固定視点3D動画の41フレームと、比較図の軸・束長・回転曲線を確認した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_161255_phase2_issue263_root025_240ms/evidence.json"
+  ],
+  "user_review_points": [
+    "240 msまでの束長と相互軸角、最遅鎖の材料回転。"
+  ],
+  "adr_required": false,
+  "adr_reason": "現行合否基準を未採択の試行に適用した。",
+  "commit_type": "complete",
+  "commit_hash": "3d9c758ac0737fb190a1957354f9f889188e41aa",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "420 msまでの局所延長で、従来の離脱時間を越えて3本の束が続くかを確認する。"
+  ]
+}
