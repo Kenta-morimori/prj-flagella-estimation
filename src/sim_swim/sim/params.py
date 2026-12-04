@@ -425,6 +425,7 @@ class MotorParams:
     segment_torque_lever_guard_m: float = 0.0
     segment_force_placement: str = "distributed"
     root_three_distributed_fraction: float = 0.0
+    root_three_proximal_five_fraction: float = 0.0
     torque_distribution_profile: str = MOTOR_TORQUE_DISTRIBUTION_PROFILE_DEFAULT
     reverse_n_flagella: int = 1
     enable_switching: bool = False
@@ -1075,6 +1076,10 @@ class SimulationConfig:
         if self.motor.root_three_distributed_fraction:
             dynamics["root_three_distributed_fraction"] = (
                 self.motor.root_three_distributed_fraction
+            )
+        if self.motor.root_three_proximal_five_fraction:
+            dynamics["root_three_proximal_five_fraction"] = (
+                self.motor.root_three_proximal_five_fraction
             )
         if self.potentials.spring_spring_repulsion.force_curve != "exponential_cutoff":
             dynamics["repulsion_force_curve"] = (
@@ -1867,6 +1872,9 @@ class SimulationConfig:
             root_three_distributed_fraction=float(
                 _get(motor_raw, "root_three_distributed_fraction", 0.0)
             ),
+            root_three_proximal_five_fraction=float(
+                _get(motor_raw, "root_three_proximal_five_fraction", 0.0)
+            ),
             torque_distribution_profile=normalize_motor_torque_distribution_profile(
                 profile_raw
                 if profile_raw not in (None, "")
@@ -1959,6 +1967,18 @@ class SimulationConfig:
             raise ValueError(
                 "motor.root_three_distributed_fraction must be in [0, 1] "
                 "and requires root_three placement when nonzero"
+            )
+        five_fraction = motor.root_three_proximal_five_fraction
+        if not 0.0 <= five_fraction <= 1.0 or (
+            five_fraction
+            and (
+                motor.segment_force_placement != "root_three"
+                or motor.root_three_distributed_fraction
+            )
+        ):
+            raise ValueError(
+                "motor.root_three_proximal_five_fraction must be in [0, 1] "
+                "and requires root_three without distributed blending when nonzero"
             )
         if motor.segment_force_placement != "distributed" and (
             motor.force_distribution != "root_torque_segment_couples"

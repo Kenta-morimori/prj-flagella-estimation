@@ -1208,6 +1208,9 @@ class DynamicsEngine:
                     root_three_distributed_fraction=(
                         self.cfg.motor.root_three_distributed_fraction
                     ),
+                    root_three_proximal_five_fraction=(
+                        self.cfg.motor.root_three_proximal_five_fraction
+                    ),
                     flagella_attach_body_indices=(
                         self.model.flagella_attach_body_indices
                     ),

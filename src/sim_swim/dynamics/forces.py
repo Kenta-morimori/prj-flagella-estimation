@@ -1260,6 +1260,7 @@ def compute_root_torque_segment_couples_forces(
     segment_force_placement: str = "distributed",
     segment_torque_lever_guard_m: float = 0.0,
     root_three_distributed_fraction: float = 0.0,
+    root_three_proximal_five_fraction: float = 0.0,
 ) -> tuple[np.ndarray, MotorForceDiagnostics]:
     """root torque を segment ごとの local force couple として分配する。"""
 
@@ -1276,7 +1277,18 @@ def compute_root_torque_segment_couples_forces(
         distributed_fraction and segment_force_placement != "root_three"
     ):
         raise ValueError("Distributed fraction must be in [0, 1] and use root_three")
+    five_fraction = root_three_proximal_five_fraction
+    if not 0.0 <= five_fraction <= 1.0 or (
+        five_fraction
+        and (segment_force_placement != "root_three" or distributed_fraction)
+    ):
+        raise ValueError(
+            "Proximal five fraction must be in [0, 1] and use root_three "
+            "without distributed blending"
+        )
     root_support_count = {"root_three": 3, "root_five": 5}.get(segment_force_placement)
+    if five_fraction == 1.0:
+        root_support_count = 5
     localize = root_support_count is not None and distributed_fraction < 1.0
     if root_support_count is not None and (
         not full_vector_body_reaction or segment_torque_correction != "none"
@@ -1459,6 +1471,24 @@ def compute_root_torque_segment_couples_forces(
                 raise RuntimeError(
                     f"Root motor localization failed for flagellum {f_id}"
                 )
+            if 0.0 < five_fraction < 1.0:
+                root_indices = flag_idx[:5]
+                broader, failed, broader_torque, _ = (
+                    _zero_net_force_vector_torque_drive(
+                        positions_m=positions_m,
+                        indices=root_indices,
+                        origin=origin,
+                        target_torque_Nm=applied_flag_torque,
+                    )
+                )
+                if failed:
+                    raise RuntimeError(
+                        f"Proximal five motor localization failed for flagellum {f_id}"
+                    )
+                localized = (1.0 - five_fraction) * localized + five_fraction * broader
+                localized_torque = (
+                    1.0 - five_fraction
+                ) * localized_torque + five_fraction * broader_torque
             drive_metrics["motor_root_localization_torque_error_ratio_max"] = max(
                 drive_metrics.get(
                     "motor_root_localization_torque_error_ratio_max", 0.0

@@ -146,6 +146,23 @@ def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(
     five, five_diag = compute_root_torque_segment_couples_forces(
         **kwargs, segment_force_placement=five_cfg.motor.segment_force_placement
     )
+    blend_cfg = cfg.with_overrides(
+        {"motor": {"root_three_proximal_five_fraction": 0.5}}
+    )
+    blend, _ = compute_root_torque_segment_couples_forces(
+        **kwargs,
+        segment_force_placement=blend_cfg.motor.segment_force_placement,
+        root_three_proximal_five_fraction=blend_cfg.motor.root_three_proximal_five_fraction,
+    )
+    full, _ = compute_root_torque_segment_couples_forces(
+        **kwargs,
+        segment_force_placement="root_three",
+        root_three_proximal_five_fraction=1.0,
+    )
+    np.testing.assert_array_equal(full, five)
+    np.testing.assert_array_equal(blend[m.body_indices], baseline[m.body_indices])
+    for ids in m.flagella_indices:
+        np.testing.assert_array_equal(blend[ids], 0.5 * local[ids] + 0.5 * five[ids])
     for applied, support, diagnostics in ((local, 3, diag), (five, 5, five_diag)):
         np.testing.assert_array_equal(applied[m.body_indices], baseline[m.body_indices])
         for ids in m.flagella_indices:
