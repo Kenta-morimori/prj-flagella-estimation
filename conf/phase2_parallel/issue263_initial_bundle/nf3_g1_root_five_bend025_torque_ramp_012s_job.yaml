@@ -1,0 +1,22 @@
+schema_version: 1
+job_id: issue263_nf3_g1_root_five_bend025_torque_ramp_012s
+configs:
+- path: conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml
+  overrides:
+  - sweep.axes.contact_candidate.keys.ramp_s=motor.torque_ramp_duration_s
+  - 'sweep.axes.contact_candidate.values=[{guard_m: 6.0e-8, amplitude_over_T: 1.0, ramp_s: 0.04}, {guard_m: 6.0e-8, amplitude_over_T: 1.0, ramp_s: 0.08}]'
+  - sweep.axes.contact_candidate.ids=[nf03_g1_guard60_bend025_root_five_ramp040,nf03_g1_guard60_bend025_root_five_ramp080]
+  - 'sweep.axes.contact_candidate.labels=[Root five / 40 ms torque ramp, Root five / 80 ms torque ramp]'
+  - potentials.bend.root_stiffness_scale=0.025
+  - motor.segment_force_placement=root_five
+  - motor.torque_ramp_enabled=true
+  - development_evaluation.expected_condition_count=2
+  - development_evaluation.short_screen.stop_on_common_qc_failure=true
+  - metadata.description=根元5点と最終の公称トルクをそろえ、起動トルクの40 ms立ち上げと80 ms立ち上げを固定4 µsで比較する。
+conditions:
+- nf03_g1_guard60_bend025_root_five_ramp040
+- nf03_g1_guard60_bend025_root_five_ramp080
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified
