@@ -1269,15 +1269,16 @@ def compute_root_torque_segment_couples_forces(
         raise ValueError("Segment torque lever guard must be finite and nonnegative")
     if guard_m and segment_torque_distribution != "fixed_weights":
         raise ValueError("Segment torque lever guard requires fixed weights")
-    if segment_force_placement not in {"distributed", "root_three"}:
+    if segment_force_placement not in {"distributed", "root_three", "root_five"}:
         raise ValueError("Unknown segment force placement")
     distributed_fraction = root_three_distributed_fraction
     if not 0.0 <= distributed_fraction <= 1.0 or (
         distributed_fraction and segment_force_placement != "root_three"
     ):
         raise ValueError("Distributed fraction must be in [0, 1] and use root_three")
-    localize = segment_force_placement == "root_three" and distributed_fraction < 1.0
-    if segment_force_placement == "root_three" and (
+    root_support_count = {"root_three": 3, "root_five": 5}.get(segment_force_placement)
+    localize = root_support_count is not None and distributed_fraction < 1.0
+    if root_support_count is not None and (
         not full_vector_body_reaction or segment_torque_correction != "none"
     ):
         raise ValueError(
@@ -1445,10 +1446,11 @@ def compute_root_torque_segment_couples_forces(
         elif segment_torque_correction != "none":
             raise ValueError("Unknown segment torque correction")
         if localize:
+            root_indices = flag_idx[:root_support_count]
             localized, failed, localized_torque, _ = (
                 _zero_net_force_vector_torque_drive(
                     positions_m=positions_m,
-                    indices=flag_idx[:3],
+                    indices=root_indices,
                     origin=origin,
                     target_torque_Nm=applied_flag_torque,
                 )
@@ -1472,7 +1474,7 @@ def compute_root_torque_segment_couples_forces(
                 flag_force_norms = list(np.linalg.norm(flag_forces[flag_idx], axis=1))
             else:
                 flag_forces = localized
-                flag_force_norms = list(np.linalg.norm(localized[flag_idx[:3]], axis=1))
+                flag_force_norms = list(np.linalg.norm(localized[root_indices], axis=1))
         for name, value in {
             "motor_drive_raw_transverse_ratio_max": np.linalg.norm(
                 raw_torque - np.dot(raw_torque, axis) * axis

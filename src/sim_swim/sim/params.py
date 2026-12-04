@@ -1944,9 +1944,13 @@ class SimulationConfig:
             raise ValueError(
                 "motor.segment_torque_correction must be none or minimum_norm"
             )
-        if motor.segment_force_placement not in {"distributed", "root_three"}:
+        if motor.segment_force_placement not in {
+            "distributed",
+            "root_three",
+            "root_five",
+        }:
             raise ValueError(
-                "motor.segment_force_placement must be distributed or root_three"
+                "motor.segment_force_placement must be distributed, root_three or root_five"
             )
         if not 0.0 <= motor.root_three_distributed_fraction <= 1.0 or (
             motor.root_three_distributed_fraction
@@ -1956,13 +1960,13 @@ class SimulationConfig:
                 "motor.root_three_distributed_fraction must be in [0, 1] "
                 "and requires root_three placement when nonzero"
             )
-        if motor.segment_force_placement == "root_three" and (
+        if motor.segment_force_placement != "distributed" and (
             motor.force_distribution != "root_torque_segment_couples"
             or not motor.body_reaction_full_vector
             or motor.segment_torque_correction != "none"
         ):
             raise ValueError(
-                "root_three requires uncorrected segment couples "
+                f"{motor.segment_force_placement} requires uncorrected segment couples "
                 "and full-vector body reaction"
             )
         if motor.segment_torque_distribution not in {

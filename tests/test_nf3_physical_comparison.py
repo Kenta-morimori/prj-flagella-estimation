@@ -142,30 +142,38 @@ def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(
         np.testing.assert_array_equal(
             mixed[ids], 0.75 * local[ids] + 0.25 * baseline[ids]
         )
-    np.testing.assert_array_equal(local[m.body_indices], baseline[m.body_indices])
-    for ids in m.flagella_indices:
-        axis = _principal_axis_or_none(p[ids])
-        assert axis is not None
-        if axis @ (p[ids[-1]] - p[ids[0]]) < 0:
-            axis = -axis
-        np.testing.assert_array_equal(local[ids[3:]], 0.0)
-        local_torque = np.cross(p[ids] - p[ids[0]], local[ids]).sum(0)
-        np.testing.assert_allclose(
-            local_torque,
-            np.cross(p[ids] - p[ids[0]], baseline[ids]).sum(0),
-            rtol=1e-12,
-            atol=1e-32,
-        )
-        assert local_torque @ axis == pytest.approx(
-            cfg.motor_torque_Nm, rel=1e-10, abs=0
-        )
-        assert np.linalg.norm(local[ids].sum(0)) < 1e-25
-    assert np.linalg.norm(np.cross(p, local).sum(0)) < 1e-31
-    assert diag.degenerate_axis_count == 0
-    assert (
-        dict(diag.drive_metrics)["motor_root_localization_torque_error_ratio_max"]
-        < 1e-12
+    five_cfg = cfg.with_overrides({"motor": {"segment_force_placement": "root_five"}})
+    five, five_diag = compute_root_torque_segment_couples_forces(
+        **kwargs, segment_force_placement=five_cfg.motor.segment_force_placement
     )
+    for applied, support, diagnostics in ((local, 3, diag), (five, 5, five_diag)):
+        np.testing.assert_array_equal(applied[m.body_indices], baseline[m.body_indices])
+        for ids in m.flagella_indices:
+            axis = _principal_axis_or_none(p[ids])
+            assert axis is not None
+            if axis @ (p[ids[-1]] - p[ids[0]]) < 0:
+                axis = -axis
+            np.testing.assert_array_equal(applied[ids[support:]], 0.0)
+            assert np.linalg.norm(applied[ids[support - 1]]) > 0.0
+            local_torque = np.cross(p[ids] - p[ids[0]], applied[ids]).sum(0)
+            np.testing.assert_allclose(
+                local_torque,
+                np.cross(p[ids] - p[ids[0]], baseline[ids]).sum(0),
+                rtol=1e-12,
+                atol=1e-32,
+            )
+            assert local_torque @ axis == pytest.approx(
+                cfg.motor_torque_Nm, rel=1e-10, abs=0
+            )
+            assert np.linalg.norm(applied[ids].sum(0)) < 1e-25
+        assert np.linalg.norm(np.cross(p, applied).sum(0)) < 1e-31
+        assert diagnostics.degenerate_axis_count == 0
+        assert (
+            dict(diagnostics.drive_metrics)[
+                "motor_root_localization_torque_error_ratio_max"
+            ]
+            < 1e-12
+        )
 
 
 def test_lever_guard_is_opt_in_and_rejects_incompatible_motor_options():
