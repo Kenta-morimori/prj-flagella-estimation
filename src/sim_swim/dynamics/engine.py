@@ -635,6 +635,16 @@ class DynamicsEngine:
         # Smoothstep ramp: monotonic, with zero slope at start and end.
         return float(x * x * (3.0 - 2.0 * x))
 
+    def _motor_segment_force_placement(self, dt_s: float) -> str:
+        motor = self.cfg.motor
+        switch_s = motor.segment_force_placement_switch_s
+        if switch_s is not None and motor.segment_force_placement_after is not None:
+            # The accepted clock is accumulated in tau units; tolerate roundoff at the switch.
+            tolerance_s = min(switch_s * 5e-12, dt_s * 1e-3)
+            if self.t_star * self.cfg.tau_s >= switch_s - tolerance_s:
+                return motor.segment_force_placement_after
+        return motor.segment_force_placement
+
     def _body_equiv_load_forces(self, positions_m: np.ndarray) -> np.ndarray:
         out = np.zeros_like(positions_m)
         cfg = self.cfg.body_equiv_load
@@ -1204,7 +1214,7 @@ class DynamicsEngine:
                         self.cfg.motor.segment_torque_distribution
                     ),
                     segment_torque_lever_guard_m=self.cfg.motor.segment_torque_lever_guard_m,
-                    segment_force_placement=self.cfg.motor.segment_force_placement,
+                    segment_force_placement=self._motor_segment_force_placement(dt_s),
                     root_three_distributed_fraction=(
                         self.cfg.motor.root_three_distributed_fraction
                     ),

@@ -200,6 +200,50 @@ def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(
         )
 
 
+def test_root_motor_placement_switch_follows_accepted_time():
+    _, _, cfgs = configs()
+    before = cfgs[1].with_overrides({"motor": {"segment_force_placement": "root_five"}})
+    after = before.with_overrides({"motor": {"segment_force_placement": "root_six"}})
+    switched = before.with_overrides(
+        {
+            "motor": {
+                "segment_force_placement_after": "root_six",
+                "segment_force_placement_switch_s": 0.22,
+            }
+        }
+    )
+    engine = DynamicsEngine(ModelBuilder(switched).build(), switched)
+    # Reproduce the accumulated accepted clock at the switch, including its drift.
+    previous_clock = sum([switched.dt_star] * 54999)
+    for clock, config in (
+        (previous_clock, before),
+        (previous_clock + switched.dt_star, after),
+    ):
+        comparison = DynamicsEngine(ModelBuilder(config).build(), config)
+        comparison.t_star = engine.t_star = clock
+        engine.model.positions_m = comparison.model.positions_m.copy()
+        for destination, source in zip(
+            engine.local_twist_orientations,
+            comparison.local_twist_orientations,
+            strict=True,
+        ):
+            destination[:] = source
+        np.testing.assert_array_equal(
+            engine.step(switched.dt_star).motor_forces,
+            comparison.step(config.dt_star).motor_forces,
+        )
+    assert (
+        switched.implementation_manifest()["dynamics"][
+            "segment_force_placement_switch_s"
+        ]
+        == 0.22
+    )
+    with pytest.raises(ValueError, match="distinct root supports"):
+        switched.with_overrides(
+            {"motor": {"segment_force_placement_after": "distributed"}}
+        )
+
+
 def test_lever_guard_is_opt_in_and_rejects_incompatible_motor_options():
     _, _, cfgs = configs()
     base = cfgs[1]

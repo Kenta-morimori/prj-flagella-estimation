@@ -426,6 +426,8 @@ class MotorParams:
     segment_torque_distribution: str = "fixed_weights"
     segment_torque_lever_guard_m: float = 0.0
     segment_force_placement: str = "distributed"
+    segment_force_placement_after: str | None = None
+    segment_force_placement_switch_s: float | None = None
     root_three_distributed_fraction: float = 0.0
     root_three_proximal_five_fraction: float = 0.0
     torque_distribution_profile: str = MOTOR_TORQUE_DISTRIBUTION_PROFILE_DEFAULT
@@ -1075,6 +1077,13 @@ class SimulationConfig:
             )
         if self.motor.segment_force_placement != "distributed":
             dynamics["segment_force_placement"] = self.motor.segment_force_placement
+        if self.motor.segment_force_placement_after is not None:
+            dynamics["segment_force_placement_after"] = (
+                self.motor.segment_force_placement_after
+            )
+            dynamics["segment_force_placement_switch_s"] = (
+                self.motor.segment_force_placement_switch_s
+            )
         if self.motor.root_three_distributed_fraction:
             dynamics["root_three_distributed_fraction"] = (
                 self.motor.root_three_distributed_fraction
@@ -1832,6 +1841,8 @@ class SimulationConfig:
                 FutureWarning,
                 stacklevel=2,
             )
+        placement_after_raw = motor_raw.get("segment_force_placement_after")
+        switch_s_raw = motor_raw.get("segment_force_placement_switch_s")
         motor = MotorParams(
             enabled=bool(_get(motor_raw, "enabled", True)),
             torque_Nm=float(_get(motor_raw, "torque_Nm", 2.5e-20)),
@@ -1870,6 +1881,12 @@ class SimulationConfig:
             ),
             segment_force_placement=str(
                 _get(motor_raw, "segment_force_placement", "distributed")
+            ),
+            segment_force_placement_after=(
+                str(placement_after_raw) if placement_after_raw is not None else None
+            ),
+            segment_force_placement_switch_s=(
+                float(switch_s_raw) if switch_s_raw is not None else None
             ),
             root_three_distributed_fraction=float(
                 _get(motor_raw, "root_three_distributed_fraction", 0.0)
@@ -1991,6 +2008,23 @@ class SimulationConfig:
                 f"{motor.segment_force_placement} requires uncorrected segment couples "
                 "and full-vector body reaction"
             )
+        placement_after = motor.segment_force_placement_after
+        switch_s = motor.segment_force_placement_switch_s
+        if placement_after is not None or switch_s is not None:
+            if switch_s is None or not math.isfinite(switch_s) or switch_s <= 0.0:
+                raise ValueError(
+                    "segment_force_placement_switch_s must be finite and positive"
+                )
+            if (
+                motor.segment_force_placement not in ROOT_MOTOR_SUPPORT_COUNTS
+                or placement_after not in ROOT_MOTOR_SUPPORT_COUNTS
+                or placement_after == motor.segment_force_placement
+                or motor.root_three_distributed_fraction
+                or five_fraction
+            ):
+                raise ValueError(
+                    "A motor placement switch requires two distinct root supports without blending"
+                )
         if motor.segment_torque_distribution not in {
             "fixed_weights",
             "arm_weighted_minimum_norm",

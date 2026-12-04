@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "5点から6点へ切り替わる時刻を運転設定に加え、初期位相3条件の短期比較を準備した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["3位相の280 msの物理結果と、0°の保存軌道との照合は実行後に記録する。"],
+  "tests_reviewed": [
+    "受理時刻の累積誤差を含め、切り替え前後の実際のモーター力が固定の5点・6点と一致することを確認。",
+    "根元支持点、束の持続、キャンペーン、回転周期の対象テスト。",
+    "初期位相−5°・0°・+5°の初期離隔と別々の出力先、Macの3ワーカーの実行計画を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["conf/phase2_parallel/issue263_initial_bundle/nf3_g1_motor_support_switch_phase_028s_job.yaml"],
+  "user_review_points": ["切り替えを固定220 msとした探索条件。"],
+  "adr_required": false,
+  "adr_reason": "探索用の時刻指定であり、採択は物理結果の確認後に判断する。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["3位相の280 msを共通QCと部分束で比較し、0°を保存軌道と照合する。"]
+}
