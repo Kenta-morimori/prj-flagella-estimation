@@ -132,6 +132,15 @@ partial evidenceは通常の3D+2D replay用であり、hydrodynamics flow overla
 `hydro_archive.npz`を保存しないため、`--flow-overlay`はpartial manifestを明示的に拒否する。partial
 flow replayを必要とするcampaignは、このrunbookの手順を拡張せず別Issueで契約化する。
 
+並列jobに途中停止があり集約済みcampaignが作られない場合は、終端したjobのrootを指定する。
+完走条件の軌道と、停止条件の途中軌道・最終受理checkpoint・停止理由を、SHA-256を確認して同期する。
+
+```bash
+python scripts/cs10/sync_reference_from_cs10.py \
+  --host Ktakemori@cs10 --remote-dir <parallel-job-root> \
+  --local-dir <local-job-copy> --layout parallel-job
+```
+
 ```bash
 .venv-cs10/bin/python -m sim_swim.analysis.partial_generic_multi_run \
   --campaign-config <campaign.yaml> --run-dir <campaign-root> \
