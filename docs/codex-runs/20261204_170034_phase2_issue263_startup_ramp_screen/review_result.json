@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "根元5点で40 ms立ち上げは短期完走、80 ms立ち上げは形状QCで安全停止。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "40 ms立ち上げの軌道には緩和後の完全回転の観測が足りない。"
+  ],
+  "tests_reviewed": [
+    "固定4 µsの短期QC、4窓の材料位相、2本の部分束、停止直前の形状と最終受理座標を照合。",
+    "成功・途中停止の固定視点3Dを再生確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_170034_phase2_issue263_startup_ramp_screen/evidence.json"
+  ],
+  "user_review_points": [
+    "青・赤の部分束と4つの固定刻み窓の遠位材料回転。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存起動設定による短期検証で採択は未判断。",
+  "commit_type": "complete",
+  "commit_hash": "4a88bee8e9941b313f77381fd76e750c91c0a736",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "40 ms立ち上げを320 msまで保存姿勢から延長し、同じ組が束と滑らかな回転を保つ区間を比較する。"
+  ]
+}
