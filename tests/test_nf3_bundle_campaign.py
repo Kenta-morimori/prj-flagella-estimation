@@ -139,6 +139,7 @@ def test_internal_step_recorder_and_reusable_analysis(tmp_path):
         material_turns=True,
         distal_bundle=limits,
         motion_split_bead=3,
+        rear_pair_overlaps_um=(1.25, 2.5),
     )
     window_path = tmp_path / "analysis/bundle_rotation_windows.csv"
     with window_path.open() as stream:
@@ -173,8 +174,21 @@ def test_internal_step_recorder_and_reusable_analysis(tmp_path):
     assert entry["common_start_s"] is None
     assert len(entry["flags"]) == cfg.flagella.n_flagella
     assert entry["status"].startswith("insufficient coverage")
+    pair_report = tmp_path / "analysis/rear_pair_bundle.json"
+    pairs = json.loads(pair_report.read_text())[record["condition_id"]]
+    assert [pair["flag_indices"] for pair in pairs] == [[0, 1], [0, 2], [1, 2]]
+    for pair in pairs:
+        comparisons = pair["overlap_comparisons"]
+        assert [item["minimum_overlap_um"] for item in comparisons] == [1.25, 2.5]
+        for item in comparisons:
+            for option in ("width_only", "width_and_reference_angles"):
+                assert item[option]["after_pair_relaxation"]["status"] == (
+                    "pending_turn_coverage"
+                )
+                assert len(item[option]["after_pair_relaxation"]["phase_coverage"]) == 2
     analyze(run, evaluation, tmp_path / "analysis")
     assert not (tmp_path / "analysis/material_turns.json").exists()
+    assert not pair_report.exists()
     assert "motion_proximal_um" not in window_path.read_text().splitlines()[0]
     result = json.loads((tmp_path / "analysis/manifest.json").read_text())
     assert result["conditions"][0]["rotation_valid_fraction"] == 1.0

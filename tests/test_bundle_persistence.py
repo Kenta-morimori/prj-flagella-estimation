@@ -87,3 +87,26 @@ def test_opening_bounds_are_clipped_to_each_complete_turn_after_relaxation():
             opening
         )
         assert turn["longest_opening_including_transitions_s"] == pytest.approx(0.4)
+
+
+def test_pair_turn_evidence_uses_only_the_same_two_filaments():
+    times = np.linspace(0.0, 4.0, 81)
+    rotation = [
+        {
+            "t_s": t,
+            "flag0_phase_rad": 2 * np.pi * t,
+            "flag2_phase_rad": 2 * np.pi * t,
+            "flag0_valid": 1,
+            "flag2_valid": 1,
+        }
+        for t in times
+    ]
+    report = post_relaxation_turns(
+        rotation, 3, times, times, dt_s=4e-6, allow_reverse=True, flag_indices=(0, 2)
+    )
+    assert [flag["flag"] for flag in report["flags"]] == [0, 2]
+    pair = assess_post_relaxation(
+        times, np.ones(len(times), dtype=bool), report, expected_filaments=2
+    )
+    assert pair["evaluation_window_s"] == [2, 4]
+    assert pair["resolved_complete_turns"] == [2, 2]

@@ -81,11 +81,13 @@ def overlap_window_metrics(times, qualifies, window, start_s, end_s):
     return metrics
 
 
-def assess_post_relaxation(times, qualifies, turn_report, *, minimum_fraction=0.9):
+def assess_post_relaxation(
+    times, qualifies, turn_report, *, minimum_fraction=0.9, expected_filaments=3
+):
     """Assess coverage from the shared relaxation endpoint through the last pose."""
     start = turn_report.get("common_start_s")
     flags = turn_report.get("flags", [])
-    if len(flags) != 3 or start is None or start >= times[-1]:
+    if len(flags) != expected_filaments or start is None or start >= times[-1]:
         return {
             "status": "pending_turn_coverage",
             "reason": turn_report.get("status"),

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "同じ2本の後方束と保存位相の集計を実装し、40 ms立ち上げの320 ms延長を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "同じ組で緩和後の滑らかな回転が続く候補は未確定。",
+    "4 µsと局所診断の2・1 µsで遠位回転の振れが異なる。"
+  ],
+  "tests_reviewed": [
+    "束の持続、キャンペーンの共通QCと任意出力、周期の対象鎖を対象とした29テスト。",
+    "120 msの実際の保存軌道で3組の比較長、位置、軸距離、相対位相のJSONを確認。",
+    "320 ms延長の共通QCと重複座標、固定4 µsの4局所窓、3時刻の刻み比較を照合。",
+    "固定視点のプレビュー、161フレームの再生とSHA-256を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_171100_phase2_issue263_startup40_pair_320ms/evidence.json"
+  ],
+  "user_review_points": [
+    "赤・緑の組が235 ms付近に離れる過程と遠位部の回転の往復。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の物理候補と共通QCは維持し、追加した解析は比較値を記録する。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "固定4 µsで束が開く窓のモーター、弾性、接触力の応答を同じ保存状態から切り分ける。",
+    "予約57の終端軌道の取得後、緩和後の各組の回転と束を比較する。"
+  ]
+}

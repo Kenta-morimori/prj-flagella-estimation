@@ -10,7 +10,8 @@ import argparse
 import csv
 import hashlib
 import json
-from dataclasses import asdict
+from dataclasses import asdict, replace
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -27,6 +28,7 @@ from sim_swim.analysis.distal_bundle import (
 )
 from sim_swim.analysis.motion_components import axial_motion_components_um
 from sim_swim.analysis.multi_run_campaign import load_yaml
+from sim_swim.analysis.rear_pair_bundle import summarize_rear_pair
 from sim_swim.dynamics.forces import _principal_axis_or_none
 from sim_swim.model.builder import ModelBuilder
 from sim_swim.sim.debug_summary import (
@@ -274,15 +276,25 @@ def _positive_turn_boundaries(times, turns):
 
 
 def post_relaxation_turns(
-    rotation, n_flags, geometry_times, forward_um, *, dt_s, allow_reverse=False
+    rotation,
+    n_flags,
+    geometry_times,
+    forward_um,
+    *,
+    dt_s,
+    allow_reverse=False,
+    flag_indices=None,
 ):
     """Measure axial displacement between material-phase first passages per flag."""
+    flag_indices = (
+        tuple(range(n_flags)) if flag_indices is None else tuple(flag_indices)
+    )
     times = np.array([float(r["t_s"]) for r in rotation])
     phase = np.array(
-        [[float(r[f"flag{i}_phase_rad"]) for i in range(n_flags)] for r in rotation]
+        [[float(r[f"flag{i}_phase_rad"]) for i in flag_indices] for r in rotation]
     )
     if not np.isfinite(phase).all() or not all(
-        int(r[f"flag{i}_valid"]) for r in rotation for i in range(n_flags)
+        int(r[f"flag{i}_valid"]) for r in rotation for i in flag_indices
     ):
         return {"status": "unavailable: invalid rotation phase"}
     gaps = np.diff(times)
@@ -297,7 +309,7 @@ def post_relaxation_turns(
         return {"status": "unavailable: unresolved rotation sampling"}
 
     boundaries = [_positive_turn_boundaries(times, trace) for trace in turns.T]
-    directions = np.ones(n_flags, dtype=int)
+    directions = np.ones(len(flag_indices), dtype=int)
     if allow_reverse:
         for i, trace in enumerate(turns.T):
             reverse = _positive_turn_boundaries(times, -trace)
@@ -307,7 +319,7 @@ def post_relaxation_turns(
                 boundaries[i] = reverse
     flags = [
         {
-            "flag": i,
+            "flag": flag_indices[i],
             **(
                 {
                     "direction": int(directions[i]),
@@ -423,6 +435,7 @@ def analyze(
     material_turns: bool = False,
     distal_bundle: DistalBundleLimits | None = None,
     motion_split_bead: int | None = None,
+    rear_pair_overlaps_um: tuple[float, ...] = (),
 ):
     # Compact summaries and common QC precede archives.
     from sim_swim.analysis.model_development_evaluation import load_run_qc
@@ -431,6 +444,15 @@ def analyze(
     manifest = json.loads(raw_manifest)
     manifest_sha256 = hashlib.sha256(raw_manifest).hexdigest()
     qc = load_run_qc(evaluation_dir, run_dir, manifest, manifest_sha256)
+    if rear_pair_overlaps_um and distal_bundle is None:
+        raise ValueError("Rear pair comparisons require distal bundle limits")
+    if any(not np.isfinite(v) or v <= 0 for v in rear_pair_overlaps_um):
+        raise ValueError("Rear pair overlap thresholds must be finite and positive")
+    pair_limits = (
+        replace(distal_bundle, min_overlap_um=min(rear_pair_overlaps_um))
+        if rear_pair_overlaps_um
+        else None
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     baseline = SimulationConfig.from_dict(load_yaml(Path(manifest["base_config"])))
     all_rows = []
@@ -439,6 +461,7 @@ def analyze(
     provenance = []
     turn_reports = {}
     bundle_assessments = {}
+    pair_assessments = {}
     for record in manifest["conditions"]:
         cid = record["condition_id"]
         path = run_dir / "conditions" / cid
@@ -497,6 +520,46 @@ def analyze(
         ]
         forward_axes = np.array([body.axis for body in bodies])
         forward_um = cumulative_axial_displacement_um(centers, forward_axes)
+        if pair_limits is not None:
+            pairs = []
+            for pair in combinations(range(cfg.flagella.n_flagella), 2):
+                geometry = [
+                    distal_bundle_geometry(
+                        p,
+                        [model.flagella_indices[i] for i in pair],
+                        body.rear_direction,
+                        pair_limits,
+                        body_indices=model.body_indices,
+                    )
+                    for p, body in zip(positions, bodies, strict=True)
+                ]
+                pair_turns = post_relaxation_turns(
+                    rotation,
+                    cfg.flagella.n_flagella,
+                    times,
+                    forward_um,
+                    dt_s=cfg.dt_s,
+                    allow_reverse=True,
+                    flag_indices=pair,
+                )
+                slots = cfg.flagella.attachment_slots
+                pairs.append(
+                    {
+                        "flag_indices": list(pair),
+                        "attachment_slots": [slots[i] for i in pair]
+                        if slots is not None and len(slots) == cfg.flagella.n_flagella
+                        else None,
+                        **summarize_rear_pair(
+                            times,
+                            geometry,
+                            phases[:, pair],
+                            pair_turns,
+                            rear_pair_overlaps_um,
+                            pair_limits,
+                        ),
+                    }
+                )
+            pair_assessments[cid] = pairs
         motion_cumulative = {}
         if motion_split_bead is not None:
             increments = [
@@ -741,6 +804,13 @@ def analyze(
         (output_dir / "bundle_persistence.json").write_text(
             json.dumps(bundle_assessments, indent=2, allow_nan=False) + "\n"
         )
+    pair_report = output_dir / "rear_pair_bundle.json"
+    if pair_limits is not None:
+        pair_report.write_text(
+            json.dumps(pair_assessments, indent=2, allow_nan=False) + "\n"
+        )
+    else:
+        pair_report.unlink(missing_ok=True)
     _plot(all_rows, output_dir)
     (output_dir / "manifest.json").write_text(
         json.dumps(
@@ -760,6 +830,18 @@ def analyze(
                     for cid, row in qc.items()
                 },
                 "acceptance_gate": False,
+                **(
+                    {
+                        "rear_pair_bundle_file": pair_report.name,
+                        "rear_pair_overlap_thresholds_um": list(rear_pair_overlaps_um),
+                        "rear_pair_phase_definition": "Saved whole-chain phase only; the archived cadence does not certify internal-step smoothness.",
+                        "rear_pair_source_sha256": hashlib.sha256(
+                            Path(__file__).with_name("rear_pair_bundle.py").read_bytes()
+                        ).hexdigest(),
+                    }
+                    if pair_limits is not None
+                    else {}
+                ),
                 "forward_displacement_definition": "Center increments projected onto mean endpoint forward axes; cumulative displacement interpolated at window and cycle boundaries.",
                 "phase_definition": "integrated internal-step best-fit axial spin relative to body; accumulated phase drift, not fitted absolute initial phase",
                 **(
@@ -889,6 +971,13 @@ def main(argv=None):
         help="Also measure posterior width-qualified overlap and time coverage after relaxation.",
     )
     parser.add_argument(
+        "--rear-pair-min-overlap-um",
+        type=float,
+        action="append",
+        default=[],
+        help="Compare each fixed pair at this overlap (repeatable); requires --distal-bundle.",
+    )
+    parser.add_argument(
         "--motion-split-bead",
         type=int,
         metavar="FIRST_DISTAL_BEAD",
@@ -898,6 +987,10 @@ def main(argv=None):
     limits = None
     if args.distal_bundle_min_overlap_um is not None and args.distal_bundle is None:
         parser.error("--distal-bundle-min-overlap-um requires --distal-bundle")
+    if args.rear_pair_min_overlap_um and args.distal_bundle is None:
+        parser.error("--rear-pair-min-overlap-um requires --distal-bundle")
+    if any(not np.isfinite(v) or v <= 0 for v in args.rear_pair_min_overlap_um):
+        parser.error("Rear pair overlap thresholds must be finite and positive")
     if args.distal_bundle is not None:
         start, width, pair, rear = args.distal_bundle
         try:
@@ -918,6 +1011,7 @@ def main(argv=None):
         material_turns=args.material_turns,
         distal_bundle=limits,
         motion_split_bead=args.motion_split_bead,
+        rear_pair_overlaps_um=tuple(args.rear_pair_min_overlap_um),
     )
 
 
