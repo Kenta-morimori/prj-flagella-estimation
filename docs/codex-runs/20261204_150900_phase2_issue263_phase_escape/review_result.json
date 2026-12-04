@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "保存済み初期位相±5°の軌道を340 msまで局所再計算し、基準位相と束の開きを比較した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "±5°は238 msからの局所再計算。340 msでslot 4は各2周の緩和条件に達していない。"
+  ],
+  "tests_reviewed": [
+    "3つの重複保存時点での座標照合、各25,500受理ステップ、既存共通QC、保存姿勢から独立に計算した3本と各2本の幾何指標。",
+    "固定視点3Dで全9姿勢とµm単位の軸ラベルを確認し、図と終端座標のSHA-256を照合した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_150900_phase2_issue263_phase_escape/evidence.json"
+  ],
+  "user_review_points": [
+    "3位相に共通するslot 4の離脱と束長・軸角。"
+  ],
+  "adr_required": false,
+  "adr_reason": "根元曲げモデルを変更せず、暫定条件を既存軌道と局所再生に適用した。",
+  "commit_type": "complete",
+  "commit_hash": "5a0b6d255d6229c856c7b3ce2f94fe0fcb4b556e",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約57の2秒終端で共通QC、後方束の回復、緩和後の材料回転を照合する。"
+  ]
+}

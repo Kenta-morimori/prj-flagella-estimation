@@ -1,0 +1,312 @@
+{
+  "source_issue": 263,
+  "runtime_revision": "5a0b6d255d6229c856c7b3ce2f94fe0fcb4b556e",
+  "environment": "Mac",
+  "root_bend_stiffness_scale": 0.075,
+  "fixed_dt_s": 4e-06,
+  "motor_torque_Nm": 6.87740229227711e-20,
+  "reanalysis": {
+    "replay_restart_s": 0.238,
+    "matched_archive_times_s": [
+      0.2382,
+      0.239,
+      0.24
+    ],
+    "maximum_coordinate_mismatch_m": 3.447900551357833e-17,
+    "baseline": "0°は別途完走した420 msの保存軌道を使用した。",
+    "window_support": "3本の束と2本の診断では、連続する両端保存姿勢で同じ条件が成立した区間を用いた。",
+    "duration_limit": "±5°は元軌道からの局所再計算。2周の緩和条件を満たす前に観測が終わる。"
+  },
+  "results": [
+    {
+      "initial_slot2_phase": "−5°",
+      "condition": "nf03_g1_smooth_guard60_root_bend075__slot2_minus5",
+      "snapshots": [
+        {
+          "target_s": 0.24,
+          "sample_s": 0.23999999999997418,
+          "bundle_length_um": 2.4772644147596723,
+          "pair_angle_deg": 19.204167836165574,
+          "common_axis_max_width_um": 0.3810467231567493,
+          "rear_start_um": 0.5849951378840689,
+          "rear_end_um": 3.0298540303058847,
+          "terminal_phase_by_slot": {
+            "0": 1.536974646526691,
+            "2": 1.3546702451187806,
+            "4": 1.2151135508866673
+          }
+        },
+        {
+          "target_s": 0.29,
+          "sample_s": 0.28999999999985765,
+          "bundle_length_um": 2.3448058692483618,
+          "pair_angle_deg": 24.327139471784694,
+          "common_axis_max_width_um": 0.4262005539179067,
+          "rear_start_um": 0.6172890127964282,
+          "rear_end_um": 2.923672925193516,
+          "terminal_phase_by_slot": {
+            "0": 1.7716146922831963,
+            "2": 1.502340897640263,
+            "4": 1.361819448518732
+          }
+        },
+        {
+          "target_s": 0.34,
+          "sample_s": 0.3399999999997411,
+          "bundle_length_um": 2.019542404694903,
+          "pair_angle_deg": 30.083060266407553,
+          "common_axis_max_width_um": 0.46449909680102736,
+          "rear_start_um": 0.8113858164428264,
+          "rear_end_um": 2.795738600618233,
+          "terminal_phase_by_slot": {
+            "0": 1.9925015010355376,
+            "2": 1.6225032210651742,
+            "4": 1.4676721951712715
+          }
+        }
+      ],
+      "common_qc": "PASS",
+      "archive_kind": "state_archive.partial.npz",
+      "archive_sha256": "ae33173752419948bf1671e23488875c872fe378a425ef876dcd5d011e22b1d4",
+      "first_open_saved_pose_s": 0.22964000000002763,
+      "brief_geometry_recovery": [
+        {
+          "start_s": 0.22976000000002766,
+          "end_s": 0.22996000000002773,
+          "duration_s": 0.00020000000000006124
+        },
+        {
+          "start_s": 0.23028000000002782,
+          "end_s": 0.23036000000002785,
+          "duration_s": 8.00000000000245e-05
+        }
+      ],
+      "only_slots_0_2_qualify_from_s": 0.3067999999998185,
+      "only_slots_0_2_qualify_through_s": 0.34,
+      "saved_trajectory_end_s": 0.3399999999997411,
+      "replay": {
+        "condition": "nf03_g1_smooth_guard60_root_bend075__slot2_minus5",
+        "source_archive_sha256": "b7be7cfddc4440a9c4ac0b55836f1313b70208492c689d758dae19aeeeb7d604",
+        "dt_s": 4e-06,
+        "comparison_max_coordinate_errors_m": {
+          "238200": 4.8294642278888e-18,
+          "239000": 1.0741701260164613e-17,
+          "240000": 3.447900551357833e-17
+        },
+        "last_accepted_s": 0.3399999999997411,
+        "requested_stop_s": 0.33999999999999997,
+        "accepted_replayed_steps": 25500,
+        "wall_time_s": 298.2405638329219,
+        "total_turns_by_slot": {
+          "0": 1.9925015010389178,
+          "2": 1.6225032210617703,
+          "4": 1.467672195175123
+        },
+        "phase_resolves_by_slot": {
+          "0": true,
+          "2": true,
+          "4": true
+        },
+        "common_qc": true,
+        "common_qc_failure": null,
+        "simulation_error": null
+      },
+      "terminal_checkpoint": {
+        "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_bend_phase_local_340ms/nf03_g1_smooth_guard60_root_bend075__slot2_minus5/terminal_checkpoint.npz",
+        "sha256": "cb3d81f36fa4cf99b1278b5385a20e53c283d8afd51ddb07d630d555b6c7520c"
+      }
+    },
+    {
+      "initial_slot2_phase": "0°",
+      "condition": "nf03_g1_smooth_guard60_root_bend075",
+      "snapshots": [
+        {
+          "target_s": 0.24,
+          "sample_s": 0.2400000000000308,
+          "bundle_length_um": 2.4856189552658763,
+          "pair_angle_deg": 19.025833043332653,
+          "common_axis_max_width_um": 0.3794998297158974,
+          "rear_start_um": 0.5937715264500073,
+          "rear_end_um": 3.047636018509147,
+          "terminal_phase_by_slot": {
+            "0": 1.5381012512843943,
+            "2": 1.3595559728389517,
+            "4": 1.2166493261288547
+          }
+        },
+        {
+          "target_s": 0.29,
+          "sample_s": 0.29000000000001835,
+          "bundle_length_um": 2.3712745713828105,
+          "pair_angle_deg": 24.179818357749756,
+          "common_axis_max_width_um": 0.4248796657095147,
+          "rear_start_um": 0.5949133994566124,
+          "rear_end_um": 2.9280420614633353,
+          "terminal_phase_by_slot": {
+            "0": 1.7761707695019515,
+            "2": 1.5044129536797617,
+            "4": 1.3724704903517546
+          }
+        },
+        {
+          "target_s": 0.34,
+          "sample_s": 0.33999999999999897,
+          "bundle_length_um": 2.0389094115801587,
+          "pair_angle_deg": 29.97901525127057,
+          "common_axis_max_width_um": 0.46289116190002166,
+          "rear_start_um": 0.7952400024506927,
+          "rear_end_um": 2.7982368653330845,
+          "terminal_phase_by_slot": {
+            "0": 1.9952032878174777,
+            "2": 1.6281863563711878,
+            "4": 1.4793458107426867
+          }
+        }
+      ],
+      "common_qc": "PASS",
+      "archive_kind": "state_archive.npz",
+      "archive_sha256": "420af0383dee7161b6b7a1115e4722a0da3034634205cf94bdbbfc0ec296b37d",
+      "first_open_saved_pose_s": 0.23328000000002874,
+      "brief_geometry_recovery": [
+        {
+          "start_s": 0.23340000000002878,
+          "end_s": 0.23360000000002884,
+          "duration_s": 0.00020000000000006124
+        },
+        {
+          "start_s": 0.23392000000002894,
+          "end_s": 0.23400000000002896,
+          "duration_s": 8.00000000000245e-05
+        }
+      ],
+      "only_slots_0_2_qualify_from_s": 0.3094400000000108,
+      "only_slots_0_2_qualify_through_s": 0.34,
+      "saved_trajectory_end_s": 0.4199999999995546
+    },
+    {
+      "initial_slot2_phase": "+5°",
+      "condition": "nf03_g1_smooth_guard60_root_bend075__slot2_plus5",
+      "snapshots": [
+        {
+          "target_s": 0.24,
+          "sample_s": 0.23999999999997418,
+          "bundle_length_um": 2.49351553981005,
+          "pair_angle_deg": 18.78436801791418,
+          "common_axis_max_width_um": 0.37753600125920594,
+          "rear_start_um": 0.597335611250811,
+          "rear_end_um": 3.0600680803490214,
+          "terminal_phase_by_slot": {
+            "0": 1.5392586416655416,
+            "2": 1.3630736153332803,
+            "4": 1.222541842739743
+          }
+        },
+        {
+          "target_s": 0.29,
+          "sample_s": 0.28999999999985765,
+          "bundle_length_um": 2.4071200442524803,
+          "pair_angle_deg": 23.873347663195684,
+          "common_axis_max_width_um": 0.4223045563224574,
+          "rear_start_um": 0.5739064020581671,
+          "rear_end_um": 2.9430049046295017,
+          "terminal_phase_by_slot": {
+            "0": 1.7758565521898266,
+            "2": 1.5119066338981582,
+            "4": 1.3801590976649758
+          }
+        },
+        {
+          "target_s": 0.34,
+          "sample_s": 0.3399999999997411,
+          "bundle_length_um": 2.070369483017479,
+          "pair_angle_deg": 29.67844358024299,
+          "common_axis_max_width_um": 0.4604438637583787,
+          "rear_start_um": 0.779169912571998,
+          "rear_end_um": 2.811767927057111,
+          "terminal_phase_by_slot": {
+            "0": 1.9962936526236603,
+            "2": 1.6332633326656316,
+            "4": 1.4920566326137206
+          }
+        }
+      ],
+      "common_qc": "PASS",
+      "archive_kind": "state_archive.partial.npz",
+      "archive_sha256": "a4c0475275a783ce9d9a3f831c0fdfa7ca7777d457c9a664e0126a56dc146035",
+      "first_open_saved_pose_s": 0.23728000000002997,
+      "brief_geometry_recovery": [
+        {
+          "start_s": 0.23740000000003,
+          "end_s": 0.23764000000003008,
+          "duration_s": 0.0002400000000000735
+        },
+        {
+          "start_s": 0.23796000000003018,
+          "end_s": 0.23799999999997884,
+          "duration_s": 3.999999994866443e-05
+        }
+      ],
+      "only_slots_0_2_qualify_from_s": 0.31239999999980544,
+      "only_slots_0_2_qualify_through_s": 0.34,
+      "saved_trajectory_end_s": 0.3399999999997411,
+      "replay": {
+        "condition": "nf03_g1_smooth_guard60_root_bend075__slot2_plus5",
+        "source_archive_sha256": "7826e61de880085bc6fe28a1c1ec6de625e8ee22abf013bd6c69e790de2335f7",
+        "dt_s": 4e-06,
+        "comparison_max_coordinate_errors_m": {
+          "238200": 3.602166426876522e-18,
+          "239000": 8.283955754367456e-18,
+          "240000": 3.21417769143077e-17
+        },
+        "last_accepted_s": 0.3399999999997411,
+        "requested_stop_s": 0.33999999999999997,
+        "accepted_replayed_steps": 25500,
+        "wall_time_s": 297.52229541691486,
+        "total_turns_by_slot": {
+          "0": 1.9962936526243733,
+          "2": 1.633263332669979,
+          "4": 1.492056632616022
+        },
+        "phase_resolves_by_slot": {
+          "0": true,
+          "2": true,
+          "4": true
+        },
+        "common_qc": true,
+        "common_qc_failure": null,
+        "simulation_error": null
+      },
+      "terminal_checkpoint": {
+        "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_bend_phase_local_340ms/nf03_g1_smooth_guard60_root_bend075__slot2_plus5/terminal_checkpoint.npz",
+        "sha256": "b9d8916aeb32b781abc9ff24550081d6d0acb4314f4cac82698320a4204bf0a0"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_bend_phase_240_340_fixed3d.png",
+      "sha256": "52686601771a0066f78f95bc1452539bd873a6621c8fdcb9f3425fddb0a045b1"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_bend_phase_240_340_geometry.png",
+      "sha256": "2ed75b459bf1695304425ae12b3cc8a08b2119b621c39f9ee8855d03a90a92f8"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_bend_phase_340ms_episode_diagnostics.json",
+      "sha256": "ec6f980f5f89850b11dcdc51457ce00e6dce65dfe495fb8907d220feb027997f"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_bend_420ms_bundle_episodes.json",
+      "sha256": "8eb9562a79702d196396e05d61bb95a4c1b894f0bc7b10b611dde8ade88013f7"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_bend_phase_local_340ms/diagnostic_result.json",
+      "sha256": "28d5561bc29a8f06c26f6c2856d63da42491c349cfcd24410d2b8fd2eeb79214"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/replay_bend_phase_to_340ms.py",
+      "sha256": "90a9e408b3909dc9f44ee56b3fec6df0428334c8826e6c88055ba2a084bfa327"
+    }
+  ],
+  "decision": "試した3位相でslot 4の離脱が残った。根元曲げ剛性0.075を長時間候補に追加しない。"
+}
