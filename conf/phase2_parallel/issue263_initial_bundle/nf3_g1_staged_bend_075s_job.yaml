@@ -1,0 +1,40 @@
+schema_version: 1
+job_id: issue263_nf3_g1_staged_bend_075s
+configs:
+- path: conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml
+  overrides:
+  - sweep.axes.contact_candidate.keys.torsion_scale=stiffness_scales.flag_torsion
+  - sweep.axes.contact_candidate.keys.phase=flagella.initial_phase_offsets_deg
+  - >-
+    sweep.axes.contact_candidate.values=[
+    {guard_m: 6.0e-8, amplitude_over_T: 1.0, torsion_scale: 0.65, phase: [0,0,0]},
+    {guard_m: 6.0e-8, amplitude_over_T: 1.0, torsion_scale: 0.65, phase: [0,-5,0]},
+    {guard_m: 6.0e-8, amplitude_over_T: 1.0, torsion_scale: 0.65, phase: [0,5,0]}]
+  - sweep.axes.contact_candidate.ids=[nf03_g1_staged_bend_phase0,nf03_g1_staged_bend_phase_minus5,nf03_g1_staged_bend_phase_plus5]
+  - 'sweep.axes.contact_candidate.labels=[Staged support and bend at 0 deg, Staged support and bend at -5 deg, Staged support and bend at +5 deg]'
+  - time.duration.value=18.75
+  - potentials.bend.root_stiffness_scale=0.025
+  - >-
+    potentials.bend.stiffness_schedule=[
+    {time_s: 0.410, root_triplet_stiffness_scales: [0.05, 0.05, 0.05]},
+    {time_s: 0.558, root_triplet_stiffness_scales: [0.05, 0.075, 0.05], flag_triplet_stiffness_scales: [1.0, 1.0, 1.0, 1.50]},
+    {time_s: 0.688, flag_triplet_stiffness_scales: [1.0, 1.0, 1.0, 1.50, 1.25]}]
+  - motor.torque_ramp_enabled=true
+  - motor.torque_ramp_duration_s=0.04
+  - motor.segment_force_placement=root_five
+  - 'motor.segment_force_placement_schedule=[{time_s: 0.20, placement: root_six}, {time_s: 0.558, placement: root_seven}]'
+  - base_overrides.output.archive_interval_s=0.0002
+  - base_overrides.output.checkpoint_interval_steps=250
+  - development_evaluation.expected_condition_count=3
+  - development_evaluation.short_screen.duration_s=0.75
+  - development_evaluation.short_screen.expected_steps=187500
+  - development_evaluation.short_screen.stop_on_common_qc_failure=true
+  - metadata.description=予約58の起動条件を保ち、558 ms・688 msの局所補強を初期姿勢から固定4 µsで再現する。
+conditions:
+- nf03_g1_staged_bend_phase0
+- nf03_g1_staged_bend_phase_minus5
+- nf03_g1_staged_bend_phase_plus5
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

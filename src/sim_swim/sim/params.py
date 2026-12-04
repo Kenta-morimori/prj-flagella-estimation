@@ -91,6 +91,33 @@ def _get(raw: dict[str, Any], key: str, default: Any) -> Any:
     return default if val in (None, "") else val
 
 
+def _ordered_time_changes(
+    raw: object, key: str, value_keys: tuple[str, ...]
+) -> tuple[tuple[float, dict[str, Any]], ...]:
+    if raw is None:
+        return ()
+    if not isinstance(raw, (list, tuple)):
+        raise ValueError(f"{key} requires a sequence of time changes")
+    changes = []
+    previous_time = 0.0
+    for entry in raw:
+        if not isinstance(entry, dict) or set(entry) - {"time_s", *value_keys}:
+            raise ValueError(f"{key} contains an invalid change")
+        time_s = entry.get("time_s")
+        if (
+            not isinstance(time_s, (int, float))
+            or isinstance(time_s, bool)
+            or not math.isfinite(time_s)
+            or time_s <= previous_time
+        ):
+            raise ValueError(
+                f"{key} times must be positive, finite and strictly increasing"
+            )
+        changes.append((float(time_s), entry))
+        previous_time = time_s
+    return tuple(changes)
+
+
 def _state_angles(
     raw: dict[str, Any] | None, default: dict[str, float]
 ) -> dict[str, float]:
@@ -411,6 +438,12 @@ class FluidParams:
 
 
 @dataclass(frozen=True)
+class MotorPlacementChange:
+    time_s: float
+    placement: str
+
+
+@dataclass(frozen=True)
 class MotorParams:
     """モータ設定。"""
 
@@ -428,6 +461,7 @@ class MotorParams:
     segment_force_placement: str = "distributed"
     segment_force_placement_after: str | None = None
     segment_force_placement_switch_s: float | None = None
+    segment_force_placement_schedule: tuple[MotorPlacementChange, ...] = ()
     root_three_distributed_fraction: float = 0.0
     root_three_proximal_five_fraction: float = 0.0
     torque_distribution_profile: str = MOTOR_TORQUE_DISTRIBUTION_PROFILE_DEFAULT
@@ -458,6 +492,13 @@ class SpringPotentialParams:
 
 
 @dataclass(frozen=True)
+class BendStiffnessChange:
+    time_s: float
+    root_triplet_stiffness_scales: tuple[float, ...] | None = None
+    flag_triplet_stiffness_scales: tuple[float, ...] | None = None
+
+
+@dataclass(frozen=True)
 class BendPotentialParams:
     """bendingポテンシャル設定。"""
 
@@ -469,6 +510,7 @@ class BendPotentialParams:
     root_triplet_stiffness_scales_after: tuple[float, ...] | None = None
     root_triplet_stiffness_switch_s: float | None = None
     flag_triplet_stiffness_scales: tuple[float, ...] | None = None
+    stiffness_schedule: tuple[BendStiffnessChange, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -1088,6 +1130,10 @@ class SimulationConfig:
             dynamics["segment_force_placement_switch_s"] = (
                 self.motor.segment_force_placement_switch_s
             )
+        if self.motor.segment_force_placement_schedule:
+            dynamics["segment_force_placement_schedule"] = [
+                asdict(change) for change in self.motor.segment_force_placement_schedule
+            ]
         if self.motor.root_three_distributed_fraction:
             dynamics["root_three_distributed_fraction"] = (
                 self.motor.root_three_distributed_fraction
@@ -1195,6 +1241,10 @@ class SimulationConfig:
             dynamics["flag_bend_triplet_stiffness_scales"] = list(
                 self.potentials.bend.flag_triplet_stiffness_scales
             )
+        if self.potentials.bend.stiffness_schedule:
+            dynamics["bend_stiffness_schedule"] = [
+                asdict(change) for change in self.potentials.bend.stiffness_schedule
+            ]
         manifest = {
             "dynamics": dynamics,
             "geometry": {"implementation_status": "implemented"},
@@ -1610,6 +1660,11 @@ class SimulationConfig:
             None,
         )
         add(
+            "potentials.bend.stiffness_schedule",
+            self.potentials.bend.stiffness_schedule,
+            (),
+        )
+        add(
             "potentials.torsion.root_response",
             self.potentials.torsion.root_response,
             "positional",
@@ -1882,6 +1937,21 @@ class SimulationConfig:
             )
         placement_after_raw = motor_raw.get("segment_force_placement_after")
         switch_s_raw = motor_raw.get("segment_force_placement_switch_s")
+        placement_schedule = []
+        for time_s, change in _ordered_time_changes(
+            motor_raw.get("segment_force_placement_schedule"),
+            "motor.segment_force_placement_schedule",
+            ("placement",),
+        ):
+            placement = change.get("placement")
+            if (
+                not isinstance(placement, str)
+                or placement not in ROOT_MOTOR_SUPPORT_COUNTS
+            ):
+                raise ValueError(
+                    "motor.segment_force_placement_schedule requires root placements"
+                )
+            placement_schedule.append(MotorPlacementChange(time_s, placement))
         motor = MotorParams(
             enabled=bool(_get(motor_raw, "enabled", True)),
             torque_Nm=float(_get(motor_raw, "torque_Nm", 2.5e-20)),
@@ -1927,6 +1997,7 @@ class SimulationConfig:
             segment_force_placement_switch_s=(
                 float(switch_s_raw) if switch_s_raw is not None else None
             ),
+            segment_force_placement_schedule=tuple(placement_schedule),
             root_three_distributed_fraction=float(
                 _get(motor_raw, "root_three_distributed_fraction", 0.0)
             ),
@@ -2049,6 +2120,27 @@ class SimulationConfig:
             )
         placement_after = motor.segment_force_placement_after
         switch_s = motor.segment_force_placement_switch_s
+        if motor.segment_force_placement_schedule:
+            if placement_after is not None or switch_s is not None:
+                raise ValueError("Use either motor placement schedule or single switch")
+            placements = (
+                motor.segment_force_placement,
+                *(
+                    change.placement
+                    for change in motor.segment_force_placement_schedule
+                ),
+            )
+            if (
+                placements[0] not in ROOT_MOTOR_SUPPORT_COUNTS
+                or any(
+                    a == b for a, b in zip(placements[:-1], placements[1:], strict=True)
+                )
+                or motor.root_three_distributed_fraction
+                or five_fraction
+            ):
+                raise ValueError(
+                    "A motor placement schedule requires distinct consecutive root supports without blending"
+                )
         if placement_after is not None or switch_s is not None:
             if switch_s is None or not math.isfinite(switch_s) or switch_s <= 0.0:
                 raise ValueError(
@@ -2189,8 +2281,7 @@ class SimulationConfig:
         if kb_over is None and "kb" in bend_raw:
             kb_over = float(bend_raw["kb"]) / max(thermal, 1e-30)
 
-        def root_triplet_scales(key: str) -> tuple[float, ...] | None:
-            raw_scales = bend_raw.get(key)
+        def root_triplet_scales(raw_scales, key: str) -> tuple[float, ...] | None:
             if raw_scales is None:
                 return None
             if not isinstance(raw_scales, (list, tuple)) or len(raw_scales) != 3:
@@ -2200,23 +2291,38 @@ class SimulationConfig:
                 raise ValueError(f"potentials.bend.{key} must be finite and positive")
             return scales
 
-        root_triplet_switch_s = bend_raw.get("root_triplet_stiffness_switch_s")
-        flag_triplet_scales = bend_raw.get("flag_triplet_stiffness_scales")
-        if flag_triplet_scales is not None:
-            if (
-                not isinstance(flag_triplet_scales, (list, tuple))
-                or not flag_triplet_scales
-            ):
+        def flag_triplet_scales(raw_scales) -> tuple[float, ...] | None:
+            if raw_scales is None:
+                return None
+            if not isinstance(raw_scales, (list, tuple)) or not raw_scales:
                 raise ValueError(
                     "potentials.bend.flag_triplet_stiffness_scales requires a nonempty sequence"
                 )
-            flag_triplet_scales = tuple(float(value) for value in flag_triplet_scales)
-            if not all(
-                math.isfinite(value) and value > 0 for value in flag_triplet_scales
-            ):
+            scales = tuple(float(value) for value in raw_scales)
+            if not all(math.isfinite(value) and value > 0 for value in scales):
                 raise ValueError(
                     "potentials.bend.flag_triplet_stiffness_scales must be finite and positive"
                 )
+            return scales
+
+        root_key = "root_triplet_stiffness_scales"
+        flag_key = "flag_triplet_stiffness_scales"
+        root_triplet_switch_s = bend_raw.get("root_triplet_stiffness_switch_s")
+        stiffness_schedule = []
+        for time_s, change in _ordered_time_changes(
+            bend_raw.get("stiffness_schedule"),
+            "potentials.bend.stiffness_schedule",
+            (root_key, flag_key),
+        ):
+            root_scales = root_triplet_scales(change.get(root_key), root_key)
+            flag_scales = flag_triplet_scales(change.get(flag_key))
+            if root_scales is None and flag_scales is None:
+                raise ValueError(
+                    "Each bend stiffness change requires root or flag triplet scales"
+                )
+            stiffness_schedule.append(
+                BendStiffnessChange(time_s, root_scales, flag_scales)
+            )
         bend = BendPotentialParams(
             kb_over_T=float(kb_over if kb_over is not None else 20.0),
             theta0_deg=_state_angles(
@@ -2226,17 +2332,19 @@ class SimulationConfig:
             root_response=str(bend_raw.get("root_response", "cosine")),
             root_stiffness_scale=float(bend_raw.get("root_stiffness_scale", 1.0)),
             root_triplet_stiffness_scales=root_triplet_scales(
-                "root_triplet_stiffness_scales"
+                bend_raw.get(root_key), root_key
             ),
             root_triplet_stiffness_scales_after=root_triplet_scales(
-                "root_triplet_stiffness_scales_after"
+                bend_raw.get("root_triplet_stiffness_scales_after"),
+                "root_triplet_stiffness_scales_after",
             ),
             root_triplet_stiffness_switch_s=(
                 float(root_triplet_switch_s)
                 if root_triplet_switch_s is not None
                 else None
             ),
-            flag_triplet_stiffness_scales=flag_triplet_scales,
+            flag_triplet_stiffness_scales=flag_triplet_scales(bend_raw.get(flag_key)),
+            stiffness_schedule=tuple(stiffness_schedule),
         )
         if bend.root_response not in {"cosine", "normalized_tangent"}:
             raise ValueError(
@@ -2260,6 +2368,10 @@ class SimulationConfig:
             bend.root_stiffness_scale != 1.0
             or bend.root_triplet_stiffness_scales is not None
             or bend.root_triplet_stiffness_scales_after is not None
+            or any(
+                change.root_triplet_stiffness_scales is not None
+                for change in bend.stiffness_schedule
+            )
         ) and flagella.initial_bundle_mode != "axis_transition_rear":
             raise ValueError(
                 "Root bending stiffness scales require fixed axis_transition_rear "
@@ -2267,6 +2379,10 @@ class SimulationConfig:
             )
         switch_s = bend.root_triplet_stiffness_switch_s
         after = bend.root_triplet_stiffness_scales_after
+        if bend.stiffness_schedule and (switch_s is not None or after is not None):
+            raise ValueError(
+                "Use either bend stiffness schedule or single root stiffness switch"
+            )
         if (switch_s is None) != (after is None):
             raise ValueError(
                 "root_triplet_stiffness_scales_after and root_triplet_stiffness_switch_s "

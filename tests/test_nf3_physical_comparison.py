@@ -244,6 +244,57 @@ def test_root_motor_placement_switch_follows_accepted_time():
         )
 
 
+def test_scheduled_root_motor_support_matches_static_forces_at_boundaries():
+    _, _, cfgs = configs()
+    start = cfgs[1].with_overrides({"motor": {"segment_force_placement": "root_five"}})
+    switches = [
+        {"time_s": 0.20, "placement": "root_six"},
+        {"time_s": 0.558, "placement": "root_seven"},
+    ]
+    scheduled = start.with_overrides(
+        {"motor": {"segment_force_placement_schedule": switches}}
+    )
+    assert scheduled.with_overrides({}).motor == scheduled.motor
+    engine = DynamicsEngine(ModelBuilder(scheduled).build(), scheduled)
+    for time_s, placement in (
+        (0.20 - start.dt_s, "root_five"),
+        (0.20, "root_six"),
+        (0.558 - start.dt_s, "root_six"),
+        (0.558, "root_seven"),
+    ):
+        static = start.with_overrides({"motor": {"segment_force_placement": placement}})
+        reference = DynamicsEngine(ModelBuilder(static).build(), static)
+        engine.t_star = reference.t_star = np.nextafter(time_s / start.tau_s, 0.0)
+        engine.model.positions_m = reference.model.positions_m.copy()
+        for destination, source in zip(
+            engine.local_twist_orientations,
+            reference.local_twist_orientations,
+            strict=True,
+        ):
+            destination[:] = source
+        np.testing.assert_array_equal(
+            engine.step(start.dt_star).motor_forces,
+            reference.step(start.dt_star).motor_forces,
+        )
+    assert (
+        scheduled.implementation_manifest()["dynamics"][
+            "segment_force_placement_schedule"
+        ]
+        == switches
+    )
+    with pytest.raises(
+        ValueError, match="either motor placement schedule or single switch"
+    ):
+        scheduled.with_overrides(
+            {
+                "motor": {
+                    "segment_force_placement_after": "root_six",
+                    "segment_force_placement_switch_s": 0.2,
+                }
+            }
+        )
+
+
 def test_lever_guard_is_opt_in_and_rejects_incompatible_motor_options():
     _, _, cfgs = configs()
     base = cfgs[1]

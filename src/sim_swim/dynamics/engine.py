@@ -149,68 +149,30 @@ class DynamicsEngine:
         self.b_m = b_m
         self.k_bend = cfg.potentials.bend.kb_over_T * torque
         bend = cfg.potentials.bend
-        self.root_bend_factors = None
-        self.root_bend_factors_after = None
-        initial_scales = bend.root_triplet_stiffness_scales
-        final_scales = bend.root_triplet_stiffness_scales_after
+        root_scales = bend.root_triplet_stiffness_scales
+        flag_scales = bend.flag_triplet_stiffness_scales
+        self.root_bend_factors = self._make_bend_factors(root_scales, flag_scales)
         if (
-            bend.root_response == "normalized_tangent"
-            or bend.root_stiffness_scale != 1.0
-            or initial_scales is not None
-            or final_scales is not None
+            self.root_bend_factors is None
+            and bend.root_triplet_stiffness_scales_after is not None
         ):
-            if not model.root_bending_rest_rad:
-                raise ValueError(
-                    "Root bend calibration needs fixed natural root angles"
-                )
             self.root_bend_factors = np.ones(len(model.bending_triplets))
-            if final_scales is not None:
-                self.root_bend_factors_after = self.root_bend_factors.copy()
-            for row in model.root_bending_rest_rad:
-                self.root_bend_factors[row] = bend.root_stiffness_scale
-                if initial_scales is not None or final_scales is not None:
-                    flag = int(model.bending_flag_ids[row])
-                    first = model.bending_triplets[row, 0]
-                    start = np.flatnonzero(model.flagella_indices[flag] == first).item()
-                    if initial_scales is not None:
-                        self.root_bend_factors[row] = initial_scales[start]
-                    if final_scales is not None:
-                        self.root_bend_factors_after[row] = final_scales[start]
-        if bend.root_response == "normalized_tangent":
-            normal = math.radians(bend.theta0_deg["normal"])
-            for row, target in model.root_bending_rest_rad.items():
-                denominator = math.sin(target) ** 2
-                if denominator <= 1e-8:
-                    raise ValueError(
-                        "Normalized root bend has a degenerate natural angle"
-                    )
-                normalization = math.sin(normal) ** 2 / denominator
-                self.root_bend_factors[row] *= normalization
-                if self.root_bend_factors_after is not None:
-                    self.root_bend_factors_after[row] *= normalization
-        if bend.flag_triplet_stiffness_scales is not None:
-            scales = bend.flag_triplet_stiffness_scales
-            if self.root_bend_factors is None:
-                self.root_bend_factors = np.ones(len(model.bending_triplets))
-            for chain in model.flagella_indices:
-                if len(scales) > len(chain) - 2:
-                    raise ValueError(
-                        "Flag bend stiffness scales exceed the number of filament triplets"
-                    )
-                for start, factor in enumerate(scales):
-                    if factor == 1.0:
-                        continue
-                    triplet = chain[start : start + 3]
-                    rows = np.flatnonzero(
-                        np.all(model.bending_triplets == triplet, axis=1)
-                    )
-                    if len(rows) != 1:
-                        raise ValueError(
-                            "Flag bend stiffness scale needs a unique triplet"
-                        )
-                    self.root_bend_factors[rows] *= factor
-                    if self.root_bend_factors_after is not None:
-                        self.root_bend_factors_after[rows] *= factor
+        self.root_bend_factors_after = (
+            self._make_bend_factors(
+                bend.root_triplet_stiffness_scales_after, flag_scales
+            )
+            if bend.root_triplet_stiffness_scales_after is not None
+            else None
+        )
+        self.bend_factor_schedule: list[tuple[float, np.ndarray | None]] = []
+        for change in bend.stiffness_schedule:
+            if change.root_triplet_stiffness_scales is not None:
+                root_scales = change.root_triplet_stiffness_scales
+            if change.flag_triplet_stiffness_scales is not None:
+                flag_scales = change.flag_triplet_stiffness_scales
+            self.bend_factor_schedule.append(
+                (change.time_s, self._make_bend_factors(root_scales, flag_scales))
+            )
         self.k_torsion = cfg.potentials.torsion.kt_over_T * torque
         self.torsion_fd_eps_m = max(cfg.potentials.torsion.fd_eps_over_b * b_m, 1e-12)
         self.k_hook = cfg.hook.kb_over_T * torque
@@ -454,6 +416,59 @@ class DynamicsEngine:
     def _hook_attach_first_rest_lengths_m(self) -> np.ndarray:
         return self._hook_pair_rest_lengths_m(pair="attach_first")
 
+    def _make_bend_factors(
+        self,
+        root_scales: tuple[float, ...] | None,
+        flag_scales: tuple[float, ...] | None,
+    ) -> np.ndarray | None:
+        bend = self.cfg.potentials.bend
+        model = self.model
+        normalized = bend.root_response == "normalized_tangent"
+        root_calibrated = (
+            normalized or bend.root_stiffness_scale != 1.0 or root_scales is not None
+        )
+        if not root_calibrated and flag_scales is None:
+            return None
+        factors = np.ones(len(model.bending_triplets))
+        if root_calibrated:
+            if not model.root_bending_rest_rad:
+                raise ValueError(
+                    "Root bend calibration needs fixed natural root angles"
+                )
+            for row, target in model.root_bending_rest_rad.items():
+                factors[row] = bend.root_stiffness_scale
+                if root_scales is not None:
+                    flag = int(model.bending_flag_ids[row])
+                    first = model.bending_triplets[row, 0]
+                    start = np.flatnonzero(model.flagella_indices[flag] == first).item()
+                    factors[row] = root_scales[start]
+                if normalized:
+                    denominator = math.sin(target) ** 2
+                    if denominator <= 1e-8:
+                        raise ValueError(
+                            "Normalized root bend has a degenerate natural angle"
+                        )
+                    normal = math.radians(bend.theta0_deg["normal"])
+                    factors[row] *= math.sin(normal) ** 2 / denominator
+        if flag_scales is not None:
+            for chain in model.flagella_indices:
+                if len(flag_scales) > len(chain) - 2:
+                    raise ValueError(
+                        "Flag bend stiffness scales exceed the number of filament triplets"
+                    )
+                for start, factor in enumerate(flag_scales):
+                    if factor != 1.0:
+                        triplet = chain[start : start + 3]
+                        rows = np.flatnonzero(
+                            np.all(model.bending_triplets == triplet, axis=1)
+                        )
+                        if len(rows) != 1:
+                            raise ValueError(
+                                "Flag bend stiffness scale needs a unique triplet"
+                            )
+                        factors[rows] *= factor
+        return factors
+
     def _bend_coefficients(self, base: float, rows: np.ndarray, dt_s: float):
         factors = self.root_bend_factors
         switch_s = self.cfg.potentials.bend.root_triplet_stiffness_switch_s
@@ -463,6 +478,10 @@ class DynamicsEngine:
             and self._time_switch_reached(switch_s, dt_s)
         ):
             factors = self.root_bend_factors_after
+        for time_s, scheduled_factors in reversed(self.bend_factor_schedule):
+            if self._time_switch_reached(time_s, dt_s):
+                factors = scheduled_factors
+                break
         if factors is None:
             return base
         return base * factors[rows]
@@ -691,6 +710,9 @@ class DynamicsEngine:
 
     def _motor_segment_force_placement(self, dt_s: float) -> str:
         motor = self.cfg.motor
+        for change in reversed(motor.segment_force_placement_schedule):
+            if self._time_switch_reached(change.time_s, dt_s):
+                return change.placement
         switch_s = motor.segment_force_placement_switch_s
         if switch_s is not None and motor.segment_force_placement_after is not None:
             if self._time_switch_reached(switch_s, dt_s):

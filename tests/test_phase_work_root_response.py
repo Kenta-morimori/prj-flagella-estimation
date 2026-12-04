@@ -548,3 +548,78 @@ def test_flag_triplet_multiplier_is_applied_on_both_sides_of_root_switch():
         cfg.with_overrides(
             {"potentials": {"bend": {"flag_triplet_stiffness_scales": [0.0]}}}
         )
+
+
+def test_scheduled_bend_changes_match_static_coefficients_at_accepted_time():
+    cfg = configurations()[0].with_overrides(
+        {"potentials": {"bend": {"root_stiffness_scale": 0.025}}}
+    )
+    first_root = [0.05, 0.05, 0.05]
+    second_root = [0.05, 0.075, 0.05]
+    first_flag = [1.0, 1.0, 1.0, 1.50]
+    second_flag = [*first_flag, 1.25]
+    scheduled = cfg.with_overrides(
+        {
+            "potentials": {
+                "bend": {
+                    "stiffness_schedule": [
+                        {"time_s": 0.41, "root_triplet_stiffness_scales": first_root},
+                        {
+                            "time_s": 0.558,
+                            "root_triplet_stiffness_scales": second_root,
+                            "flag_triplet_stiffness_scales": first_flag,
+                        },
+                        {"time_s": 0.688, "flag_triplet_stiffness_scales": second_flag},
+                    ]
+                }
+            }
+        }
+    )
+    assert scheduled.with_overrides({}).potentials.bend == scheduled.potentials.bend
+    engine = DynamicsEngine(ModelBuilder(scheduled).build(), scheduled)
+    rows = np.arange(len(engine.model.bending_triplets))
+    for time_s, root, flag in (
+        (0.41 - cfg.dt_s, None, None),
+        (0.41, first_root, None),
+        (0.558 - cfg.dt_s, first_root, None),
+        (0.558, second_root, first_flag),
+        (0.688 - cfg.dt_s, second_root, first_flag),
+        (0.688, second_root, second_flag),
+    ):
+        static = cfg.with_overrides(
+            {
+                "potentials": {
+                    "bend": {
+                        "root_triplet_stiffness_scales": root,
+                        "flag_triplet_stiffness_scales": flag,
+                    }
+                }
+            }
+        )
+        reference = DynamicsEngine(ModelBuilder(static).build(), static)
+        engine.t_star = np.nextafter(time_s / cfg.tau_s, 0.0)
+        np.testing.assert_array_equal(
+            engine._bend_coefficients(1.0, rows, cfg.dt_s),
+            reference._bend_coefficients(1.0, rows, cfg.dt_s),
+        )
+    changes = scheduled.implementation_manifest()["dynamics"]["bend_stiffness_schedule"]
+    assert [change["time_s"] for change in changes] == [0.41, 0.558, 0.688]
+    with pytest.raises(ValueError, match="strictly increasing"):
+        cfg.with_overrides(
+            {
+                "potentials": {
+                    "bend": {
+                        "stiffness_schedule": [
+                            {
+                                "time_s": 0.688,
+                                "flag_triplet_stiffness_scales": first_flag,
+                            },
+                            {
+                                "time_s": 0.558,
+                                "flag_triplet_stiffness_scales": second_flag,
+                            },
+                        ]
+                    }
+                }
+            }
+        )

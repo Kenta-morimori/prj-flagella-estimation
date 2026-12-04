@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "時刻指定の駆動分配と曲げ剛性の段階切り替えを実装し、予約58の起動と保存姿勢からの補強を初期姿勢から再現する並列設定を用意した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "0°・±5°の各750 msを初期姿勢から通す正式な短期実行と、複数周期にわたる候補判定は進行中の検証に残る。"
+  ],
+  "tests_reviewed": [
+    "駆動の分配と曲げの段階切り替えを固定設定と比較した境界テストを含む、関連テスト93件が合格。",
+    "0°の保存軌道で、起動区間と200・410・558・688 msの4切り替え前後の計5窓を固定4 µsで再計算し、最大座標差9.31×10⁻¹⁸ m。",
+    "段階比較の0°・±5°の初期離隔、実効3ワーカー、条件別の保存先、数値ライブラリの各1スレッドをMacで確認。",
+    "Ruffとgit diff --checkが合格。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [],
+  "user_review_points": [],
+  "adr_required": false,
+  "adr_reason": "既存の受理時刻による単一切り替えを保持したまま、検証用の任意の複数時刻を設定で表現する変更。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "同一固定版のcs10実行前計画を照合する。",
+    "0°・±5°の750 msを共通QCで検証し、後方重なりと回転から長時間段階への移行を判断する。"
+  ]
+}
