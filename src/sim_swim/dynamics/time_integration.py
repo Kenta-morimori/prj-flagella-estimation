@@ -104,6 +104,8 @@ def torsion_exponential_step(
     mobility: np.ndarray,
     drift_m_s: np.ndarray,
     dt_s: float,
+    *,
+    spring_tangent_basis: np.ndarray | None = None,
 ) -> tuple[np.ndarray, float]:
     """Advance the full drift with a frozen Gauss–Newton torsion Jacobian.
 
@@ -115,9 +117,13 @@ def torsion_exponential_step(
     frozen trajectory dissipates F(x)·d - 0.5 |B d|².
     """
     drift = drift_m_s.reshape(-1)
-    if dt_s == 0 or len(quads) == 0:
+    if dt_s == 0:
         return (dt_s * drift).reshape(positions_m.shape), 0.0
     basis = weighted_dihedral_gradients(positions_m, quads, stiffness_J)
+    if spring_tangent_basis is not None and len(spring_tangent_basis):
+        basis = np.vstack((basis, spring_tangent_basis))
+    if not len(basis):
+        return (dt_s * drift).reshape(positions_m.shape), 0.0
     response = mobility @ basis.T
     rates, modes = np.linalg.eigh(dt_s * (basis @ response))
     phi2 = phi2_negative(rates)

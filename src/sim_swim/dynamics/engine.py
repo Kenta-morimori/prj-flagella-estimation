@@ -870,11 +870,14 @@ class DynamicsEngine:
             dt_star: 無次元時間刻み（dt/tau）。
         """
 
-        if not self.cfg.time.uses_contact_integration:
+        if (
+            not self.cfg.time.uses_contact_integration
+            and self.cfg.time.integration_method != "torsion_exponential"
+        ):
             return self._step(dt_star)
 
-        # The contact solve may reject an unresolved crossing. A retry must
-        # start with the same motor, polymorph and observation history.
+        # A frozen step can fail after updating motor state. Preserve the
+        # accepted state for checkpointing and retries.
         arrays = [
             self.model.flag_states,
             self.model.torque_signs,
@@ -1266,6 +1269,17 @@ class DynamicsEngine:
         brownian_disp = xi.reshape((-1, 3))
         frozen_dissipation = None
         contact_dissipation = None
+        tangent_options = {}
+        if spring_scales is not None and tangent_threshold is not None:
+            tangent_options["spring_tangent_basis"] = weighted_spring_tangents(
+                pos_before,
+                self.model.spring_pairs,
+                self.model.spring_rest_lengths_m,
+                spring_scales,
+                self.spring_s,
+                tangent_threshold,
+                clamp_eps=_SPRING_CLAMP_EPS,
+            )
         if self.cfg.time.uses_contact_integration:
             if self.cfg.time.integration_method == "torsion_event_contact":
                 from sim_swim.dynamics.contact_events import (
@@ -1276,17 +1290,6 @@ class DynamicsEngine:
                     discrete_contact_step as integrate_contact,
                 )
 
-            contact_options = {}
-            if spring_scales is not None and tangent_threshold is not None:
-                contact_options["spring_tangent_basis"] = weighted_spring_tangents(
-                    pos_before,
-                    self.model.spring_pairs,
-                    self.model.spring_rest_lengths_m,
-                    spring_scales,
-                    self.spring_s,
-                    tangent_threshold,
-                    clamp_eps=_SPRING_CLAMP_EPS,
-                )
             delta, contact_dissipation = integrate_contact(
                 pos_before,
                 self.integration_torsion_quads,
@@ -1302,7 +1305,7 @@ class DynamicsEngine:
                 ),  # Same decay floor as the instantaneous force.
                 self.repulsion_cutoff_m,
                 dt_s,
-                **contact_options,
+                **tangent_options,
             )
             pos_after = pos_before + delta
             if dt_s:
@@ -1317,6 +1320,7 @@ class DynamicsEngine:
                 mobility,
                 drift,
                 dt_s,
+                **tangent_options,
             )
             frozen_dissipation = float(np.sum(forces * delta)) - stiffness_work
             pos_after = pos_before + delta

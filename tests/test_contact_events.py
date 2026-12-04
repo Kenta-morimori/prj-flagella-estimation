@@ -25,7 +25,10 @@ from sim_swim.dynamics.contact_integration import (
     _instantaneous_distance_gradient,
 )
 from sim_swim.dynamics.engine import DynamicsEngine
-from sim_swim.dynamics.time_integration import weighted_spring_tangents
+from sim_swim.dynamics.time_integration import (
+    torsion_exponential_step,
+    weighted_spring_tangents,
+)
 from sim_swim.model.builder import ModelBuilder
 from sim_swim.sim.params import SimulationConfig
 
@@ -70,6 +73,25 @@ def test_axial_spring_tangent_relaxes_drift_over_the_full_contact_step(
     step = -np.expm1(-2.0 * tangent * dt) / (2.0 * tangent)
     np.testing.assert_allclose(delta, forces * step, atol=1e-15)
     assert dissipated == pytest.approx(2.0 * step - 2.0 * tangent * step**2)
+
+
+def test_axial_spring_tangent_in_smooth_frozen_update():
+    positions = np.zeros((2, 3))
+    drift = np.array([[-1.0, 0.0, 0.0], [1.0, 0.0, 0.0]])
+    basis = (2.0 * drift).reshape(1, -1)
+    dt = 0.1
+    delta, energy = torsion_exponential_step(
+        positions,
+        np.empty((0, 4), dtype=int),
+        np.empty(0),
+        np.eye(6),
+        drift,
+        dt,
+        spring_tangent_basis=basis,
+    )
+    step = -np.expm1(-8.0 * dt) / 8.0
+    np.testing.assert_allclose(delta, drift * step, atol=1e-15)
+    assert energy == pytest.approx(8.0 * step**2)
 
 
 def test_almost_dependent_contact_reactions_keep_the_small_normal_direction():

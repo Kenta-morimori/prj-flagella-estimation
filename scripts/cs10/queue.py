@@ -274,7 +274,31 @@ def _manifest_succeeded(record: dict[str, Any]) -> tuple[bool, str]:
         or not records
         or any(record.get("status") != "succeeded" for record in records)
     ):
-        return False, "job manifest reports incomplete or failed configs"
+        failures = []
+        for item in records:
+            if item.get("status") == "succeeded":
+                continue
+            condition_id = item.get("condition_id")
+            output_dir = item.get("output_dir")
+            if not condition_id or not output_dir:
+                continue
+            condition = Path(output_dir) / condition_id
+            if not condition.resolve().is_relative_to(root.resolve()):
+                continue
+            try:
+                failure = json.loads((condition / "failure_record.json").read_text())
+                cause = str(failure["error"]).replace("\n", " ")
+                checkpoint = failure.get("checkpoint") or {}
+                step = checkpoint.get("last_accepted_step")
+                attempted = checkpoint.get("attempted_step")
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                continue
+            failures.append(
+                f"{condition_id}: {cause} (accepted step {step}, attempted step {attempted})"
+            )
+        return False, "; ".join(
+            failures
+        ) or "job manifest reports incomplete or failed configs"
     if not completion.is_file():
         return True, "job manifest completed"
     campaign = json.loads(completion.read_text(encoding="utf-8"))

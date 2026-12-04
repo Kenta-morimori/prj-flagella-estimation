@@ -72,15 +72,18 @@ class RotationDiagnosticsRecorder:
         self.fit_max = np.zeros_like(self.phase)
         self.valid = np.ones_like(self.phase, dtype=bool)
         self.motor_work = 0.0
-        self.motor_work_abs = 0.0 if discrete_contact_work else None
+        self.motor_work_abs = (
+            0.0 if discrete_contact_work or frozen_torsion_work else None
+        )
         self.total_work = 0.0
         self.dissipation_column = None
         definition = {}
-        if discrete_contact_work:
-            self.dissipation_column = "frozen_discrete_contact_dissipation_J"
+        if self.motor_work_abs is not None:
             definition["motor_work_abs_J"] = (
                 "Accumulated absolute motor work per internal step, sum |F_motor(prestep) dot displacement|, in joules."
             )
+        if discrete_contact_work:
+            self.dissipation_column = "frozen_discrete_contact_dissipation_J"
             definition[self.dissipation_column] = (
                 "Accumulated dissipation of the frozen torsion system driven by "
                 "the step-averaged discrete contact force (J). The total_force_work_J "
@@ -98,7 +101,7 @@ class RotationDiagnosticsRecorder:
         self.path = output_dir / "rotation_diagnostics.csv"
         self.file = self.path.open("w", newline="")
         fields = ["t_s", "motor_work_J", "total_force_work_J"]
-        if discrete_contact_work:
+        if self.motor_work_abs is not None:
             fields.append("motor_work_abs_J")
         if self.dissipation_column:
             fields.append(self.dissipation_column)

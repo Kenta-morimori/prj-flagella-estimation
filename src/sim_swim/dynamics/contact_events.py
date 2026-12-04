@@ -30,6 +30,18 @@ _OUTSIDE, _FACE, _INSIDE = 1, 0, -1
 _PARTITION_TRIAL_RHS_EVALUATIONS = 2048
 
 
+class ContactWorkBalanceError(RuntimeError):
+    def __init__(self, balance: float, loss: float, tolerance: float, stored: bool):
+        super().__init__("Frozen contact work differs from dissipation")
+        self.work_evidence = {
+            "available_work_J": float(balance),
+            "dissipation_J": float(loss),
+            "residual_J": float(balance - loss),
+            "tolerance_J": float(tolerance),
+            "stored_endpoint": stored,
+        }
+
+
 class _ContactPartitionAccepted(Exception):
     """Unwind the adaptive integrator when the full-step partition is valid."""
 
@@ -371,7 +383,7 @@ class _FrozenContacts:
             )
             tolerance = max(1e-10 * self.energy_unit, 1e-8 * max(abs(balance), loss))
             if abs(balance - loss) > tolerance:
-                raise RuntimeError("Frozen contact work differs from dissipation")
+                raise ContactWorkBalanceError(balance, loss, tolerance, stored)
 
 
 def _potential(gaps, cutoff_force, decay):

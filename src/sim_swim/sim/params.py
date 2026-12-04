@@ -576,12 +576,13 @@ class TimeParams:
             )
         threshold = self.spring_tangent_activation_fraction
         if threshold is not None and (
-            self.integration_method != "torsion_event_contact"
+            self.integration_method
+            not in ("torsion_event_contact", "torsion_exponential")
             or not 0.0 <= threshold < 1.0
         ):
             raise ValueError(
                 "time.integration.spring_tangent_activation_fraction must be in "
-                "[0, 1) and requires torsion_event_contact"
+                "[0, 1) and requires torsion_event_contact or torsion_exponential"
             )
 
     @property

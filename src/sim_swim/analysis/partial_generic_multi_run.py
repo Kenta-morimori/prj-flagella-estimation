@@ -15,6 +15,8 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+import numpy as np
+
 from sim_swim.analysis.multi_run_campaign import (
     apply_campaign_cli_overrides,
     build_campaign_conditions,
@@ -121,10 +123,20 @@ def export_completed_campaign(
             hydrodynamics_enabled=cfg.hydrodynamics.enabled,
         )
         if partial:
+            observed_final_t_s = _read_json(summary_path)["execution"].get(
+                "observed_final_t_s"
+            )
+            with np.load(archive_path, allow_pickle=False) as archive:
+                final_frame_t_s = float(archive["t"][-1])
             record["partial_evidence"] = {
                 "status": "partial",
                 "state_archive": str(archive_path),
                 "trajectory": str(trajectory_path),
+                "last_accepted_t_s": observed_final_t_s,
+                "final_frame_t_s": final_frame_t_s,
+                "final_frame_lag_s": max(0.0, observed_final_t_s - final_frame_t_s)
+                if observed_final_t_s is not None
+                else None,
                 "hydrodynamics": {
                     "status": "not_checkpointed",
                     "flow_overlay_supported": False,
