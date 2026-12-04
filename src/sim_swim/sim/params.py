@@ -468,6 +468,7 @@ class BendPotentialParams:
     root_triplet_stiffness_scales: tuple[float, ...] | None = None
     root_triplet_stiffness_scales_after: tuple[float, ...] | None = None
     root_triplet_stiffness_switch_s: float | None = None
+    flag_triplet_stiffness_scales: tuple[float, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -1190,6 +1191,10 @@ class SimulationConfig:
             dynamics["root_bend_triplet_stiffness_switch_s"] = (
                 self.potentials.bend.root_triplet_stiffness_switch_s
             )
+        if self.potentials.bend.flag_triplet_stiffness_scales is not None:
+            dynamics["flag_bend_triplet_stiffness_scales"] = list(
+                self.potentials.bend.flag_triplet_stiffness_scales
+            )
         manifest = {
             "dynamics": dynamics,
             "geometry": {"implementation_status": "implemented"},
@@ -1597,6 +1602,11 @@ class SimulationConfig:
         add(
             "potentials.bend.root_triplet_stiffness_switch_s",
             self.potentials.bend.root_triplet_stiffness_switch_s,
+            None,
+        )
+        add(
+            "potentials.bend.flag_triplet_stiffness_scales",
+            self.potentials.bend.flag_triplet_stiffness_scales,
             None,
         )
         add(
@@ -2191,6 +2201,22 @@ class SimulationConfig:
             return scales
 
         root_triplet_switch_s = bend_raw.get("root_triplet_stiffness_switch_s")
+        flag_triplet_scales = bend_raw.get("flag_triplet_stiffness_scales")
+        if flag_triplet_scales is not None:
+            if (
+                not isinstance(flag_triplet_scales, (list, tuple))
+                or not flag_triplet_scales
+            ):
+                raise ValueError(
+                    "potentials.bend.flag_triplet_stiffness_scales requires a nonempty sequence"
+                )
+            flag_triplet_scales = tuple(float(value) for value in flag_triplet_scales)
+            if not all(
+                math.isfinite(value) and value > 0 for value in flag_triplet_scales
+            ):
+                raise ValueError(
+                    "potentials.bend.flag_triplet_stiffness_scales must be finite and positive"
+                )
         bend = BendPotentialParams(
             kb_over_T=float(kb_over if kb_over is not None else 20.0),
             theta0_deg=_state_angles(
@@ -2210,6 +2236,7 @@ class SimulationConfig:
                 if root_triplet_switch_s is not None
                 else None
             ),
+            flag_triplet_stiffness_scales=flag_triplet_scales,
         )
         if bend.root_response not in {"cosine", "normalized_tangent"}:
             raise ValueError(

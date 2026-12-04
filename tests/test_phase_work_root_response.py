@@ -505,3 +505,46 @@ def test_root_triplet_stiffness_switch_matches_the_static_configs():
         cfg.with_overrides(
             {"potentials": {"bend": {"root_triplet_stiffness_scales_after": scales}}}
         )
+
+
+def test_flag_triplet_multiplier_is_applied_on_both_sides_of_root_switch():
+    cfg = configurations()[0].with_overrides(
+        {
+            "potentials": {
+                "bend": {
+                    "root_triplet_stiffness_scales_after": [0.05, 0.05, 0.05],
+                    "root_triplet_stiffness_switch_s": 0.41,
+                }
+            }
+        }
+    )
+    scales = [1.0, 1.0, 1.0, 1.25]
+    modified = cfg.with_overrides(
+        {"potentials": {"bend": {"flag_triplet_stiffness_scales": scales}}}
+    )
+    model = ModelBuilder(modified).build()
+    baseline = DynamicsEngine(ModelBuilder(cfg).build(), cfg)
+    candidate = DynamicsEngine(model, modified)
+    rows = np.arange(len(model.bending_triplets))
+    affected = [
+        np.flatnonzero(np.all(model.bending_triplets == chain[3:6], axis=1)).item()
+        for chain in model.flagella_indices
+    ]
+    assert affected
+    for time_s in (0.12, 0.46):
+        baseline.t_star = candidate.t_star = time_s / cfg.tau_s
+        expected = baseline._bend_coefficients(1.0, rows, cfg.dt_s)
+        expected[affected] *= 1.25
+        np.testing.assert_array_equal(
+            candidate._bend_coefficients(1.0, rows, cfg.dt_s), expected
+        )
+    assert (
+        modified.implementation_manifest()["dynamics"][
+            "flag_bend_triplet_stiffness_scales"
+        ]
+        == scales
+    )
+    with pytest.raises(ValueError, match="must be finite and positive"):
+        cfg.with_overrides(
+            {"potentials": {"bend": {"flag_triplet_stiffness_scales": [0.0]}}}
+        )

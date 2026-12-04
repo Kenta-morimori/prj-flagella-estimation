@@ -188,6 +188,29 @@ class DynamicsEngine:
                 self.root_bend_factors[row] *= normalization
                 if self.root_bend_factors_after is not None:
                     self.root_bend_factors_after[row] *= normalization
+        if bend.flag_triplet_stiffness_scales is not None:
+            scales = bend.flag_triplet_stiffness_scales
+            if self.root_bend_factors is None:
+                self.root_bend_factors = np.ones(len(model.bending_triplets))
+            for chain in model.flagella_indices:
+                if len(scales) > len(chain) - 2:
+                    raise ValueError(
+                        "Flag bend stiffness scales exceed the number of filament triplets"
+                    )
+                for start, factor in enumerate(scales):
+                    if factor == 1.0:
+                        continue
+                    triplet = chain[start : start + 3]
+                    rows = np.flatnonzero(
+                        np.all(model.bending_triplets == triplet, axis=1)
+                    )
+                    if len(rows) != 1:
+                        raise ValueError(
+                            "Flag bend stiffness scale needs a unique triplet"
+                        )
+                    self.root_bend_factors[rows] *= factor
+                    if self.root_bend_factors_after is not None:
+                        self.root_bend_factors_after[rows] *= factor
         self.k_torsion = cfg.potentials.torsion.kt_over_T * torque
         self.torsion_fd_eps_m = max(cfg.potentials.torsion.fd_eps_over_b * b_m, 1e-12)
         self.k_hook = cfg.hook.kb_over_T * torque

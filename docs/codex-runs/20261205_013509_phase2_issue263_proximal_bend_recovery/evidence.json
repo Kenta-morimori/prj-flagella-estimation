@@ -1,0 +1,131 @@
+{
+  "source_issue": 263,
+  "source_reservation": 58,
+  "simulation_commit": "173312ba2009c2f33c4390d3d3608e959198dd95",
+  "dt_s": 4e-06,
+  "local_screen_start_s": 0.558,
+  "local_screen_target_s": 0.592,
+  "cases": [
+    {
+      "condition": "matched_control",
+      "triplet": null,
+      "bend_multiplier": 1.0,
+      "last_s": 0.5750000000000001,
+      "accepted_steps": 4250,
+      "common_qc_pass": false,
+      "first_above_120": {
+        "time_s": 0.5740160000000001,
+        "slot": 0,
+        "chain_beads": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "error_deg": 179.98863647810649,
+        "projected_edge_nm": 0.12307157124623604
+      },
+      "maximum_torsion_error_deg": 179.99984739011023,
+      "minimum_projected_witness_edge_nm": 0.0035304694360254324,
+      "minimum_same_pair_overlap_um": 1.8478826147732776,
+      "archive": {
+        "path": "outputs/2026-12-05/012027/issue263_reservation58_phase0_stop/same_pose_bend_screen/matched_control/states.npz",
+        "sha256": "bee004521e6e228aa657e328dfa003c597ee87d7cde81076da8e2d811fd34b37"
+      },
+      "terminal_checkpoint": {
+        "path": "outputs/2026-12-05/012027/issue263_reservation58_phase0_stop/same_pose_bend_screen/matched_control/terminal_checkpoint.npz",
+        "sha256": "e7d452f356449b17ec11bbc6498687bdb6884d58216674a3d1d298d563a54fdf"
+      }
+    },
+    {
+      "condition": "witness_bend_125",
+      "triplet": [
+        3,
+        4,
+        5
+      ],
+      "bend_multiplier": 1.25,
+      "last_s": 0.5920000000000001,
+      "accepted_steps": 8500,
+      "common_qc_pass": true,
+      "first_above_120": null,
+      "maximum_torsion_error_deg": 8.699934588839993,
+      "minimum_projected_witness_edge_nm": 196.35731219739054,
+      "minimum_same_pair_overlap_um": 1.8325167291122342,
+      "archive": {
+        "path": "outputs/2026-12-05/012027/issue263_reservation58_phase0_stop/same_pose_bend_screen/witness_bend_125/states.npz",
+        "sha256": "e9c4eabf8bfa223d7c7ccf818c23932bb0547d73f82620164c7e8481e087a0be"
+      },
+      "terminal_checkpoint": {
+        "path": "outputs/2026-12-05/012027/issue263_reservation58_phase0_stop/same_pose_bend_screen/witness_bend_125/terminal_checkpoint.npz",
+        "sha256": "68e4d11461e769b2a87dc553cb0c00d321e6f4b1c3bfcb309c75f8bc78d4714b"
+      }
+    },
+    {
+      "condition": "neighbor_bend_125",
+      "triplet": [
+        4,
+        5,
+        6
+      ],
+      "bend_multiplier": 1.25,
+      "last_s": 0.5750000000000001,
+      "accepted_steps": 4250,
+      "common_qc_pass": false,
+      "first_above_120": {
+        "time_s": 0.5747880000000001,
+        "slot": 0,
+        "chain_beads": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "error_deg": 179.99171728550672,
+        "projected_edge_nm": 0.11374879190295237
+      },
+      "maximum_torsion_error_deg": 179.99430287694094,
+      "minimum_projected_witness_edge_nm": 0.007274478778657745,
+      "minimum_same_pair_overlap_um": 1.8492870447555614,
+      "archive": {
+        "path": "outputs/2026-12-05/012027/issue263_reservation58_phase0_stop/same_pose_bend_screen/neighbor_bend_125/states.npz",
+        "sha256": "9e86f09ddaefea83cca26b6b1f042822e0f6aa33a63e2985e1eaf33a795fd538"
+      },
+      "terminal_checkpoint": {
+        "path": "outputs/2026-12-05/012027/issue263_reservation58_phase0_stop/same_pose_bend_screen/neighbor_bend_125/terminal_checkpoint.npz",
+        "sha256": "7ef0a50ebcc621f8fd34036406658b59c3571c17c6eb8dfee0dc725fafc97cab"
+      }
+    }
+  ],
+  "reference_pre_breach_coordinate_difference_m": 1.5828736429357447e-11,
+  "formal_120ms_plan": {
+    "condition_count": 2,
+    "workers": 2,
+    "condition_ids": [
+      "nf03_g1_proximal_bend125_phase0",
+      "nf03_g1_proximal_bend125_phase_plus5"
+    ],
+    "initial_clearance": [
+      "PASS",
+      "PASS"
+    ],
+    "steps_per_condition": 30000,
+    "status": "local preflight"
+  },
+  "local_screen": {
+    "path": "outputs/2026-12-05/012027/issue263_reservation58_phase0_stop/same_pose_bend_screen/evidence.json",
+    "sha256": "7e11b1e39549d274d162e4a2a495930a1624b99cad267e2fbc28f9abba6098ed"
+  },
+  "configuration_audit": {
+    "path": "outputs/2026-12-05/012027/issue263_reservation58_phase0_stop/proximal_bend_012s_config_audit.json",
+    "sha256": "dc856762ae42ea0f74d9c74772325a757346f7e91d8d5de18460247ae3a2ae55"
+  },
+  "dry_run_manifest": {
+    "path": "outputs/2026-12-05/012027/issue263_reservation58_phase0_stop/proximal_bend_012s_preflight.json",
+    "sha256": "d3aba9b44c3a580d0b5af75d21611c14ee7a283987dd55b2c7c976b81b4a877b"
+  },
+  "local_screen_figure": {
+    "path": "outputs/2026-12-05/012027/issue263_reservation58_phase0_stop/same_pose_bend_screen/same_pose_bend_screen.png",
+    "sha256": "ee2990a3907c0b0525e1c6be5410796b6412f06090d1f0e20acde1419c4ccbbc"
+  }
+}
