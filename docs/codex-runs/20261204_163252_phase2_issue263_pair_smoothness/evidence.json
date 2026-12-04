@@ -2861,6 +2861,94 @@
     {
       "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/screen_q57_motor_support_blend.py",
       "sha256": "016d507304a2d780b9a1e903634e4681d61ef778dd4eaaeccaaf859e12e9178a"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/q57_rotation_jitter_audit/reservation57_guard80_pair_motion.json",
+      "sha256": "b320018813f01b3bb0979ce13e3d2d3413038680cc240f8c474d581c0107e52a"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/replay_pair80_material_motion.py",
+      "sha256": "22a17be5c40542ac4f8edb09a99f0238c0ee4c6b6b95955412d54a0bd04afccb"
     }
-  ]
+  ],
+  "late_guard80_pair_motion": {
+    "condition": "nf03_g1_smooth_guard80",
+    "source_sha256": "d0916ff1d03779f7dd54c94a90d95e6d3007fa44ed6df5b99201acd62879227b",
+    "scope": "3局所窓の診断であり、一周期全体の滑らかさは未確認。",
+    "windows": [
+      {
+        "start_s": 0.72,
+        "end_s": 0.722,
+        "dt_us": 4,
+        "fixed4us_archive_endpoint_difference_m": 1.8742795655752416e-16,
+        "distal_pair_motion": {
+          "0": {
+            "net_turns": 0.00017723136531238884,
+            "absolute_turns": 0.002711818392916485,
+            "cancellation_fraction": 0.9346448251198041,
+            "reversing_steps_fraction": 0.49,
+            "v_sd_turns_per_s": 1.545897794116169,
+            "sd_of_100us_rates": 1.3025656449757448
+          },
+          "2": {
+            "net_turns": 0.0010892908347000215,
+            "absolute_turns": 0.0042050803755107335,
+            "cancellation_fraction": 0.7409583795249763,
+            "reversing_steps_fraction": 0.484,
+            "v_sd_turns_per_s": 2.3616120851505804,
+            "sd_of_100us_rates": 1.7908124628040152
+          }
+        }
+      },
+      {
+        "start_s": 0.95,
+        "end_s": 0.952,
+        "dt_us": 4,
+        "fixed4us_archive_endpoint_difference_m": 3.536269381162506e-16,
+        "distal_pair_motion": {
+          "0": {
+            "net_turns": 0.00022619532968042044,
+            "absolute_turns": 0.004959959591505502,
+            "cancellation_fraction": 0.9543957313547865,
+            "reversing_steps_fraction": 0.52,
+            "v_sd_turns_per_s": 2.7778399590719314,
+            "sd_of_100us_rates": 2.436109352969192
+          },
+          "2": {
+            "net_turns": 0.0022650033892128046,
+            "absolute_turns": 0.008690246203136067,
+            "cancellation_fraction": 0.7393625754359608,
+            "reversing_steps_fraction": 0.366,
+            "v_sd_turns_per_s": 4.694740066708167,
+            "sd_of_100us_rates": 4.099198491493515
+          }
+        }
+      },
+      {
+        "start_s": 1.1,
+        "end_s": 1.102,
+        "dt_us": 4,
+        "fixed4us_archive_endpoint_difference_m": 5.677390794902454e-16,
+        "distal_pair_motion": {
+          "0": {
+            "net_turns": -1.9845293838209336e-05,
+            "absolute_turns": 0.0026624888789064634,
+            "cancellation_fraction": 0.9925463373779949,
+            "reversing_steps_fraction": 0.504,
+            "v_sd_turns_per_s": 1.5916729551198678,
+            "sd_of_100us_rates": 1.4195614105305607
+          },
+          "2": {
+            "net_turns": 0.0014216162485695264,
+            "absolute_turns": 0.005499114064919038,
+            "cancellation_fraction": 0.7414826767026779,
+            "reversing_steps_fraction": 0.41,
+            "v_sd_turns_per_s": 3.0217065698519594,
+            "sd_of_100us_rates": 2.743286014757894
+          }
+        }
+      }
+    ],
+    "result": "slot 0の遠位位相は総変化の93.5–99.3%が往復で相殺され、slot 2にも往復が残った。"
+  }
 }
