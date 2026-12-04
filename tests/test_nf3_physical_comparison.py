@@ -126,6 +126,22 @@ def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(
     local, diag = compute_root_torque_segment_couples_forces(
         **kwargs, segment_force_placement=cfg.motor.segment_force_placement
     )
+    distributed, _ = compute_root_torque_segment_couples_forces(
+        **kwargs,
+        segment_force_placement="root_three",
+        root_three_distributed_fraction=1.0,
+    )
+    mixed, _ = compute_root_torque_segment_couples_forces(
+        **kwargs,
+        segment_force_placement="root_three",
+        root_three_distributed_fraction=0.25,
+    )
+    np.testing.assert_array_equal(distributed, baseline)
+    np.testing.assert_array_equal(mixed[m.body_indices], baseline[m.body_indices])
+    for ids in m.flagella_indices:
+        np.testing.assert_array_equal(
+            mixed[ids], 0.75 * local[ids] + 0.25 * baseline[ids]
+        )
     np.testing.assert_array_equal(local[m.body_indices], baseline[m.body_indices])
     for ids in m.flagella_indices:
         axis = _principal_axis_or_none(p[ids])

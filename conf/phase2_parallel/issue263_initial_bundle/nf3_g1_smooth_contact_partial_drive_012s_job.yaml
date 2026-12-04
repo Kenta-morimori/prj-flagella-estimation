@@ -1,0 +1,18 @@
+schema_version: 1
+job_id: issue263_nf3_g1_smooth_contact_partial_drive_012s
+configs:
+- path: conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml
+  overrides:
+  - sweep.axes.contact_candidate.keys.distributed_fraction=motor.root_three_distributed_fraction
+  - 'sweep.axes.contact_candidate.values=[{guard_m: 6.0e-8, amplitude_over_T: 1.0, distributed_fraction: 0.1}, {guard_m: 6.0e-8, amplitude_over_T: 1.0, distributed_fraction: 0.25}]'
+  - sweep.axes.contact_candidate.ids=[nf03_g1_smooth_guard60_distributed010,nf03_g1_smooth_guard60_distributed025]
+  - 'sweep.axes.contact_candidate.labels=[10% distributed, 25% distributed]'
+  - development_evaluation.expected_condition_count=2
+  - metadata.description=公称トルクと固定4 µsをそろえ、10%または25%を全線分へ配る条件を比較する。
+conditions:
+- nf03_g1_smooth_guard60_distributed010
+- nf03_g1_smooth_guard60_distributed025
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

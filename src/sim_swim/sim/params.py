@@ -424,6 +424,7 @@ class MotorParams:
     segment_torque_distribution: str = "fixed_weights"
     segment_torque_lever_guard_m: float = 0.0
     segment_force_placement: str = "distributed"
+    root_three_distributed_fraction: float = 0.0
     torque_distribution_profile: str = MOTOR_TORQUE_DISTRIBUTION_PROFILE_DEFAULT
     reverse_n_flagella: int = 1
     enable_switching: bool = False
@@ -1071,6 +1072,10 @@ class SimulationConfig:
             )
         if self.motor.segment_force_placement != "distributed":
             dynamics["segment_force_placement"] = self.motor.segment_force_placement
+        if self.motor.root_three_distributed_fraction:
+            dynamics["root_three_distributed_fraction"] = (
+                self.motor.root_three_distributed_fraction
+            )
         if self.potentials.spring_spring_repulsion.force_curve != "exponential_cutoff":
             dynamics["repulsion_force_curve"] = (
                 self.potentials.spring_spring_repulsion.force_curve
@@ -1859,6 +1864,9 @@ class SimulationConfig:
             segment_force_placement=str(
                 _get(motor_raw, "segment_force_placement", "distributed")
             ),
+            root_three_distributed_fraction=float(
+                _get(motor_raw, "root_three_distributed_fraction", 0.0)
+            ),
             torque_distribution_profile=normalize_motor_torque_distribution_profile(
                 profile_raw
                 if profile_raw not in (None, "")
@@ -1939,6 +1947,14 @@ class SimulationConfig:
         if motor.segment_force_placement not in {"distributed", "root_three"}:
             raise ValueError(
                 "motor.segment_force_placement must be distributed or root_three"
+            )
+        if not 0.0 <= motor.root_three_distributed_fraction <= 1.0 or (
+            motor.root_three_distributed_fraction
+            and motor.segment_force_placement != "root_three"
+        ):
+            raise ValueError(
+                "motor.root_three_distributed_fraction must be in [0, 1] "
+                "and requires root_three placement when nonzero"
             )
         if motor.segment_force_placement == "root_three" and (
             motor.force_distribution != "root_torque_segment_couples"
