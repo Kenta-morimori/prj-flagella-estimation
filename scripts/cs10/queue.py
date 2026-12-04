@@ -533,7 +533,15 @@ def reconcile(store: QueueStore) -> None:
         store.event(reservation.id, "blocked", detail)
 
 
-def dispatch(store: QueueStore, *, once: bool, poll_seconds: float) -> int:
+def dispatch(
+    store: QueueStore,
+    *,
+    once: bool,
+    poll_seconds: float,
+    only_reservation: int | None = None,
+) -> int:
+    if only_reservation is not None and not once:
+        raise ValueError("A restricted dispatch requires --once")
     validate_notification_setup()
     with dispatcher_lock(store):
         reconcile(store)
@@ -541,6 +549,12 @@ def dispatch(store: QueueStore, *, once: bool, poll_seconds: float) -> int:
             if store.paused():
                 return 0
             reservation = store.next()
+            if only_reservation is not None and (
+                reservation is None or reservation.id != only_reservation
+            ):
+                raise RuntimeError(
+                    f"Reservation {only_reservation} is no longer first in the queue"
+                )
             if reservation is None:
                 if once:
                     return 0
@@ -589,6 +603,7 @@ def main(argv: list[str] | None = None) -> int:
     enqueue_parser.add_argument("--priority", type=int, default=0)
     run_parser = subparsers.add_parser("run")
     run_parser.add_argument("--once", action="store_true")
+    run_parser.add_argument("--only-reservation", type=int)
     run_parser.add_argument("--poll-seconds", type=float, default=30.0)
     subparsers.add_parser("status")
     subparsers.add_parser("pause")
@@ -608,7 +623,12 @@ def main(argv: list[str] | None = None) -> int:
             )
             _print(reservation)
         elif args.action == "run":
-            return dispatch(store, once=args.once, poll_seconds=args.poll_seconds)
+            return dispatch(
+                store,
+                once=args.once,
+                poll_seconds=args.poll_seconds,
+                only_reservation=args.only_reservation,
+            )
         elif args.action == "status":
             _print(
                 {

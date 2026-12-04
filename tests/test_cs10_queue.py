@@ -46,6 +46,35 @@ def test_store_orders_by_priority_then_fifo_and_persists_pause(tmp_path: Path) -
         reopened.close()
 
 
+def test_dispatch_once_only_runs_the_expected_head(monkeypatch, tmp_path: Path) -> None:
+    queue = _load_queue("cs10_queue_restricted_dispatch")
+    monkeypatch.setattr(queue, "validate_notification_setup", lambda: None)
+    launched = []
+    monkeypatch.setattr(
+        queue,
+        "run_reservation",
+        lambda store, reservation: launched.append(reservation.id),
+    )
+    store = queue.QueueStore(tmp_path)
+    try:
+        pending = store.add(
+            branch="old", commit_sha="a" * 40, config="conf/old.yaml", priority=0
+        )
+        approved = store.add(
+            branch="new", commit_sha="b" * 40, config="conf/new.yaml", priority=1
+        )
+        with pytest.raises(RuntimeError, match="no longer first"):
+            queue.dispatch(
+                store, once=True, poll_seconds=0, only_reservation=pending.id
+            )
+        assert launched == []
+        queue.dispatch(store, once=True, poll_seconds=0, only_reservation=approved.id)
+        assert launched == [approved.id]
+        assert store.get(pending.id).state == "queued"
+    finally:
+        store.close()
+
+
 def test_validate_config_requires_checked_in_relative_yaml(
     monkeypatch, tmp_path: Path
 ) -> None:

@@ -256,6 +256,7 @@ tmux attach -t cs10-queue
 dispatcherの内部関数名は`dispatch`だが、実際のCLIは`queue.py run`。processの有無を確認するときに`dispatch`だけを検索せず、実argvの`queue.py run`を照合する。tmuxのpane名や`pane_current_command=bash`だけでdispatcher不在と断定しない。既存processを確認したら重複起動しない。
 
 初期版の同時実行数は全体で1である。priorityが高い予約を先に、同じpriorityはFIFOで実行する。
+1件だけ実行を許可されたときは `queue.py run --once --only-reservation <reservation-id>` を使う。dispatcherは取得したロック内で待機列の先頭IDを確認し、違う予約が先頭なら起動せずに終了する。
 失敗またはmanifest不整合時は全queueをpauseするため、原因を確認してから明示的に再開する。
 
 以下のmutation commandは、対象reservationと操作内容を明示したUser許可を得た後だけ実行する。
