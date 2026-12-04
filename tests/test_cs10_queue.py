@@ -173,6 +173,45 @@ def test_manifest_success_allows_completed_nongeneric_parallel_job(
     )
 
 
+def test_manifest_failure_explains_the_failed_condition_and_checkpoint(
+    tmp_path: Path,
+) -> None:
+    queue = _load_queue("cs10_queue_condition_failure")
+    condition = tmp_path / "child" / "branch_a"
+    condition.mkdir(parents=True)
+    (condition / "failure_record.json").write_text(
+        json.dumps(
+            {
+                "error": "Frozen contact work differs from dissipation",
+                "checkpoint": {"last_accepted_step": 5, "attempted_step": 6},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "job_manifest.json").write_text(
+        json.dumps(
+            {
+                "status": "failed",
+                "failed_configs": [1],
+                "configs": [
+                    {
+                        "status": "failed",
+                        "condition_id": "branch_a",
+                        "output_dir": str(condition.parent),
+                    },
+                    {"status": "succeeded", "condition_id": "branch_b"},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert queue._manifest_succeeded({"output_root": str(tmp_path)}) == (
+        False,
+        "branch_a: Frozen contact work differs from dissipation "
+        "(accepted step 5, attempted step 6)",
+    )
+
+
 def test_cancel_queued_and_running_reservations(monkeypatch, tmp_path: Path) -> None:
     queue = _load_queue("cs10_queue_cancel")
     store = queue.QueueStore(tmp_path)
