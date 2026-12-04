@@ -1,0 +1,21 @@
+schema_version: 1
+job_id: issue263_nf3_g1_smooth_root_bend025_024s
+configs:
+- path: conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml
+  overrides:
+  - 'sweep.axes.contact_candidate.values=[{guard_m: 6.0e-8, amplitude_over_T: 1.0}]'
+  - sweep.axes.contact_candidate.ids=[nf03_g1_smooth_guard60_root_bend025]
+  - 'sweep.axes.contact_candidate.labels=[60 nm / 1.0× / root bend 0.025]'
+  - potentials.bend.root_stiffness_scale=0.025
+  - time.duration.value=6.0
+  - development_evaluation.expected_condition_count=1
+  - development_evaluation.short_screen.duration_s=0.24
+  - development_evaluation.short_screen.expected_steps=60000
+  - development_evaluation.short_screen.stop_on_common_qc_failure=true
+  - metadata.description=根元曲げ剛性0.025を固定4 µsで初期姿勢から240 msまで計算し、束の開き始めと各鎖の回転を比較する。
+conditions:
+- nf03_g1_smooth_guard60_root_bend025
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

@@ -1,0 +1,329 @@
+{
+  "source_issue": 263,
+  "runtime_revision": "90792d3feb995b228164ab52467773b007ee0e33",
+  "cs10_reference_revision": "6f56c1cb05ddab1ddc6ec0962f5ed7777cfec2d2",
+  "environment": "Mac",
+  "fixed_dt_s": 4e-06,
+  "window_s": 0.002,
+  "scales": [
+    0.1,
+    0.05,
+    0.025
+  ],
+  "common_qc_pass_windows": 27,
+  "results": [
+    {
+      "condition": "nf03_g1_smooth_guard60",
+      "time_windows": {
+        "early": {
+          "start_s": 0.12,
+          "end_s": 0.122,
+          "change_nm": [
+            -25.71767929,
+            -12.0249372,
+            -4.75804176
+          ],
+          "terminal_bundle_length_um": [
+            2.81114123,
+            2.82483397,
+            2.83210087
+          ],
+          "terminal_max_pair_angle_deg": [
+            8.9750781,
+            8.87872264,
+            8.82728382
+          ],
+          "terminal_slot4_distal_turns": [
+            0.00277616,
+            0.00343929,
+            0.00373478
+          ],
+          "reference_endpoint_max_error_m": 2.6387511526694812e-17,
+          "checkpoint_sha256": [
+            "19399bc05a51668f8a0164699d5eb8e0a1b6abc5faa44cfcf2e44b008524ddef",
+            "ea5e3a7eae4ee1227c22a747e27dde144fc64350f476c563efd8ccb561de9838",
+            "7a1e62d11fe3de9e90cc7ff3e005b3af1750401d7220f04c8415705e5607f742"
+          ]
+        },
+        "first_loss": {
+          "start_s": 0.1982,
+          "end_s": 0.2002,
+          "change_nm": [
+            -3.09281603,
+            -0.28652048,
+            1.25952569
+          ],
+          "terminal_bundle_length_um": [
+            2.49811381,
+            2.50092011,
+            2.50246615
+          ],
+          "terminal_max_pair_angle_deg": [
+            18.17895921,
+            18.11133483,
+            18.07425062
+          ],
+          "terminal_slot4_distal_turns": [
+            0.00173863,
+            0.00233162,
+            0.00267195
+          ],
+          "reference_endpoint_max_error_m": 2.0137520106701346e-17,
+          "checkpoint_sha256": [
+            "c4f4d38691501f458ebdf41d24f2970da407fa98913760b2a13b7f64f1fe1b79",
+            "9339c7e360d8e8e2cda5144f792d4c072bda6fca33b6fc9a4bd44d894ffe862a",
+            "a18e512cdfad1b07df8b7d88a3c1397bcc4167f969c7cc6aaeafc9c81ab90ebf"
+          ]
+        },
+        "departure": {
+          "start_s": 0.2936,
+          "end_s": 0.2956,
+          "change_nm": [
+            -10.12928578,
+            -5.95157006,
+            -3.59638213
+          ],
+          "terminal_bundle_length_um": [
+            2.14814847,
+            2.15232619,
+            2.15468138
+          ],
+          "terminal_max_pair_angle_deg": [
+            27.09518861,
+            26.98822847,
+            26.92908338
+          ],
+          "terminal_slot4_distal_turns": [
+            0.001344,
+            0.00187442,
+            0.00216935
+          ],
+          "reference_endpoint_max_error_m": 3.767041390059572e-17,
+          "checkpoint_sha256": [
+            "ada4a580e36eb60ddcd5ce913e025d7a2a697217e3f9b5961784176d2945bca9",
+            "ff374736bdaff84fa2a3e80ce0db41df7ed2e40ba149553db13eee81c4bb9e85",
+            "332162e5b6b421064603446975117dd894ddeda9c75d883ab7fb7f5c261559d0"
+          ]
+        }
+      }
+    },
+    {
+      "condition": "nf03_g1_smooth_guard80",
+      "time_windows": {
+        "early": {
+          "start_s": 0.12,
+          "end_s": 0.122,
+          "change_nm": [
+            -25.49768516,
+            -11.6191194,
+            -4.18247698
+          ],
+          "terminal_bundle_length_um": [
+            2.81221112,
+            2.82608968,
+            2.83352633
+          ],
+          "terminal_max_pair_angle_deg": [
+            9.00313184,
+            8.90906017,
+            8.85847881
+          ],
+          "terminal_slot4_distal_turns": [
+            0.00255483,
+            0.00330644,
+            0.00372402
+          ],
+          "reference_endpoint_max_error_m": 2.864167795757532e-17,
+          "checkpoint_sha256": [
+            "b48da42c5a6c41f9561cfa05eef8c67c4bcd97a201254c59480ad809ca29c177",
+            "b3fe3c834c8f70f64a2a0693b59defb20668a24a4c60b46a1c0b19552b3b2b5f",
+            "7304d46d8d52b0b3aa9dfe27da02c32977a0ebf61de5223f99aafc6ab6a10b8e"
+          ]
+        },
+        "first_loss": {
+          "start_s": 0.182,
+          "end_s": 0.184,
+          "change_nm": [
+            -10.49529374,
+            -4.18267826,
+            -0.63216956
+          ],
+          "terminal_bundle_length_um": [
+            2.49108837,
+            2.49740098,
+            2.50095149
+          ],
+          "terminal_max_pair_angle_deg": [
+            16.86176119,
+            16.77144924,
+            16.72168288
+          ],
+          "terminal_slot4_distal_turns": [
+            0.00224867,
+            0.00286917,
+            0.00317094
+          ],
+          "reference_endpoint_max_error_m": 2.791231641554036e-17,
+          "checkpoint_sha256": [
+            "4f0568a913eb30c85c8060f284a5ab86ba1567379c3d1018f9bc3032fe3be331",
+            "f1e853779cd1fc22a5231ab03117ccd8c00ba12b38b7341bf777eeb4c56a8fd2",
+            "cafc09741ab27df54950f675f23263331d1cfefde25591937634d5699af1d602"
+          ]
+        },
+        "departure": {
+          "start_s": 0.2918,
+          "end_s": 0.2938,
+          "change_nm": [
+            -7.45560941,
+            -4.37901275,
+            -2.57955065
+          ],
+          "terminal_bundle_length_um": [
+            2.083865,
+            2.08694159,
+            2.08874105
+          ],
+          "terminal_max_pair_angle_deg": [
+            27.45386442,
+            27.35540766,
+            27.29979982
+          ],
+          "terminal_slot4_distal_turns": [
+            0.00125961,
+            0.0018375,
+            0.00214096
+          ],
+          "reference_endpoint_max_error_m": 4.591159449112683e-17,
+          "checkpoint_sha256": [
+            "1aa3f8ee0e46070237bb85dd5362abd9a9316be352ac0a801086d71050c27328",
+            "9a5da2d0e8ca6380759ac1809a60ed1cd763dbc2595dcdc2fceaf25a1ca3824f",
+            "f6424f18fb2cb5361617ed24fac3f173ad54fda4a0b935316d3906ea8168470d"
+          ]
+        }
+      }
+    },
+    {
+      "condition": "nf03_g1_smooth_guard60_contact160",
+      "time_windows": {
+        "early": {
+          "start_s": 0.12,
+          "end_s": 0.122,
+          "change_nm": [
+            -27.40900201,
+            -12.8314068,
+            -5.00518374
+          ],
+          "terminal_bundle_length_um": [
+            2.84071355,
+            2.85529114,
+            2.86311736
+          ],
+          "terminal_max_pair_angle_deg": [
+            8.83183627,
+            8.7685456,
+            8.73766177
+          ],
+          "terminal_slot4_distal_turns": [
+            0.00225402,
+            0.00297369,
+            0.00337967
+          ],
+          "reference_endpoint_max_error_m": 3.388640008785554e-17,
+          "checkpoint_sha256": [
+            "efe445ad622a19171af65b320aced7a45a1b5da40c4bb26000b5c1285f895f35",
+            "1641cc0e9bbeac39ab71c2a11ce8039656d3138fe8214834d92d50578d7c0a0a",
+            "09adeaf556fe1fc390ee2913416aac515061d06ceb014ef4e2551fc52e861aef"
+          ]
+        },
+        "first_loss": {
+          "start_s": 0.1778,
+          "end_s": 0.1798,
+          "change_nm": [
+            -27.18867721,
+            -15.88704309,
+            -9.7008758
+          ],
+          "terminal_bundle_length_um": [
+            2.47310637,
+            2.484408,
+            2.49059417
+          ],
+          "terminal_max_pair_angle_deg": [
+            16.01611204,
+            15.91565617,
+            15.8609951
+          ],
+          "terminal_slot4_distal_turns": [
+            0.0023809,
+            0.00293353,
+            0.00324538
+          ],
+          "reference_endpoint_max_error_m": 4.340789744794113e-17,
+          "checkpoint_sha256": [
+            "35069ea511a50d1f6852d962c179c9ee8441f9ab03edec0642a5fdf1ece19050",
+            "5c89ef7b838343cc51bffe80d6b786cebdd586d7700e47eba4fee412593650ec",
+            "ecb9dc6a2a41f4847bf2c1364ba7d636bf0e6da6024306f7255b3699e6b06d82"
+          ]
+        },
+        "departure": {
+          "start_s": 0.282,
+          "end_s": 0.284,
+          "change_nm": [
+            -6.57587383,
+            -4.26766136,
+            -2.87880319
+          ],
+          "terminal_bundle_length_um": [
+            1.94574071,
+            1.94804892,
+            1.94943778
+          ],
+          "terminal_max_pair_angle_deg": [
+            27.52780753,
+            27.4288123,
+            27.37276762
+          ],
+          "terminal_slot4_distal_turns": [
+            0.0013366,
+            0.00196663,
+            0.00229401
+          ],
+          "reference_endpoint_max_error_m": 1.976130512922243e-17,
+          "checkpoint_sha256": [
+            "4832a639586b59b6ad5d1b97a00b545797dee616e41485a03876cc9ed98c046a",
+            "7e14ca27ba02524c46c47ae7434c96c175c879b8dcc786b46a47f5f1e050e858",
+            "38cdc19e104f5f61a09f996d3c3804302a0b76c6497c48c4d58214c46aaf2112"
+          ]
+        }
+      }
+    }
+  ],
+  "short_screen_selected": {
+    "condition": "nf03_g1_smooth_guard60_root_bend025",
+    "config": "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_smooth_contact_root_bend025_024s_job.yaml",
+    "duration_s": 0.24,
+    "steps": 60000,
+    "dry_run_status": "PASS",
+    "initial_clearance": "PASS",
+    "first_compare_against": "smooth contact guard60 ×1.0 at root bend scale 0.1 and 0.075",
+    "advancement": "240 msでは既存対照との差を比較する。離脱以降への延長は、共通QCと開き始め、3本の回転推移で判断する。"
+  },
+  "artifacts": [
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/q57_root_stiffness_local_screen/evidence.json",
+      "sha256": "8297c88f1588f2653bd8905c5b2df9f254b867d1a5e50f5db3aa2195bf8f28b8"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/screen_q57_root_stiffness_local.py",
+      "sha256": "edfebc52750bd6eadbba47a0e5419cde579657e27203a5045c8e3478afa4817c"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/q57_root_bend025_024s_dry_run.json",
+      "sha256": "71e9502902b4f14c156c27dec753dfd79dfe2e8f56803848ef303baf68b8c3ad"
+    },
+    {
+      "path": "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_smooth_contact_root_bend025_024s_job.yaml",
+      "sha256": "8d14e5da128a30c08c5a67527d8d16dd34ba56b493d6820e058ed17e304391da"
+    }
+  ]
+}
