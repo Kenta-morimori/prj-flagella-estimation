@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "粒子3–5・4–6の補強を初期姿勢から入れた0°・±5°の固定4 µs短期比較を、既存の並列実行と共通QCで検証した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "試行の3位相ともslot 0の粒子2–4の曲げで停止したため、この候補の長時間段階への移行は保留した。",
+    "補強後の40–80 ms・80–120 msは全条件で保存時間が不足した。"
+  ],
+  "tests_reviewed": [
+    "固定版 ef38e68 の設定SHA-256、初期離隔3条件、実効3ワーカー、条件別の出力、ライブラリの各1スレッドを照合した。",
+    "参照軌道と3位相の初期座標が一致し、トルク・起動時の力の分配・流体・付着条件をそろえた。",
+    "0°・−5°・+5°の停止時刻は56・78・56 ms。受理ステップは14,000・19,500・14,000。",
+    "各停止の初回曲げ超過を同じ保存姿勢から固定4 µsで再現し、途中軌道と終端チェックポイントを照合した。",
+    "共通の再生処理で3条件の固定視点3D診断映像を確認した。",
+    "Ruff、git diff --check、pre-commitの軽量テスト411件が合格した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [],
+  "user_review_points": [],
+  "adr_required": false,
+  "adr_reason": "既存の物理モデルと共通評価を使った短時間比較の設定および結果記録のため。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "通常の起動過程を通過してから曲げ補強を適用する条件を検証する。",
+    "予約58の終端と予約59の短期比較から、初期位相の再現性と後方束の持続を評価する。"
+  ]
+}
