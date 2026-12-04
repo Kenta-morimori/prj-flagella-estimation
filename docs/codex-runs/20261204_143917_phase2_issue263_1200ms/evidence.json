@@ -1,0 +1,301 @@
+{
+  "source_issue": 263,
+  "reservation": 57,
+  "observed_at_jst": "2026-12-04T14:39:17+09:00",
+  "reservation55": "queued",
+  "fixed_commit": "6f56c1cb05ddab1ddc6ec0962f5ed7777cfec2d2",
+  "fixed_config_sha256": "9d15b4d0a5f69c8d23532057ad74984f3ed7433fcff61df62f2567fb3111af80",
+  "fixed_step_s": 4e-06,
+  "conditions": [
+    {
+      "condition": "nf03_g1_smooth_guard60",
+      "running_status": "running",
+      "last_scored_saved_frame_s": 1.1997999999999005,
+      "checkpoint_execution": {
+        "completed_steps": 300000,
+        "total_steps": 500000,
+        "t_star": 29.999999999943423,
+        "t_s": 1.1999999999977367,
+        "wall_time_s": 10983.606502134819,
+        "steps_per_s": 27.313432973194256,
+        "reason": "checkpoint"
+      },
+      "common_qc": "pass",
+      "phase_coverage": {
+        "status": "pending_turn_coverage",
+        "reason": "insufficient coverage: not all flags completed two turns in one direction",
+        "phase_coverage": [
+          {
+            "flag": 0,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 6,
+            "whole_net_turns": 6.550512354459858,
+            "whole_max_retreat_turns": 0.001186862158400137
+          },
+          {
+            "flag": 1,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 2,
+            "whole_net_turns": 2.2892898441818943,
+            "whole_max_retreat_turns": 0.005059152257953503
+          },
+          {
+            "flag": 2,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 1,
+            "whole_net_turns": 1.8210927225409383,
+            "whole_max_retreat_turns": 0.014093278405236997
+          }
+        ]
+      },
+      "terminal_phase_by_slot": {
+        "0": 6.5501879485768235,
+        "2": 2.2895105557776714,
+        "4": 1.8251913250593588
+      },
+      "longest_opening_supported_by_both_poses_s": 1.000599999999897,
+      "late_window_geometry": {
+        "time_s": [
+          0.9999999999999225,
+          1.1997999999999005
+        ],
+        "qualified_poses": 0,
+        "saved_poses": 1000,
+        "fraction_supported_by_both_poses": 0.0,
+        "min_bundle_um": 0.0,
+        "median_bundle_um": 0.0,
+        "median_rear_start_um": 0.2928226577548614,
+        "median_rear_end_um": 0.34587870203214394,
+        "median_pair_separations_um": {
+          "distal_pair_0_1_shared_max_um": 0.45647833033872814,
+          "distal_pair_0_2_shared_max_um": 1.2274928076556963,
+          "distal_pair_1_2_shared_max_um": 1.5793298227959387
+        },
+        "saved_failures_by_threshold": {
+          "length": 1000,
+          "mutual_angle": 1000,
+          "rear_angle": 1000
+        }
+      },
+      "late_window_rotation": {
+        "0": {
+          "net_turns": 1.2025259165997388,
+          "absolute_saved_phase_travel_turns": 1.258537260347059
+        },
+        "2": {
+          "net_turns": 0.046445442113504765,
+          "absolute_saved_phase_travel_turns": 0.23097153022524308
+        },
+        "4": {
+          "net_turns": 0.12611305564871755,
+          "absolute_saved_phase_travel_turns": 1.5956597044643954
+        }
+      },
+      "used_phase_sample_count": 1001,
+      "verification_sha256": {
+        "job_manifest.json": "9a2e0d075ca72cc958e5fea04dbb8662044f9daf1294cf7e335bc9f179ee2f0e",
+        "progress.json": "41c226e984c8ebdff2a5d3f4e114d6ea32180caaa0a15a78e5e2cfd4195c7a38",
+        "state_archive.partial.npz": "deeaad5c237939859161d1bc57d37c7a50a10fcd299851a7ccb21fa80e9f9291",
+        "rotation_diagnostics.csv": "1a0ddad633af8f4eaecfafafab8e1f7dc7cf79aba2709db9b7c3ee93483f6ad7",
+        "diagnostic_samples.csv": "3935062e15466729a5ef21639f90b6f2bc15c04bbc2e661a7934dff276552d3a"
+      },
+      "last_measured_rate_steps_per_s": 20.13693113169553,
+      "completion_estimate_JST": "2026-12-04T17:24:49+09:00"
+    },
+    {
+      "condition": "nf03_g1_smooth_guard80",
+      "running_status": "running",
+      "last_scored_saved_frame_s": 1.1999999999999005,
+      "checkpoint_execution": {
+        "completed_steps": 302500,
+        "total_steps": 500000,
+        "t_star": 30.24999999994284,
+        "t_s": 1.2099999999977133,
+        "wall_time_s": 10932.429514427204,
+        "steps_per_s": 27.66997030264862,
+        "reason": "checkpoint"
+      },
+      "common_qc": "pass",
+      "phase_coverage": {
+        "status": "pending_turn_coverage",
+        "reason": "insufficient coverage: not all flags completed two turns in one direction",
+        "phase_coverage": [
+          {
+            "flag": 0,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 6,
+            "whole_net_turns": 6.277856672893596,
+            "whole_max_retreat_turns": 0.001139407288144323
+          },
+          {
+            "flag": 1,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 2,
+            "whole_net_turns": 2.2693999068614246,
+            "whole_max_retreat_turns": 0.0034235308192156477
+          },
+          {
+            "flag": 2,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 1,
+            "whole_net_turns": 1.79318235539854,
+            "whole_max_retreat_turns": 0.007610671850101003
+          }
+        ]
+      },
+      "terminal_phase_by_slot": {
+        "0": 6.27951108081319,
+        "2": 2.269621123085084,
+        "4": 1.7964760613067883
+      },
+      "longest_opening_supported_by_both_poses_s": 1.0177999999998972,
+      "late_window_geometry": {
+        "time_s": [
+          0.9999999999999225,
+          1.1999999999999005
+        ],
+        "qualified_poses": 0,
+        "saved_poses": 1001,
+        "fraction_supported_by_both_poses": 0.0,
+        "min_bundle_um": 0.0,
+        "median_bundle_um": 0.2642223264127341,
+        "median_rear_start_um": 0.6982612975876643,
+        "median_rear_end_um": 0.9435191553249906,
+        "median_pair_separations_um": {
+          "distal_pair_0_1_shared_max_um": 0.4517068871604554,
+          "distal_pair_0_2_shared_max_um": 1.290944681129456,
+          "distal_pair_1_2_shared_max_um": 1.4047401228163356
+        },
+        "saved_failures_by_threshold": {
+          "length": 1001,
+          "mutual_angle": 1001,
+          "rear_angle": 1001
+        }
+      },
+      "late_window_rotation": {
+        "0": {
+          "net_turns": 1.1852727039703659,
+          "absolute_saved_phase_travel_turns": 1.1852727039703659
+        },
+        "2": {
+          "net_turns": 0.09081779828946424,
+          "absolute_saved_phase_travel_turns": 0.2647696689687411
+        },
+        "4": {
+          "net_turns": 0.0855637207830584,
+          "absolute_saved_phase_travel_turns": 2.1331385979777053
+        }
+      },
+      "used_phase_sample_count": 1001,
+      "verification_sha256": {
+        "job_manifest.json": "9a2e0d075ca72cc958e5fea04dbb8662044f9daf1294cf7e335bc9f179ee2f0e",
+        "progress.json": "765665c023a908a928fe8661fd73a553eef403b7f072cf3e36a2a58f8acbaecc",
+        "state_archive.partial.npz": "d0916ff1d03779f7dd54c94a90d95e6d3007fa44ed6df5b99201acd62879227b",
+        "rotation_diagnostics.csv": "177516a95dd2d45844c9221aa3715b6459cb1390f6de102e31264205c31832de",
+        "diagnostic_samples.csv": "c8df6a1df4699b37116d884cbb8457204b09f75c1c6d9cdf52f7a03f4099f8a1"
+      },
+      "last_measured_rate_steps_per_s": 19.130084575110754,
+      "completion_estimate_JST": "2026-12-04T17:31:21+09:00"
+    },
+    {
+      "condition": "nf03_g1_smooth_guard60_contact160",
+      "running_status": "running",
+      "last_scored_saved_frame_s": 1.1999999999999005,
+      "checkpoint_execution": {
+        "completed_steps": 307500,
+        "total_steps": 500000,
+        "t_star": 30.749999999941675,
+        "t_s": 1.2299999999976667,
+        "wall_time_s": 11007.035954489373,
+        "steps_per_s": 27.936676256116147,
+        "reason": "checkpoint"
+      },
+      "common_qc": "pass",
+      "phase_coverage": {
+        "status": "pending_turn_coverage",
+        "reason": "insufficient coverage: not all flags completed two turns in one direction",
+        "phase_coverage": [
+          {
+            "flag": 0,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 6,
+            "whole_net_turns": 6.39418125767793,
+            "whole_max_retreat_turns": 0.0010141267708532187
+          },
+          {
+            "flag": 1,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 2,
+            "whole_net_turns": 2.019013774670703,
+            "whole_max_retreat_turns": 0.0028413781143019623
+          },
+          {
+            "flag": 2,
+            "direction": 1,
+            "whole_resolved_turns_in_direction": 1,
+            "whole_net_turns": 1.7037012249841315,
+            "whole_max_retreat_turns": 0.003124696009171979
+          }
+        ]
+      },
+      "terminal_phase_by_slot": {
+        "0": 6.395567600959893,
+        "2": 2.0194100484046245,
+        "4": 1.7037495969301648
+      },
+      "longest_opening_supported_by_both_poses_s": 1.0219999999998974,
+      "late_window_geometry": {
+        "time_s": [
+          0.9999999999999225,
+          1.1999999999999005
+        ],
+        "qualified_poses": 0,
+        "saved_poses": 1001,
+        "fraction_supported_by_both_poses": 0.0,
+        "min_bundle_um": 0.0,
+        "median_bundle_um": 0.7289599162159291,
+        "median_rear_start_um": 0.6607340105374385,
+        "median_rear_end_um": 1.3309789888417722,
+        "median_pair_separations_um": {
+          "distal_pair_0_1_shared_max_um": 0.4554307455457863,
+          "distal_pair_0_2_shared_max_um": 0.9379392163457777,
+          "distal_pair_1_2_shared_max_um": 0.8672609764376173
+        },
+        "saved_failures_by_threshold": {
+          "length": 1001,
+          "mutual_angle": 1001,
+          "rear_angle": 1001
+        }
+      },
+      "late_window_rotation": {
+        "0": {
+          "net_turns": 1.0934349540904096,
+          "absolute_saved_phase_travel_turns": 1.0934349540904096
+        },
+        "2": {
+          "net_turns": 0.1465902742168066,
+          "absolute_saved_phase_travel_turns": 0.658783413221179
+        },
+        "4": {
+          "net_turns": 0.032826494470808765,
+          "absolute_saved_phase_travel_turns": 0.1090287311947975
+        }
+      },
+      "used_phase_sample_count": 1001,
+      "verification_sha256": {
+        "job_manifest.json": "9a2e0d075ca72cc958e5fea04dbb8662044f9daf1294cf7e335bc9f179ee2f0e",
+        "progress.json": "b4f99ee3c6381f7da5872ac2875da1afca1f48edfd8363ee8e4746fb3c6c7d25",
+        "state_archive.partial.npz": "7f21d8580dcf91eecc1da24a9a03a0370fb79570f6529840764e7cefa634afa4",
+        "rotation_diagnostics.csv": "4ca2fe2142cb95bc09ac06e3d99509766fc68156607397a3d535942a41302528",
+        "diagnostic_samples.csv": "7c605a3c4a8e36de9609c4f59de0a67183602213f73f21b632e70895aa591e5b"
+      },
+      "last_measured_rate_steps_per_s": 20.13693113169553,
+      "completion_estimate_JST": "2026-12-04T17:18:36+09:00"
+    }
+  ],
+  "fixed_camera_image": {
+    "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/q57_170_800_1200_contact.png",
+    "sha256": "a610e8d5938578511daedb2c7d9f0ac35a73098ac16410876372093c1e79b3be"
+  },
+  "decision": "continue the original reservation to observe post-relaxation material rotation and possible recovery at 2 s"
+}
