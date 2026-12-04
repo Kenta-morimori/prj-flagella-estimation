@@ -464,3 +464,44 @@ def test_root_triplet_stiffness_scales_follow_local_bead_indices():
                 }
             }
         )
+
+
+def test_root_triplet_stiffness_switch_matches_the_static_configs():
+    cfg = configurations()[0].with_overrides(
+        {"potentials": {"bend": {"root_stiffness_scale": 0.025}}}
+    )
+    scales = [0.025, 0.05, 0.025]
+    after = cfg.with_overrides(
+        {"potentials": {"bend": {"root_triplet_stiffness_scales": scales}}}
+    )
+    switched = cfg.with_overrides(
+        {
+            "potentials": {
+                "bend": {
+                    "root_triplet_stiffness_scales_after": scales,
+                    "root_triplet_stiffness_switch_s": 0.2,
+                }
+            }
+        }
+    )
+    baseline_engine = DynamicsEngine(ModelBuilder(cfg).build(), cfg)
+    after_engine = DynamicsEngine(ModelBuilder(after).build(), after)
+    switched_engine = DynamicsEngine(ModelBuilder(switched).build(), switched)
+    rows = np.arange(len(switched_engine.model.bending_triplets))
+    switched_engine.t_star = (0.2 - cfg.dt_s) / cfg.tau_s
+    np.testing.assert_array_equal(
+        switched_engine._bend_coefficients(1.0, rows, cfg.dt_s),
+        baseline_engine._bend_coefficients(1.0, rows, cfg.dt_s),
+    )
+    switched_engine.t_star = np.nextafter(0.2 / cfg.tau_s, 0.0)
+    np.testing.assert_array_equal(
+        switched_engine._bend_coefficients(1.0, rows, cfg.dt_s),
+        after_engine._bend_coefficients(1.0, rows, cfg.dt_s),
+    )
+    manifest = switched.implementation_manifest()["dynamics"]
+    assert manifest["root_bend_triplet_stiffness_scales_after"] == scales
+    assert manifest["root_bend_triplet_stiffness_switch_s"] == 0.2
+    with pytest.raises(ValueError, match="must be set together"):
+        cfg.with_overrides(
+            {"potentials": {"bend": {"root_triplet_stiffness_scales_after": scales}}}
+        )
