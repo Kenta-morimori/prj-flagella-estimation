@@ -465,6 +465,7 @@ class BendPotentialParams:
     theta0_deg: dict[str, float] | None = None
     root_response: str = "cosine"
     root_stiffness_scale: float = 1.0
+    root_triplet_stiffness_scales: tuple[float, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -1176,6 +1177,10 @@ class SimulationConfig:
             dynamics["root_bend_stiffness_scale"] = (
                 self.potentials.bend.root_stiffness_scale
             )
+        if self.potentials.bend.root_triplet_stiffness_scales is not None:
+            dynamics["root_bend_triplet_stiffness_scales"] = list(
+                self.potentials.bend.root_triplet_stiffness_scales
+            )
         manifest = {
             "dynamics": dynamics,
             "geometry": {"implementation_status": "implemented"},
@@ -1569,6 +1574,11 @@ class SimulationConfig:
             "potentials.bend.root_stiffness_scale",
             self.potentials.bend.root_stiffness_scale,
             1.0,
+        )
+        add(
+            "potentials.bend.root_triplet_stiffness_scales",
+            self.potentials.bend.root_triplet_stiffness_scales,
+            None,
         )
         add(
             "potentials.torsion.root_response",
@@ -2149,6 +2159,22 @@ class SimulationConfig:
         kb_over = bend_raw.get("kb_over_T")
         if kb_over is None and "kb" in bend_raw:
             kb_over = float(bend_raw["kb"]) / max(thermal, 1e-30)
+        root_triplet_scales = bend_raw.get("root_triplet_stiffness_scales")
+        if root_triplet_scales is not None:
+            if (
+                not isinstance(root_triplet_scales, (list, tuple))
+                or len(root_triplet_scales) != 3
+            ):
+                raise ValueError(
+                    "potentials.bend.root_triplet_stiffness_scales requires three coefficients"
+                )
+            root_triplet_scales = tuple(float(scale) for scale in root_triplet_scales)
+            if not all(
+                math.isfinite(scale) and scale > 0 for scale in root_triplet_scales
+            ):
+                raise ValueError(
+                    "potentials.bend.root_triplet_stiffness_scales must be finite and positive"
+                )
         bend = BendPotentialParams(
             kb_over_T=float(kb_over if kb_over is not None else 20.0),
             theta0_deg=_state_angles(
@@ -2157,6 +2183,7 @@ class SimulationConfig:
             ),
             root_response=str(bend_raw.get("root_response", "cosine")),
             root_stiffness_scale=float(bend_raw.get("root_stiffness_scale", 1.0)),
+            root_triplet_stiffness_scales=root_triplet_scales,
         )
         if bend.root_response not in {"cosine", "normalized_tangent"}:
             raise ValueError(
@@ -2178,10 +2205,11 @@ class SimulationConfig:
             )
         if (
             bend.root_stiffness_scale != 1.0
-            and flagella.initial_bundle_mode != "axis_transition_rear"
-        ):
+            or bend.root_triplet_stiffness_scales is not None
+        ) and flagella.initial_bundle_mode != "axis_transition_rear":
             raise ValueError(
-                "root_stiffness_scale requires fixed axis_transition_rear root references"
+                "root_stiffness_scale and root_triplet_stiffness_scales require "
+                "fixed axis_transition_rear root references"
             )
 
         torsion_raw = (raw.get("potentials", {}) or {}).get("torsion", {}) or {}

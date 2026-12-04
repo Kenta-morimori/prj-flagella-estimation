@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "全3本に同じ根元3箇所の剛性係数を設定できるようにし、中央の曲げだけを強める短期候補を追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "局所試行で2本がそろって1周した。初期状態から同じ設定で長時間維持する判定は保留。"
+  ],
+  "tests_reviewed": [
+    "root response、generic multi-run、parallel jobの126テストに合格。",
+    "中央の曲げだけに作用する力の差、モーター力、出力manifest、無効な係数の拒否を確認。",
+    "初期停止を固定4 µsで再現し、局所1・2 µsでも同じ超過を確認。",
+    "両位相の後半介入を520 msまで検証し、保存境界、同じ2本の回転と重なり、固定視点3Dを確認。",
+    "中央だけを強化した計4局所窓と、初期離隔・2ワーカー・独立出力先のdry-runを確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_233653_phase2_issue263_selective_root_bend/evidence.json"
+  ],
+  "user_review_points": [
+    "200 msから同じ2本が1周に届く診断再生。後半から根元の係数を変更している。"
+  ],
+  "adr_required": false,
+  "adr_reason": "任意の短期候補の係数を記録した。採択は後段で判断する。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "初期状態からの0.12秒と次の停止区間の比較を順に確認する。"
+  ]
+}

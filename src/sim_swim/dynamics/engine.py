@@ -153,6 +153,7 @@ class DynamicsEngine:
         if (
             bend.root_response == "normalized_tangent"
             or bend.root_stiffness_scale != 1.0
+            or bend.root_triplet_stiffness_scales is not None
         ):
             if not model.root_bending_rest_rad:
                 raise ValueError(
@@ -161,6 +162,13 @@ class DynamicsEngine:
             self.root_bend_factors = np.ones(len(model.bending_triplets))
             for row in model.root_bending_rest_rad:
                 self.root_bend_factors[row] = bend.root_stiffness_scale
+                if bend.root_triplet_stiffness_scales is not None:
+                    flag = int(model.bending_flag_ids[row])
+                    first = model.bending_triplets[row, 0]
+                    start = np.flatnonzero(model.flagella_indices[flag] == first).item()
+                    self.root_bend_factors[row] = bend.root_triplet_stiffness_scales[
+                        start
+                    ]
         if bend.root_response == "normalized_tangent":
             normal = math.radians(bend.theta0_deg["normal"])
             for row, target in model.root_bending_rest_rad.items():

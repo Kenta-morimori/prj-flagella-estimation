@@ -399,3 +399,68 @@ def test_root_stiffness_scale_changes_only_fixed_root_bending():
     )
     with pytest.raises(ValueError, match="root_stiffness_scale must be finite"):
         cfg.with_overrides({"potentials": {"bend": {"root_stiffness_scale": 0.0}}})
+
+
+def test_root_triplet_stiffness_scales_follow_local_bead_indices():
+    scales = [0.025, 0.05, 0.025]
+    cfg = configurations()[0].with_overrides(
+        {"potentials": {"bend": {"root_stiffness_scale": scales[0]}}}
+    )
+    selected = cfg.with_overrides(
+        {"potentials": {"bend": {"root_triplet_stiffness_scales": scales}}}
+    )
+    baseline_model = ModelBuilder(cfg).build()
+    selected_model = ModelBuilder(selected).build()
+    baseline_engine = DynamicsEngine(baseline_model, cfg)
+    selected_engine = DynamicsEngine(selected_model, selected)
+    position = baseline_model.positions_m.copy()
+    middle_triplets = [ids[1:4] for ids in baseline_model.flagella_indices]
+    position[[triplet[1] for triplet in middle_triplets]] += [0.0, 3e-10, -2e-10]
+    baseline_model.positions_m = position.copy()
+    selected_model.positions_m = position.copy()
+    rows = np.array(
+        [
+            row
+            for row in baseline_model.root_bending_rest_rad
+            if any(
+                np.array_equal(baseline_model.bending_triplets[row], triplet)
+                for triplet in middle_triplets
+            )
+        ]
+    )
+    assert len(rows) == len(middle_triplets)
+    changed_factors = (
+        selected_engine.root_bend_factors - baseline_engine.root_bend_factors
+    )
+    np.testing.assert_array_equal(np.flatnonzero(changed_factors), rows)
+    theta, _ = baseline_engine._state_angles_rad()
+    expected = compute_bending_forces(
+        position,
+        baseline_model.bending_triplets[rows],
+        theta[rows],
+        baseline_engine.k_bend * (scales[1] - scales[0]),
+    )
+    original = baseline_engine.step(0)
+    result = selected_engine.step(0)
+    np.testing.assert_allclose(
+        result.bend_forces - original.bend_forces, expected, atol=1e-25
+    )
+    np.testing.assert_array_equal(result.motor_forces, original.motor_forces)
+    assert (
+        selected.implementation_manifest()["dynamics"][
+            "root_bend_triplet_stiffness_scales"
+        ]
+        == scales
+    )
+    with pytest.raises(ValueError, match="requires three coefficients"):
+        cfg.with_overrides(
+            {"potentials": {"bend": {"root_triplet_stiffness_scales": [0.025, 0.05]}}}
+        )
+    with pytest.raises(ValueError, match="must be finite and positive"):
+        cfg.with_overrides(
+            {
+                "potentials": {
+                    "bend": {"root_triplet_stiffness_scales": [0.025, 0, 0.025]}
+                }
+            }
+        )
