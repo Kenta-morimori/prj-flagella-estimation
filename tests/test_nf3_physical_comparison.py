@@ -163,7 +163,14 @@ def test_local_motor_preserves_full_torque_body_reaction_and_zero_net_force(
     np.testing.assert_array_equal(blend[m.body_indices], baseline[m.body_indices])
     for ids in m.flagella_indices:
         np.testing.assert_array_equal(blend[ids], 0.5 * local[ids] + 0.5 * five[ids])
-    for applied, support, diagnostics in ((local, 3, diag), (five, 5, five_diag)):
+    support_results = [(local, 3, diag), (five, 5, five_diag)]
+    for placement, count in (("root_six", 6), ("root_seven", 7)):
+        wider = cfg.with_overrides({"motor": {"segment_force_placement": placement}})
+        applied, diagnostics = compute_root_torque_segment_couples_forces(
+            **kwargs, segment_force_placement=wider.motor.segment_force_placement
+        )
+        support_results.append((applied, count, diagnostics))
+    for applied, support, diagnostics in support_results:
         np.testing.assert_array_equal(applied[m.body_indices], baseline[m.body_indices])
         for ids in m.flagella_indices:
             axis = _principal_axis_or_none(p[ids])

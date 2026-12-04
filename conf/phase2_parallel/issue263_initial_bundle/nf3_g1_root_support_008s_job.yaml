@@ -1,0 +1,25 @@
+schema_version: 1
+job_id: issue263_nf3_g1_root_support_008s
+configs:
+- path: conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml
+  overrides:
+  - sweep.axes.contact_candidate.keys.support=motor.segment_force_placement
+  - 'sweep.axes.contact_candidate.values=[{guard_m: 6.0e-8, amplitude_over_T: 1.0, support: root_six}, {guard_m: 6.0e-8, amplitude_over_T: 1.0, support: root_seven}]'
+  - sweep.axes.contact_candidate.ids=[nf03_g1_guard60_bend025_ramp040_root_six,nf03_g1_guard60_bend025_ramp040_root_seven]
+  - 'sweep.axes.contact_candidate.labels=[Root six / 40 ms torque ramp, Root seven / 40 ms torque ramp]'
+  - 'time.duration={value: 2.0, unit: tau}'
+  - potentials.bend.root_stiffness_scale=0.025
+  - motor.torque_ramp_enabled=true
+  - motor.torque_ramp_duration_s=0.04
+  - development_evaluation.expected_condition_count=2
+  - development_evaluation.short_screen.duration_s=0.08
+  - development_evaluation.short_screen.expected_steps=20000
+  - development_evaluation.short_screen.stop_on_common_qc_failure=true
+  - metadata.description=同じトルクと40 ms立ち上げで、根元6点と7点の形状と回転を固定4 µsで比較する。
+conditions:
+- nf03_g1_guard60_bend025_ramp040_root_six
+- nf03_g1_guard60_bend025_ramp040_root_seven
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

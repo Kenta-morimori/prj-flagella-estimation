@@ -7,6 +7,13 @@ from dataclasses import dataclass
 
 import numpy as np
 
+ROOT_MOTOR_SUPPORT_COUNTS = {
+    "root_three": 3,
+    "root_five": 5,
+    "root_six": 6,
+    "root_seven": 7,
+}
+
 
 @dataclass(frozen=True)
 class MotorForceDiagnostics:
@@ -1270,7 +1277,10 @@ def compute_root_torque_segment_couples_forces(
         raise ValueError("Segment torque lever guard must be finite and nonnegative")
     if guard_m and segment_torque_distribution != "fixed_weights":
         raise ValueError("Segment torque lever guard requires fixed weights")
-    if segment_force_placement not in {"distributed", "root_three", "root_five"}:
+    if (
+        segment_force_placement != "distributed"
+        and segment_force_placement not in ROOT_MOTOR_SUPPORT_COUNTS
+    ):
         raise ValueError("Unknown segment force placement")
     distributed_fraction = root_three_distributed_fraction
     if not 0.0 <= distributed_fraction <= 1.0 or (
@@ -1286,7 +1296,7 @@ def compute_root_torque_segment_couples_forces(
             "Proximal five fraction must be in [0, 1] and use root_three "
             "without distributed blending"
         )
-    root_support_count = {"root_three": 3, "root_five": 5}.get(segment_force_placement)
+    root_support_count = ROOT_MOTOR_SUPPORT_COUNTS.get(segment_force_placement)
     if five_fraction == 1.0:
         root_support_count = 5
     localize = root_support_count is not None and distributed_fraction < 1.0
@@ -1298,6 +1308,7 @@ def compute_root_torque_segment_couples_forces(
         )
     if len(flagella_indices) == 0:
         return forces, MotorForceDiagnostics()
+    required_flag_beads = max(5, root_support_count or 0)
 
     degenerate_count = 0
     valid_count = 0
@@ -1328,7 +1339,7 @@ def compute_root_torque_segment_couples_forces(
             continue
 
         flag_idx = flag_idx_raw.astype(int, copy=False)
-        if flag_idx.size < 5 or body_idx.size < 3:
+        if flag_idx.size < required_flag_beads or body_idx.size < 3:
             if segment_torque_correction != "none" or localize:
                 raise RuntimeError("Segment torque correction: insufficient beads")
             degenerate_count += 1

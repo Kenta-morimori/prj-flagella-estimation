@@ -8,6 +8,8 @@ from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any
 
+from sim_swim.dynamics.forces import ROOT_MOTOR_SUPPORT_COUNTS
+
 K_B = 1.380649e-23
 DT_STAR_TARGET = 1.0e-3
 MOTOR_LOCAL_SCALE_DEFAULT = 1.0
@@ -1954,11 +1956,11 @@ class SimulationConfig:
             )
         if motor.segment_force_placement not in {
             "distributed",
-            "root_three",
-            "root_five",
+            *ROOT_MOTOR_SUPPORT_COUNTS,
         }:
             raise ValueError(
-                "motor.segment_force_placement must be distributed, root_three or root_five"
+                "motor.segment_force_placement must be distributed or one of "
+                + ", ".join(ROOT_MOTOR_SUPPORT_COUNTS)
             )
         if not 0.0 <= motor.root_three_distributed_fraction <= 1.0 or (
             motor.root_three_distributed_fraction

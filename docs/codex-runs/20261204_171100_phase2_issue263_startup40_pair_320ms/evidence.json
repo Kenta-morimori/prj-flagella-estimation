@@ -836,7 +836,126 @@
       "path": "outputs/2026-12-04/170127/issue263_root_five_startup40_320ms/comparison/startup40_replay_preview_refined.png",
       "bytes": 148074,
       "sha256": "e36b1bb7dbe24d5a75b1f11f6a4ba13df1d92d8b341e45d4409297bafda6b5cb"
+    },
+    "opening_force_fluctuation": {
+      "path": "outputs/2026-12-04/170127/issue263_root_five_startup40_320ms/comparison/opening_forces/evidence.json",
+      "bytes": 18598,
+      "sha256": "a0c339d714aef9c1cd5230050f626306b114b5defc2aef3154667fe9e2be4799"
+    },
+    "root_support_static_comparison": {
+      "path": "outputs/2026-12-04/170127/issue263_root_five_startup40_320ms/comparison/opening_forces/support_width_frozen_response.json",
+      "bytes": 11615,
+      "sha256": "977a9530ae89bfb9a13aef51607528f07d1bb8c324e27a4ef371beaab298f8e0"
+    },
+    "root_support_80ms_preflight": {
+      "path": "outputs/2026-12-04/172052/issue263_root_support_008s/dry_run.json",
+      "bytes": 19640,
+      "sha256": "52affb432aa3ca8916cee3b42c7c3043dfcbad701d2a161350282501bd41485c"
     }
   },
-  "decision": "2本の部分束と1周以上の鎖全体の回転を確認。局所の遠位回転には開きの前後で往復が残り、緩和後の複数周期と初期位相は未確認。2秒候補への追加を保留する。"
+  "decision": "2本の部分束と1周以上の鎖全体の回転を確認。局所の遠位回転には開きの前後で往復が残り、緩和後の複数周期と初期位相は未確認。2秒候補への追加を保留する。",
+  "opening_force_fluctuation": {
+    "definition": "Covariance projections of the frozen linear force response on measured changes in material spin; not a perturbation experiment.",
+    "windows": [
+      {
+        "start_s": 0.22,
+        "steps": 500,
+        "archive_error_m": 9.211483301390516e-21,
+        "displacement_decomposition_error_m": 4.228250023338441e-22,
+        "distal_motor_projection_by_slot": {
+          "0": 0.9271041450962023,
+          "2": 0.8975123649825428,
+          "4": 0.9431797351967645
+        },
+        "slot4_root_projection": {
+          "motor": 0.4767682738522564,
+          "repulsion": 0.33232538372213455,
+          "bend": 0.08431798283268724
+        }
+      },
+      {
+        "start_s": 0.234,
+        "steps": 500,
+        "archive_error_m": 1.0415858273267724e-20,
+        "displacement_decomposition_error_m": 4.2350546743980053e-22,
+        "distal_motor_projection_by_slot": {
+          "0": 0.9640255197246226,
+          "2": 0.9079142024222432,
+          "4": 0.921800389385769
+        },
+        "slot4_root_projection": {
+          "motor": -0.24385385681914917,
+          "repulsion": 0.8510342501523527,
+          "bend": 0.36855062087705015
+        }
+      },
+      {
+        "start_s": 0.24,
+        "steps": 500,
+        "archive_error_m": 1.0243804705856695e-20,
+        "displacement_decomposition_error_m": 4.2335733829446175e-22,
+        "distal_motor_projection_by_slot": {
+          "0": 0.9387165304549118,
+          "2": 0.9110936290862508,
+          "4": 0.968530832427503
+        },
+        "slot4_root_projection": {
+          "motor": -0.30985544296112155,
+          "repulsion": 0.8553865217584463,
+          "bend": 0.2778606464293782
+        }
+      }
+    ]
+  },
+  "root_support_same_target": {
+    "definition": "Loads on fixed accepted coordinates, holding the applied vector torque the same across supports. Contributions use projections against the measured force variation, not energy fractions.",
+    "slot4": [
+      {
+        "start_s": 0.22,
+        "support_geometry_projection": 1.0122155080777466,
+        "target_only_projection": 0.009337110205751245,
+        "minimum_second_over_first_centered_position_singular_value_ratio": 0.011961569682524332,
+        "force_fluctuation_rms_N_by_support": {
+          "5": 1.261655502565124e-13,
+          "6": 1.6821480613863918e-15,
+          "7": 5.294823468708506e-16
+        }
+      },
+      {
+        "start_s": 0.234,
+        "support_geometry_projection": 1.0145007221612432,
+        "target_only_projection": 0.005754758186212471,
+        "minimum_second_over_first_centered_position_singular_value_ratio": 0.012353041544592347,
+        "force_fluctuation_rms_N_by_support": {
+          "5": 1.2346733625141664e-13,
+          "6": 1.9091073015448844e-15,
+          "7": 5.769763062514687e-16
+        }
+      },
+      {
+        "start_s": 0.24,
+        "support_geometry_projection": 1.0202458374192076,
+        "target_only_projection": 0.0004388219689539188,
+        "minimum_second_over_first_centered_position_singular_value_ratio": 0.011778352583462067,
+        "force_fluctuation_rms_N_by_support": {
+          "5": 1.2854946128943555e-13,
+          "6": 1.7543282387548962e-15,
+          "7": 5.293891210555549e-16
+        }
+      }
+    ],
+    "maximum_relative_balance_residual": 1.9307421504226102e-13,
+    "short_screen": {
+      "config": "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_root_support_008s_job.yaml",
+      "conditions": [
+        "nf03_g1_guard60_bend025_ramp040_root_six",
+        "nf03_g1_guard60_bend025_ramp040_root_seven"
+      ],
+      "max_workers": 2,
+      "dt_s": 4e-06,
+      "duration_s": 0.08,
+      "expected_steps": 20000,
+      "initial_clearance": "PASS"
+    }
+  }
 }
