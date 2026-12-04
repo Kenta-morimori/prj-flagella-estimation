@@ -20,16 +20,13 @@ import numpy as np
 
 matplotlib.use("Agg")
 
+from sim_swim.analysis.model_development_qc import MOTOR_QC_LIMIT_KEYS, screen_status
+from sim_swim.analysis.model_development_qc import gate_failed as _gate_failed
+from sim_swim.analysis.model_development_qc import metric_maximum as _maximum
 from sim_swim.analysis.multi_run_campaign import (
     build_campaign_conditions,
     load_yaml,
     normalize_campaign_config,
-)
-from sim_swim.sim.debug_summary import (
-    NONBODY_FLAG_BEND_ERR_MAX_DEG_LIMIT,
-    NONBODY_FLAG_BOND_REL_ERR_MAX_LIMIT,
-    NONBODY_FLAG_TORSION_ERR_MAX_DEG_LIMIT,
-    NONBODY_HOOK_REL_ERR_MAX_LIMIT,
 )
 
 SCREEN_METRICS: tuple[tuple[str, str], ...] = (
@@ -57,64 +54,6 @@ def _read_json(path: Path) -> dict[str, Any]:
 
 def _bool(value: Any) -> bool:
     return value is True or str(value).strip().lower() in {"1", "true", "yes"}
-
-
-def _maximum(summary: dict[str, Any], name: str) -> float:
-    try:
-        return float(dict(summary.get("all_step_metrics", {}) or {})[name]["max"])
-    except (KeyError, TypeError, ValueError):
-        return float("nan")
-
-
-def _gate_failed(summary: dict[str, Any], name: str) -> bool:
-    return bool(
-        dict(summary.get("gates", {}).get(name, {}) or {}).get("any_fail", True)
-    )
-
-
-def _all_finite(values: list[float]) -> bool:
-    return all(math.isfinite(value) for value in values)
-
-
-def screen_status(summary: dict[str, Any], *, qc: dict[str, Any]) -> str:
-    """Return PASS/FAIL using physical gates without hook-angle screening.
-
-    Hook angle remains a diagnostic metric.  Its old 30-degree generic gate
-    is intentionally excluded: it detects an initial geometric mismatch, not
-    an irreversible shape failure.  Hook length, flag geometry, body and
-    motor balance remain required.
-    """
-
-    if _gate_failed(summary, "finite") or _gate_failed(summary, "shape_body"):
-        return "fail"
-    hook = [
-        _maximum(summary, "local_attach_first_rel_err"),
-        _maximum(summary, "hook_len_rel_err_max"),
-    ]
-    flag = [
-        _maximum(summary, "flag_bond_rel_err_max"),
-        _maximum(summary, "flag_bend_err_max_deg"),
-        _maximum(summary, "flag_torsion_err_max_deg"),
-    ]
-    motor = [
-        _maximum(summary, "motor_force_balance_residual_ratio"),
-        _maximum(summary, "motor_torque_balance_residual_ratio"),
-    ]
-    if not _all_finite([*hook, *flag, *motor]):
-        return "fail"
-    if motor[0] > float(qc["max_motor_force_balance_residual_ratio"]) or motor[
-        1
-    ] > float(qc["max_motor_torque_balance_residual_ratio"]):
-        return "fail"
-    if max(hook) > NONBODY_HOOK_REL_ERR_MAX_LIMIT:
-        return "fail"
-    if (
-        flag[0] > NONBODY_FLAG_BOND_REL_ERR_MAX_LIMIT
-        or flag[1] > NONBODY_FLAG_BEND_ERR_MAX_DEG_LIMIT
-        or flag[2] > NONBODY_FLAG_TORSION_ERR_MAX_DEG_LIMIT
-    ):
-        return "fail"
-    return "pass"
 
 
 def _expected_conditions(config: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -154,10 +93,7 @@ def _development_contract(config: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(contract.get("axes"), list) or not contract["axes"]:
         raise ValueError("development_evaluation.axes is required")
     qc = dict(contract.get("qc", {}) or {})
-    for name in (
-        "max_motor_force_balance_residual_ratio",
-        "max_motor_torque_balance_residual_ratio",
-    ):
+    for name in MOTOR_QC_LIMIT_KEYS:
         if not math.isfinite(float(qc.get(name, float("nan")))):
             raise ValueError(f"development_evaluation.qc.{name} is required")
     if not isinstance(contract.get("accepted_source_campaigns"), list):

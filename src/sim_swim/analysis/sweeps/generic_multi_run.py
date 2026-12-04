@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import os
 import signal
 import threading
@@ -22,6 +23,10 @@ from sim_swim.analysis.flagella_count_behavior import (
     write_trajectory_csv,
 )
 from sim_swim.analysis.hydrodynamics import save_hydro_archive
+from sim_swim.analysis.model_development_qc import (
+    MOTOR_QC_LIMIT_KEYS,
+    common_qc_failure,
+)
 from sim_swim.analysis.multi_run_campaign import (
     apply_campaign_cli_overrides,
     build_campaign_conditions,
@@ -294,6 +299,20 @@ def run_campaign(argv: list[str] | None = None) -> Path:
             dry_run=args.dry_run,
         )
     campaign = apply_campaign_cli_overrides(raw_campaign, passthrough)
+    development = campaign.get("development_evaluation") or {}
+    short_screen = development.get("short_screen") or {}
+    stop_qc = None
+    if development.get("stage") == "short_screen" and _parse_bool(
+        short_screen.get("stop_on_common_qc_failure"), default=False
+    ):
+        stop_qc = development.get("qc") or {}
+        for name in MOTOR_QC_LIMIT_KEYS:
+            try:
+                limit = float(stop_qc[name])
+            except (KeyError, TypeError, ValueError):
+                limit = float("nan")
+            if not math.isfinite(limit):
+                raise ValueError(f"development_evaluation.qc.{name} is required")
     conditions = build_campaign_conditions(campaign)
     if args.sample_limit is not None:
         conditions = conditions[: args.sample_limit]
@@ -389,6 +408,7 @@ def run_campaign(argv: list[str] | None = None) -> Path:
         stop_request: _StopRequest | None = None
         cfg = None
         terminal_checkpoint = None
+        common_qc_stop = None
         try:
             cfg = SimulationConfig.from_dict(base_cfg).with_overrides(
                 condition["config_overrides"]
@@ -401,7 +421,7 @@ def run_campaign(argv: list[str] | None = None) -> Path:
             checkpoint_rows: list[dict[str, Any]] = []
 
             def checkpoint(**payload: Any) -> None:
-                nonlocal terminal_checkpoint
+                nonlocal terminal_checkpoint, common_qc_stop
                 diagnostic = dict(payload.get("diagnostic_row") or {})
                 body = dict(payload.get("body_row") or {})
                 completed_steps = int(payload["completed_steps"])
@@ -423,6 +443,8 @@ def run_campaign(argv: list[str] | None = None) -> Path:
                         **{f"body_{key}": value for key, value in body.items()},
                     }
                     checkpoint_rows.append(sample)
+                else:
+                    checkpoint_rows[-1]["checkpoint_status"] = payload["status"]
                 summary = payload["online_summary"].document(
                     run_dir=condition_dir,
                     completed=False,
@@ -430,6 +452,20 @@ def run_campaign(argv: list[str] | None = None) -> Path:
                     time_manifest=cfg.time_manifest(),
                     policy="compact",
                 )
+                if (
+                    stop_qc is not None
+                    and stop_request is not None
+                    and stop_request.reason is None
+                    and payload["status"] == "running"
+                    and completed_steps < payload["total_steps"]
+                    and (failure := common_qc_failure(summary, qc=stop_qc)) is not None
+                ):
+                    common_qc_stop = {
+                        **failure,
+                        "detected_at_step": completed_steps,
+                        "detected_at_t_s": payload["t_s"],
+                    }
+                    stop_request.reason = f"stopped after common QC failure: {failure.get('metric', failure['gate'])}"
                 _atomic_json(
                     condition_dir / "progress.json",
                     {
@@ -488,6 +524,8 @@ def run_campaign(argv: list[str] | None = None) -> Path:
                 )
 
             compact_checkpoint = cfg.output.policy == "compact"
+            if stop_qc is not None and not compact_checkpoint:
+                raise ValueError("stop_on_common_qc_failure requires compact output")
             if compact_checkpoint:
                 stop_request = _StopRequest()
             states = simulator.run(
@@ -543,6 +581,8 @@ def run_campaign(argv: list[str] | None = None) -> Path:
                 "checkpoint": terminal_checkpoint,
                 "work_error": getattr(exc, "work_evidence", None),
             }
+            if partial and common_qc_stop is not None:
+                failure["common_qc_stop"] = common_qc_stop
             _atomic_json(condition_dir / "failure_record.json", failure)
             (condition_dir / "stderr.log").write_text(
                 f"{type(exc).__name__}: {exc}\n", encoding="utf-8"

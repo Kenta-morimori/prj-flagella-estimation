@@ -24,6 +24,14 @@ SIGTERM/SIGINTは次のinternal step境界で安全停止し、`run_summary.json
 contractを維持し、`progress.json.status=completed`へ確定する。debug policyは全step CSV互換を
 維持し、heartbeat artifactを追加しない。
 
+`development_evaluation.stage: short_screen` の compact run は、任意で
+`development_evaluation.short_screen.stop_on_common_qc_failure: true` を指定できる。
+各定期checkpointで評価と同じ共通QCを確認し、基準を外れていればそのstepを最終受理として保存する。
+フック角は診断値に含まれる。共通QCの判定には有限性、菌体形状、フック長、べん毛形状、モーターの釣り合いを使う。
+`failure_record.json` と `campaign_completion.json` の `common_qc_stop` に、停止を判断したstepと
+時刻、ゲート、利用可能な場合は外れた指標、最大値と閾値を記録する。
+終了予定のstepまで進んだ条件は、完走した軌道を保存してから共通QCの結果を評価する。
+
 partial evidenceをreplayするには、先に
 `python -m sim_swim.analysis.partial_generic_multi_run --include-partial-checkpoint`で
 analysis-only inputを作り、さらにreplay側で`--allow-partial`を明示する。映像には`PARTIAL`を
