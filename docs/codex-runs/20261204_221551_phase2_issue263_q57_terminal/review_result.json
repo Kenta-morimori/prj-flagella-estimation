@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約57の3条件の2秒完走、長時間共通QCの不合格と、最初の曲げ超過を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "運転は全3条件が完走したが、長時間共通QCを満たす条件は0件。",
+    "保存姿勢からの配分・剛性変更は初回曲げ時刻を越えた短時間比較であり、緩和後の束と回転の定常性は未判定。"
+  ],
+  "tests_reviewed": [
+    "3条件の予約ID・固定コミット・各500,000ステップ、終端座標・転送SHA-256と正式共通QC。",
+    "最初の曲げ誤差60°超過と粒子番号を固定4 µsで再現し、次の保存座標、停止区間の再生データと照合。",
+    "同じ組の部分束、緩和後の時間割合、終端材料回転と診断用の符号付き軸変位を照合。",
+    "固定視点3Dのデコードと、80 nmの近位配分・曲げ剛性を変更した短時間の共通QC。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_221551_phase2_issue263_q57_terminal/evidence.json"],
+  "user_review_points": ["2秒での束と回転の推移、および3条件で最初にべん毛形状を外れた時刻。"],
+  "adr_required": false,
+  "adr_reason": "観測と選定保留を記録する。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "幅内の部分束がある状態での配分変更を短期比較し、べん毛近位の曲げと同じ二本の持続を照合する。",
+    "長時間共通QCと緩和後の部分束が確認できる参照条件でトルク増加比較に移る。"
+  ]
+}
