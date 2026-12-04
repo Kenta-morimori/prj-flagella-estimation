@@ -175,8 +175,17 @@ def sync(
                 ],
                 dry_run=dry_run,
             )
-        if not dry_run and _local_hashes(local_dir) != hashes:
-            raise RuntimeError("cs10 parallel-job checksum mismatch")
+        if not dry_run:
+            if _local_hashes(local_dir) != hashes:
+                raise RuntimeError("cs10 parallel-job checksum mismatch")
+            receipt = {
+                "remote_host": host,
+                "remote_dir": remote_dir,
+                "file_sha256": hashes,
+            }
+            (local_dir / "transfer.json").write_text(
+                json.dumps(receipt, sort_keys=True, indent=2) + "\n", encoding="utf-8"
+            )
         return local_dir
     if layout == "parallel-campaign":
         transfers = [

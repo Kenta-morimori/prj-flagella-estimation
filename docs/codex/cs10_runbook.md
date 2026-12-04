@@ -134,6 +134,7 @@ flow replayを必要とするcampaignは、このrunbookの手順を拡張せず
 
 並列jobに途中停止があり集約済みcampaignが作られない場合は、終端したjobのrootを指定する。
 完走条件の軌道と、停止条件の途中軌道・最終受理checkpoint・停止理由を、SHA-256を確認して同期する。
+照合後に出力される`transfer.json`には、同期元と各ファイルのSHA-256が入る。
 
 ```bash
 python scripts/cs10/sync_reference_from_cs10.py \

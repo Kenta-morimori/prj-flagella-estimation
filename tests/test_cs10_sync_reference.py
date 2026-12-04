@@ -275,6 +275,14 @@ def test_terminal_parallel_job_sync_preserves_only_portable_shard_evidence(
     assert (local / "children/002/run/stopped/terminal_checkpoint.npz").is_file()
     assert (local / "children/002/run/stopped/failure_record.json").is_file()
     assert not (local / "children/002/stderr.log").exists()
+    receipt = json.loads((local / "transfer.json").read_text())
+    assert receipt["remote_host"] == "cs10"
+    assert receipt["remote_dir"] == str(remote)
+    assert receipt["file_sha256"] == {
+        name: hashlib.sha256(data).hexdigest()
+        for name, data in payloads.items()
+        if name != "children/001/run/finished/state_archive.partial.npz"
+    }
 
     (remote / "job_manifest.json").write_text(json.dumps({"status": "running"}))
     with pytest.raises(ValueError, match="requires a terminal job"):
