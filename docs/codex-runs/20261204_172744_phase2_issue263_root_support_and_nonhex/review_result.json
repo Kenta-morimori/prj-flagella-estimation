@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "根元6点と7点の起動時の形状停止、成立後の配分変更、非hexの部分束を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "6点に切り替えた局所軌道の同一ペアは滑らかに正味回転したが、幅内の部分束は断続した。",
+    "非hexの40 µs再計算は保存終端と一致しなかったため、保存姿勢間の滑らかさの根拠には使えない。"
+  ],
+  "tests_reviewed": [
+    "47 ms・67 msの停止理由、受理ステップ、終端チェックポイント、途中軌道、固定3Dの再生とSHA-256。",
+    "共通QCを用いた9つの2 ms窓と6点・7点の20 ms比較。",
+    "6点を280 msへ延長し、重複する501姿勢、15,000刻みの回転、重なりと幅の推移を照合。",
+    "予約51・52と非hexの保存軌道のSHA-256、同一ペアの時間割合・長さ・角度を照合。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_172744_phase2_issue263_root_support_and_nonhex/evidence.json"
+  ],
+  "user_review_points": [
+    "220–240 msの固定視点比較で赤と緑の組に残る重なりと回転。"
+  ],
+  "adr_required": false,
+  "adr_reason": "短期の診断比較を記録し、canonicalの選定は行わない。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "6点への切り替え後の短期比較で、2本の相対位相と横方向の開きが初期位相を変えても再現するかを比較する。",
+    "予約57の終端軌道が取得でき次第、同じ2本の緩和後の持続を比較する。"
+  ]
+}
