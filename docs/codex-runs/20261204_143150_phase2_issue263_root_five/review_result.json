@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約57の鎖全体と遠位部の回転を比較した。根元5点の初期姿勢からの試験は形状QCを外れ、最終受理状態を保存して停止した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["根元5点は29.008 msでべん毛のねじりQCを外れ、78.964 msで途中停止。長時間候補から除外した。"],
+  "tests_reviewed": ["局所力の保存トルク・合力・菌体反力と支持点、対象テスト144件、軽量テスト405件。", "3条件の4 µs軌道再現、鎖全体と遠位マーカーの回転、2 msの共通QC、初期離隔と実効設定。", "根元5点の初回QC外れを固定4 µsで再現し、最終受理ステップの座標、途中軌道、固定視点3Dを照合。"],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_143150_phase2_issue263_root_five/evidence.json"],
+  "user_review_points": ["回転の正味量と絶対変化量の差、遠位部での再測定、根元の支持点で変わった局所的な束長と回転。"],
+  "adr_required": false,
+  "adr_reason": "モデル採択前の力の支持点を検証した。",
+  "commit_type": "complete",
+  "commit_hash": "c619e40",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約57では2秒まで鎖別の回転と束の再形成を観測し、鎖全体と遠位部の回転の所見を併記する。"]
+}
