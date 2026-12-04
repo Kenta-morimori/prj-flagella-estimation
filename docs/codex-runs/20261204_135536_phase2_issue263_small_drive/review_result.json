@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "5%分散の2条件で120 msの共通QCと束を評価し、同じ根元曲げ剛性での240 ms比較を準備した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["3本が緩和後に完全回転するまでの束維持は判定保留。"],
+  "tests_reviewed": ["各30,000ステップの共通QC、40 µs保存軌道での束と材料回転、120窓の仕事収支、固定視点3D。", "240 msのdry-runで固定4 µs・60,000ステップと初期離隔を確認。既存対照と駆動の分散割合だけが異なることを照合。"],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_135536_phase2_issue263_small_drive/evidence.json"],
+  "user_review_points": ["同じ材料回転量にそろえた束長と、2つの根元曲げ剛性の終盤の束長。"],
+  "adr_required": false,
+  "adr_reason": "採択前の候補の短期検証設定と記録。",
+  "commit_type": "complete",
+  "commit_hash": "70b2526c05602fbc9a58bdd30da7dcac1385fb44",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["5%分散・根元曲げ剛性0.075を240 msで対照と比較し、開きの時刻と鎖別回転を確認する。"]
+}

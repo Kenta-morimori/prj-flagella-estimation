@@ -1,0 +1,21 @@
+schema_version: 1
+job_id: issue263_nf3_g1_smooth_contact_partial_drive_root_bend_024s
+configs:
+- path: conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml
+  overrides:
+  - 'sweep.axes.contact_candidate.values=[{guard_m: 6.0e-8, amplitude_over_T: 1.0}]'
+  - sweep.axes.contact_candidate.ids=[nf03_g1_smooth_guard60_distributed005_bend075]
+  - 'sweep.axes.contact_candidate.labels=[5% distributed / bend 0.075]'
+  - potentials.bend.root_stiffness_scale=0.075
+  - motor.root_three_distributed_fraction=0.05
+  - time.duration.value=6.0
+  - development_evaluation.expected_condition_count=1
+  - development_evaluation.short_screen.duration_s=0.24
+  - development_evaluation.short_screen.expected_steps=60000
+  - metadata.description=根元曲げ剛性0.075で駆動の5%を全線分に配り、根元3点駆動と固定4 µsの240 msで比較する。
+conditions:
+- nf03_g1_smooth_guard60_distributed005_bend075
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified
