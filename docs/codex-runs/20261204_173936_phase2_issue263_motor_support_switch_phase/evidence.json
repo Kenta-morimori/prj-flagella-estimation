@@ -1291,5 +1291,170 @@
     "path": "outputs/2026-12-04/173936/issue263_motor_support_switch_phase_028s/phase_comparison_replay/grid_swim3d.mp4",
     "bytes": 448523,
     "sha256": "fd667037c844d4350c74d4d86562c11378ee5bc9c0e7e0a6a1afce7239149f8c"
+  },
+  "plus5_timing_followup": {
+    "source": {
+      "source_condition": "nf03_g1_support_switch__slot2_plus5",
+      "source_sha256": "5d870032512146d65ef53dbb547ccbd08005a3049292704fbec4f0a0a4e83ec3",
+      "source_runtime_commit": "3e3d11d37e5e263fb78bfe5d2e27b10057d94457",
+      "comparison_switch_times_s": [
+        0.2,
+        0.24
+      ],
+      "planned_range_s": [
+        0.198,
+        0.28
+      ],
+      "parallel_workers": 2,
+      "fixed_dt_s": 4e-06
+    },
+    "conditions": [
+      {
+        "switch_s": 0.2,
+        "last_s": 0.28,
+        "common_qc_pass": true,
+        "distal_4us_from_240ms": {
+          "2": {
+            "net_turns": 0.23418076489089928,
+            "reverse_steps": 0
+          },
+          "4": {
+            "net_turns": 0.10431775769729636,
+            "reverse_steps": 0
+          }
+        },
+        "geometry": {
+          "0.220–0.260": {
+            "actual_s": [
+              0.22,
+              0.26
+            ],
+            "fraction_1p25_um": {
+              "fraction_supported_by_both_poses": 0.705,
+              "fraction_including_transitions": 0.7100000000000001
+            }
+          },
+          "0.240–0.280": {
+            "actual_s": [
+              0.24,
+              0.28
+            ],
+            "fraction_1p25_um": {
+              "fraction_supported_by_both_poses": 0.20500000000000013,
+              "fraction_including_transitions": 0.21000000000000027
+            }
+          }
+        }
+      },
+      {
+        "switch_s": 0.22,
+        "last_s": 0.26,
+        "common_qc_pass": false,
+        "distal_4us_from_240ms": null,
+        "geometry": {
+          "0.220–0.260": {
+            "actual_s": [
+              0.22,
+              0.25999999999992757
+            ],
+            "fraction_1p25_um": {
+              "fraction_supported_by_both_poses": 0.6050000000018977,
+              "fraction_including_transitions": 0.6100000000019082
+            }
+          },
+          "0.240–0.280": {
+            "actual_s": [
+              0.24,
+              0.25999999999992757
+            ],
+            "fraction_1p25_um": {
+              "fraction_supported_by_both_poses": 0.21000000000236518,
+              "fraction_including_transitions": 0.22000000000240447
+            }
+          }
+        }
+      },
+      {
+        "switch_s": 0.24,
+        "last_s": 0.28,
+        "common_qc_pass": true,
+        "distal_4us_from_240ms": {
+          "2": {
+            "net_turns": 0.24584885083260957,
+            "reverse_steps": 0
+          },
+          "4": {
+            "net_turns": 0.1465519830700878,
+            "reverse_steps": 0
+          }
+        },
+        "geometry": {
+          "0.220–0.260": {
+            "actual_s": [
+              0.22,
+              0.26
+            ],
+            "fraction_1p25_um": {
+              "fraction_supported_by_both_poses": 0.24500000000000002,
+              "fraction_including_transitions": 0.26000000000000045
+            }
+          },
+          "0.240–0.280": {
+            "actual_s": [
+              0.24,
+              0.28
+            ],
+            "fraction_1p25_um": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0
+            }
+          }
+        }
+      }
+    ],
+    "terminal_check": [
+      {
+        "switch_s": 0.2,
+        "accepted_steps": 20500,
+        "max_before_switch_coordinate_error_m": 2.278253930318051e-19,
+        "archive": {
+          "path": "outputs/2026-12-04/173936/issue263_motor_support_switch_phase_028s/plus5_timing_200_240ms/198000_0.2/states.npz",
+          "bytes": 27750187,
+          "sha256": "d3e90d9555530c3f2d15c9d735006c07f53b3d760b53db33168c0c307308e659"
+        }
+      },
+      {
+        "switch_s": 0.24,
+        "accepted_steps": 20500,
+        "max_before_switch_coordinate_error_m": 8.72953478929262e-18,
+        "archive": {
+          "path": "outputs/2026-12-04/173936/issue263_motor_support_switch_phase_028s/plus5_timing_200_240ms/198000_0.24/states.npz",
+          "bytes": 28018151,
+          "sha256": "7db597b4435d1ecff427859d3f0155c55ff37d98efb5a722fa62e60cd78154a9"
+        }
+      }
+    ],
+    "artifacts": {
+      "run_manifest": {
+        "path": "outputs/2026-12-04/173936/issue263_motor_support_switch_phase_028s/plus5_timing_200_240ms/manifest.json",
+        "bytes": 374,
+        "sha256": "e08638db56ef6c4d207ba19bf6caa717d9f59b8bc90a4ad4dcdec8b19c7944ce"
+      },
+      "result": {
+        "path": "outputs/2026-12-04/173936/issue263_motor_support_switch_phase_028s/plus5_timing_200_240ms/evidence.json",
+        "bytes": 4360,
+        "sha256": "36a98118a10354c4a38b03e712ede9b53b80f8e5a75ebc417e7a4f23019e7a40"
+      },
+      "comparison": {
+        "path": "outputs/2026-12-04/173936/issue263_motor_support_switch_phase_028s/plus5_timing_200_240ms/comparison.json",
+        "bytes": 3035,
+        "sha256": "f8fed099af8c6fbe0a95d26d8938d27ead09c5e7deacdc8339887e4a122af5d0"
+      },
+      "overlap_chart": {
+        "path": "outputs/2026-12-04/173936/issue263_motor_support_switch_phase_028s/plus5_timing_200_240ms/switch_timing_overlap.png",
+        "bytes": 84749,
+        "sha256": "84d98ef2af97404e4722f4be56c6610e2afaa99fa0985faee1ae1e6b3c0c42f1"
+      }
+    }
   }
 }
