@@ -147,18 +147,18 @@ def _campaign_git_provenance(
     }
 
 
-def _resolve_condition_output_dir(
+def resolve_condition_output_dir(
     *, run_dir: Path, record: dict[str, Any], source_condition_id: str
 ) -> Path:
     """Resolve a condition directory after an archive is moved between hosts."""
 
-    configured = Path(str(record["output_dir"])).expanduser()
     candidates = []
     for condition_id in (source_condition_id, str(record["condition_id"])):
         candidates.extend(
             (run_dir / "conditions" / condition_id, run_dir / condition_id)
         )
-    candidates.append(configured)
+    if configured := record.get("output_dir"):
+        candidates.append(Path(str(configured)).expanduser())
     for candidate in candidates:
         if (candidate / "run_summary.json").is_file():
             return candidate.resolve()
@@ -183,14 +183,14 @@ def load_run_qc(
     evaluation_dir: Path, run_dir: Path, manifest: dict, manifest_sha256: str
 ) -> dict[str, dict[str, str]]:
     """Select common-QC rows belonging to the requested source campaign."""
-    condition_ids = {record["condition_id"] for record in manifest["conditions"]}
+    records = {record["condition_id"]: record for record in manifest["conditions"]}
     with (evaluation_dir / "summary.csv").open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     selected = {}
     commit = None
     for row in rows:
         cid = row.get("source_condition_id") or row["condition_id"]
-        if cid not in condition_ids:
+        if cid not in records:
             continue
         if row.get("source_run_manifest_sha256") and (
             row["source_run_manifest_sha256"] != manifest_sha256
@@ -207,7 +207,9 @@ def load_run_qc(
                 ]
             if row["source_git_commit"] != commit:
                 continue
-        condition_dir = run_dir / "conditions" / cid
+        condition_dir = resolve_condition_output_dir(
+            run_dir=run_dir, record=records[cid], source_condition_id=cid
+        )
         # Older short screens recorded the measured wall time before content hashes.
         if not row.get("run_summary_sha256") and row.get("wall_time_s"):
             performance = _read_json(condition_dir / "performance.json")
@@ -224,7 +226,7 @@ def load_run_qc(
             if row.get(key) and _sha256(condition_dir / name) != row[key]:
                 raise ValueError(f"Common QC source SHA-256 mismatch for {cid}: {name}")
         selected[cid] = row
-    missing = condition_ids - selected.keys()
+    missing = records.keys() - selected.keys()
     if missing:
         raise ValueError(
             f"No matching common QC for source conditions: {sorted(missing)}"
@@ -463,7 +465,7 @@ def collect_rows(
                 raise ValueError(
                     f"Config override mismatch for {source_condition_id} in {run_dir}"
                 )
-            output_dir = _resolve_condition_output_dir(
+            output_dir = resolve_condition_output_dir(
                 run_dir=run_dir,
                 record=record,
                 source_condition_id=source_condition_id,
@@ -807,7 +809,7 @@ def _write_replay_input(
             record["source_campaign"] = campaign_config
             record["source_git_commit"] = str(git.get("commit") or "")
             record["source_reused"] = False
-            source_output_dir = _resolve_condition_output_dir(
+            source_output_dir = resolve_condition_output_dir(
                 run_dir=run_dir,
                 record=record,
                 source_condition_id=source_condition_id,

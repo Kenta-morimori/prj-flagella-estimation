@@ -438,7 +438,10 @@ def analyze(
     rear_pair_overlaps_um: tuple[float, ...] = (),
 ):
     # Compact summaries and common QC precede archives.
-    from sim_swim.analysis.model_development_evaluation import load_run_qc
+    from sim_swim.analysis.model_development_evaluation import (
+        load_run_qc,
+        resolve_condition_output_dir,
+    )
 
     raw_manifest = (run_dir / "run_manifest.json").read_bytes()
     manifest = json.loads(raw_manifest)
@@ -464,7 +467,9 @@ def analyze(
     pair_assessments = {}
     for record in manifest["conditions"]:
         cid = record["condition_id"]
-        path = run_dir / "conditions" / cid
+        path = resolve_condition_output_dir(
+            run_dir=run_dir, record=record, source_condition_id=cid
+        )
         summary = json.loads((path / "run_summary.json").read_text())
         if (
             qc[cid]["screen_status"] != "pass"

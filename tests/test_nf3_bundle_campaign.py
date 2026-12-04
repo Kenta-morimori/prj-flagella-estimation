@@ -21,9 +21,11 @@ from sim_swim.sim.params import SimulationConfig
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_common_qc_matches_source_in_a_combined_evaluation(tmp_path):
+@pytest.mark.parametrize("portable", [True, False])
+def test_common_qc_matches_source_in_a_combined_evaluation(tmp_path, portable):
     run = tmp_path / "campaign"
-    condition = run / "conditions" / "shared"
+    condition_root = run / "conditions" if portable else run
+    condition = condition_root / "shared"
     condition.mkdir(parents=True)
     summary = condition / "run_summary.json"
     summary.write_text("{}")
@@ -98,14 +100,16 @@ def test_four_conditions_change_only_two_modes_and_preserve_initial_geometry():
     } == {(f, t) for f in [1.0, 1.25] for t in ["none", "minimum_norm"]}
 
 
-def test_internal_step_recorder_and_reusable_analysis(tmp_path):
+@pytest.mark.parametrize("portable", [True, False])
+def test_internal_step_recorder_and_reusable_analysis(tmp_path, portable):
     campaign, records, configs = configurations()
     # Bounded integration is an output/diagnostic test, not a physical screen.
     record = records[0]
     cfg = configs[0].with_overrides({"output": {"archive_interval_s": 0.00002}})
     sim = Simulator(cfg)
     run = tmp_path / "run"
-    condition = run / "conditions" / record["condition_id"]
+    condition_root = run / "conditions" if portable else run
+    condition = condition_root / record["condition_id"]
     condition.mkdir(parents=True)
     states = sim.run(
         0.00008,
