@@ -1,0 +1,37 @@
+schema_version: 1
+job_id: issue263_nf3_g1_adjacent_bend_startup_012s
+configs:
+- path: conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml
+  overrides:
+  - sweep.axes.contact_candidate.keys.torsion_scale=stiffness_scales.flag_torsion
+  - sweep.axes.contact_candidate.keys.phase=flagella.initial_phase_offsets_deg
+  - sweep.axes.contact_candidate.keys.bend_after=potentials.bend.root_triplet_stiffness_scales_after
+  - sweep.axes.contact_candidate.keys.bend_switch_s=potentials.bend.root_triplet_stiffness_switch_s
+  - >-
+    sweep.axes.contact_candidate.values=[
+    {guard_m: 6.0e-8, amplitude_over_T: 1.0, torsion_scale: 0.65, phase: [0,0,0], bend_after: [0.05,0.05,0.05], bend_switch_s: 0.41},
+    {guard_m: 6.0e-8, amplitude_over_T: 1.0, torsion_scale: 0.65, phase: [0,-5,0], bend_after: [0.05,0.05,0.05], bend_switch_s: 0.41},
+    {guard_m: 6.0e-8, amplitude_over_T: 1.0, torsion_scale: 0.65, phase: [0,5,0], bend_after: [0.05,0.05,0.05], bend_switch_s: 0.41}]
+  - sweep.axes.contact_candidate.ids=[nf03_g1_adjacent_bend_startup_phase0,nf03_g1_adjacent_bend_startup_phase_minus5,nf03_g1_adjacent_bend_startup_phase_plus5]
+  - 'sweep.axes.contact_candidate.labels=[Adjacent bend correction at 0 deg, Adjacent bend correction at -5 deg, Adjacent bend correction at +5 deg]'
+  - time.duration.value=3.0
+  - potentials.bend.root_stiffness_scale=0.025
+  - 'potentials.bend.flag_triplet_stiffness_scales=[1.0, 1.0, 1.0, 1.50, 1.25]'
+  - motor.torque_ramp_enabled=true
+  - motor.torque_ramp_duration_s=0.04
+  - motor.segment_force_placement=root_five
+  - motor.segment_force_placement_after=root_six
+  - motor.segment_force_placement_switch_s=0.20
+  - base_overrides.output.archive_interval_s=0.0002
+  - base_overrides.output.checkpoint_interval_steps=250
+  - development_evaluation.expected_condition_count=3
+  - development_evaluation.short_screen.stop_on_common_qc_failure=true
+  - metadata.description=粒子3–5・4–6を初期状態から補強し、固定4 µsで初期位相0°・±5°の120 msを比較する。
+conditions:
+- nf03_g1_adjacent_bend_startup_phase0
+- nf03_g1_adjacent_bend_startup_phase_minus5
+- nf03_g1_adjacent_bend_startup_phase_plus5
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified
