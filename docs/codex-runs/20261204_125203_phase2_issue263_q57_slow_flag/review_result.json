@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約57で回転が遅れたslot 4を特定し、剛性0.075の240 msの初期位相再現性を評価した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["緩和後の束維持と剛性0.075の420 ms以降の再現性は未判定。"],
+  "tests_reviewed": [
+    "予約57の600 msの転送SHA-256、共通QC、420–600 msの鎖間距離とslotごとの材料位相。",
+    "剛性0.075の基準位相・±5°における60,000ステップ、共通QC、固定視点3D、束長と相互軸角。",
+    "剛性0.075の420 msのdry-runで105,000ステップ、固定4 µs、初期離隔を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_125203_phase2_issue263_q57_slow_flag/evidence.json"],
+  "user_review_points": ["slot 4の遅れと分離の併発、剛性0.075の位相依存と次の比較。"],
+  "adr_required": false,
+  "adr_reason": "保存軌道の鎖別診断と候補の短期検証を記録し、採択前の追試を設定した。",
+  "commit_type": "complete",
+  "commit_hash": "85e1740",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["剛性0.075の420 msと予約57の2秒軌道を確認し、基準候補と残る不確実性を評価する。"]
+}
