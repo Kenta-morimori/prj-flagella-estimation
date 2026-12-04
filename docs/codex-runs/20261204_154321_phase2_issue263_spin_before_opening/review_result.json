@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約57の3条件で束条件を外れる前の遠位回転差を計測し、固定4 µsの再生で保存間隔の影響を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "遠位回転は診断値。時間順と根元曲げ比較だけでは因果方向は決まらない。予約57の終端は未取得。"
+  ],
+  "tests_reviewed": [
+    "予約57の3保存軌道と材料回転診断CSVのSHA-256、24局所窓の座標および鎖全体の位相の照合。",
+    "遠位マーカーの範囲と保存間隔を変えた感度確認。",
+    "3条件の回転を同じ軸に重ねた図を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_154321_phase2_issue263_spin_before_opening/evidence.json"
+  ],
+  "user_review_points": [
+    "最初の束条件外れより前の鎖間回転差と、slot 4の離脱直前の遠位回転順序。"
+  ],
+  "adr_required": false,
+  "adr_reason": "物理パラメータと合否条件を維持し、保存軌道から診断値を追加した。",
+  "commit_type": "complete",
+  "commit_hash": "7cea1dd81bd5664bd6e5e5d8669f5e9e615578b9",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約57の2秒終端で3本の幾何条件、各鎖回転、共通QCを照合する。"
+  ]
+}
