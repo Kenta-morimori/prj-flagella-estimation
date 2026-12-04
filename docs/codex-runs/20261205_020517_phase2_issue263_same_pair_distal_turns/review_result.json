@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "共通の束評価に、緩和後の同じ2本の遠位材料回転と、両方が各1周する窓の後方重なりを追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "保存間隔より短い揺れは、候補ごとに固定4 µsの局所再生で検証する。",
+    "予約58の2秒終端と予約59の初期位相比較は進行中。"
+  ],
+  "tests_reviewed": [
+    "tests/test_nf3_bundle_campaign.py 8件合格。",
+    "菌体の並進と剛体回転を除いて遠位部の回転を測ることを確認。",
+    "逆向きの位相を含む人工軌道で、遅い鎖の一周時刻までを同じ窓に数え、後段の無効位相より前に確認した窓が残ることを確認。",
+    "予約58の照合済み800 ms保存軌道3条件で、既検証の同じ2本の周期数、境界時刻、各重なり閾値の時間割合と一致。",
+    "変更したPythonのRuffとgit diff --checkが合格。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [],
+  "user_review_points": [],
+  "adr_required": false,
+  "adr_reason": "既存の共通QCと幾何評価へ保存軌道の診断項目を追加するため。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約58の1秒と2秒で同じ2本の連続周期を確認する。",
+    "共通QCと固定視点3Dを併用して候補を比較する。"
+  ]
+}

@@ -28,7 +28,10 @@ from sim_swim.analysis.distal_bundle import (
 )
 from sim_swim.analysis.motion_components import axial_motion_components_um
 from sim_swim.analysis.multi_run_campaign import load_yaml
-from sim_swim.analysis.rear_pair_bundle import summarize_rear_pair
+from sim_swim.analysis.rear_pair_bundle import (
+    saved_distal_phase_rad,
+    summarize_rear_pair,
+)
 from sim_swim.dynamics.forces import _principal_axis_or_none
 from sim_swim.model.builder import ModelBuilder
 from sim_swim.sim.debug_summary import (
@@ -526,6 +529,12 @@ def analyze(
         forward_axes = np.array([body.axis for body in bodies])
         forward_um = cumulative_axial_displacement_um(centers, forward_axes)
         if pair_limits is not None:
+            distal_phases = saved_distal_phase_rad(
+                positions,
+                model.body_indices,
+                model.flagella_indices,
+                pair_limits.start_bead,
+            )
             pairs = []
             for pair in combinations(range(cfg.flagella.n_flagella), 2):
                 geometry = [
@@ -561,6 +570,7 @@ def analyze(
                             pair_turns,
                             rear_pair_overlaps_um,
                             pair_limits,
+                            distal_phases=distal_phases[:, pair],
                         ),
                     }
                 )
@@ -840,6 +850,7 @@ def analyze(
                         "rear_pair_bundle_file": pair_report.name,
                         "rear_pair_overlap_thresholds_um": list(rear_pair_overlaps_um),
                         "rear_pair_phase_definition": "Saved whole-chain phase only; the archived cadence does not certify internal-step smoothness.",
+                        "rear_pair_distal_phase_definition": "Best-fit axial spin of the same distal material beads used for geometry, relative to the body between archived poses. After the whole-chain relaxation clock, each common window ends when both distal traces have reached a full turn in their respective relaxation directions. Archived cadence does not certify internal-step smoothness.",
                         "rear_pair_source_sha256": hashlib.sha256(
                             Path(__file__).with_name("rear_pair_bundle.py").read_bytes()
                         ).hexdigest(),

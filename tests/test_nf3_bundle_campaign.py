@@ -15,6 +15,10 @@ from sim_swim.analysis.multi_run_campaign import (
     load_yaml,
     normalize_campaign_config,
 )
+from sim_swim.analysis.rear_pair_bundle import (
+    saved_distal_phase_rad,
+    summarize_rear_pair,
+)
 from sim_swim.sim.core import Simulator
 from sim_swim.sim.params import SimulationConfig
 
@@ -183,6 +187,9 @@ def test_internal_step_recorder_and_reusable_analysis(tmp_path, portable):
     assert [pair["flag_indices"] for pair in pairs] == [[0, 1], [0, 2], [1, 2]]
     for pair in pairs:
         comparisons = pair["overlap_comparisons"]
+        assert pair["saved_distal_after_pair_relaxation"]["status"] == (
+            "pending_pair_relaxation"
+        )
         assert [item["minimum_overlap_um"] for item in comparisons] == [1.25, 2.5]
         for item in comparisons:
             for option in ("width_only", "width_and_reference_angles"):
@@ -199,6 +206,76 @@ def test_internal_step_recorder_and_reusable_analysis(tmp_path, portable):
     assert result["conditions"][0]["state_count"] == len(states)
     assert result["acceptance_gate"] is False
     assert (tmp_path / "analysis/bundle_rotation.png").is_file()
+
+
+def test_saved_pair_distal_spin_is_relative_to_body():
+    from scipy.spatial.transform import Rotation
+
+    body = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]])
+    distal = np.array(
+        [[0, 0, -2], [1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0], [0, 0, 2]]
+    )
+    before = np.vstack((body, distal))
+    moving = before.copy().astype(float)
+    moving[4:] = Rotation.from_rotvec([0, 0, 0.1]).apply(distal)
+    global_motion = Rotation.from_rotvec([0.03, -0.04, 0.08])
+    after = global_motion.apply(moving) + [3, 2, 1]
+
+    phase = saved_distal_phase_rad(
+        np.array([before, after]), np.arange(4), [np.arange(4, 10)], 0
+    )
+    assert phase[:, 0] == pytest.approx([0.0, 0.1])
+
+
+def test_same_pair_windows_require_both_distal_first_passages():
+    times = np.arange(6, dtype=float)
+    phases = np.column_stack((times, -0.5 * times)) * (2 * np.pi)
+    geometry = [
+        {
+            "distal_rear_bundle_length_um": length,
+            "distal_rear_bundle_start_um": 0.0,
+            "distal_rear_bundle_end_um": length,
+            "distal_pair_0_1_rear_bundle_max_um": 0.1,
+            "distal_pair_angle_max_deg": 5.0,
+            "distal_bundle_rear_angle_deg": 10.0,
+        }
+        for length in (1.0, 1.0, 0.0, 1.0, 1.0, 1.0)
+    ]
+    limits = DistalBundleLimits(3, 0.286543, 20.0, 15.0)
+    turn_report = {
+        "common_start_s": 0.5,
+        "flags": [{"direction": 1, "cycles": []}, {"direction": -1, "cycles": []}],
+    }
+    item = summarize_rear_pair(
+        times, geometry, phases, turn_report, (0.5,), limits, distal_phases=phases
+    )
+    report = item["saved_distal_after_pair_relaxation"]
+    assert report["status"] == "available"
+    assert report["saved_reverse_turns_by_filament"] == [0.0, 0.0]
+    first, second = report["complete_pair_windows"]
+    assert [first["start_s"], first["end_s"], second["end_s"]] == pytest.approx(
+        [0.5, 2.5, 4.5]
+    )
+    assert first["first_turn_end_s_by_filament"] == pytest.approx([1.5, 2.5])
+    width = first["overlap_comparisons"][0]["width_only"]
+    assert width["fraction_supported_by_both_poses"] == pytest.approx(0.25)
+    assert width["fraction_including_transitions"] == pytest.approx(1.0)
+
+    distal_phases = phases.copy()
+    distal_phases[-1, 0] = np.nan
+    item = summarize_rear_pair(
+        times,
+        geometry,
+        phases,
+        turn_report,
+        (0.5,),
+        limits,
+        distal_phases=distal_phases,
+    )
+    report = item["saved_distal_after_pair_relaxation"]
+    assert report["status"] == "unresolved_saved_distal_phase"
+    assert report["first_unresolved_s"] == times[-1]
+    assert report["complete_pair_windows"] == [first]
 
 
 def test_four_conditions_internal_torque_balance_on_deformed_geometry():
