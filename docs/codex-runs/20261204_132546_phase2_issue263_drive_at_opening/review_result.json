@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "800 msの束開き、根元曲げ0.075の420 ms、同一姿勢での駆動位置の効果を評価した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["束維持を満たす2秒の基準ケースは評価中。分散駆動の初期状態からの再現性は未判定。"],
+  "tests_reviewed": [
+    "予約57の800 msの転送SHA-256、共通QC、固定視点、個別の材料位相。",
+    "根元曲げ0.075の105,000ステップ、共通QC、固定視点3D、保存済み0.1との同時刻・同回転量比較。",
+    "保存2姿勢で3駆動方式の500ステップ、基準座標との再現性と合力・合トルクを確認。",
+    "分散駆動120 msのdry-runで、実効設定の差分が駆動位置だけであることと初期離隔を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_132546_phase2_issue263_drive_at_opening/evidence.json"],
+  "user_review_points": ["長時間の束開きと材料回転、曲げ剛性による効果の範囲、駆動位置の次の比較。"],
+  "adr_required": false,
+  "adr_reason": "候補の局所評価と対照設定を記録し、採択前の物理検証を継続する。",
+  "commit_type": "complete",
+  "commit_hash": "2cd41cb",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["分散駆動の120 msと予約57の2秒軌道を確認し、駆動トルク増加へ進む条件または次の修正を判断する。"]
+}

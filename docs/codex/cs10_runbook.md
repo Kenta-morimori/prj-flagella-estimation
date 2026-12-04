@@ -236,6 +236,7 @@ branchが進んでもreservationを自動で差し替えず、fixed commitとの
 「保持・明示許可を得て差し替え・明示許可を得て取消」の選択肢をUserへ提示する。
 `enqueue`、`cancel`、`pause`、`resume`、dispatcher/tmuxの起動・停止、既存reservationの
 commit/config/priority差し替えは、操作ごとにUserの明示許可が必要である。
+一つの指示で対象予約と複数の操作を委任された場合は、その指示で各操作の許可範囲を確認する。
 
 ```bash
 cd ~/src/prj-flagella-estimation
