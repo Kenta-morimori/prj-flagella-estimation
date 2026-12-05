@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "summary": "Issue #275の120 ms/2秒・非hex/hex並列設定、初期幾何照合、共通evaluatorの混合断面対応、3D replay付き引継ぎ手順のlocal reviewに合格。実simulation結果の採択PASSではない。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "cs10実比較・replay・ローカル同期・親#263への結果報告は操作別承認後の後続作業。",
+    "両条件のmodel_profileはhex source provenance。非hex対照の実効設定と実粒子数はtest/preflightで別途確認。"
+  ],
+  "tests_reviewed": [
+    "PASS: pytest tests/test_issue275_diffusive_campaign.py tests/test_phase2_parallel_job.py tests/test_phase2_sweep_profiles.py — 71 passed（新規test 3件時点）。",
+    "PASS: 最終変更後 pytest tests/test_issue275_diffusive_campaign.py tests/test_issue244_torque_dt.py tests/test_issue245_long_duration.py tests/test_issue255_hook_geometry.py — 33 passed（新規test 6件含む）。",
+    "PASS: Ruff check（変更Python 2 files）、新規test format check。",
+    "PASS: 両stage launcher dry-run、初期座標照合、入力SHA-256、YAML/JSON parse、git diff --check。",
+    "NOT RUN: full pytest（設定中心の限定変更のためtargeted regressionで検証）。",
+    "NOT RUN: 120 ms/2秒campaign、cs10操作、実軌道render・同期、Cloud review。",
+    "PASS: PYTEST_ADDOPTS=--ignore=outputs pytest -q -m light — 375 passed, 640 deselected。既存outputs内の未追跡調査testの誤収集を除外。"
+  ],
+  "user_review_required": true,
+  "user_review_command": ".venv/bin/python scripts/01_simulate_swimming/run_parallel.py config=conf/phase2_parallel/issue263_2010_diffusive_baseline/job.yaml --dry-run",
+  "user_review_outputs": [
+    "docs/codex-runs/20261205_192035_phase2_issue275_diffusive/preflight_evidence.json",
+    "docs/phase2/phase2_275_diffusive_comparison_runbook.md"
+  ],
+  "user_review_points": [
+    "short screen QCと固定視点3D replayを確認してから2秒を承認する。",
+    "motor residual FAILを保持し、診断観察と採択を区別する。",
+    "結果共有ではA/Bの同一カメラ・範囲・速度・鎖色の3D MP4と比較表を確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存物理モデル・QC閾値・公開APIを変更しない。混合断面で六角専用図だけを省略し、既存hex出力と共通QC/replayを保持する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": null,
+  "next_actions": [
+    "#275: 操作別の明示承認後にcs10の120 ms比較を実施し、QC/replay review後に2秒を実行する。",
+    "#275/#263: 同じ2本の部分束・回転・進入・前進量を評価し、固定視点3D replayと比較表を同期・共有する。"
+  ],
+  "local_review": {
+    "method": "self-review of staged changes and targeted regression",
+    "findings_resolved": [
+      "legacy manifest互換性を壊さず、検証済みconfig overridesで六角専用図の適用を判定。",
+      "3τ/50τにより浮動小数点ceilの余分な1 stepを回避。"
+    ],
+    "acceptance_scope": "configuration PR only; runtime acceptance remains open"
+  }
+}
