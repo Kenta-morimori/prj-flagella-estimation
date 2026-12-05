@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約51の完走2条件に共通QCと新しい後方束評価を適用し、−5°の数値停止と予約52の開始を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "予約51の−5°は44.112 msで終わった部分軌道。残る2条件の完走とは別に記録した。",
+    "完走条件は0.12秒で各鎖1周に届かず、緩和後の周期判定は保留。"
+  ],
+  "tests_reviewed": [
+    "元の固定commit、完走2条件と部分1条件の出力を転送前後のSHA-256で照合。",
+    "完走2条件は共通QC合格。固定視点3D・2D各41フレームの開始、中央、終了を確認。",
+    "全期間と3窓の仕事収支を保存座標・散逸・入力から再計算。残差は累積絶対入力比で最大約1.83e-5。",
+    "対象36テストが通過。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/phase2/phase2_263_g1_pivot_screen.md"],
+  "user_review_points": ["連続長、区間位置、鎖間距離、相対位相と周期不足を確認する。"],
+  "adr_required": false,
+  "adr_reason": "既存の共通QCと保存軌道を使う評価で、採択や時間積分を変更していない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約52を同じ観測指標で評価する。"]
+}

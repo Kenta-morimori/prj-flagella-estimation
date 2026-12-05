@@ -1,0 +1,540 @@
+{
+  "source_issue": 263,
+  "fixed_step_s": 4e-06,
+  "tracked_slots": [
+    2,
+    4
+  ],
+  "middle_bend_200ms": {
+    "evidence": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/selective_middle_root_bend_after_200ms_to_520ms/evidence.json",
+      "sha256": "e3e701dca09159046a70a16bd61a35ee295bd666a1d87e92d53dceade552b7f0"
+    },
+    "phase0_stop_witness": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/selective_middle_root_bend_after_200ms_to_520ms/phase0_bend_witness.json",
+      "sha256": "2807bb19775fb75611a15d404d6373d3c604fa4ec12fa4db3056a41e9f7a4fed"
+    },
+    "replay": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/selective_middle_root_bend_after_200ms_to_520ms/diagnostic_replay/replay.mp4",
+      "sha256": "9421adcedb466ed2fef4efce7dc487bd9343b156d3a3650b5958b53535939469"
+    },
+    "cases": [
+      {
+        "variant": "nf03_g1_switch200_torsion065_phase0",
+        "parameters": {
+          "potentials": {
+            "bend": {
+              "root_triplet_stiffness_scales": [
+                0.025,
+                0.05,
+                0.025
+              ]
+            }
+          }
+        },
+        "common_qc_pass": false,
+        "accepted_steps": 42750,
+        "final_time_s": 0.471,
+        "max_flag_bend_deg": 60.008552160919166,
+        "max_flag_torsion_deg": 17.218032244356905,
+        "error": null,
+        "qc_failure": {
+          "gate": "flag",
+          "metric": "flag_bend_err_max_deg",
+          "maximum": 60.008552160919166,
+          "limit": 60.0,
+          "maximum_t_s": 0.47099999999943576
+        },
+        "motor_work_J": 6.800687585574246e-19,
+        "absolute_motor_work_J": 6.800687585574246e-19,
+        "min_body_flagellum_contact_distance_um": 0.020408608777786275,
+        "min_inter_flagellum_contact_distance_um": 0.05056898231420927,
+        "archive": {
+          "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/selective_middle_root_bend_after_200ms_to_520ms/nf03_g1_switch200_torsion065_phase0/states.npz",
+          "sha256": "e9fc8760c1cb3d69752590627b6056d7fe8ee8bf8e320d91224aa59a5801c38f"
+        },
+        "checkpoint": {
+          "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/selective_middle_root_bend_after_200ms_to_520ms/nf03_g1_switch200_torsion065_phase0/terminal_checkpoint.npz",
+          "sha256": "01a4d8b40444903ece6483174c223422459156df1378d8ff1fc1ecb5e923aade"
+        },
+        "same_pair": {
+          "observation_s": [
+            0.3,
+            0.471
+          ],
+          "pair_slots": [
+            2,
+            4
+          ],
+          "shortest_overlap_um": 1.6678803269704454,
+          "overlap_time_fractions": {
+            "0.5": {
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            },
+            "1.25": {
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            },
+            "2.5": {
+              "fraction_supported_by_both_poses": 0.12046783625730967,
+              "fraction_including_transitions": 0.12280701754385977
+            }
+          },
+          "net_distal_turns": [
+            0.4416087211748218,
+            0.8059549775181639
+          ],
+          "reverse_steps": [
+            0,
+            0
+          ]
+        },
+        "source_checkpoint": {
+          "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/selective_middle_root_bend_after_200ms/nf03_g1_switch200_torsion065_phase0/terminal_checkpoint.npz",
+          "sha256": "842652f6563d7a69875e2b73b480a1017ed69f8abbce4a6faf996628223e10a7"
+        },
+        "from_200ms_after_intervention": {
+          "observation_s": [
+            0.2,
+            0.471
+          ],
+          "pair_slots": [
+            2,
+            4
+          ],
+          "shortest_overlap_um": 1.546360068925786,
+          "overlap_time_fractions": {
+            "0.5": {
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            },
+            "1.25": {
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            },
+            "2.5": {
+              "fraction_supported_by_both_poses": 0.16605166051660503,
+              "fraction_including_transitions": 0.1682656826568267
+            }
+          },
+          "net_distal_turns": [
+            0.9708311634477996,
+            1.1369697115181352
+          ],
+          "reverse_steps": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "variant": "nf03_g1_switch200_torsion065_phase_plus5",
+        "parameters": {
+          "potentials": {
+            "bend": {
+              "root_triplet_stiffness_scales": [
+                0.025,
+                0.05,
+                0.025
+              ]
+            }
+          }
+        },
+        "common_qc_pass": true,
+        "accepted_steps": 55000,
+        "final_time_s": 0.52,
+        "max_flag_bend_deg": 59.80689608148921,
+        "max_flag_torsion_deg": 17.445818272488818,
+        "error": null,
+        "qc_failure": null,
+        "motor_work_J": 9.535240873598112e-19,
+        "absolute_motor_work_J": 9.535240873598112e-19,
+        "min_body_flagellum_contact_distance_um": 0.001242810329729514,
+        "min_inter_flagellum_contact_distance_um": 9.254348837232156e-07,
+        "archive": {
+          "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/selective_middle_root_bend_after_200ms_to_520ms/nf03_g1_switch200_torsion065_phase_plus5/states.npz",
+          "sha256": "1fdd4b60e27b43f5a72bc2af994359e7b1cd10303340fbc5290f77ab32ea2c27"
+        },
+        "checkpoint": {
+          "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/selective_middle_root_bend_after_200ms_to_520ms/nf03_g1_switch200_torsion065_phase_plus5/terminal_checkpoint.npz",
+          "sha256": "1c31df2db1d35c398f0d43c99e0534431a78eeb5422692cb858c598620150d6f"
+        },
+        "same_pair": {
+          "observation_s": [
+            0.3,
+            0.52
+          ],
+          "pair_slots": [
+            2,
+            4
+          ],
+          "shortest_overlap_um": 1.6592986806442267,
+          "overlap_time_fractions": {
+            "0.5": {
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            },
+            "1.25": {
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            },
+            "2.5": {
+              "fraction_supported_by_both_poses": 0.21272727272727324,
+              "fraction_including_transitions": 0.21545454545454568
+            }
+          },
+          "net_distal_turns": [
+            0.6057443602887389,
+            0.9761933304960363
+          ],
+          "reverse_steps": [
+            0,
+            0
+          ]
+        },
+        "source_checkpoint": {
+          "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/selective_middle_root_bend_after_200ms/nf03_g1_switch200_torsion065_phase_plus5/terminal_checkpoint.npz",
+          "sha256": "4dd01f9b7ddf26ca4fed50fe8a6d887fd85a8f9468e8a27e2b6ef722d1732ed5"
+        },
+        "from_200ms_after_intervention": {
+          "observation_s": [
+            0.2,
+            0.52
+          ],
+          "pair_slots": [
+            2,
+            4
+          ],
+          "shortest_overlap_um": 1.0582745260264923,
+          "overlap_time_fractions": {
+            "0.5": {
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            },
+            "1.25": {
+              "fraction_supported_by_both_poses": 0.99125,
+              "fraction_including_transitions": 0.9924999999999999
+            },
+            "2.5": {
+              "fraction_supported_by_both_poses": 0.2200000000000004,
+              "fraction_including_transitions": 0.22250000000000011
+            }
+          },
+          "net_distal_turns": [
+            1.1451858203376815,
+            1.3335746476120962
+          ],
+          "reverse_steps": [
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "uniform_bend_410ms": {
+    "evidence": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/uniform_root_bend_after_410ms/evidence.json",
+      "sha256": "0d6b3ab994eca2125fbfc19b2ecf50f4d976e749a21c458b2416d6792f801bef"
+    },
+    "joined_pair_evidence": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/uniform_root_bend_after_410ms/joined_pair_evidence.json",
+      "sha256": "730a92732b3ca7c79a67559c8466c81e8a4656fd1d82f1d5b29f2b821b63c775"
+    },
+    "replay": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/uniform_root_bend_after_410ms/diagnostic_replay/replay.mp4",
+      "sha256": "b22e37b582f09ae21f60eaeaf4d3e5ef2c05d8763db840e858d1891a5eace167"
+    },
+    "final_frame": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/uniform_root_bend_after_410ms/diagnostic_replay/terminal.png",
+      "sha256": "dc1d7459f95fe4ac25fb2675d933f6a5cdfa8cbfcfb4e3fd8afd099978ae1a0e"
+    },
+    "cases": [
+      {
+        "id": "nf03_g1_switch200_torsion065_phase0",
+        "pair_slots": [
+          2,
+          4
+        ],
+        "original_data_assets": [
+          {
+            "path": "/Users/kentatakemori/Desktop/Research_data_analysis/prj-flagella-estimation-dev/prj-flagella-estimation/outputs/2026-12-04/223518/issue263_pair_opening_mechanism/native_torsion_028s/runtime/children/003_nf03_g1_switch200_torsion065_phase0/run/nf03_g1_switch200_torsion065_phase0/state_archive.npz",
+            "sha256": "abab3ba7540efc116873fe5ddb301ebcc63353c92691eaee4c2a591abe0b607d"
+          },
+          {
+            "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/native_torsion_044s_continuation/nf03_g1_switch200_torsion065_phase0/states.npz",
+            "sha256": "32fd0c6bddadbeb42cea1b829fe3fd36253cf8fe65f3a9fe3e52c3667eb1a271"
+          },
+          {
+            "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/uniform_root_bend_after_410ms/nf03_g1_switch200_torsion065_phase0/states.npz",
+            "sha256": "d63a423fbbeeeb26470bc5edfe3f909a71b0014bd868a0935142291fcc0eca24"
+          }
+        ],
+        "joins": [
+          {
+            "t_s": 0.278,
+            "max_xyz_difference_m": 8.470329472543003e-22
+          },
+          {
+            "t_s": 0.408,
+            "max_xyz_difference_m": 8.470329472543003e-22
+          }
+        ],
+        "start_s": 0.2,
+        "last_accepted_s": 0.52,
+        "late_root_stiffening_applied_s": 0.41,
+        "first_full_distal_turn_s_from_200ms_by_slot": [
+          0.500748,
+          0.442132
+        ],
+        "overlap_um_at_first_turn": [
+          1.2937679310116352,
+          1.2038752050816546
+        ],
+        "distal_net_turns_from_200ms": [
+          1.055643376738431,
+          1.2854216239618308
+        ],
+        "min_overlap_after_root_stiffening_um": 1.1154251834748488,
+        "overlap_time_after_200ms": {
+          "0.5": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "1.25": {
+            "fraction_supported_by_both_poses": 0.894375,
+            "fraction_including_transitions": 0.8956249999999999
+          },
+          "2.5": {
+            "fraction_supported_by_both_poses": 0.081875,
+            "fraction_including_transitions": 0.08249999999999993
+          }
+        },
+        "overlap_time_after_root_stiffening": {
+          "0.5": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "1.25": {
+            "fraction_supported_by_both_poses": 0.6927272727272729,
+            "fraction_including_transitions": 0.6963636363636361
+          },
+          "2.5": {
+            "fraction_supported_by_both_poses": 0.0,
+            "fraction_including_transitions": 0.0
+          }
+        },
+        "fixed_4us_step_phase_observation_s": [
+          0.278,
+          0.52
+        ],
+        "negative_steps_by_slot2_4_from_278ms": [
+          0,
+          0
+        ],
+        "reversal_cancellation_fraction_from_278ms": [
+          0.0,
+          0.0
+        ],
+        "signed_axial_displacement_um": -0.23543754027074276,
+        "stop": null,
+        "continuation_pass": true,
+        "archive": {
+          "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/uniform_root_bend_after_410ms/nf03_g1_switch200_torsion065_phase0_combined_200us.npz",
+          "sha256": "6bdac156f6cf8b7a4d7d07471357f3d5d2ca33f0a0cf63c7c726d2d40bfb07ec"
+        }
+      },
+      {
+        "id": "nf03_g1_switch200_torsion065_phase_plus5",
+        "pair_slots": [
+          2,
+          4
+        ],
+        "original_data_assets": [
+          {
+            "path": "/Users/kentatakemori/Desktop/Research_data_analysis/prj-flagella-estimation-dev/prj-flagella-estimation/outputs/2026-12-04/223518/issue263_pair_opening_mechanism/native_torsion_028s/runtime/children/004_nf03_g1_switch200_torsion065_phase_plus5/run/nf03_g1_switch200_torsion065_phase_plus5/state_archive.npz",
+            "sha256": "1770e9d543a4f2d12e12961162f27f7f187422d9c3c2429cac9f6ad72e99aca2"
+          },
+          {
+            "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/native_torsion_044s_continuation/nf03_g1_switch200_torsion065_phase_plus5/states.npz",
+            "sha256": "2b325e7361e4335e4100089f0aac2dd1223cbc33095b00c0846b727551b218b6"
+          },
+          {
+            "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/uniform_root_bend_after_410ms/nf03_g1_switch200_torsion065_phase_plus5/states.npz",
+            "sha256": "2f05e881085e51a66512b7cb4c1dbe4d5fffe2d0367f2a3c9be5b810cfd5540e"
+          },
+          {
+            "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/native_torsion_rootbend_recovery_052s/nf03_g1_switch200_torsion065_phase_plus5/states.npz",
+            "sha256": "a82f8d6fb3c3a3c3e5a88fab97b6be6ef693e82224f04e4201aaca0a692f14fc"
+          }
+        ],
+        "joins": [
+          {
+            "t_s": 0.278,
+            "max_xyz_difference_m": 8.470329472543003e-22
+          },
+          {
+            "t_s": 0.408,
+            "max_xyz_difference_m": 8.470329472543003e-22
+          },
+          {
+            "t_s": 0.43,
+            "max_xyz_difference_m": 8.470329472543003e-22
+          }
+        ],
+        "start_s": 0.2,
+        "last_accepted_s": 0.52,
+        "late_root_stiffening_applied_s": 0.41,
+        "first_full_distal_turn_s_from_200ms_by_slot": [
+          0.4937,
+          0.42642
+        ],
+        "overlap_um_at_first_turn": [
+          1.0406565888550736,
+          0.8879039565056368
+        ],
+        "distal_net_turns_from_200ms": [
+          1.0899887780672606,
+          1.334440269700521
+        ],
+        "min_overlap_after_root_stiffening_um": 0.804652731257983,
+        "overlap_time_after_200ms": {
+          "0.5": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "1.25": {
+            "fraction_supported_by_both_poses": 0.7037499999999999,
+            "fraction_including_transitions": 0.7050000000000001
+          },
+          "2.5": {
+            "fraction_supported_by_both_poses": 0.07749999999999996,
+            "fraction_including_transitions": 0.07812499999999999
+          }
+        },
+        "overlap_time_after_root_stiffening": {
+          "0.5": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "1.25": {
+            "fraction_supported_by_both_poses": 0.13818181818181804,
+            "fraction_including_transitions": 0.1418181818181823
+          },
+          "2.5": {
+            "fraction_supported_by_both_poses": 0.0,
+            "fraction_including_transitions": 0.0
+          }
+        },
+        "fixed_4us_step_phase_observation_s": [
+          0.278,
+          0.52
+        ],
+        "negative_steps_by_slot2_4_from_278ms": [
+          0,
+          0
+        ],
+        "reversal_cancellation_fraction_from_278ms": [
+          0.0,
+          0.0
+        ],
+        "signed_axial_displacement_um": -0.20371089407070603,
+        "stop": null,
+        "continuation_pass": true,
+        "archive": {
+          "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/uniform_root_bend_after_410ms/nf03_g1_switch200_torsion065_phase_plus5_combined_200us.npz",
+          "sha256": "5daa5f7be62a85ec48cb085f5be29576e6f1c861d1d83e0c3f005acebece6d01"
+        }
+      }
+    ],
+    "switch_energy": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/timed_middle_root_bend_cs10/elastic_energy_410ms.json",
+      "sha256": "78711fe78c0cb358fc300a39780d8b9424fe214261bee7e11ab15f2c3f97af09"
+    }
+  },
+  "schedule_reproduction": {
+    "evidence": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/timed_middle_root_bend_cs10/switch_match_evidence.json",
+      "sha256": "7d1bfd4dda72a353e5e3dadfbb791594cbfa51a3166dc49a6887c0468e87e17b"
+    },
+    "checks": [
+      {
+        "condition": "nf03_g1_timed_bend050_phase0",
+        "matched_interval_s": [
+          0.198,
+          0.222
+        ],
+        "coordinate_error_before_switch_m": 7.434169950034579e-19,
+        "coordinate_error_after_switch_m": 7.582003669110056e-19,
+        "matched_internal_steps_after_switch": 5500,
+        "coefficient_change_elastic_energy_J": 1.0907981467621933e-21
+      },
+      {
+        "condition": "nf03_g1_timed_bend050_phase_plus5",
+        "matched_interval_s": [
+          0.198,
+          0.222
+        ],
+        "coordinate_error_before_switch_m": 7.478242133071404e-19,
+        "coordinate_error_after_switch_m": 7.478242133071404e-19,
+        "matched_internal_steps_after_switch": 5500,
+        "coefficient_change_elastic_energy_J": 9.548829979023688e-22
+      }
+    ]
+  },
+  "early_static_shape_diagnostics": {
+    "force_attribution": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/slot0_straightening_force_terms.json",
+      "sha256": "72c0a0dcef986f27a1a3fb131318bbf795b30d2444eb3fcffd7dc859ae4188fc"
+    },
+    "static_selective_plus5_extension": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/selective_middle_root_bend_native_520ms_continuation/evidence.json",
+      "sha256": "d342be6e34c21884101df623257051716a84954338c425b387e68070b76c9c59"
+    },
+    "static_selective_plus5_terminal_s": 0.475,
+    "static_selective_plus5_stop": {
+      "gate": "flag",
+      "metric": "flag_bend_err_max_deg",
+      "maximum": 60.28095990702971,
+      "limit": 60.0,
+      "maximum_t_s": 0.47499999999942644
+    },
+    "phase0_distal_candidate": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/selective_distal_from_initial_280ms/evidence.json",
+      "sha256": "cf2b25c49e1515898607ed61a463984741738304f46199a4f89893c7c4d70538"
+    },
+    "phase0_distal_stop": {
+      "gate": "flag",
+      "metric": "flag_bend_err_max_deg",
+      "maximum": 65.31445622878834,
+      "limit": 60.0,
+      "maximum_t_s": 0.0758239999999923
+    }
+  },
+  "cs10_fixed_run": {
+    "planned_duration_s": 2.0,
+    "planned_steps_per_condition": 500000,
+    "common_qc_check_interval_s": 0.01,
+    "job_config": {
+      "path": "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_timed_root_bend_2s_job.yaml",
+      "sha256": "28b07dddd2251af5ac58f4fca1e10954342079bea1dead64539b855000b3791c"
+    },
+    "local_dry_run": {
+      "path": "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/timed_middle_root_bend_cs10/candidate_plan/job_manifest.json",
+      "sha256": "53d3b4b937471414e02e614ee17b7ff8cb2243aabdc6746d253930447b731984"
+    },
+    "planned_condition_ids": [
+      "nf03_g1_uniform_bend410_phase0",
+      "nf03_g1_uniform_bend410_phase_plus5",
+      "nf03_g1_timed_bend050_phase_plus5"
+    ],
+    "queue_observed": {
+      "queued": [
+        55
+      ],
+      "running": [],
+      "paused": false
+    }
+  }
+}

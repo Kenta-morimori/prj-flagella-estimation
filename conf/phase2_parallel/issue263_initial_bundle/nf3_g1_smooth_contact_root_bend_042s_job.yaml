@@ -1,0 +1,20 @@
+schema_version: 1
+job_id: issue263_nf3_g1_smooth_contact_root_bend_042s
+configs:
+- path: conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml
+  overrides:
+  - 'sweep.axes.contact_candidate.values=[{guard_m: 6.0e-8, amplitude_over_T: 1.0}]'
+  - sweep.axes.contact_candidate.ids=[nf03_g1_smooth_guard60_root_bend075]
+  - 'sweep.axes.contact_candidate.labels=[60 nm / 1.0× / root bend 0.075]'
+  - potentials.bend.root_stiffness_scale=0.075
+  - time.duration.value=10.5
+  - development_evaluation.expected_condition_count=1
+  - development_evaluation.short_screen.duration_s=0.42
+  - development_evaluation.short_screen.expected_steps=105000
+  - metadata.description=剛性0.075の基準位相を420 msまで計算し、菌体側の開きとslot 4の材料回転を剛性0.1の保存軌道と比較する。
+conditions:
+- nf03_g1_smooth_guard60_root_bend075
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

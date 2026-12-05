@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "旧根元3点の112 ms保存点から1 msの重み比較を行い、途中停止条件の保存区間を再評価する手順も照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "1 msの同じ保存点からの比較で、初期姿勢からの自由軌道と複数周期の束維持は未判定。"
+  ],
+  "tests_reviewed": [
+    "旧保存軌道のSHA-256を確認し、同一の112 ms保存座標と復元したモーター状態から、両条件で2 µsを500ステップ進めた。",
+    "予約53対照の103.172 msの最終受理時刻と103.000 msの最終保存時刻を区別し、3窓の束長中央値が既存記録と一致した。",
+    "途中停止した条件に出力ファイルがない場合を確認し、40 ms予約の評価設定をdry-runで生成した。",
+    "JSON構文とgit diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_013500_phase2_issue263_late_replay/evidence.json"
+  ],
+  "user_review_points": [
+    "仕事収支差の低下を確認した比較範囲と、自由運動の判定に残る検証を確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存条件の再計算と判定記録の更新。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "40 msの2刻みを比較し、初期姿勢からの束の長さ・位置、材料回転、仕事収支、接触を照合する。"
+  ]
+}

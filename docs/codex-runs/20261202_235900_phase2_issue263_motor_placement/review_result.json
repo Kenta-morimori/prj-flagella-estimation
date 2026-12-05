@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "根元曲げ0.1倍の自由再生を確かめ、同じ材料回転速度で駆動位置を比較した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "根元3点の分岐も、ベクトルトルク条件より少ない回転量で長さ基準を外れた。実測回転速度を基に駆動を見積もった分岐が進行中。"
+  ],
+  "tests_reviewed": [
+    "曲げ0.1倍と0.3倍の共通初期姿勢、軌道のSHA-256と回転量を照合した。",
+    "同一姿勢で各力の寄与を分解し、受動力を保ったまま平均材料回転速度を揃えて駆動方式を比較した。",
+    "新しい2方式の初期240 µsに対して既存の共通QCを実行した。",
+    "2方式の自由再生を同じ回転量で比べ、全対象の受動力を照合して終了時の仕事収支を独立に確認した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261202_235900_phase2_issue263_motor_placement/evidence.json"
+  ],
+  "user_review_points": ["同じ回転量での束長と、同じ姿勢における駆動方式の差を確認する。"],
+  "adr_required": false,
+  "adr_reason": "保存姿勢と既存の駆動方式を用いた局所診断であり、正式モデル設定、選定基準、実行先は変更していない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["駆動を2.751倍にした根元3点の回転速度を確認し、同じ回転量で束長を比較する。"]
+}

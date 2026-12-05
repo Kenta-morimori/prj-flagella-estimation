@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "一般の短期経路で形状QCの理由・安全停止と保存を照合し、根元の揺れの減少を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "2条件が曲げまたはねじりQCを外れて安全停止。2本束の長期維持を確認できる候補は未成立。"
+  ],
+  "tests_reviewed": [
+    "各停止の最初の形状QC外れ、最終受理座標とチェックポイント、途中軌道と固定視点3Dを確認した。",
+    "同時刻の根元と遠位回転、通常4 µsの保存姿勢の一致を確認した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_164829_phase2_issue263_motor_root_support_stops/evidence.json"
+  ],
+  "user_review_points": [
+    "根元往復は減る一方で曲げとねじりのQCが先に破れること。"
+  ],
+  "adr_required": false,
+  "adr_reason": "未採択モデルの短期検証結果。",
+  "commit_type": "complete",
+  "commit_hash": "6f30bcf1cd4d5c3651ae3443b07f4c25d5f08f8e",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "成立済みの保存状態から荷重の配分を変え、回転が滑らかになる効果と形状維持を分けて確認する。"
+  ]
+}

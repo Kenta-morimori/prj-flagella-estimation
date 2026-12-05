@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -137,6 +138,18 @@ def test_common_evaluation_reuses_runs_and_ignores_hook_angle_only(
     assert {row["screen_status"] for row in rows} == {"pass"}
     assert {row["raw_nonbody_any_fail"] for row in rows} == {False, True}
     assert len(provenance) == 2
+    for row in rows:
+        source = Path(row["source_output_dir"])
+        assert (
+            row["run_summary_sha256"]
+            == hashlib.sha256((source / "run_summary.json").read_bytes()).hexdigest()
+        )
+        assert (
+            row["source_run_manifest_sha256"]
+            == hashlib.sha256(
+                (source.parent / "run_manifest.json").read_bytes()
+            ).hexdigest()
+        )
     outputs = build_evaluation(
         config_path=CONFIG,
         run_dirs=[fine, coarse],
@@ -243,4 +256,45 @@ def test_common_evaluation_rejects_missing_cell(tmp_path: Path) -> None:
     manifest["conditions"] = manifest["conditions"][1:]
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ValueError, match="Missing expected conditions"):
+        collect_rows(config=load_yaml(CONFIG), run_dirs=[fine, coarse])
+
+
+def test_incomplete_portable_condition_cannot_borrow_original_summary(
+    tmp_path: Path,
+) -> None:
+    fine, coarse = _write_runs(tmp_path)
+    record = json.loads((fine / "run_manifest.json").read_text())["conditions"][0]
+    (fine / "conditions" / record["condition_id"]).mkdir(parents=True)
+    with pytest.raises(FileNotFoundError, match="Missing run_summary.json"):
+        collect_rows(config=load_yaml(CONFIG), run_dirs=[fine, coarse])
+
+
+@pytest.mark.parametrize(
+    ("observations", "message"),
+    [
+        ({"row_count": 10000, "observed_final_t_s": 0.04}, "step count"),
+        ({"row_count": 30000, "observed_final_t_s": 0.04}, "end time"),
+        ({"row_count": 30000}, "end time"),
+    ],
+)
+def test_moved_campaign_binds_completed_summary_to_its_recorded_endpoint(
+    tmp_path: Path, observations: dict, message: str
+) -> None:
+    fine, coarse = _write_runs(tmp_path)
+    path = fine / "run_manifest.json"
+    manifest = json.loads(path.read_text())
+    record = manifest["conditions"][0]
+    record["time"].update(total_steps=30000, final_step_summary_t_s=0.12)
+    source = Path(record["output_dir"])
+    portable = fine / "conditions" / record["condition_id"]
+    portable.parent.mkdir()
+    portable.mkdir()
+    summary = _summary()
+    summary["execution"].update(row_count=30000, observed_final_t_s=0.12)
+    (source / "run_summary.json").write_text(json.dumps(summary))
+    summary["execution"] = {"status": "completed", **observations}
+    (portable / "run_summary.json").write_text(json.dumps(summary))
+    path.write_text(json.dumps(manifest))
+
+    with pytest.raises(ValueError, match=message):
         collect_rows(config=load_yaml(CONFIG), run_dirs=[fine, coarse])

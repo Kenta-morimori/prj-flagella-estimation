@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "G1同軸3条件の同一保存姿勢から駆動を継続・停止し、初期前進と短時間の緩和・逆回転を照合した。",
+  "scientific_acceptance": false,
+  "stage_decision": "await_short_screen",
+  "blocking_issues": [],
+  "non_blocking_issues": ["0.12秒の完走・共通QC・replay、自由運動の完全周期は未確認。"],
+  "tests_reviewed": [
+    "20区間を256 µsずつ計算。4 µsの駆動継続9区間で、全32 µs保存座標が元の軌道と一致。基準の7.936 msからの両分岐は2 µsでも比較。",
+    "同じ姿勢の駆動継続・停止で開始時の5種類の受動力の軸投影が一致。停止時の全ステップでモーター力ゼロ。",
+    "受理された接触力積を使い、12区間で各力の軸方向変位への寄与を積算して座標差と照合。非接触の6姿勢で菌体剛体速度拘束の力・トルクつり合いを検算。",
+    "保存姿勢から受動ポテンシャルを再計算し、負荷後に駆動を切った全区間で受動エネルギーが単調減少したことを確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/codex-runs/20261201_013604_phase2_issue263_drive_release/release_evidence.json"
+  ],
+  "user_review_points": ["短期では束・回転・前進・受動エネルギーを時刻を揃えて確認し、複数完全周期での選定に進む。"],
+  "adr_required": false,
+  "adr_reason": "固定モデルの局所診断であり、モデルの採択・力学仕様の変更はない。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約48・49の0.12秒を共通QCと固定カメラ再生で確認し、40 msごとの束・回転・前進と仕事収支を照合する。"]
+}

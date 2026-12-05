@@ -108,7 +108,7 @@ def test_partial_checkpoint_replay_requires_two_explicit_opt_ins(
     condition = run_dir / "nf01"
     condition.mkdir(parents=True)
     partial_summary = _run_summary(completed=False)
-    partial_summary["execution"] = {"status": "partial"}
+    partial_summary["execution"]["status"] = "partial"
     (condition / "run_summary.json").write_text(
         json.dumps(partial_summary), encoding="utf-8"
     )
@@ -137,7 +137,11 @@ def test_partial_checkpoint_replay_requires_two_explicit_opt_ins(
     manifest = json.loads((exported / "run_manifest.json").read_text())
     assert manifest["partial_checkpoint_included"] is True
     assert manifest["conditions"][0]["partial_evidence"]["status"] == "partial"
-    hydro_evidence = manifest["conditions"][0]["partial_evidence"]["hydrodynamics"]
+    evidence = manifest["conditions"][0]["partial_evidence"]
+    assert evidence["last_accepted_t_s"] == 0.00004
+    assert evidence["final_frame_t_s"] == 0.0
+    assert evidence["final_frame_lag_s"] == 0.00004
+    hydro_evidence = evidence["hydrodynamics"]
     assert hydro_evidence["status"] == "not_checkpointed"
     assert hydro_evidence["flow_overlay_supported"] is False
     with pytest.raises(ValueError, match="--allow-partial"):

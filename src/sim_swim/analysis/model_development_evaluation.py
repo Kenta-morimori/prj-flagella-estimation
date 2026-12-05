@@ -20,16 +20,13 @@ import numpy as np
 
 matplotlib.use("Agg")
 
+from sim_swim.analysis.model_development_qc import MOTOR_QC_LIMIT_KEYS, screen_status
+from sim_swim.analysis.model_development_qc import gate_failed as _gate_failed
+from sim_swim.analysis.model_development_qc import metric_maximum as _maximum
 from sim_swim.analysis.multi_run_campaign import (
     build_campaign_conditions,
     load_yaml,
     normalize_campaign_config,
-)
-from sim_swim.sim.debug_summary import (
-    NONBODY_FLAG_BEND_ERR_MAX_DEG_LIMIT,
-    NONBODY_FLAG_BOND_REL_ERR_MAX_LIMIT,
-    NONBODY_FLAG_TORSION_ERR_MAX_DEG_LIMIT,
-    NONBODY_HOOK_REL_ERR_MAX_LIMIT,
 )
 
 SCREEN_METRICS: tuple[tuple[str, str], ...] = (
@@ -57,64 +54,6 @@ def _read_json(path: Path) -> dict[str, Any]:
 
 def _bool(value: Any) -> bool:
     return value is True or str(value).strip().lower() in {"1", "true", "yes"}
-
-
-def _maximum(summary: dict[str, Any], name: str) -> float:
-    try:
-        return float(dict(summary.get("all_step_metrics", {}) or {})[name]["max"])
-    except (KeyError, TypeError, ValueError):
-        return float("nan")
-
-
-def _gate_failed(summary: dict[str, Any], name: str) -> bool:
-    return bool(
-        dict(summary.get("gates", {}).get(name, {}) or {}).get("any_fail", True)
-    )
-
-
-def _all_finite(values: list[float]) -> bool:
-    return all(math.isfinite(value) for value in values)
-
-
-def screen_status(summary: dict[str, Any], *, qc: dict[str, Any]) -> str:
-    """Return PASS/FAIL using physical gates without hook-angle screening.
-
-    Hook angle remains a diagnostic metric.  Its old 30-degree generic gate
-    is intentionally excluded: it detects an initial geometric mismatch, not
-    an irreversible shape failure.  Hook length, flag geometry, body and
-    motor balance remain required.
-    """
-
-    if _gate_failed(summary, "finite") or _gate_failed(summary, "shape_body"):
-        return "fail"
-    hook = [
-        _maximum(summary, "local_attach_first_rel_err"),
-        _maximum(summary, "hook_len_rel_err_max"),
-    ]
-    flag = [
-        _maximum(summary, "flag_bond_rel_err_max"),
-        _maximum(summary, "flag_bend_err_max_deg"),
-        _maximum(summary, "flag_torsion_err_max_deg"),
-    ]
-    motor = [
-        _maximum(summary, "motor_force_balance_residual_ratio"),
-        _maximum(summary, "motor_torque_balance_residual_ratio"),
-    ]
-    if not _all_finite([*hook, *flag, *motor]):
-        return "fail"
-    if motor[0] > float(qc["max_motor_force_balance_residual_ratio"]) or motor[
-        1
-    ] > float(qc["max_motor_torque_balance_residual_ratio"]):
-        return "fail"
-    if max(hook) > NONBODY_HOOK_REL_ERR_MAX_LIMIT:
-        return "fail"
-    if (
-        flag[0] > NONBODY_FLAG_BOND_REL_ERR_MAX_LIMIT
-        or flag[1] > NONBODY_FLAG_BEND_ERR_MAX_DEG_LIMIT
-        or flag[2] > NONBODY_FLAG_TORSION_ERR_MAX_DEG_LIMIT
-    ):
-        return "fail"
-    return "pass"
 
 
 def _expected_conditions(config: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -154,10 +93,7 @@ def _development_contract(config: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(contract.get("axes"), list) or not contract["axes"]:
         raise ValueError("development_evaluation.axes is required")
     qc = dict(contract.get("qc", {}) or {})
-    for name in (
-        "max_motor_force_balance_residual_ratio",
-        "max_motor_torque_balance_residual_ratio",
-    ):
+    for name in MOTOR_QC_LIMIT_KEYS:
         if not math.isfinite(float(qc.get(name, float("nan")))):
             raise ValueError(f"development_evaluation.qc.{name} is required")
     if not isinstance(contract.get("accepted_source_campaigns"), list):
@@ -211,20 +147,23 @@ def _campaign_git_provenance(
     }
 
 
-def _resolve_condition_output_dir(
+def resolve_condition_output_dir(
     *, run_dir: Path, record: dict[str, Any], source_condition_id: str
 ) -> Path:
     """Resolve a condition directory after an archive is moved between hosts."""
 
-    configured = Path(str(record["output_dir"])).expanduser()
-    candidates = [configured]
+    candidates = []
     for condition_id in (source_condition_id, str(record["condition_id"])):
         candidates.extend(
-            (run_dir / condition_id, run_dir / "conditions" / condition_id)
+            (run_dir / "conditions" / condition_id, run_dir / condition_id)
         )
+    if configured := record.get("output_dir"):
+        candidates.append(Path(str(configured)).expanduser())
     for candidate in candidates:
         if (candidate / "run_summary.json").is_file():
             return candidate.resolve()
+        if candidate.exists() or candidate.is_symlink():
+            raise FileNotFoundError(f"Missing run_summary.json in {candidate}")
     raise FileNotFoundError(
         "Could not resolve synchronized condition output for "
         f"{source_condition_id} under {run_dir}"
@@ -236,7 +175,63 @@ def _profile_key(profile: dict[str, Any]) -> tuple[Any, ...]:
 
 
 def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def load_run_qc(
+    evaluation_dir: Path, run_dir: Path, manifest: dict, manifest_sha256: str
+) -> dict[str, dict[str, str]]:
+    """Select common-QC rows belonging to the requested source campaign."""
+    records = {record["condition_id"]: record for record in manifest["conditions"]}
+    with (evaluation_dir / "summary.csv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    selected = {}
+    commit = None
+    for row in rows:
+        cid = row.get("source_condition_id") or row["condition_id"]
+        if cid not in records:
+            continue
+        if row.get("source_run_manifest_sha256") and (
+            row["source_run_manifest_sha256"] != manifest_sha256
+        ):
+            continue
+        if row.get("source_campaign") and (
+            row["source_campaign"] != manifest.get("campaign_config")
+        ):
+            continue
+        if row.get("source_git_commit"):
+            if commit is None:
+                commit = _campaign_git_provenance(run_dir=run_dir, manifest=manifest)[
+                    "commit"
+                ]
+            if row["source_git_commit"] != commit:
+                continue
+        condition_dir = resolve_condition_output_dir(
+            run_dir=run_dir, record=records[cid], source_condition_id=cid
+        )
+        # Older short screens recorded the measured wall time before content hashes.
+        if not row.get("run_summary_sha256") and row.get("wall_time_s"):
+            performance = _read_json(condition_dir / "performance.json")
+            if float(row["wall_time_s"]) != float(performance["wall_time_s"]):
+                continue
+        if cid in selected:
+            raise ValueError(f"Ambiguous common QC for source condition: {cid}")
+        for name, key in (
+            ("run_summary.json", "run_summary_sha256"),
+            ("state_archive.npz", "state_archive_sha256"),
+        ):
+            if name == "state_archive.npz" and row["screen_status"] != "pass":
+                continue
+            if row.get(key) and _sha256(condition_dir / name) != row[key]:
+                raise ValueError(f"Common QC source SHA-256 mismatch for {cid}: {name}")
+        selected[cid] = row
+    missing = records.keys() - selected.keys()
+    if missing:
+        raise ValueError(
+            f"No matching common QC for source conditions: {sorted(missing)}"
+        )
+    return selected
 
 
 def _first_failure(summary: dict[str, Any]) -> tuple[str, float | str]:
@@ -263,19 +258,28 @@ def _row(
     stage: str,
 ) -> dict[str, Any]:
     output_dir = Path(str(record["output_dir"])).resolve()
-    summary = _read_json(output_dir / "run_summary.json")
+    raw_summary = (output_dir / "run_summary.json").read_bytes()
+    summary = json.loads(raw_summary)
+    archive = output_dir / "state_archive.npz"
     performance = _read_json(output_dir / "performance.json")
     axes = dict(record.get("axis_values", {}) or {})
     time = dict(record.get("time", {}) or {})
+    overrides = dict(record.get("config_overrides", {}) or {})
+    flagella = dict(overrides.get("flagella", {}) or {})
+    motor = dict(overrides.get("motor", {}) or {})
     first_failure_category, first_failure_at = _first_failure(summary)
     values: dict[str, Any] = {
         "condition_id": str(record["condition_id"]),
-        "n_flagella": int(axes["n_flagella"]),
+        "n_flagella": int(
+            axes["n_flagella"] if "n_flagella" in axes else flagella["n_flagella"]
+        ),
         "attachment_pattern": str(axes.get("attachment_pattern", "")),
         "attachment_pattern_label": str(
             dict(record.get("axis_labels", {}) or {}).get("attachment_pattern", "")
         ),
-        "attachment_slots": json.dumps(axes.get("attachment_slots", [])),
+        "attachment_slots": json.dumps(
+            axes.get("attachment_slots", flagella.get("attachment_slots", []))
+        ),
         "body_reaction_full_vector": axes.get("body_reaction_full_vector", ""),
         "screen_status": screen_status(summary, qc=qc),
         "raw_nonbody_any_fail": _gate_failed(summary, "shape_nonbody"),
@@ -293,14 +297,28 @@ def _row(
         ),
         "source_campaign": str(record.get("source_campaign", "")),
         "source_git_commit": str(record.get("source_git_commit", "")),
+        "source_run_manifest_sha256": record.get("source_run_manifest_sha256", ""),
+        "run_summary_sha256": hashlib.sha256(raw_summary).hexdigest(),
+        "state_archive_sha256": (
+            _sha256(archive) if stage == "long_duration" or archive.is_file() else ""
+        ),
         "source_reused": bool(record.get("source_reused", False)),
         "first_failure_category": first_failure_category,
         "first_failure_at": first_failure_at,
     }
+    if "physical_hypothesis" in axes:
+        values["physical_hypothesis"] = axes["physical_hypothesis"]
+        values["physical_hypothesis_label"] = (record.get("axis_labels") or {}).get(
+            "physical_hypothesis", ""
+        )
     if stage == "short_screen":
         values.update(
             {
-                "torque_Nm": float(axes["motor_torque"]),
+                "torque_Nm": float(
+                    axes["motor_torque"]
+                    if "motor_torque" in axes
+                    else motor["torque_Nm"]
+                ),
                 "dt_star": float(time["dt_star"]),
                 "dt_internal_s": float(time["dt_internal_s"]),
             }
@@ -309,10 +327,8 @@ def _row(
         values.update(
             {
                 "duration_s": float(time.get("duration_s", 0.0)),
-                "full_ring_rotation_equivalent": int(axes["n_flagella"]) == 6,
-                "run_summary_sha256": _sha256(output_dir / "run_summary.json"),
+                "full_ring_rotation_equivalent": values["n_flagella"] == 6,
                 "performance_sha256": _sha256(output_dir / "performance.json"),
-                "state_archive_sha256": _sha256(output_dir / "state_archive.npz"),
             }
         )
     for metric, _ in SCREEN_METRICS[:6]:
@@ -343,13 +359,37 @@ def _equal_values(left: Any, right: Any) -> bool:
 
 
 def _require_completed_source(
-    *, summary: dict[str, Any], source_row: dict[str, str], condition_id: str
+    *,
+    summary: dict[str, Any],
+    source_row: dict[str, str],
+    condition_id: str,
+    planned_time: dict[str, Any],
 ) -> None:
     if not _bool(source_row.get("completed", "")):
         raise ValueError(f"Source condition is not completed: {condition_id}")
     execution = dict(summary.get("execution", {}) or {})
     if execution.get("status") != "completed":
         raise ValueError(f"Source run_summary is not completed: {condition_id}")
+    # Older campaign records may only specify dt. When the fixed run records
+    # its endpoint, bind the selected artifact to that plan before scoring it.
+    if "total_steps" in planned_time:
+        steps = planned_time["total_steps"]
+        if (
+            not isinstance(steps, int)
+            or steps <= 0
+            or execution.get("row_count") != steps
+        ):
+            raise ValueError(f"Source step count differs from campaign: {condition_id}")
+    if "final_step_summary_t_s" in planned_time:
+        expected = planned_time["final_step_summary_t_s"]
+        observed = execution.get("observed_final_t_s")
+        if not (
+            isinstance(expected, (int, float))
+            and isinstance(observed, (int, float))
+            and math.isfinite(expected)
+            and math.isclose(observed, expected, rel_tol=1e-9, abs_tol=1e-12)
+        ):
+            raise ValueError(f"Source end time differs from campaign: {condition_id}")
 
 
 def collect_rows(
@@ -378,7 +418,9 @@ def collect_rows(
     records_by_id: dict[str, tuple[dict[str, Any], dict[str, str]]] = {}
     provenance: list[dict[str, Any]] = []
     for run_dir in run_dirs:
-        manifest = _read_json(run_dir / "run_manifest.json")
+        raw_manifest = (run_dir / "run_manifest.json").read_bytes()
+        manifest = json.loads(raw_manifest)
+        manifest_sha256 = hashlib.sha256(raw_manifest).hexdigest()
         profile = dict(manifest.get("model_profile", {}) or {})
         if profile != expected_profile:
             raise ValueError(f"Model profile mismatch in {run_dir}: {profile}")
@@ -423,7 +465,7 @@ def collect_rows(
                 raise ValueError(
                     f"Config override mismatch for {source_condition_id} in {run_dir}"
                 )
-            output_dir = _resolve_condition_output_dir(
+            output_dir = resolve_condition_output_dir(
                 run_dir=run_dir,
                 record=record,
                 source_condition_id=source_condition_id,
@@ -433,6 +475,7 @@ def collect_rows(
                 summary=source_summary,
                 source_row=source_rows[source_condition_id],
                 condition_id=source_condition_id,
+                planned_time=dict(record.get("time") or {}),
             )
             if stage == "long_duration":
                 final_archive = output_dir / "state_archive.npz"
@@ -462,6 +505,7 @@ def collect_rows(
             canonical_record["axis_values"] = dict(expected_record["axis_values"])
             canonical_record["axis_labels"] = dict(expected_record["axis_labels"])
             canonical_record["source_campaign"] = campaign_config
+            canonical_record["source_run_manifest_sha256"] = manifest_sha256
             canonical_record["source_git_commit"] = str(git["commit"])
             canonical_record["source_reused"] = False
             records_by_id[condition_id] = (
@@ -499,6 +543,16 @@ def _plot_count(rows: list[dict[str, Any]], output_path: Path) -> None:
     torques = sorted({float(row["torque_Nm"]) for row in rows})
     dts = sorted({float(row["dt_star"]) for row in rows})
     by_cell = {(float(row["torque_Nm"]), float(row["dt_star"])): row for row in rows}
+    if len(by_cell) < len(rows):
+        columns = sorted(rows, key=lambda row: str(row["condition_id"]))
+        _plot_condition_columns(
+            columns,
+            output_path,
+            labels=[str(row["condition_id"]) for row in columns],
+            xlabel="condition",
+            title=f"Model-development short screen (n_flagella={rows[0]['n_flagella']})",
+        )
+        return
     panels = (("screen_status", "screen status"),) + SCREEN_METRICS
     figure, axes = plt.subplots(3, 3, figsize=(15, 13), constrained_layout=True)
     for axis, (metric, label) in zip(axes.flat, panels, strict=False):
@@ -551,35 +605,60 @@ def _plot_count(rows: list[dict[str, Any]], output_path: Path) -> None:
 def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> None:
     """Render a sparse n-by-canonical-slot-pattern QC heatmap."""
 
+    # An attachment pattern can have multiple interaction/mechanism arms.
+    # Preserve each condition instead of letting the last arm replace a cell.
+    columns = sorted(
+        rows,
+        key=lambda row: (
+            int(row["n_flagella"]),
+            str(row["attachment_pattern"]),
+            str(row["condition_id"]),
+        ),
+    )
+    pattern_counts = {
+        str(row["attachment_pattern"]): sum(
+            other["attachment_pattern"] == row["attachment_pattern"] for other in rows
+        )
+        for row in rows
+    }
+    labels = [
+        str(row["attachment_pattern_label"])
+        if pattern_counts[str(row["attachment_pattern"])] == 1
+        else f"{row['attachment_pattern_label']}\n{row['condition_id']}"
+        for row in columns
+    ]
+    _plot_condition_columns(
+        columns,
+        output_path,
+        labels=labels,
+        xlabel="canonical attachment slots (C6 rotations identified)",
+        title="Model-development attachment-pattern QC (masked = not applicable)",
+    )
+
+
+def _plot_condition_columns(
+    rows: list[dict[str, Any]],
+    output_path: Path,
+    *,
+    labels: list[str],
+    xlabel: str,
+    title: str,
+) -> None:
     import matplotlib.pyplot as plt
     from matplotlib.colors import BoundaryNorm, ListedColormap
 
-    patterns = sorted(
-        {str(row["attachment_pattern"]) for row in rows},
-        key=lambda pattern: (
-            next(
-                int(row["n_flagella"])
-                for row in rows
-                if row["attachment_pattern"] == pattern
-            ),
-            pattern,
-        ),
-    )
-    labels = {
-        str(row["attachment_pattern"]): str(row["attachment_pattern_label"])
-        for row in rows
-    }
+    condition_ids = [str(row["condition_id"]) for row in rows]
+    if len(set(condition_ids)) != len(condition_ids):
+        raise ValueError("Duplicate condition IDs in QC heatmap")
     counts = sorted({int(row["n_flagella"]) for row in rows})
-    by_cell = {
-        (int(row["n_flagella"]), str(row["attachment_pattern"])): row for row in rows
-    }
+    by_cell = {(int(row["n_flagella"]), str(row["condition_id"])): row for row in rows}
     panels = (("screen_status", "screen status"),) + SCREEN_METRICS
     figure, axes = plt.subplots(3, 3, figsize=(22, 13), constrained_layout=True)
     for axis, (metric, label) in zip(axes.flat, panels, strict=False):
-        matrix = np.full((len(counts), len(patterns)), np.nan)
+        matrix = np.full((len(counts), len(condition_ids)), np.nan)
         for row_index, count in enumerate(counts):
-            for column_index, pattern in enumerate(patterns):
-                row = by_cell.get((count, pattern))
+            for column_index, condition_id in enumerate(condition_ids):
+                row = by_cell.get((count, condition_id))
                 if row is None:
                     continue
                 value = row[metric]
@@ -605,10 +684,10 @@ def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> 
             image = axis.imshow(matrix, aspect="auto", cmap=cmap)
             figure.colorbar(image, ax=axis, shrink=0.8)
         axis.set_title(label, fontsize=10)
-        axis.set_xticks(range(len(patterns)), [labels[pattern] for pattern in patterns])
+        axis.set_xticks(range(len(condition_ids)), labels)
         axis.set_yticks(range(len(counts)), [f"n={count}" for count in counts])
         axis.tick_params(axis="x", labelrotation=60, labelsize=7)
-        axis.set_xlabel("canonical attachment slots (C6 rotations identified)")
+        axis.set_xlabel(xlabel)
         axis.set_ylabel("n_flagella")
         for (row_index, column_index), value in np.ndenumerate(matrix):
             if not math.isfinite(float(value)):
@@ -622,7 +701,7 @@ def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> 
                 column_index, row_index, text, ha="center", va="center", fontsize=7
             )
     axes.flat[-1].axis("off")
-    figure.suptitle("Model-development attachment-pattern QC (masked = not applicable)")
+    figure.suptitle(title)
     figure.savefig(output_path, dpi=220)
     plt.close(figure)
 
@@ -730,7 +809,7 @@ def _write_replay_input(
             record["source_campaign"] = campaign_config
             record["source_git_commit"] = str(git.get("commit") or "")
             record["source_reused"] = False
-            source_output_dir = _resolve_condition_output_dir(
+            source_output_dir = resolve_condition_output_dir(
                 run_dir=run_dir,
                 record=record,
                 source_condition_id=source_condition_id,
@@ -744,6 +823,10 @@ def _write_replay_input(
             records.append(record)
             summary_row = dict(source_rows[source_condition_id])
             summary_row["condition_id"] = str(record["condition_id"])
+            if "physical_hypothesis" in record["axis_values"]:
+                # Match each video panel to the QC column. The manifest and
+                # evaluation CSV retain the display label in its original language.
+                summary_row["condition_label"] = condition_id
             summary_row["development_evaluation_status"] = statuses[condition_id]
             summary_row["development_evaluation_stage"] = str(contract["stage"])
             summary_rows.append(summary_row)
@@ -801,13 +884,26 @@ def _render_replays(
             for n_flagella in sorted({int(row["n_flagella"]) for row in rows})
         ]
     elif stage == "long_duration":
-        groups = [
-            (
-                f"nf{int(row['n_flagella']):02d}/as{int(row['attach_seed']):03d}_ps{int(row['phase_seed']):03d}",
-                [row["condition_id"]],
-            )
-            for row in rows
-        ]
+        if all("attach_seed" in row and "phase_seed" in row for row in rows):
+            groups = [
+                (
+                    f"nf{int(row['n_flagella']):02d}/as{int(row['attach_seed']):03d}_ps{int(row['phase_seed']):03d}",
+                    [row["condition_id"]],
+                )
+                for row in rows
+            ]
+        else:
+            groups = [
+                (
+                    f"nf{n_flagella:02d}",
+                    [
+                        row["condition_id"]
+                        for row in rows
+                        if int(row["n_flagella"]) == n_flagella
+                    ],
+                )
+                for n_flagella in sorted({int(row["n_flagella"]) for row in rows})
+            ]
     for group_name, selected in groups:
         destination = output_dir / "replay" / group_name
         args = [
@@ -871,6 +967,12 @@ def build_evaluation(
         path = heatmap_dir / "attachment_patterns_qc.png"
         _plot_attachment_patterns(rows, path)
         outputs["attachment_pattern_heatmap"] = path
+        for count in sorted({int(row["n_flagella"]) for row in rows}):
+            path = heatmap_dir / f"nf{count:02d}_attachment_patterns_qc.png"
+            _plot_attachment_patterns(
+                [row for row in rows if int(row["n_flagella"]) == count], path
+            )
+            outputs[f"heatmap_nf{count:02d}"] = path
     elif stage == "short_screen":
         heatmap_dir = output_dir / "heatmaps"
         heatmap_dir.mkdir(exist_ok=True)

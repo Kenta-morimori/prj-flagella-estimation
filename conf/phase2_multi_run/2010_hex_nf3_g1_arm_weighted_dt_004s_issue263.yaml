@@ -1,0 +1,111 @@
+kind: generic_multi_run
+metadata:
+  role: sweep
+  canonical: false
+  source_issue: https://github.com/Kenta-morimori/prj-flagella-estimation/issues/263
+  model_id: 2010_hex_nf3_g1_arm_weighted_root_three
+  description: 根元3点の力腕重み付けで2 µsと1 µsの固定時間刻みを比較する。
+development_evaluation:
+  version: 1
+  profile_id: 2010_hex_project
+  stage: short_screen
+  expected_condition_count: 2
+  geometry:
+    require_initial_segment_clearance: true
+  axes:
+  - dt_star
+  qc:
+    exclude_diagnostics_from_gate:
+    - hook_angle_err_max_deg
+    required_gates:
+    - finite
+    - shape_body
+    - hook_length
+    - flag
+    - motor
+    max_motor_force_balance_residual_ratio: 1.0e-08
+    max_motor_torque_balance_residual_ratio: 0.02
+  accepted_source_campaigns:
+  - conf/phase2_multi_run/2010_hex_nf3_g1_arm_weighted_dt_004s_issue263.yaml
+  replay:
+    group_by:
+    - dt_star
+    - n_flagella
+    camera_3d: fixed
+    view_range_mode: campaign-envelope
+    show_flagella_axes: true
+  long_duration:
+    status: requires_short_screen_review
+    duration_s: 1.0
+    expected_steps: 250001
+    feature_evaluation: separate_issue
+  short_screen:
+    duration_s: 0.04
+base_config: conf/sim_swim_2010_hex.yaml
+base_overrides:
+  time.duration:
+    value: 1.0
+    unit: tau
+  time.scale_policy: reference_torque
+  time.integration.dt_star: 5.0e-05
+  time.integration.method: torsion_event_contact
+  motor.reference_torque_Nm: 2.5e-20
+  motor.allow_reference_torque_mismatch: true
+  motor.enable_switching: false
+  motor.body_reaction_full_vector: true
+  motor.body_reaction_support: attach_one_ring
+  motor.attach_frame_reaction: energy_gradient
+  motor.local_attach_frame_position_scale: 1.0
+  motor.segment_torque_correction: none
+  motor.segment_torque_distribution: arm_weighted_minimum_norm
+  brownian.enabled: false
+  potentials.bend.root_response: cosine
+  potentials.bend.root_stiffness_scale: 0.1
+  potentials.torsion.force_method: analytic
+  potentials.torsion.root_response: omit_positional
+  potentials.spring_spring_repulsion.body_flagella_enabled: true
+  potentials.spring_spring_repulsion.force_curve: exponential_cutoff
+  flagella.placement_mode: explicit_center_layer_slots
+  flagella.n_flagella: 3
+  flagella.attachment_slots:
+  - 0
+  - 2
+  - 4
+  flagella.initial_hook_force_neutral: false
+  flagella.initial_hook_body_axis_perpendicular: false
+  flagella.initial_phase_offsets_deg:
+  - 0
+  - 0
+  - 0
+  flagella.initial_root_tangent_angle_deg: 0.0
+  flagella.initial_bundle_mode: axis_transition_rear
+  flagella.initial_bundle_state_path: conf/phase2_initial/2010_hex_nf3_g1_proximal_pivot.json
+  flagella.initial_bundle_state_sha256: cd38db16749b199cdde94a00fb931cce0bc33e5223e1c7802d07668a9be161eb
+  seed.attach_seed: 0
+  seed.phase_seed: 0
+  output.policy: compact
+  output.archive_interval_s: 0.001
+  output.rotation_diagnostics: true
+  output.segment_contact_diagnostics: true
+  motor.force_distribution: root_torque_segment_couples
+  motor.segment_force_placement: root_three
+  motor.torque_Nm: 6.87740229227711e-20
+sweep:
+  axes:
+    dt_star:
+      short_name: dt_us
+      key: time.integration.dt_star
+      values:
+      - 5.0e-05
+      - 2.5e-05
+      ids:
+      - nf03_g1_arm_weighted_dt2us
+      - nf03_g1_arm_weighted_dt1us
+      labels:
+      - 2 µs
+      - 1 µs
+output:
+  base_dir: outputs
+  timestamp_subdir: true
+  save_state_archive: true
+  progress_interval: 1000

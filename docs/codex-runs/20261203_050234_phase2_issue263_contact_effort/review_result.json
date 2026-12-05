@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "長引く接触積分で早めに検証付き分割を試す修正を入れ、10 nm補正の固定1 µs試験を初期姿勢から12 msまで評価した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "完全回転、位相摂動、0.12秒での束維持と横トルクは未確認。",
+    "10 nm補正は局所試作用で、通常のシミュレーション設定としての制御が残る。"
+  ],
+  "tests_reviewed": [
+    "tests/test_contact_events.py 14件。早期分割の採用・不成立時の継続と解析解。",
+    "遅い2 µsステップで既存分割、早期分割、通常経路の全終点座標・散逸と時間の比較。",
+    "固定1 µsで12,000ステップ、共通QC、保存状態の継ぎ目と301姿勢の幾何、仕事収支。",
+    "保存ファイルSHA-256、Ruff、JSON構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_050234_phase2_issue263_contact_effort/evidence.json"
+  ],
+  "user_review_points": [
+    "早期分割が許容範囲を保ち、通常経路で同一の終点を得たこと。12 msの束維持と周期不足。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の検証付き分割を試すタイミングの変更。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "10 nm補正を通常の設定に反映し、局所再生と照合する。",
+    "固定版で32 ms以降を検証し、0.12秒の並列計画を確認する。"
+  ]
+}

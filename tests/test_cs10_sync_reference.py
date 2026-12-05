@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -220,3 +221,70 @@ def test_parallel_campaign_sync_rejects_missing_artifact_and_hash_mismatch(
         module.sync(
             "cs10", str(campaign), tmp_path / "mismatch", layout="parallel-campaign"
         )
+
+
+def test_terminal_parallel_job_sync_preserves_only_portable_shard_evidence(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    module = _module()
+    remote = tmp_path / "remote"
+    payloads = {
+        "job_manifest.json": b'{"status":"failed"}\n',
+        "children/001/run/finished/state_archive.npz": b"complete",
+        "children/001/run/finished/state_archive.partial.npz": b"older complete",
+        "children/001/run/finished/run_summary.json": b"completed summary",
+        "children/002/run/stopped/state_archive.partial.npz": b"partial",
+        "children/002/run/stopped/terminal_checkpoint.npz": b"last accepted step",
+        "children/002/run/stopped/failure_record.json": b"reason",
+    }
+    for filename, data in payloads.items():
+        path = remote / filename
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    log = remote / "children/002/stderr.log"
+    log.write_bytes(b"operational log")
+
+    def inventory(args: list[str], **_kwargs: object) -> SimpleNamespace:
+        command = args[-1]
+        if "cat job_manifest.json" in command:
+            return SimpleNamespace(stdout=(remote / "job_manifest.json").read_text())
+        assert "find children" in command
+        assert "-name terminal_checkpoint.npz" in command
+        assert "stderr.log" not in command
+        stdout = "".join(
+            f"{hashlib.sha256(data).hexdigest()}  {filename}\n"
+            for filename, data in payloads.items()
+        )
+        return SimpleNamespace(stdout=stdout)
+
+    def transfer(args: list[str], *, dry_run: bool) -> None:
+        assert not dry_run
+        manifest = Path(args[2].split("=", 1)[1])
+        destination = Path(args[-1])
+        for filename in manifest.read_text().splitlines():
+            path = destination / filename
+            path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(remote / filename, path)
+
+    monkeypatch.setattr(module.subprocess, "run", inventory)
+    monkeypatch.setattr(module, "_run", transfer)
+    local = module.sync("cs10", str(remote), tmp_path / "local", layout="parallel-job")
+    assert (local / "children/001/run/finished/state_archive.npz").is_file()
+    assert not (local / "children/001/run/finished/state_archive.partial.npz").exists()
+    assert (local / "children/002/run/stopped/state_archive.partial.npz").is_file()
+    assert (local / "children/002/run/stopped/terminal_checkpoint.npz").is_file()
+    assert (local / "children/002/run/stopped/failure_record.json").is_file()
+    assert not (local / "children/002/stderr.log").exists()
+    receipt = json.loads((local / "transfer.json").read_text())
+    assert receipt["remote_host"] == "cs10"
+    assert receipt["remote_dir"] == str(remote)
+    assert receipt["file_sha256"] == {
+        name: hashlib.sha256(data).hexdigest()
+        for name, data in payloads.items()
+        if name != "children/001/run/finished/state_archive.partial.npz"
+    }
+
+    (remote / "job_manifest.json").write_text(json.dumps({"status": "running"}))
+    with pytest.raises(ValueError, match="requires a terminal job"):
+        module.sync("cs10", str(remote), tmp_path / "live", layout="parallel-job")
+    assert not (tmp_path / "live").exists()

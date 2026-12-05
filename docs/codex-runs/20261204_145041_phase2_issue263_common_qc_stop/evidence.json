@@ -1,0 +1,90 @@
+{
+  "condition": "nf03_g1_smooth_guard60_root_five",
+  "fixed_commit": "bcf34d68fe91c1c488a941e4ad2d40a415fb98e3",
+  "stage": "short_screen",
+  "fixed_step_s": 4e-06,
+  "planned_steps": 30000,
+  "exit_code": 130,
+  "exact_first_shape_qc_failure_s": 0.029007999999997452,
+  "common_qc_stop": {
+    "gate": "flag",
+    "metric": "flag_torsion_err_max_deg",
+    "maximum": 176.8463924381309,
+    "limit": 120.0,
+    "maximum_t_s": 0.029007999999997452,
+    "detected_at_step": 7500,
+    "detected_at_t_s": 0.029999999999997345
+  },
+  "checkpoint": {
+    "last_accepted_step": 7500,
+    "last_accepted_t_s": 0.029999999999997345,
+    "attempted_step": null,
+    "attempted_t_s": null,
+    "last_archive_t_s": 0.029999999999997345,
+    "state_file": "terminal_checkpoint.npz",
+    "progress_file": "progress.json",
+    "partial_archive_file": "state_archive.partial.npz",
+    "work_at_last_accepted": {
+      "motor_work_J": 7.838809068100153e-19,
+      "motor_work_abs_J": 7.889297537629556e-19,
+      "total_force_work_J": 3.103042884476559e-18,
+      "dissipation_J": 3.0374914413957996e-18
+    }
+  },
+  "previous_manual_checkpoint": {
+    "last_accepted_step": 19741,
+    "last_accepted_t_s": 0.07896399999999194,
+    "attempted_step": null,
+    "attempted_t_s": null,
+    "last_archive_t_s": 0.07896399999999194,
+    "state_file": "terminal_checkpoint.npz",
+    "progress_file": "progress.json",
+    "partial_archive_file": "state_archive.partial.npz",
+    "work_at_last_accepted": {
+      "motor_work_J": 2.7102264867250963e-18,
+      "motor_work_abs_J": 2.728398247492913e-18,
+      "total_force_work_J": 4.73195322412981e-17,
+      "dissipation_J": 4.649833125278925e-17
+    }
+  },
+  "steps_saved_vs_manual_stop": 12241,
+  "steps_saved_vs_original_plan": 22500,
+  "last_state_difference_from_previous_run_m": 4.422570775851516e-19,
+  "round_trip_checkpoint_m": 8.470329472543003e-22,
+  "artifacts": {
+    "failure_record.json": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_five_auto_qc_stop_screen/nf03_g1_smooth_guard60_root_five/failure_record.json",
+      "sha256": "37584477845640ca459593cd67281088182ccd6fdfac55695d923f53d4eaca2f"
+    },
+    "progress.json": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_five_auto_qc_stop_screen/nf03_g1_smooth_guard60_root_five/progress.json",
+      "sha256": "34d1d5dd086eaae5a60b674a0c249f569059734625b1e068e758e16dacfa180c"
+    },
+    "terminal_checkpoint.npz": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_five_auto_qc_stop_screen/nf03_g1_smooth_guard60_root_five/terminal_checkpoint.npz",
+      "sha256": "47b65da8b810b63ef4a14085807be8d7270a3eddc2dccd7506a6282bc0ca4d1d"
+    },
+    "state_archive.partial.npz": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_five_auto_qc_stop_screen/nf03_g1_smooth_guard60_root_five/state_archive.partial.npz",
+      "sha256": "84ccd9680ebc1415b96fd5d2e54e38176af430c111688d550f6a23d35bf7cae0"
+    },
+    "run_summary.json": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_five_auto_qc_stop_screen/nf03_g1_smooth_guard60_root_five/run_summary.json",
+      "sha256": "13558e31373dfdd905bd6e8155573e28158b45e2b0826c70a8ada44b1dc570f8"
+    }
+  },
+  "source_issue": 263,
+  "equal_physical_overrides_to_manual_case": true,
+  "opt_in": "development_evaluation.short_screen.stop_on_common_qc_failure=true",
+  "new_work_skipped_simulated_s_vs_manual": 0.048963999999994595,
+  "fixed_camera_partial_video": {
+    "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_five_auto_qc_stop_partial_replay/grid_swim3d.mp4",
+    "sha256": "386d6cb94987bb74508d54a85a0dc7df7b6e8e16a8e41e58161ae6090729fcf4"
+  },
+  "compatibility": {
+    "original_job_execution_unchanged": "the existing reservation remains at its fixed commit; the option defaults off",
+    "tested_normal_completion_without_opt_in": true,
+    "tested_final_step_QC_failure_keeps_complete_archive": true,
+    "tested_diagnostic_hook_angle_does_not_trigger_stop": true
+  }
+}

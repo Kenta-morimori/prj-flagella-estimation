@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "保存座標と局所ねじり状態から根元3点の接近箇所を再現し、現行の束維持目標を検証フローに反映した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "保存点での菌体・べん毛の接近は、刻みを4から1 µsに縮めても残る。反発係数の変更は1 msの局所診断であり、正式短期と長時間での影響は未評価。"
+  ],
+  "tests_reviewed": [
+    "4 µsの再開で保存点の座標と局所ねじり状態が一致した。",
+    "2 µs、1 µsで同じ区間と接近箇所を照合した。",
+    "菌体ビーズの凸包への最小距離について、支持面の上下界と独立の二次最適化を照合した。",
+    "反発係数以外を共通化した1 msの局所比較を実行した。",
+    "検証フローの分岐とIssueの暫定基準を照合し、git diff --checkで差分を確認した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_current.md",
+    "docs/codex-runs/20261203_002400_phase2_issue263_contact_recheck/evidence.json"
+  ],
+  "user_review_points": ["束の開きと菌体・べん毛間の接近をそれぞれ確認する。"],
+  "adr_required": false,
+  "adr_reason": "保存軌道の再分析と実行計画の文書化で、正式な物理モデルやQCは変更していない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約53の後半窓で束の開きと接触、共通QCを確認する。"]
+}

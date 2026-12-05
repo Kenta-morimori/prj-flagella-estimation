@@ -1,0 +1,185 @@
+{
+  "base_source_commit": "9cbbef495cb16c6a48351dd2dff1337c663d0e19",
+  "source_archive_sha256": "e2a2e5eab5938c43159d7d18aa1e4e2a8d6b0c700d514ebe68a93fe8dba5fadd",
+  "checkpoint_us": 8138,
+  "local_extension_1us": {
+    "source_sha256": "e2a2e5eab5938c43159d7d18aa1e4e2a8d6b0c700d514ebe68a93fe8dba5fadd",
+    "archived_state_us": 8120,
+    "last_accepted_us": 8138,
+    "exact_twist_bytes_sha256": "777652cab0686e927200612515959e62327ec8393580c0dba532d38b9db34504",
+    "original_error": "Sliding contact reaction subdivision limit",
+    "exact_exception_reproduced": null,
+    "reconstructed_motor_twist_matches_saved": true,
+    "reconstructed_bundle_um": 3.338419974929322,
+    "horizon_us": 512,
+    "probes": {
+      "1.0": {
+        "accepted_steps": 257,
+        "accepted_us": 257.0,
+        "error": "Sliding contact reaction subdivision limit",
+        "error_type": "RuntimeError",
+        "end_bundle_um": 3.337694390960593,
+        "min_body_flagellum_um": 0.180096457487576
+      }
+    }
+  },
+  "extension_build_note": "QR prototype before the dimension-scaled switch for the near-dependent case.",
+  "local_extension_1us_final_time_us": 8395,
+  "force_enclosure_experiment": {
+    "change": "Use the weighted normal pseudoinverse for the force-perturbation term alone, giving a single inverse lower singular value.",
+    "experiment_diff_sha256": "0f6c7419c1ce9b91e071e3a3c2199102b679e61b39865642350ef1e817839ba4",
+    "source_file_sha256": "8dd0943d52d417c5cc12bae189715083fa4b8635012246c920a1c459f8657069",
+    "proof_limit_classification": {
+      "all_subintervals": 119700,
+      "rank_not_certified": 44296,
+      "rank_certified": 75404,
+      "certified": 28227,
+      "point_reaction_outside_range": 47177,
+      "motion_term_alone_exceeds_room": 0,
+      "normal_residual_term_alone_exceeds_room": 0,
+      "force_term_alone_exceeds_room": 0
+    },
+    "comparison_2us": {
+      "prior_bound": {
+        "accepted_steps": 0,
+        "requested_steps": 1,
+        "dt_us": 2,
+        "error": "RuntimeError: Sliding contact reaction subdivision limit",
+        "terminal_bundle_um": 3.338419974929322,
+        "total_intervals_examined": 119700,
+        "wall_s": 45.26297091698507,
+        "by_face_count": {
+          "3": {
+            "calls": 20,
+            "examined": 119700,
+            "certified": 28227
+          }
+        }
+      },
+      "tight_bound": {
+        "accepted_steps": 0,
+        "requested_steps": 1,
+        "dt_us": 2,
+        "error": "RuntimeError: Sliding contact reaction subdivision limit",
+        "terminal_bundle_um": 3.338419974929322,
+        "total_intervals_examined": 119700,
+        "wall_s": 44.25758670800133,
+        "by_face_count": {
+          "3": {
+            "calls": 20,
+            "examined": 119700,
+            "certified": 28227
+          }
+        }
+      }
+    },
+    "comparison_1us": {
+      "prior_bound": {
+        "accepted_steps": 32,
+        "requested_steps": 32,
+        "dt_us": 1,
+        "error": null,
+        "terminal_bundle_um": 3.3384534072719005,
+        "terminal_pose_sha256": "9f574f206341f073ea846d3078c22032fb7454a31db1f667fa2c229fbfd7fd20",
+        "total_intervals_examined": 0,
+        "wall_s": 0.8510877080261707,
+        "by_face_count": {}
+      },
+      "tight_bound": {
+        "accepted_steps": 32,
+        "requested_steps": 32,
+        "dt_us": 1,
+        "error": null,
+        "terminal_bundle_um": 3.3384534072719005,
+        "terminal_pose_sha256": "9f574f206341f073ea846d3078c22032fb7454a31db1f667fa2c229fbfd7fd20",
+        "total_intervals_examined": 0,
+        "wall_s": 0.7868419580045156,
+        "by_face_count": {}
+      }
+    },
+    "chosen_force_enclosure": "Retain baseline verification."
+  },
+  "point_reaction_witness": {
+    "checkpoint_us": 8138,
+    "source_archive_sha256": "e2a2e5eab5938c43159d7d18aa1e4e2a8d6b0c700d514ebe68a93fe8dba5fadd",
+    "one_point_witness": true,
+    "contact_pair_bead_indices": [
+      [
+        0,
+        1,
+        31,
+        32
+      ],
+      [
+        0,
+        6,
+        31,
+        32
+      ],
+      [
+        0,
+        7,
+        31,
+        32
+      ]
+    ],
+    "feature_signature": [
+      [
+        -1,
+        1985
+      ],
+      [
+        6,
+        1985
+      ],
+      [
+        -1,
+        1985
+      ]
+    ],
+    "representative_local_indices": [
+      0,
+      1
+    ],
+    "counts": [
+      2,
+      1
+    ],
+    "representative_reaction_per_original_pair": [
+      -192931505758.46323,
+      385863011531.3709
+    ],
+    "ode_reaction": [
+      -192931712766.59253,
+      385862377097.02936,
+      -192930664315.99234
+    ],
+    "ode_normal_velocity_m_per_s": [
+      -2.3090199920608304e-09,
+      -2.309019991999844e-09,
+      -2.309019992101488e-09
+    ],
+    "box_reaction": [
+      0.0,
+      1.0,
+      0.8370742270579741
+    ],
+    "box_normal_velocity_m_per_s": [
+      4.0657581468206416e-20,
+      -2.0273882670330395e-14,
+      -4.0657581468206416e-20
+    ],
+    "mode_after_face_selection": [
+      0,
+      0,
+      0
+    ],
+    "event_path_gaps_m": [
+      8.149364029000197e-24,
+      8.149353798832872e-24,
+      8.149364029000197e-24
+    ],
+    "weight_ratio": 2.3489644173400575e-11
+  },
+  "physical_scope": "Short local trajectories and one point on an unaccepted trial step. Box reactions are a diagnostic at that point."
+}

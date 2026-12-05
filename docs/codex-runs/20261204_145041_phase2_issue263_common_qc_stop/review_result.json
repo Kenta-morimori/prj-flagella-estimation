@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "短期検証の共通QCによる安全停止を追加し、根元5点のMac再試験で停止点と途中軌道を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["停止は定期保存点で検知する。根元5点の再試験で基準外れから停止まで0.992 msだった。"],
+  "tests_reviewed": ["対象45件と軽量408件。短期での共通QC停止、フック角だけの外れ、設定なし、終了予定stepの外れを区別。", "固定4 µsで29.008 msのねじり基準外れを再現し、30.000 ms・7,500受理stepの座標を旧実行、途中軌道、固定視点3Dと照合。"],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_145041_phase2_issue263_common_qc_stop/evidence.json"],
+  "user_review_points": ["共通QCの停止理由、停止時刻、前回の手動停止から削減したstep数。"],
+  "adr_required": false,
+  "adr_reason": "既存の共通QCと安全停止を短期検証で接続した。",
+  "commit_type": "complete",
+  "commit_hash": "bcf34d68fe91c1c488a941e4ad2d40a415fb98e3",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["新しい短期候補で共通QCによる自動停止を有効にし、予約57は1.5秒の保存点と2秒終端を評価する。"]
+}

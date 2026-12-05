@@ -1,0 +1,14 @@
+schema_version: 1
+job_id: issue263_nf3_g1_guard20_spring_tangent_torque_004s
+configs:
+  - path: conf/phase2_multi_run/2010_hex_nf3_g1_guard20_torque_004s_issue263.yaml
+    overrides:
+      - time.integration.spring_tangent_activation_fraction=0.9
+conditions:
+  - nf03_g1_guard20_torque_065
+  - nf03_g1_guard20_torque_100
+  - nf03_g1_guard20_torque_135
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

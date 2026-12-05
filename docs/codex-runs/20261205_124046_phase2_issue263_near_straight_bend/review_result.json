@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "直線に近いべん毛の曲げ三つ組に作用する復元項を候補設定として追加し、固定4 µs・各860 msの3位相比較を準備した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "初期姿勢からの短期結果、2秒での共通QC、後方での同じ2本の束維持と位相摂動での再現性を確認する。",
+    "今回のローカルレビューは力学・短期設定に関係する175件とコミット時の軽量回帰を対象とする。全回帰と正式レビューはmerge前の候補で確認する。"
+  ],
+  "tests_reviewed": [
+    "ポテンシャル・nf3物理条件・根元応答80件、接触診断・並列計画と資格確認95件が合格。",
+    "追加力を有限差分のポテンシャル勾配と照合し、力とトルクの収支を確認した。作用開始角未満と、力を適用するべん毛の曲げ行も確認した。",
+    "0°と−5°を同じ停止前の姿勢から固定4 µsで各25 ms再計算した。設定経由の軌道は試作と全ステップ一致し、共通QCに合格。最大ねじれ誤差は21.53°と16.15°だった。",
+    "さらに早い姿勢からの48 msと52 msでも既知の停止時刻を越え、共通QCと線形補間上の線分分離確認に合格。回転中の2区間では計22,002姿勢が対照と一致した。",
+    "Macのdry-runで3位相の初期離隔、固定4 µs・各215,000ステップ、cs10_qualifiedの3並列、出力先の分離を確認した。",
+    "変更ファイルのRuffとgit diff --checkに合格。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [],
+  "user_review_points": [],
+  "adr_required": true,
+  "adr_reason": "直線近傍の曲げポテンシャルの比較をADR 0032に記録した。物理モデルの採否は後続の短時間・長時間検証で判断する。",
+  "commit_type": "complete",
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "cs10で短期計画を照合し、予約62と同じ初期条件から3位相を比較する。",
+    "共通QC、接触、後方の束維持、材料回転を確認し、2秒の比較に進める候補を判断する。"
+  ]
+}

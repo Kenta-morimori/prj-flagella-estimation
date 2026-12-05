@@ -1,0 +1,400 @@
+{
+  "source_issue": 263,
+  "comparison_baseline_commit": "d3e59cabc4786280c5281a181ea21acb73ffcebc",
+  "spring_response_scale_comparison": {
+    "time_us": 5704,
+    "observed_at": "2026-12-03T10:35:34.033163+09:00",
+    "source_sha256": "a7062667196435caf5ec5199fffefbe4cd8f367efa90b5fed93965bda5557658",
+    "scope": "Single-link axial tangent and full RPY mobility at one accepted state. Not a coupled integration test.",
+    "cases": {
+      "16\u201352": {
+        "spring_index": 124,
+        "signed_extension_fraction": 0.9626099057270143,
+        "tangent_N_per_m": 0.00035777870024251133,
+        "projected_mobility": 531856460.4378018,
+        "linearized_local_time_us": 5.25522214610452,
+        "dt_over_local_time": 0.7611476525240775
+      },
+      "16\u201317": {
+        "spring_index": 16,
+        "signed_extension_fraction": 0.9726379887603809,
+        "tangent_N_per_m": 0.00033398543228130496,
+        "projected_mobility": 777363919.6864839,
+        "linearized_local_time_us": 3.8516613551486634,
+        "dt_over_local_time": 1.0385128990255197
+      }
+    }
+  },
+  "replay": {
+    "spring_axial_tangent_16us": {
+      "observed_at": "2026-12-03T10:37:46.585860+09:00",
+      "scope": "Frozen axial spring tangent plus the existing torsion basis; fixed 4 \u00b5s.",
+      "source_checkpoint_sha256": "a7062667196435caf5ec5199fffefbe4cd8f367efa90b5fed93965bda5557658",
+      "cases": {
+        "None": {
+          "tangent_threshold": null,
+          "start_us": 5704,
+          "requested_end_us": 5720,
+          "accepted_steps": 4,
+          "error": null,
+          "work_defect_over_abs_motor": 32.041110272681514,
+          "worst_extension_fraction": 1.1525672275418453,
+          "terminal_bundle_um": 3.3357631364240676,
+          "wall_s": 0.1630950000253506,
+          "max_axial_tangent_rows": 0,
+          "mean_axial_tangent_rows": 0.0,
+          "basis_evaluations": 0,
+          "clipping_count": 2
+        },
+        "0.9": {
+          "tangent_threshold": 0.9,
+          "start_us": 5704,
+          "requested_end_us": 5720,
+          "accepted_steps": 4,
+          "error": null,
+          "work_defect_over_abs_motor": 0.004702904135618087,
+          "worst_extension_fraction": 0.9888282911457913,
+          "terminal_bundle_um": 3.3360427943187547,
+          "wall_s": 0.18258266703924164,
+          "max_axial_tangent_rows": 4,
+          "mean_axial_tangent_rows": 4.0,
+          "basis_evaluations": 4,
+          "clipping_count": 0
+        },
+        "0.7": {
+          "tangent_threshold": 0.7,
+          "start_us": 5704,
+          "requested_end_us": 5720,
+          "accepted_steps": 4,
+          "error": null,
+          "work_defect_over_abs_motor": 0.004297752275681631,
+          "worst_extension_fraction": 0.9888245870714374,
+          "terminal_bundle_um": 3.3360419308594573,
+          "wall_s": 0.18004175001988187,
+          "max_axial_tangent_rows": 15,
+          "mean_axial_tangent_rows": 14.25,
+          "basis_evaluations": 4,
+          "clipping_count": 0
+        },
+        "0.0": {
+          "tangent_threshold": 0.0,
+          "start_us": 5704,
+          "requested_end_us": 5720,
+          "accepted_steps": 4,
+          "error": null,
+          "work_defect_over_abs_motor": 0.0037590079760963175,
+          "worst_extension_fraction": 0.9888237884352868,
+          "terminal_bundle_um": 3.3360422686199045,
+          "wall_s": 0.18153491703560576,
+          "max_axial_tangent_rows": 135,
+          "mean_axial_tangent_rows": 135.0,
+          "basis_evaluations": 4,
+          "clipping_count": 0
+        }
+      }
+    },
+    "spring_axial_tangent_1ms": {
+      "observed_at": "2026-12-03T10:38:36.327388+09:00",
+      "scope": "Frozen axial spring tangent plus the existing torsion basis; fixed 4 \u00b5s.",
+      "source_checkpoint_sha256": "e0b4200c860f78e651e5328fdb685d1148ad50a5d522890bdfaca7b10db4b8f2",
+      "cases": {
+        "None": {
+          "tangent_threshold": null,
+          "start_us": 5000,
+          "requested_end_us": 6000,
+          "accepted_steps": 250,
+          "error": null,
+          "work_defect_over_abs_motor": 0.33261891663168996,
+          "worst_extension_fraction": 1.1525672275418453,
+          "terminal_bundle_um": 3.3353252884174034,
+          "wall_s": 9.672936416987795,
+          "max_axial_tangent_rows": 0,
+          "mean_axial_tangent_rows": 0.0,
+          "basis_evaluations": 0,
+          "clipping_count": 3
+        },
+        "0.9": {
+          "tangent_threshold": 0.9,
+          "start_us": 5000,
+          "requested_end_us": 6000,
+          "accepted_steps": 250,
+          "error": null,
+          "work_defect_over_abs_motor": 0.0016830995979906316,
+          "worst_extension_fraction": 0.9847685621641267,
+          "terminal_bundle_um": 3.3355584636433586,
+          "wall_s": 9.48566095897695,
+          "max_axial_tangent_rows": 9,
+          "mean_axial_tangent_rows": 4.0239043824701195,
+          "basis_evaluations": 251,
+          "clipping_count": 0
+        },
+        "0.7": {
+          "tangent_threshold": 0.7,
+          "start_us": 5000,
+          "requested_end_us": 6000,
+          "accepted_steps": 250,
+          "error": null,
+          "work_defect_over_abs_motor": 0.0013152777553046737,
+          "worst_extension_fraction": 0.9847809045529066,
+          "terminal_bundle_um": 3.335565272856043,
+          "wall_s": 9.738380207971204,
+          "max_axial_tangent_rows": 23,
+          "mean_axial_tangent_rows": 13.087649402390438,
+          "basis_evaluations": 251,
+          "clipping_count": 0
+        }
+      }
+    },
+    "integrated_spring_axial_tangent_16us": {
+      "observed_at": "2026-12-03T10:42:39.672046+09:00",
+      "scope": "Frozen axial spring tangent plus the existing torsion basis; fixed 4 \u00b5s.",
+      "source_checkpoint_sha256": "a7062667196435caf5ec5199fffefbe4cd8f367efa90b5fed93965bda5557658",
+      "cases": {
+        "None": {
+          "tangent_threshold": null,
+          "start_us": 5704,
+          "requested_end_us": 5720,
+          "accepted_steps": 4,
+          "error": null,
+          "work_defect_over_abs_motor": 32.041110272681514,
+          "worst_extension_fraction": 1.1525672275418453,
+          "terminal_bundle_um": 3.3357631364240676,
+          "wall_s": 0.16376012499677017,
+          "max_axial_tangent_rows": 0,
+          "mean_axial_tangent_rows": 0.0,
+          "basis_evaluations": 0,
+          "clipping_count": 2
+        },
+        "0.9": {
+          "tangent_threshold": 0.9,
+          "start_us": 5704,
+          "requested_end_us": 5720,
+          "accepted_steps": 4,
+          "error": null,
+          "work_defect_over_abs_motor": 0.004702904135618087,
+          "worst_extension_fraction": 0.9888282911457913,
+          "terminal_bundle_um": 3.3360427943187547,
+          "wall_s": 0.17966904101194814,
+          "max_axial_tangent_rows": 0,
+          "mean_axial_tangent_rows": 0.0,
+          "basis_evaluations": 0,
+          "clipping_count": 0
+        }
+      }
+    },
+    "integrated_spring_axial_tangent_1ms": {
+      "observed_at": "2026-12-03T10:43:27.929461+09:00",
+      "scope": "Frozen axial spring tangent plus the existing torsion basis; fixed 4 \u00b5s.",
+      "source_checkpoint_sha256": "e0b4200c860f78e651e5328fdb685d1148ad50a5d522890bdfaca7b10db4b8f2",
+      "cases": {
+        "None": {
+          "tangent_threshold": null,
+          "start_us": 5000,
+          "requested_end_us": 6000,
+          "accepted_steps": 250,
+          "error": null,
+          "work_defect_over_abs_motor": 0.33261891663168996,
+          "worst_extension_fraction": 1.1525672275418453,
+          "terminal_bundle_um": 3.3353252884174034,
+          "wall_s": 9.936617332976311,
+          "max_axial_tangent_rows": 0,
+          "mean_axial_tangent_rows": 0.0,
+          "basis_evaluations": 0,
+          "clipping_count": 3
+        },
+        "0.9": {
+          "tangent_threshold": 0.9,
+          "start_us": 5000,
+          "requested_end_us": 6000,
+          "accepted_steps": 250,
+          "error": null,
+          "work_defect_over_abs_motor": 0.0016830995979906316,
+          "worst_extension_fraction": 0.9847685621641267,
+          "terminal_bundle_um": 3.3355584636433586,
+          "wall_s": 9.490077499998733,
+          "max_axial_tangent_rows": 0,
+          "mean_axial_tangent_rows": 0.0,
+          "basis_evaluations": 0,
+          "clipping_count": 0
+        }
+      }
+    }
+  },
+  "local_file_sha256": {
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_torque_mac40/diagnosis_baseline_5_6ms/spring_tangent_timescale.json": "184f489e0d57cf6cd4d3d484ce49b9e69c3c3617511fc3703ac65819981ef910",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_torque_mac40/diagnosis_baseline_5_6ms/spring_axial_tangent_16us.json": "6d72794a46d5714626447a6cd63f72889d4455b240bfa1403b803a860d509e5a",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_torque_mac40/diagnosis_baseline_5_6ms/spring_axial_tangent_1ms.json": "e27fbf8f31f207f7db947f21aee2e779338ac8374264d23a0044074c3001504a",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_torque_mac40/diagnosis_baseline_5_6ms/integrated_spring_axial_tangent_16us.json": "0591e3bc4c55b40c5f3f6e3ec495893daba02aee2c050c21c6e35ea811374e1b",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_torque_mac40/diagnosis_baseline_5_6ms/integrated_spring_axial_tangent_1ms.json": "ee2528a0130ba8bc19018b232afebe53dcc07e10ca98e732fa689b80d1d54f1c",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40_plan.json": "ffa08175c9a890e24a35388b384cbbd9289e583f13f700784064a3e24703884b",
+    "conf/phase2_multi_run/2010_hex_nf3_g1_guard20_torque_004s_issue263.yaml": "9bf48d242b8d8a1d6e4009774ec868543c69fefaaf59df61fa52a50ba00ff71e",
+    "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_guard20_spring_tangent_torque_004s_job.yaml": "252203a76ac5f516c91adfaa3b5e5dd7659df4598922a8a5639dab97c0527787",
+    "docs/codex-runs/20261203_103300_phase2_issue263_generation_dt_screen/evidence.json": "ecc83785abf76d0aa4ae347b2940e70c369e5bb51759de0a04977767d087565f",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/probe_guard20_spring_tangent.py": "f80bd7115f13b44947e21de0c4420e3869d8ce918c12b16b31678dddf5bf7ec1"
+  },
+  "short_screen_plan": {
+    "worker_policy": "cs10_qualified",
+    "workers": 3,
+    "conditions": [
+      {
+        "condition_id": "nf03_g1_guard20_torque_065",
+        "time": {
+          "duration_value": 1.0,
+          "duration_unit": "tau",
+          "duration_tau": 1.0,
+          "duration_s": 0.039999999999999994,
+          "dt_star": 0.0001,
+          "tau_s": 0.039999999999999994,
+          "dt_internal_s": 4e-06,
+          "integration_method": "torsion_event_contact",
+          "spring_tangent_activation_fraction": 0.9,
+          "total_steps": 10000,
+          "final_state_t_s": 0.039999999999999994,
+          "final_step_summary_t_s": 0.039999999999999994,
+          "time_scale_policy": "reference_torque",
+          "reference_torque_Nm": 2.5e-20,
+          "motor_enabled": true,
+          "motor_torque_Nm": 4.470311489980122e-20,
+          "torque_for_forces_Nm": 2.5e-20,
+          "torque_for_forces_source": "motor.reference_torque_Nm",
+          "material_coefficients": {
+            "spring_H_N_per_m": 2.5000000000000005e-13,
+            "bend_k_Nm": 5e-19,
+            "torsion_k_Nm": 2.5e-19,
+            "hook_bend_k_Nm": 5e-19,
+            "repulsion_A_Nm": 2.5e-20
+          },
+          "paper_notation": {
+            "t": {
+              "requested_s": 0.039999999999999994,
+              "final_state_s": 0.039999999999999994
+            },
+            "tau": {
+              "s": 0.039999999999999994
+            },
+            "delta_t": {
+              "s": 4e-06
+            },
+            "t_over_tau": {
+              "requested": 1.0
+            },
+            "delta_t_over_tau": {
+              "value": 0.0001
+            }
+          },
+          "time_schema_source": "canonical",
+          "legacy_time_keys_used": [
+            "time.dt_s"
+          ]
+        },
+        "initial_clearance": "PASS"
+      },
+      {
+        "condition_id": "nf03_g1_guard20_torque_100",
+        "time": {
+          "duration_value": 1.0,
+          "duration_unit": "tau",
+          "duration_tau": 1.0,
+          "duration_s": 0.039999999999999994,
+          "dt_star": 0.0001,
+          "tau_s": 0.039999999999999994,
+          "dt_internal_s": 4e-06,
+          "integration_method": "torsion_event_contact",
+          "spring_tangent_activation_fraction": 0.9,
+          "total_steps": 10000,
+          "final_state_t_s": 0.039999999999999994,
+          "final_step_summary_t_s": 0.039999999999999994,
+          "time_scale_policy": "reference_torque",
+          "reference_torque_Nm": 2.5e-20,
+          "motor_enabled": true,
+          "motor_torque_Nm": 6.87740229227711e-20,
+          "torque_for_forces_Nm": 2.5e-20,
+          "torque_for_forces_source": "motor.reference_torque_Nm",
+          "material_coefficients": {
+            "spring_H_N_per_m": 2.5000000000000005e-13,
+            "bend_k_Nm": 5e-19,
+            "torsion_k_Nm": 2.5e-19,
+            "hook_bend_k_Nm": 5e-19,
+            "repulsion_A_Nm": 2.5e-20
+          },
+          "paper_notation": {
+            "t": {
+              "requested_s": 0.039999999999999994,
+              "final_state_s": 0.039999999999999994
+            },
+            "tau": {
+              "s": 0.039999999999999994
+            },
+            "delta_t": {
+              "s": 4e-06
+            },
+            "t_over_tau": {
+              "requested": 1.0
+            },
+            "delta_t_over_tau": {
+              "value": 0.0001
+            }
+          },
+          "time_schema_source": "canonical",
+          "legacy_time_keys_used": [
+            "time.dt_s"
+          ]
+        },
+        "initial_clearance": "PASS"
+      },
+      {
+        "condition_id": "nf03_g1_guard20_torque_135",
+        "time": {
+          "duration_value": 1.0,
+          "duration_unit": "tau",
+          "duration_tau": 1.0,
+          "duration_s": 0.039999999999999994,
+          "dt_star": 0.0001,
+          "tau_s": 0.039999999999999994,
+          "dt_internal_s": 4e-06,
+          "integration_method": "torsion_event_contact",
+          "spring_tangent_activation_fraction": 0.9,
+          "total_steps": 10000,
+          "final_state_t_s": 0.039999999999999994,
+          "final_step_summary_t_s": 0.039999999999999994,
+          "time_scale_policy": "reference_torque",
+          "reference_torque_Nm": 2.5e-20,
+          "motor_enabled": true,
+          "motor_torque_Nm": 9.2844930945741e-20,
+          "torque_for_forces_Nm": 2.5e-20,
+          "torque_for_forces_source": "motor.reference_torque_Nm",
+          "material_coefficients": {
+            "spring_H_N_per_m": 2.5000000000000005e-13,
+            "bend_k_Nm": 5e-19,
+            "torsion_k_Nm": 2.5e-19,
+            "hook_bend_k_Nm": 5e-19,
+            "repulsion_A_Nm": 2.5e-20
+          },
+          "paper_notation": {
+            "t": {
+              "requested_s": 0.039999999999999994,
+              "final_state_s": 0.039999999999999994
+            },
+            "tau": {
+              "s": 0.039999999999999994
+            },
+            "delta_t": {
+              "s": 4e-06
+            },
+            "t_over_tau": {
+              "requested": 1.0
+            },
+            "delta_t_over_tau": {
+              "value": 0.0001
+            }
+          },
+          "time_schema_source": "canonical",
+          "legacy_time_keys_used": [
+            "time.dt_s"
+          ]
+        },
+        "initial_clearance": "PASS"
+      }
+    ]
+  }
+}

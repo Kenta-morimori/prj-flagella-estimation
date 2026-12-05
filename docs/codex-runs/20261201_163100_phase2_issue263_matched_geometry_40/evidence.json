@@ -1,0 +1,82 @@
+{
+  "scope": "Local nominal D with omitted proximal torsion and matched dynamics. Formal 120 ms testing remains pending.",
+  "dynamics_versions": [
+    "c78d1bedb5f07009fd97023c9279a49a2307bf78",
+    "44948f9772222720ba56bb8605e8fb8e6ca48c18"
+  ],
+  "identical_git_objects": {
+    "src/sim_swim/dynamics": "8273f3c11c8c2fbb4e8f15baa4f12f7842febd37",
+    "src/sim_swim/model": "f5ad0474fc16d8464ba7fbb446d0d0d86faa4e65",
+    "src/sim_swim/sim": "d24c0fa1920bc02fb1b11575f8233084a371b72f",
+    "conf/sim_swim_2010_hex.yaml": "7d846ce67f611d96b974b24db868f1f33f42969d",
+    "conf/phase2_multi_run/2010_hex_nf3_g1_coaxial_event_contact_012s_issue263.yaml": "8a817d0f8cf57d460c32dfc979594db3b6e809a9",
+    "conf/phase2_initial/2010_hex_nf3_g1_coaxial_slot2.json": "0800c4abaaa9647981ce2875bca6ce834a0b40b3"
+  },
+  "only_effective_setting_differences": [
+    "flagella.initial_bundle_state_path",
+    "flagella.initial_bundle_state_sha256"
+  ],
+  "translated_slot": 2,
+  "initial_translation_norm_nm": 119.4464853814919,
+  "verified_poses_per_condition": 1251,
+  "coaxial_same_source_replay": {
+    "phase_deg": 0,
+    "condition": "nf03__slots024__D_coaxial_zero",
+    "source": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+    "input_sha256": "96053b230e245747e827406911d78fc3d44dfadb943c5fe0c1e17d9ffe553497",
+    "source_configuration_sha256": "485dda7f3d9694b4f8b3075a94bfc92ce580787a29bddf9034f81bbe6d11215b",
+    "runtime_s": 462.3015788749908,
+    "dt_us": 4,
+    "start_us": 0,
+    "accepted_us": 40000,
+    "overlap_exact": 705,
+    "target_us": 40000,
+    "failure": null,
+    "cols": [
+      "forward_nm",
+      "slot0_deg",
+      "slot2_deg",
+      "slot4_deg",
+      "work_J",
+      "loss_J",
+      "defect_J"
+    ],
+    "archive_sha256": "10cfdf29d09cba7a72bc1654aafd98162eef2f5f23864fc82d33f7c44fb4d179",
+    "driver_sha256": "73942edd8c68a4e50081f4364d063bd75e989f4f4b58abf586df5a4232973cbe"
+  },
+  "coaxial_replay_max_difference_m": 0.0,
+  "trajectory_sha256": {
+    "outputs/2026-12-01/152410/issue263_root_window/D_relaxed.npz": "5a24d33f387423d77c1746d732052b049484a720725aabbdb47195dcb78eaacf",
+    "outputs/2026-12-01/084055/issue263_matched_geometry/coaxial.npz": "96053b230e245747e827406911d78fc3d44dfadb943c5fe0c1e17d9ffe553497",
+    "outputs/2026-12-01/113220/issue263_first_window/archive.npz": "472a2e8c2b6f02427336cdff35d0a0cc72f975513fd47432076fa862355f35a0"
+  },
+  "windows": [
+    {
+      "begin_us": 0,
+      "end_us": 22528,
+      "original_nm": -0.15569570717493225,
+      "coaxial_nm": 0.818651144252553,
+      "coaxial_minus_original_nm": 0.9743468514274853
+    },
+    {
+      "begin_us": 22528,
+      "end_us": 40000,
+      "original_nm": -0.6161384185507992,
+      "coaxial_nm": 0.12595354309442897,
+      "coaxial_minus_original_nm": 0.7420919616452282
+    },
+    {
+      "begin_us": 0,
+      "end_us": 40000,
+      "original_nm": -0.7718341257257314,
+      "coaxial_nm": 0.944604687346982,
+      "coaxial_minus_original_nm": 1.7164388130727133
+    }
+  ],
+  "final_width_um": {
+    "original": 0.3178159943084819,
+    "coaxial": 0.3267335116677807,
+    "coaxial_minus_original": 0.008917517359298799
+  },
+  "source_script_sha256": "54769b9a406fea5c8107b95db68f567e7d1a679355d2f1b2b9ea536339db9b0c"
+}

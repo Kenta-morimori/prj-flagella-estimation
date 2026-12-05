@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "曲げ剛性0.05の80 msまでの菌体側の開きと、1 µsでの基準下回りを検証した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "1 µsでは64 msまでを再生した。",
+    "緩和後の完全回転・初期位相摂動、0.12秒での回復は未評価。"
+  ],
+  "tests_reviewed": [
+    "2 µsの20,000ステップ、1 µsの24,000ステップの完了・共通QC・仕事収支。",
+    "40 msの位置・モーター状態・位相の継ぎ目と、各保存ファイルのSHA-256。",
+    "両刻みの同時刻・同回転量、束長と菌体側端・遠位端、鎖間距離、相対位相。",
+    "図の目視、JSON構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_035405_phase2_issue263_soft_root_splay/evidence.json"
+  ],
+  "user_review_points": [
+    "80 msでの短縮の位置、1 µsでも基準を下回ったこと、完全回転判定の保留。"
+  ],
+  "adr_required": false,
+  "adr_reason": "固定候補と保存状態を使った局所比較の記録。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "0.12秒の下限区間まで回復の有無を確認し、根元変形と相対位相の関係を使って次の比較条件を絞る。"
+  ]
+}

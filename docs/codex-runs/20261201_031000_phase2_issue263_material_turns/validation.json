@@ -1,0 +1,279 @@
+{
+  "function_source_sha256": "4c453916ae26f58741340b70197a8e377bfe18a37c0c39f3ea15940371af22f9",
+  "independent_reanalysis_commit": "7c37ed73044e196226f3e50a4b449cd0e6f8ba0c",
+  "output_dir": "outputs/2026-12-01/031000/issue263_material_turns",
+  "stages": {
+    "long42": {
+      "fixed_simulation_commit": "59890c05460ba3032d50813afaa488ed3440f271",
+      "verified_files": 37,
+      "qc": {
+        "nf03__slots024__DJ_combined": "pass",
+        "nf03__slots024__D_clearance_vector": "pass",
+        "nf03__slots024__J_transition": "fail",
+        "nf03__slots024__R_clearance_control": "pass"
+      },
+      "material_turns_sha256": "26e6ad562d2346d48253dcd290f8ceac810d86cfeeaac314f6e9096be7ce6e08",
+      "flags": {
+        "nf03__slots024__R_clearance_control": [
+          {
+            "whole_turns": 4,
+            "net_turns": 4.82290267362485,
+            "post_turns": 2
+          },
+          {
+            "whole_turns": 5,
+            "net_turns": 5.041031042003553,
+            "post_turns": 3
+          },
+          {
+            "whole_turns": 4,
+            "net_turns": 4.571972502377299,
+            "post_turns": 2
+          }
+        ],
+        "nf03__slots024__D_clearance_vector": [
+          {
+            "whole_turns": 4,
+            "net_turns": 4.979652880249605,
+            "post_turns": 2
+          },
+          {
+            "whole_turns": 4,
+            "net_turns": 4.978703606804816,
+            "post_turns": 2
+          },
+          {
+            "whole_turns": 4,
+            "net_turns": 4.9777025491541345,
+            "post_turns": 2
+          }
+        ],
+        "nf03__slots024__DJ_combined": [
+          {
+            "whole_turns": 7,
+            "net_turns": 7.747343002459444,
+            "post_turns": 5
+          },
+          {
+            "whole_turns": 8,
+            "net_turns": 8.814597532152623,
+            "post_turns": 6
+          },
+          {
+            "whole_turns": 9,
+            "net_turns": 9.861910380741968,
+            "post_turns": 7
+          }
+        ]
+      }
+    },
+    "short43": {
+      "fixed_simulation_commit": "e32c4ad033411c4bbdfb3fcc6583eab10b93e08e",
+      "verified_files": 37,
+      "qc": {
+        "nf03__slots024__DJ_control": "pass",
+        "nf03__slots024__K_internal": "pass",
+        "nf03__slots024__MK_combined": "pass",
+        "nf03__slots024__M_phase": "pass"
+      },
+      "material_turns_sha256": "bf2e690e0b50d5583da87e0befc4be261dc33c4c68a7b6993b88bccf379feeed",
+      "flags": {
+        "nf03__slots024__DJ_control": [
+          {
+            "whole_turns": 0,
+            "net_turns": 0.1849698932031531,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 0,
+            "net_turns": 0.18361917763176627,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 0,
+            "net_turns": 0.18492063423644153,
+            "post_turns": 0
+          }
+        ],
+        "nf03__slots024__M_phase": [
+          {
+            "whole_turns": 0,
+            "net_turns": 0.18134042052179544,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 0,
+            "net_turns": 0.17920260384161935,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 0,
+            "net_turns": 0.1806676377385452,
+            "post_turns": 0
+          }
+        ],
+        "nf03__slots024__K_internal": [
+          {
+            "whole_turns": 0,
+            "net_turns": 0.18482863095765087,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 0,
+            "net_turns": 0.1833184423145129,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 0,
+            "net_turns": 0.18498430667649138,
+            "post_turns": 0
+          }
+        ],
+        "nf03__slots024__MK_combined": [
+          {
+            "whole_turns": 0,
+            "net_turns": 0.18114543762027405,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 0,
+            "net_turns": 0.17874407417971916,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 0,
+            "net_turns": 0.18068403641023256,
+            "post_turns": 0
+          }
+        ]
+      }
+    },
+    "one44": {
+      "fixed_simulation_commit": "e32c4ad033411c4bbdfb3fcc6583eab10b93e08e",
+      "verified_files": 37,
+      "qc": {
+        "nf03__slots024__DJ_control": "pass",
+        "nf03__slots024__K_internal": "pass",
+        "nf03__slots024__MK_combined": "pass",
+        "nf03__slots024__M_phase": "pass"
+      },
+      "material_turns_sha256": "4b6e211385aa592459462dc622a65a5700a4034ba87123defcad6f001316df1d",
+      "flags": {
+        "nf03__slots024__DJ_control": [
+          {
+            "whole_turns": 2,
+            "net_turns": 2.92107372172851,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 2,
+            "net_turns": 2.9032211269647084,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 2,
+            "net_turns": 2.9148459137623033,
+            "post_turns": 0
+          }
+        ],
+        "nf03__slots024__M_phase": [
+          {
+            "whole_turns": 2,
+            "net_turns": 2.8138327313975746,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 2,
+            "net_turns": 2.9306931026844008,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 2,
+            "net_turns": 2.7081958540692503,
+            "post_turns": 0
+          }
+        ],
+        "nf03__slots024__K_internal": [
+          {
+            "whole_turns": 3,
+            "net_turns": 3.077761273307469,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 3,
+            "net_turns": 3.072163640168486,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 3,
+            "net_turns": 3.004892873508783,
+            "post_turns": 1
+          }
+        ],
+        "nf03__slots024__MK_combined": [
+          {
+            "whole_turns": 2,
+            "net_turns": 2.890945300602867,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 3,
+            "net_turns": 3.069767963263294,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 2,
+            "net_turns": 2.79446693667161,
+            "post_turns": 0
+          }
+        ]
+      }
+    },
+    "one46": {
+      "fixed_simulation_commit": "823f81873aa601e7a12ad026c80234db16f7fc2d",
+      "verified_files": 21,
+      "qc": {
+        "nf03__slots024__J_bfoff_control": "pass",
+        "nf03__slots024__J_bfon_control": "pass"
+      },
+      "material_turns_sha256": "401f729b572b64431a5fb8f420d2238b176ffcdebbd2cbb842896f8bc38a20ab",
+      "flags": {
+        "nf03__slots024__J_bfon_control": [
+          {
+            "whole_turns": 2,
+            "net_turns": 2.92107372172851,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 2,
+            "net_turns": 2.9032211269647084,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 2,
+            "net_turns": 2.9148459137623033,
+            "post_turns": 0
+          }
+        ],
+        "nf03__slots024__J_bfoff_control": [
+          {
+            "whole_turns": 3,
+            "net_turns": 3.101888164918522,
+            "post_turns": 0
+          },
+          {
+            "whole_turns": 3,
+            "net_turns": 3.130435747478577,
+            "post_turns": 1
+          },
+          {
+            "whole_turns": 2,
+            "net_turns": 2.9541102784625943,
+            "post_turns": 0
+          }
+        ]
+      }
+    }
+  },
+  "clock_and_displacement_comparison_absolute_tolerance": 1e-12
+}

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "根元曲げ係数の切り替えを再現し、520 msの共通QCを通過した3条件の2秒比較を準備した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "切り替え後の複数周期と2秒共通QCの評価は継続中。"
+  ],
+  "tests_reviewed": [
+    "root response、generic multi-run、parallel job、nf3 bundleの133テストに合格。",
+    "200 ms切り替えの前後で両位相の座標を照合し、5500内部ステップの後半一致を確認。",
+    "410 msの両位相と200 msの+5°で、同じ2本の重なり、1周の到達、固定視点3Dを確認。",
+    "200 msの0°の曲げ停止、終端チェックポイント、直前からの座標再生を確認。",
+    "固定3条件の初期離隔と3ワーカーの独立出力先をdry-runで確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261205_000620_phase2_issue263_timed_root_bend/evidence.json"
+  ],
+  "user_review_points": [
+    "410 msを共通にした0°と+5°の固定視点3Dと、同じ2本の回転。"
+  ],
+  "adr_required": false,
+  "adr_reason": "候補の切り替えを追跡する比較設定で、モデル採択は後段。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "cs10の固定版で同じ3条件を2秒比較し、共通QC、保存軌道、後方の部分束と複数周期を評価する。"
+  ]
+}

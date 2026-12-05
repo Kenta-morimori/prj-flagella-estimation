@@ -1,0 +1,185 @@
+{
+  "q53_spike_segment_force_evidence": {
+    "source_archive_sha256": "3b25df5e1797e680b9c5fe669da797f47e6e587e405fd94e13d3af86c14676f3",
+    "archived_start_us": 95000,
+    "local_replay_step_us": 4,
+    "witness_us": 95108,
+    "flags": [
+      {
+        "slot": 0,
+        "segment": [
+          30,
+          31
+        ],
+        "moment_arm_um": 0.06751100635997011,
+        "axial_length_um": 0.5749416349945058,
+        "normalized_weight": 0.3469214950182051,
+        "strongest_transverse_component_over_nominal": 2.9544754598529055,
+        "original_total_transverse_over_nominal": 3.2479175392720703,
+        "regularized_total_transverse_over_nominal": 0.4560004605014876
+      },
+      {
+        "slot": 2,
+        "segment": [
+          42,
+          43
+        ],
+        "moment_arm_um": 0.03471040788008713,
+        "axial_length_um": 0.5942379931348031,
+        "normalized_weight": 0.24199508553344326,
+        "strongest_transverse_component_over_nominal": 4.142926653949691,
+        "original_total_transverse_over_nominal": 3.9982632889364282,
+        "regularized_total_transverse_over_nominal": 0.762546692265862
+      },
+      {
+        "slot": 4,
+        "segment": [
+          52,
+          53
+        ],
+        "moment_arm_um": 0.0012208268690044274,
+        "axial_length_um": 0.5879657236022507,
+        "normalized_weight": 0.3469214950182051,
+        "strongest_transverse_component_over_nominal": 167.08179761631197,
+        "original_total_transverse_over_nominal": 167.37743852168146,
+        "regularized_total_transverse_over_nominal": 0.8620593404689096
+      }
+    ]
+  },
+  "arm_weighted_replay_on_old_95ms": {
+    "covers_old_trajectory_checkpoint_not_candidate_free_run": true,
+    "source_sha256": "3b25df5e1797e680b9c5fe669da797f47e6e587e405fd94e13d3af86c14676f3",
+    "interval_us": [
+      95000,
+      96000
+    ],
+    "results": {
+      "4": {
+        "step_us": 4,
+        "net_j": 3.95496611230197e-18,
+        "gross_j": 3.95496611230197e-18,
+        "dissipation_j": 3.9752918096331094e-18,
+        "stored_energy_change_j": -1.7820378463624825e-20,
+        "residual_relative": 0.0006334615256807784,
+        "max_transverse_torque_ratio": 0.9552886419872141,
+        "max_force_norm_N": 2.374888886159238e-12,
+        "minimum_body_flagellum_um": 0.15514452209092908,
+        "position_difference_vs_cs10_nm": 60.354631421297775,
+        "max_work_step": [
+          95052,
+          2.195980976481043e-20,
+          0.8779828692830558,
+          2.374479257534885e-12,
+          0.15716833171441882
+        ]
+      },
+      "2": {
+        "step_us": 2,
+        "net_j": 5.146509148931162e-18,
+        "gross_j": 5.146509148931162e-18,
+        "dissipation_j": 5.168661060106331e-18,
+        "stored_energy_change_j": -2.0485798216904335e-20,
+        "residual_relative": 0.0003237365192697876,
+        "max_transverse_torque_ratio": 0.955282230267721,
+        "max_force_norm_N": 2.505174064163736e-12,
+        "minimum_body_flagellum_um": 0.15514452209092908,
+        "position_difference_vs_cs10_nm": 50.406254211755645,
+        "max_work_step": [
+          95056,
+          1.1904788503248628e-20,
+          0.855174447851616,
+          2.5040419419423967e-12,
+          0.15726730591337862
+        ]
+      },
+      "1": {
+        "step_us": 1,
+        "net_j": 6.521087020956377e-18,
+        "gross_j": 6.521087020956377e-18,
+        "dissipation_j": 6.541630915505806e-18,
+        "stored_energy_change_j": -1.941735576733407e-20,
+        "residual_relative": 0.00017275322020319562,
+        "max_transverse_torque_ratio": 0.9552656174322993,
+        "max_force_norm_N": 2.590040917175559e-12,
+        "minimum_body_flagellum_um": 0.15514452209092908,
+        "position_difference_vs_cs10_nm": 54.31017478774864,
+        "max_work_step": [
+          95828,
+          7.663407908586439e-21,
+          0.7003083941858588,
+          2.4186334305403864e-12,
+          0.17414278879606346
+        ]
+      }
+    }
+  },
+  "native_arm_24ms_archive_evidence": {
+    "archive_sha256": "c27ec66b920de3faed97aa988723f61bae7501689764ffeeb27f9c07072b0389",
+    "valid_snapshot_count": 601,
+    "geometrically_qualified_snapshots": 601,
+    "minimum_bundle_um": 2.834582105451341,
+    "maximum_pair_angle_deg": 1.0944406118452432,
+    "maximum_rear_angle_deg": 2.400296851207498,
+    "terminal_24ms": {
+      "torque_Nm": 6.87740229227711e-20,
+      "support_count": 3,
+      "method": "native_arm_weighted",
+      "dt_us": 2,
+      "requested_us": 24000,
+      "elapsed_us": 24000,
+      "error": null,
+      "common_qc_for_accepted_steps": "pass",
+      "terminal_bundle_geometry": [
+        2.834582105451341,
+        1.1813687297885769,
+        4.013463817423648,
+        1.0944406118452432,
+        2.400296851207498
+      ],
+      "rotation_sample_us": 24000,
+      "net_turns": [
+        0.16585103353951533,
+        0.18326086233824948,
+        0.1493492635850366
+      ],
+      "rates_4_8ms_turns_s": [
+        5.485240756882165,
+        7.437026007511651,
+        6.25278654360191
+      ],
+      "min_body_flagellum_um": 0.1645869365366879,
+      "peak_motor_force_N": 2.8147665629980065e-12,
+      "peak_transverse_torque_ratio": 7.933370128235739,
+      "work_residual_relative": 0.0003083549037403949
+    },
+    "original_4us_24ms_bundle_um": 3.2462906016728277,
+    "original_4us_matched_min_turn": 0.1493492635850366,
+    "original_4us_matched_bundle_length_um": 3.11439022808453,
+    "original_4us_time_at_matched_turn_s": 0.027303655159884564
+  },
+  "planned_comparison": {
+    "duration_s": 0.04,
+    "selected_workers": 2,
+    "worker_policy": "cs10_qualified",
+    "job_config": "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_arm_weighted_dt_004s_job.yaml",
+    "job_config_sha256": "6c5d908edad8410927e39a369d6db239f6e7374f358da6b359973c7ba92120c6",
+    "conditions": [
+      {
+        "condition_id": "nf03_g1_arm_weighted_dt2us",
+        "config": "conf/phase2_multi_run/2010_hex_nf3_g1_arm_weighted_dt_004s_issue263.yaml",
+        "config_sha256": "dab248b432677e1c0cb8712e0d80c9524d81770dae35e1b94f84e64ca2b841d7",
+        "output_dir": "/tmp/issue263-weighted-004s-plan/children/001_nf03_g1_arm_weighted_dt2us/run",
+        "clearance": "PASS",
+        "expected_steps": 20000
+      },
+      {
+        "condition_id": "nf03_g1_arm_weighted_dt1us",
+        "config": "conf/phase2_multi_run/2010_hex_nf3_g1_arm_weighted_dt_004s_issue263.yaml",
+        "config_sha256": "dab248b432677e1c0cb8712e0d80c9524d81770dae35e1b94f84e64ca2b841d7",
+        "output_dir": "/tmp/issue263-weighted-004s-plan/children/002_nf03_g1_arm_weighted_dt1us/run",
+        "clearance": "PASS",
+        "expected_steps": 40000
+      }
+    ]
+  }
+}

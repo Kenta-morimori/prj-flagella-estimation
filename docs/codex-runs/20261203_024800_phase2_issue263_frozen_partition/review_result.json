@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "滑り接触の反力検証で止まる外側ステップを、固定された駆動力・移動度・ねじり近似から分割して検証できるようにした。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "実軌道での確認範囲は停止点の外側1ステップ。曲げ剛性0.05の初期姿勢からの短期完走と周期は未確認。",
+    "分割へ移る前の判定にはこの保存点で約45秒を要した。",
+    "予約54は旧固定版。今回のコードは今後の短期候補に適用する。"
+  ],
+  "tests_reviewed": [
+    "最後まで残った236区間の接触方向を、重複本数を反映した行列で区間始点から照合した。",
+    "外側の駆動力、移動度とねじり近似を固定した独立検証で、1 µs×2と0.5 µs×4の経路と外側全体の仕事収支を確認した。",
+    "通常のDynamicsEngine.step経由で分割を起動し、同じ2 µsが受理され、独立検証の終点と散逸に一致した。",
+    "非接触分割でも固定されたねじりを保持し、外側の上限を超えた場合に受理しない試験を追加した。接触関連テスト34件。",
+    "Ruff check、Ruff format、JSON構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_024800_phase2_issue263_frozen_partition/evidence.json"
+  ],
+  "user_review_points": [
+    "外側の仕事収支条件と、固定予約54で次に実施する比較を確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "同じ固定力モデルの失敗時に検証付きの数値分割を追加した。力の定義と検証条件を保つ。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54の既存条件を比較し、その後の候補で分割の通過率と費用を確認する。"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "10%・25%分散の120 msと開いた保存姿勢からの局所再計算を評価した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["両条件とも後半40 msに束の開きが続き、2秒への移行は未判定。"],
+  "tests_reviewed": [
+    "根元3点と全線分の端点条件との力の一致、同じ菌体反力、設定検証、対象テスト144件・軽量テスト405件。",
+    "各30,000ステップの共通QC、1 ms仕事収支、固定視点3D、束と材料回転。",
+    "次の5%分散の2条件で独立出力、固定4 µs、初期離隔、実効設定の差を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_134601_phase2_issue263_partial_drive/evidence.json"],
+  "user_review_points": ["同じ回転量での束長、局所の回転増加と初期状態からの束の開き。"],
+  "adr_required": false,
+  "adr_reason": "採択前の候補の物理比較を記録した。",
+  "commit_type": "complete",
+  "commit_hash": "e0bd602",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["5%分散の120 msと予約57の2秒を確認し、束と回転を両立する条件を絞る。"]
+}

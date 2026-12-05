@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "固定1 µsで80–100 msを受理し、95–96 msの仕事収支と同一姿勢での駆動力を照合した。0.12秒比較の早期確認手順を記録した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "112–113 ms、0.12秒の同刻み2条件、完全回転、初期位相摂動は未確認。"
+  ],
+  "tests_reviewed": [
+    "20,000ステップの共通QC、0–100 msの2,501保存姿勢、95–96 msの仕事収支を確認。",
+    "500保存姿勢で主軸と力腕を測り、同じモーター状態から計算した補正有無のトルクを比較。終点のモーター状態は一致。",
+    "0.12秒の2条件で初期座標の一致と共通の初期ポテンシャル上限を確認し、0–8 msの記録で既存の仕事収支検算コマンドを試行。",
+    "仕事収支検算・Phase 2並列ジョブの対象47件、JSON構文、保存記録のSHA-256、差分チェック、コミット時の軽量チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_055400_phase2_issue263_native_guard_100ms/evidence.json"
+  ],
+  "user_review_points": [
+    "100 msの束長回復、既知の異常窓を通過した仕事収支、残る完全回転と刻み比較。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存候補の検証記録と既存の仕事収支判定を使った運転手順を更新した。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "同じ1 µsの0.12秒比較で112–113 ms、80–120 ms、最遅鎖の回転を確認する。"
+  ]
+}

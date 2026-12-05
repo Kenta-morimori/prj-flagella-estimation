@@ -1,0 +1,1115 @@
+{
+  "scope": "Four fixed-4 µs saved trajectories over the same observed 60 nm −5° opening. Sections are positioned at their centroid's axial distance from the rear body plane.",
+  "observed_opening_us": [
+    46440,
+    72440
+  ],
+  "order_pairs_by_slot": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      2,
+      4
+    ]
+  ],
+  "archives": {
+    "60nm_zero": {
+      "path": "guard60_spring_tangent_phase_mac120/campaign/conditions/nf03_g1_guard60_slot2_zero/state_archive.npz",
+      "sha256": "9a4a0779bc9e98e17f6ece868a1f92c16fb7190b4d655f24208eea36ed50863a",
+      "width_check_pose_count": 20
+    },
+    "60nm_minus5": {
+      "path": "guard60_spring_tangent_phase_mac120/campaign/conditions/nf03_g1_guard60_slot2_minus5/state_archive.npz",
+      "sha256": "23ecbc88dff515f99907a47e68d2ac1516c61af3a89e4421fc06a200d501e28d",
+      "width_check_pose_count": 20
+    },
+    "60nm_plus5": {
+      "path": "guard60_spring_tangent_phase_mac120/campaign/conditions/nf03_g1_guard60_slot2_plus5/state_archive.npz",
+      "sha256": "48c4fa85d8225314c50d53159dbd81cd59d514c424e9071cb4ac4e4baecf9f00",
+      "width_check_pose_count": 20
+    },
+    "20nm_minus5": {
+      "path": "guard20_spring_tangent_phase_mac120_fixed/campaign/conditions/nf03_g1_guard20_slot2_minus5/state_archive.npz",
+      "sha256": "1ddc13192c9dc52358118fa3da8958dc0188f5f0237e060c6e43d845d15e79c4",
+      "width_check_pose_count": 20
+    }
+  },
+  "cases": {
+    "60nm_zero": {
+      "samples": 651,
+      "shortest_rear_reach_um": 3.3346894088183086,
+      "maximum_mutual_angle_deg": 4.4924036593850065,
+      "maximum_rear_angle_deg": 4.137335075809514,
+      "required_width_range_nm": [
+        285.1753489642198,
+        285.956339066684
+      ],
+      "mean_pair_distances_at_1_5_um": [
+        0.5082458198617245,
+        0.5005596408038463,
+        0.47614651747711684
+      ],
+      "mean_pair_distances_at_3_8_um": [
+        0.45573582252688505,
+        0.45457307064792174,
+        0.47089057954462915
+      ],
+      "lowest_span_pose": {
+        "bundle_um": 2.550494594381646,
+        "bundle_rear_interval_um": [
+          1.463888033690506,
+          4.009259420566467
+        ],
+        "rear_available_um": 3.3373407370576342,
+        "required_rms_width_um": 0.2859538953351195,
+        "max_mutual_angle_deg": 3.3596106181705454,
+        "rear_angle_deg": 3.632267096346639,
+        "angular_ok": true,
+        "qualified": true,
+        "cuts": {
+          "1.5": {
+            "pair_distance_um": [
+              0.5087998959091,
+              0.5010714382107767,
+              0.47627030969801687
+            ],
+            "rms_width_um": 0.28612027932469475
+          },
+          "3.8": {
+            "pair_distance_um": [
+              0.45521000217604013,
+              0.4540915424554806,
+              0.4707073854642651
+            ],
+            "rms_width_um": 0.2656189245561544
+          }
+        }
+      },
+      "key_times_us": {
+        "40000": {
+          "bundle_um": 2.720372833193734,
+          "bundle_rear_interval_um": [
+            1.303579314663086,
+            4.020358820183124
+          ],
+          "rear_available_um": 3.3324569978517555,
+          "required_rms_width_um": 0.2844662594539889,
+          "max_mutual_angle_deg": 1.8208413056951382,
+          "rear_angle_deg": 2.9452480148676923,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5009057655543527,
+                0.4948225405235991,
+                0.4833958247748443
+              ],
+              "rms_width_um": 0.28468841758931485
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.45497914774650383,
+                0.4557818456826836,
+                0.46334205306399073
+              ],
+              "rms_width_um": 0.26445519970846615
+            }
+          }
+        },
+        "46440": {
+          "bundle_um": 2.623960941887266,
+          "bundle_rear_interval_um": [
+            1.3995497512600732,
+            4.019586431568758
+          ],
+          "rear_available_um": 3.334689831935122,
+          "required_rms_width_um": 0.28527604204202156,
+          "max_mutual_angle_deg": 2.2735906721034724,
+          "rear_angle_deg": 3.1339773585293065,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5038661504961363,
+                0.49768812798350864,
+                0.48175575483343197
+              ],
+              "rms_width_um": 0.2855138015085268
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.45450596168628105,
+                0.4546657096106767,
+                0.4650977966152117
+              ],
+              "rms_width_um": 0.264493759035902
+            }
+          }
+        },
+        "58960": {
+          "bundle_um": 2.552780680187648,
+          "bundle_rear_interval_um": [
+            1.463566889092858,
+            4.011405033293554
+          ],
+          "rear_available_um": 3.3369997110050704,
+          "required_rms_width_um": 0.28593231763496596,
+          "max_mutual_angle_deg": 3.2829327234167858,
+          "rear_angle_deg": 3.566023807060726,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5084604733165695,
+                0.5009343568267554,
+                0.47677536821520206
+              ],
+              "rms_width_um": 0.28612002813727716
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.4551522893404698,
+                0.4541056625242551,
+                0.47021137164041604
+              ],
+              "rms_width_um": 0.2655129821576893
+            }
+          }
+        },
+        "72440": {
+          "bundle_um": 2.6028726310600923,
+          "bundle_rear_interval_um": [
+            1.4069774459484499,
+            4.003067411549193
+          ],
+          "rear_available_um": 3.337003221869274,
+          "required_rms_width_um": 0.28520540707835795,
+          "max_mutual_angle_deg": 4.4924036593850065,
+          "rear_angle_deg": 4.137335075809514,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5112925850326804,
+                0.5012315723087855,
+                0.4691027938156184
+              ],
+              "rms_width_um": 0.2853283932115485
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.4588587013648603,
+                0.4563399086669872,
+                0.4784657036209328
+              ],
+              "rms_width_um": 0.26827159737059064
+            }
+          }
+        },
+        "80000": {
+          "bundle_um": 2.6768271464255067,
+          "bundle_rear_interval_um": [
+            1.3359061255794096,
+            4.004685524020992
+          ],
+          "rear_available_um": 3.3355488351942224,
+          "required_rms_width_um": 0.28407843125639715,
+          "max_mutual_angle_deg": 5.181431655636332,
+          "rear_angle_deg": 4.444186480866025,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5116755041705323,
+                0.4999215282416521,
+                0.4641263493532777
+              ],
+              "rms_width_um": 0.2842429758990709
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.4624073368390344,
+                0.4591112224513112,
+                0.48399664236711676
+              ],
+              "rms_width_um": 0.2705665680189439
+            }
+          }
+        },
+        "120000": {
+          "bundle_um": 2.824364606604709,
+          "bundle_rear_interval_um": [
+            0.8516399905429318,
+            3.6575136442440033
+          ],
+          "rear_available_um": 3.32347175296355,
+          "required_rms_width_um": 0.28195312577868015,
+          "max_mutual_angle_deg": 8.791316161763365,
+          "rear_angle_deg": 6.560105265841585,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5010705280883793,
+                0.4755117691211749,
+                0.4297531088252623
+              ],
+              "rms_width_um": 0.2711848183304955
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.49374197396688135,
+                0.48867809853325667,
+                0.5287027552036762
+              ],
+              "rms_width_um": 0.29099714091813306
+            }
+          }
+        }
+      }
+    },
+    "60nm_minus5": {
+      "samples": 651,
+      "shortest_rear_reach_um": 3.336395191347552,
+      "maximum_mutual_angle_deg": 4.281544687745772,
+      "maximum_rear_angle_deg": 4.192803394422344,
+      "required_width_range_nm": [
+        286.5466570677138,
+        287.28354632836164
+      ],
+      "mean_pair_distances_at_1_5_um": [
+        0.5082260546125724,
+        0.5002281637036314,
+        0.4835218721026835
+      ],
+      "mean_pair_distances_at_3_8_um": [
+        0.46055584816080175,
+        0.4545430798427993,
+        0.47479413833221085
+      ],
+      "lowest_span_pose": {
+        "bundle_um": 2.4331286229033844,
+        "bundle_rear_interval_um": [
+          1.5800142156694903,
+          4.008233248921955
+        ],
+        "rear_available_um": 3.3402106280255093,
+        "required_rms_width_um": 0.28728187939226024,
+        "max_mutual_angle_deg": 3.1091236791641386,
+        "rear_angle_deg": 3.6404816567689346,
+        "angular_ok": true,
+        "qualified": false,
+        "cuts": {
+          "1.5": {
+            "pair_distance_um": [
+              0.5085885184520905,
+              0.5006133029690532,
+              0.4840119128870696
+            ],
+            "rms_width_um": 0.2874298932933188
+          },
+          "3.8": {
+            "pair_distance_um": [
+              0.45990574857998195,
+              0.45401496295082466,
+              0.4742316703882721
+            ],
+            "rms_width_um": 0.26719501021609315
+          }
+        }
+      },
+      "key_times_us": {
+        "40000": {
+          "bundle_um": 2.593608301962469,
+          "bundle_rear_interval_um": [
+            1.425718545227621,
+            4.015783681770103
+          ],
+          "rear_available_um": 3.334182779650294,
+          "required_rms_width_um": 0.28570054661847316,
+          "max_mutual_angle_deg": 1.6705700041414913,
+          "rear_angle_deg": 2.9952457621547235,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5011717122221209,
+                0.49441507062656165,
+                0.4897881610644307
+              ],
+              "rms_width_um": 0.2858732799905886
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.45984540423090964,
+                0.45574215543051083,
+                0.46820412194491645
+              ],
+              "rms_width_um": 0.2663276611483904
+            }
+          }
+        },
+        "46440": {
+          "bundle_um": 2.4993894552382083,
+          "bundle_rear_interval_um": [
+            1.518931159364442,
+            4.014488191459711
+          ],
+          "rear_available_um": 3.337048782883889,
+          "required_rms_width_um": 0.2865489694493965,
+          "max_mutual_angle_deg": 2.1142554066008916,
+          "rear_angle_deg": 3.1733377444840287,
+          "angular_ok": true,
+          "qualified": false,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5040773128781283,
+                0.49721748427706636,
+                0.48846696205307366
+              ],
+              "rms_width_um": 0.28672850826107804
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.4593264078456068,
+                0.4546203572036748,
+                0.46967912866153877
+              ],
+              "rms_width_um": 0.2663036908887228
+            }
+          }
+        },
+        "58960": {
+          "bundle_um": 2.4331286229033844,
+          "bundle_rear_interval_um": [
+            1.5800142156694903,
+            4.008233248921955
+          ],
+          "rear_available_um": 3.3402106280255093,
+          "required_rms_width_um": 0.28728187939226024,
+          "max_mutual_angle_deg": 3.1091236791641386,
+          "rear_angle_deg": 3.6404816567689346,
+          "angular_ok": true,
+          "qualified": false,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5085885184520905,
+                0.5006133029690532,
+                0.4840119128870696
+              ],
+              "rms_width_um": 0.2874298932933188
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.45990574857998195,
+                0.45401496295082466,
+                0.4742316703882721
+              ],
+              "rms_width_um": 0.26719501021609315
+            }
+          }
+        },
+        "72440": {
+          "bundle_um": 2.4997017042199285,
+          "bundle_rear_interval_um": [
+            1.511287044060878,
+            4.004336199397881
+          ],
+          "rear_available_um": 3.3403876967178863,
+          "required_rms_width_um": 0.2865466570677138,
+          "max_mutual_angle_deg": 4.281544687745772,
+          "rear_angle_deg": 4.181185500609639,
+          "angular_ok": true,
+          "qualified": false,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5109273576594884,
+                0.5010613759591586,
+                0.4770427973219205
+              ],
+              "rms_width_um": 0.2866819952800421
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.46362563755370656,
+                0.4563050837868111,
+                0.48159628484672734
+              ],
+              "rms_width_um": 0.26979375720990606
+            }
+          }
+        },
+        "80000": {
+          "bundle_um": 2.5820263197865896,
+          "bundle_rear_interval_um": [
+            1.425602127348597,
+            3.9996577846802004
+          ],
+          "rear_available_um": 3.340488378727707,
+          "required_rms_width_um": 0.28547068888804916,
+          "max_mutual_angle_deg": 4.962132232172662,
+          "rear_angle_deg": 4.503358278268344,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5114117647425718,
+                0.4993569491284648,
+                0.47226197575919093
+              ],
+              "rms_width_um": 0.2855658572627676
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.4668323372289907,
+                0.4591008600018734,
+                0.4870019632854997
+              ],
+              "rms_width_um": 0.27200427753602885
+            }
+          }
+        },
+        "120000": {
+          "bundle_um": 2.7896236852543663,
+          "bundle_rear_interval_um": [
+            0.8494257041404184,
+            3.619916640612423
+          ],
+          "rear_available_um": 3.3319418212662524,
+          "required_rms_width_um": 0.28272441024098277,
+          "max_mutual_angle_deg": 8.464245521699173,
+          "rear_angle_deg": 6.714788183512378,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.49871238593395273,
+                0.47572052474876075,
+                0.43876182469256625
+              ],
+              "rms_width_um": 0.27234292116103315
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.49794031328474286,
+                0.4884453671021666,
+                0.5291094785277274
+              ],
+              "rms_width_um": 0.2918295302446965
+            }
+          }
+        }
+      }
+    },
+    "60nm_plus5": {
+      "samples": 651,
+      "shortest_rear_reach_um": 3.3319053613885,
+      "maximum_mutual_angle_deg": 4.699385150042612,
+      "maximum_rear_angle_deg": 4.05077390959166,
+      "required_width_range_nm": [
+        284.25624840760156,
+        285.00666172190745
+      ],
+      "mean_pair_distances_at_1_5_um": [
+        0.5095657145801358,
+        0.5008801667345496,
+        0.4694100576080405
+      ],
+      "mean_pair_distances_at_3_8_um": [
+        0.450797577368673,
+        0.4546152599690074,
+        0.46655769798265684
+      ],
+      "lowest_span_pose": {
+        "bundle_um": 2.623370669269103,
+        "bundle_rear_interval_um": [
+          1.3923754762481242,
+          4.010514867739278
+        ],
+        "rear_available_um": 3.334124061380894,
+        "required_rms_width_um": 0.28499430046498087,
+        "max_mutual_angle_deg": 3.651087404275341,
+        "rear_angle_deg": 3.6190327909537747,
+        "angular_ok": true,
+        "qualified": true,
+        "cuts": {
+          "1.5": {
+            "pair_distance_um": [
+              0.5104201933681053,
+              0.5015805736345569,
+              0.46890658016501113
+            ],
+            "rms_width_um": 0.2851871172420644
+          },
+          "3.8": {
+            "pair_distance_um": [
+              0.45050151066077343,
+              0.45421555203454367,
+              0.46703471857999096
+            ],
+            "rms_width_um": 0.26402542116175426
+          }
+        }
+      },
+      "key_times_us": {
+        "40000": {
+          "bundle_um": 2.7986037065059395,
+          "bundle_rear_interval_um": [
+            1.2262220240763984,
+            4.021134562032967
+          ],
+          "rear_available_um": 3.3311915726418495,
+          "required_rms_width_um": 0.2835509048097656,
+          "max_mutual_angle_deg": 1.9895149865206323,
+          "rear_angle_deg": 2.9430596009810706,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5018667847901397,
+                0.4952200852093001,
+                0.47721997070518213
+              ],
+              "rms_width_um": 0.28379415523504464
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.45002885775656126,
+                0.4557318071230172,
+                0.45825137139953764
+              ],
+              "rms_width_um": 0.2625117504728424
+            }
+          }
+        },
+        "46440": {
+          "bundle_um": 2.701961973430988,
+          "bundle_rear_interval_um": [
+            1.320518628202224,
+            4.018444203500251
+          ],
+          "rear_available_um": 3.333108341790586,
+          "required_rms_width_um": 0.28435101581754113,
+          "max_mutual_angle_deg": 2.4508049102845746,
+          "rear_angle_deg": 3.1322253741771293,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5049404449372802,
+                0.49803241782281704,
+                0.47531346321260354
+              ],
+              "rms_width_um": 0.28459015959544715
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.4494800966171989,
+                0.45460548108299786,
+                0.46026972746198885
+              ],
+              "rms_width_um": 0.26258262672149585
+            }
+          }
+        },
+        "58960": {
+          "bundle_um": 2.6280160718664796,
+          "bundle_rear_interval_um": [
+            1.3935739424171796,
+            4.016660674774397
+          ],
+          "rear_available_um": 3.3333576609279087,
+          "required_rms_width_um": 0.2849675953422146,
+          "max_mutual_angle_deg": 3.467717487226278,
+          "rear_angle_deg": 3.5098922613332832,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5096518882621703,
+                0.5014599987912488,
+                0.4700947952459584
+              ],
+              "rms_width_um": 0.2852282310544886
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.45035850934446453,
+                0.45416065045020193,
+                0.4657663844868598
+              ],
+              "rms_width_um": 0.2637387192478108
+            }
+          }
+        },
+        "72440": {
+          "bundle_um": 2.6629288089903143,
+          "bundle_rear_interval_um": [
+            1.349955464093636,
+            4.006312784655612
+          ],
+          "rear_available_um": 3.33255197430599,
+          "required_rms_width_um": 0.28427004543349127,
+          "max_mutual_angle_deg": 4.699385150042612,
+          "rear_angle_deg": 4.026170277329548,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5129577333091957,
+                0.501508822328481,
+                0.4620817402352192
+              ],
+              "rms_width_um": 0.2844402436157757
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.4539514653944416,
+                0.45646212635475036,
+                0.474633536723079
+              ],
+              "rms_width_um": 0.2666055346412914
+            }
+          }
+        },
+        "80000": {
+          "bundle_um": 2.7198978482699836,
+          "bundle_rear_interval_um": [
+            1.2932637692107511,
+            4.005272785574356
+          ],
+          "rear_available_um": 3.330690473122043,
+          "required_rms_width_um": 0.28323001631251393,
+          "max_mutual_angle_deg": 5.417201942234661,
+          "rear_angle_deg": 4.36503966326377,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.513733624715332,
+                0.5003232807130433,
+                0.4567820976840783
+              ],
+              "rms_width_um": 0.2834108731449964
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.45748633533050514,
+                0.45911725326795016,
+                0.48069495479246394
+              ],
+              "rms_width_um": 0.2689795611453223
+            }
+          }
+        },
+        "120000": {
+          "bundle_um": 2.8134079450159692,
+          "bundle_rear_interval_um": [
+            0.9047988779790493,
+            3.7009787662616844
+          ],
+          "rear_available_um": 3.3139402133786118,
+          "required_rms_width_um": 0.2817867657219777,
+          "max_mutual_angle_deg": 9.135839923959068,
+          "rear_angle_deg": 6.343849141680122,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5070621179696052,
+                0.4750005820704723,
+                0.42275900195466803
+              ],
+              "rms_width_um": 0.27110119434566543
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.4879487071330653,
+                0.4890610130108883,
+                0.5278706084049375
+              ],
+              "rms_width_um": 0.28981258205526644
+            }
+          }
+        }
+      }
+    },
+    "20nm_minus5": {
+      "samples": 651,
+      "shortest_rear_reach_um": 3.335901233163784,
+      "maximum_mutual_angle_deg": 4.015488152479554,
+      "maximum_rear_angle_deg": 4.183049699496072,
+      "required_width_range_nm": [
+        285.9580831380471,
+        286.6733252222662
+      ],
+      "mean_pair_distances_at_1_5_um": [
+        0.5076171295210183,
+        0.49814332854669974,
+        0.48308985733704596
+      ],
+      "mean_pair_distances_at_3_8_um": [
+        0.46031810347889157,
+        0.45530793284302884,
+        0.4747171936634943
+      ],
+      "lowest_span_pose": {
+        "bundle_um": 2.4875608311055237,
+        "bundle_rear_interval_um": [
+          1.5253281530200493,
+          4.0078599970195965
+        ],
+        "rear_available_um": 3.3400398908956817,
+        "required_rms_width_um": 0.28667332522226624,
+        "max_mutual_angle_deg": 2.933882528986398,
+        "rear_angle_deg": 3.643935499230241,
+        "angular_ok": true,
+        "qualified": false,
+        "cuts": {
+          "1.5": {
+            "pair_distance_um": [
+              0.5080207088014865,
+              0.49863516593240764,
+              0.48333575053065364
+            ],
+            "rms_width_um": 0.28680917330297717
+          },
+          "3.8": {
+            "pair_distance_um": [
+              0.4597972746226116,
+              0.45481296653210684,
+              0.47438390261560776
+            ],
+            "rms_width_um": 0.2673550397124748
+          }
+        }
+      },
+      "key_times_us": {
+        "40000": {
+          "bundle_um": 2.647380420013231,
+          "bundle_rear_interval_um": [
+            1.3718634974809352,
+            4.015671615798278
+          ],
+          "rear_available_um": 3.3338578733107416,
+          "required_rms_width_um": 0.285270140472026,
+          "max_mutual_angle_deg": 1.552644193153499,
+          "rear_angle_deg": 2.976828741862277,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5006495547597903,
+                0.49288380169699053,
+                0.4895620216341567
+              ],
+              "rms_width_um": 0.28543444308301086
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.46003163435184247,
+                0.45651329954815995,
+                0.46828532336328893
+              ],
+              "rms_width_um": 0.2665259298092642
+            }
+          }
+        },
+        "46440": {
+          "bundle_um": 2.5560422317574423,
+          "bundle_rear_interval_um": [
+            1.4627207991158409,
+            4.014902495513817
+          ],
+          "rear_available_um": 3.3364986532960517,
+          "required_rms_width_um": 0.2860208845063,
+          "max_mutual_angle_deg": 1.9615793134968138,
+          "rear_angle_deg": 3.149450220217902,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5034111249391259,
+                0.4954629282941163,
+                0.4881205440375
+              ],
+              "rms_width_um": 0.2861949490077081
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.4594890368263985,
+                0.4554626232310273,
+                0.46976206103173324
+              ],
+              "rms_width_um": 0.26651094830730315
+            }
+          }
+        },
+        "58960": {
+          "bundle_um": 2.4892845803915473,
+          "bundle_rear_interval_um": [
+            1.5255647846781502,
+            4.009978968928859
+          ],
+          "rear_available_um": 3.3396474988718565,
+          "required_rms_width_um": 0.2866547735505399,
+          "max_mutual_angle_deg": 2.8916985354292635,
+          "rear_angle_deg": 3.58475654103455,
+          "angular_ok": true,
+          "qualified": false,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.507813238761604,
+                0.49852382913774607,
+                0.4836755784076773
+              ],
+              "rms_width_um": 0.2868104985734796
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.45981683308390375,
+                0.45487453862596794,
+                0.4741048332674869
+              ],
+              "rms_width_um": 0.26731541062221054
+            }
+          }
+        },
+        "72440": {
+          "bundle_um": 2.5498889635394497,
+          "bundle_rear_interval_um": [
+            1.4604665257268359,
+            4.003677346021827
+          ],
+          "rear_available_um": 3.3411488047078897,
+          "required_rms_width_um": 0.28596833682688455,
+          "max_mutual_angle_deg": 4.015488152479554,
+          "rear_angle_deg": 4.14773985246891,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5106675286713172,
+                0.4984501341410482,
+                0.4768348424837131
+              ],
+              "rms_width_um": 0.2860857152189351
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.4627578195885485,
+                0.45702680515827376,
+                0.48119263274183877
+              ],
+              "rms_width_um": 0.2696838993316576
+            }
+          }
+        },
+        "80000": {
+          "bundle_um": 2.6264111010354343,
+          "bundle_rear_interval_um": [
+            1.3780333467858032,
+            3.996164816451602
+          ],
+          "rear_available_um": 3.3419505274202614,
+          "required_rms_width_um": 0.28499155633842926,
+          "max_mutual_angle_deg": 4.68803438005039,
+          "rear_angle_deg": 4.550836073733527,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.511520934104207,
+                0.49683726944708495,
+                0.4719427474491827
+              ],
+              "rms_width_um": 0.2850401326925267
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.4655326268333666,
+                0.4595237692833834,
+                0.4865958134834986
+              ],
+              "rms_width_um": 0.2717552425912476
+            }
+          }
+        },
+        "120000": {
+          "bundle_um": 2.8664676953087964,
+          "bundle_rear_interval_um": [
+            0.7793315114613012,
+            3.625486968942628
+          ],
+          "rear_available_um": 3.33436840261427,
+          "required_rms_width_um": 0.28190411938165083,
+          "max_mutual_angle_deg": 8.167921652938402,
+          "rear_angle_deg": 6.825244444843904,
+          "angular_ok": true,
+          "qualified": true,
+          "cuts": {
+            "1.5": {
+              "pair_distance_um": [
+                0.5011611531299694,
+                0.47012530085258974,
+                0.4379306436814656
+              ],
+              "rms_width_um": 0.2716131948569431
+            },
+            "3.8": {
+              "pair_distance_um": [
+                0.49456977733644475,
+                0.48983238052245487,
+                0.5293742264874324
+              ],
+              "rms_width_um": 0.29150416374615057
+            }
+          }
+        }
+      }
+    }
+  },
+  "width_sensitivity": {
+    "60nm_zero": {
+      "40-80": {
+        "saved_samples": 1001,
+        "median_required_rms_width_um_given_sufficient_rear_reach": 0.2855203680166595,
+        "joint_reach_and_angle_limit": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "smallest_width_supporting_90_percent_um": 0.28592222670128137
+      },
+      "80-120": {
+        "saved_samples": 1001,
+        "median_required_rms_width_um_given_sufficient_rear_reach": 0.2816590996979976,
+        "joint_reach_and_angle_limit": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "smallest_width_supporting_90_percent_um": 0.28335910938889425
+      }
+    },
+    "60nm_minus5": {
+      "40-80": {
+        "saved_samples": 1001,
+        "median_required_rms_width_um_given_sufficient_rear_reach": 0.28684011329584547,
+        "joint_reach_and_angle_limit": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "smallest_width_supporting_90_percent_um": 0.2872503869652491
+      },
+      "80-120": {
+        "saved_samples": 1001,
+        "median_required_rms_width_um_given_sufficient_rear_reach": 0.28267419400533816,
+        "joint_reach_and_angle_limit": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "smallest_width_supporting_90_percent_um": 0.2847391035554908
+      }
+    },
+    "60nm_plus5": {
+      "40-80": {
+        "saved_samples": 1001,
+        "median_required_rms_width_um_given_sufficient_rear_reach": 0.284581578905358,
+        "joint_reach_and_angle_limit": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "smallest_width_supporting_90_percent_um": 0.28497055354936046
+      },
+      "80-120": {
+        "saved_samples": 1001,
+        "median_required_rms_width_um_given_sufficient_rear_reach": 0.2810572652673679,
+        "joint_reach_and_angle_limit": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "smallest_width_supporting_90_percent_um": 0.28251614777086687
+      }
+    },
+    "20nm_minus5": {
+      "40-80": {
+        "saved_samples": 1001,
+        "median_required_rms_width_um_given_sufficient_rear_reach": 0.28626664965356224,
+        "joint_reach_and_angle_limit": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "smallest_width_supporting_90_percent_um": 0.2866407812623021
+      },
+      "80-120": {
+        "saved_samples": 1001,
+        "median_required_rms_width_um_given_sufficient_rear_reach": 0.28197658836838474,
+        "joint_reach_and_angle_limit": {
+          "fraction_supported_by_both_poses": 1.0,
+          "fraction_including_transitions": 1.0
+        },
+        "smallest_width_supporting_90_percent_um": 0.2842582391395505
+      }
+    }
+  },
+  "squared_rms_width_difference_at_1_5_um": {
+    "60nm_zero": {
+      "pair_difference_nm2": [
+        -2.258509961567939,
+        -36.8685747534101,
+        786.1987390202313
+      ],
+      "total_difference_nm2": 747.0716543052532,
+      "slot2_pair_sum_fraction": 1.04935078789423
+    },
+    "20nm_minus5": {
+      "pair_difference_nm2": [
+        68.68895129214948,
+        231.30902782391757,
+        46.41892053712738
+      ],
+      "total_difference_nm2": 346.4168996531945,
+      "slot2_pair_sum_fraction": 0.3322813406173713
+    }
+  },
+  "interval_from_first_miss_to_minimum_at_58960_us": {
+    "proximal_end_shift_um": 0.0610830563050484,
+    "distal_end_shift_um": -0.0062549425377564916
+  },
+  "source_issue": 263,
+  "fixed_step_us": 4,
+  "maximum_width_um": 0.286543,
+  "specified_pitch_um": 2.5,
+  "local_artifact_sha256": {
+    "outputs/2026-12-03/115843/issue263_minus5_opening_geometry/opening_attribution.json": "efa46b01c0a001cd2b0a612a60b10497b5849bc2f79760b753b76217910a2543",
+    "outputs/2026-12-03/115843/issue263_minus5_opening_geometry/audit_saved_opening.py": "e5086e6058ba01ab39cc570b05fef58cc0a855d810c0734f8615dd5b352837d9"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "同時接触の同じ離散方程式を別解法で再試行する変更を、固定姿勢・連続再生・刻み収束と仕事収支で確認した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "局所の物理診断は基準位相の22.272 msまで。3位相の0.12秒の束、仕事収支、再生は別途評価する。"
+  ],
+  "tests_reviewed": [
+    "固定した予約49ソースの初期姿勢再生、および同じ保存姿勢でのcs10の停止を照合。",
+    "1ステップの独立解法・刻み収束、同じ残差での棄却、4 µsと2 µsの保存姿勢・仕事収支・束幅を照合。",
+    "全pytest 1,220件、subtest 15件が合格。3条件のdry-runでgeometry PASSと出力分離を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_current.md",
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/codex-runs/20261201_063053_phase2_issue263_g1_contact_solver/evidence.json"
+  ],
+  "user_review_points": [
+    "前半の束幅超過と後半での回復、短期結果による1秒への昇格判断。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の離散方程式を解く数値手法の再試行。物理設定、残差許容値、出力形式の変更はない。",
+  "commit_type": "fix",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "cs10の固定姿勢で修正を照合し、固定コミットで0.12秒の3位相比較を行う。"
+  ]
+}

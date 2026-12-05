@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "Verified independent distal material rotation against the registered whole-chain clock.",
+  "scientific_acceptance": false,
+  "stage_decision": "await_short_screen",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "Reservations 48 and 49 are queued. Full free cycles have not yet been observed for the coaxial candidate."
+  ],
+  "tests_reviewed": [
+    "Rigid translation, tilt, and 0/+5/-5 degree signed spin fixtures; 360 one-degree steps close to the initial geometry and recover one turn for all distal markers.",
+    "257 local frames for three poses and decimation to ten frames. Three common QC-pass reservation 42 archives and an independent 2 ms sample of the D+J archive."
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/codex-runs/20261201_012000_phase2_issue263_material_rotation/clock_comparison.json"
+  ],
+  "user_review_points": [
+    "自由運動で緩和後の周期平均前進と摂動再現を確認してから選定する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存のpending候補の初期条件比較。採択は未決定。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "Use the existing full-chain phase clock for selection and compare distal material angles when interpreting short and longer archives."
+  ]
+}

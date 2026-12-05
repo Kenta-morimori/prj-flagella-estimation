@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約57の束長低下を幅による短縮と後方の共有区間の短縮に分け、保存姿勢から力腕補正と根元ねじり応答を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["幅診断は保存点に基づく。2 msの局所再計算は初期状態からの持続性判定に使わない。"],
+  "tests_reviewed": ["全3条件の軌道で束の開き始め、前後端の幅による短縮、0.8–1.0秒の共有区間を確認。", "保存済み3姿勢、各500固定4 µsステップ、対照の座標、共通QC、鎖別の材料回転を照合。", "完走と途中停止が混在する既存のMac検証データ29ファイルを検証し、完走の共通QC・束判定と途中軌道の固定視点3Dを個別に生成。"],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_141840_phase2_issue263_overlap_diagnosis/evidence.json"],
+  "user_review_points": ["最初の束成立条件外れと、後半に幅だけを緩和しても共有区間が短い姿勢の割合。"],
+  "adr_required": false,
+  "adr_reason": "すでに採取した軌道と短い診断再計算を評価した。",
+  "commit_type": "complete",
+  "commit_hash": "251c72c0ca2ae2f6d0c8e34f77c1a3b1863b6466",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約57の終端を回収し、緩和後の回転、後方共有区間、幅による短縮、固定視点3Dを照合する。"]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "固定1 µsの20 nm補正0°を152 ms、±5°を32 msまで進め、共通QCと後方束を確認した。待機列には正式な3位相比較を残した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "152 msでは第2鎖が0.955周、第3鎖が0.802周。緩和後の完全回転と1秒への移行は保留。",
+    "20 nm補正の正式な3位相比較は予約55として登録済み。"
+  ],
+  "tests_reviewed": [
+    "120 ms保存状態のSHA-256、固定1 µsの連続32,000ステップと共通QC。",
+    "120–152 msの801保存姿勢、材料位相の最初の1周、幅、軸角、線分離隔、仕事収支、符号付き変位。",
+    "同じ初期姿勢からの10 nmとの比較。束判定・回転・共有区間のテスト34件。",
+    "±5°の初期状態が予約55と一致し、分離した2ワーカーで32,000ステップずつ完走。共通QCと固定視点の2D・3D再生。",
+    "予約54の未開始と取消、予約55の固定コミットと登録の維持を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_095600_phase2_issue263_guard20_nominal152/evidence.json"
+  ],
+  "user_review_points": [
+    "1周到達時の束長、菌体側端の幅の回復、第3鎖の離隔、待機列の選定。"
+  ],
+  "adr_required": false,
+  "adr_reason": "保存軌道、材料回転、待機列の評価を更新し、物理実装や出力契約の改版を伴わない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "20 nm補正0°を固定1 µsで184 msまで進め、第3鎖の回転と離隔を測る。",
+    "0.12秒の正式比較から、緩和後に必要な観測長を決める。"
+  ]
+}

@@ -1,0 +1,20 @@
+schema_version: 1
+job_id: issue263_nf3_g1_guard60_spring_tangent_phase_012s
+configs:
+- path: conf/phase2_multi_run/2010_hex_nf3_g1_guard20_phase_012s_issue263.yaml
+  overrides:
+  - time.integration.dt_star=1e-4
+  - time.integration.spring_tangent_activation_fraction=0.9
+  - base_overrides.output.checkpoint_interval_steps=250
+  - motor.segment_torque_lever_guard_m=6e-8
+  - sweep.axes.initial_phase.ids=[nf03_g1_guard60_slot2_zero,nf03_g1_guard60_slot2_minus5,nf03_g1_guard60_slot2_plus5]
+  - development_evaluation.short_screen.expected_steps=30000
+  - metadata.description=固定4 µsの根元3点・60 nm補正を0°と第2鎖の初期位相±5°で比較する。
+conditions:
+- nf03_g1_guard60_slot2_zero
+- nf03_g1_guard60_slot2_minus5
+- nf03_g1_guard60_slot2_plus5
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

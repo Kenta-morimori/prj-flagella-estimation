@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "並列ジョブの完走・途中停止データを同時に保全できる終端同期を追加し、次の駆動トルク比較で物性と刻みが一定になることを確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "予約58の終端同期と候補の選定は実行終了後に行う。",
+    "駆動トルク比較のdry-runは準備済み。基準ケースは予約58の結果から選ぶ。"
+  ],
+  "tests_reviewed": [
+    "cs10同期・途中軌道の出力・nf3の束解析を含む14テストに合格。",
+    "実際のfind・sha256sum・rsyncを使ったローカルの混在条件で、完走軌道と途中停止のcheckpointを同期し、運用ログを選ばないことを確認。",
+    "予約58の各候補の同一保存姿勢で駆動トルク1.00・1.10・1.25倍を比較し、固定4 µs、参照トルクと受動力が一致することを確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "outputs/2026-12-04/223518/issue263_pair_opening_mechanism/timed_middle_root_bend_cs10/next_torque_preflight/comparative_preflight.json"
+  ],
+  "user_review_points": [
+    "予約58の結果で基準を選んだ後に、同じ設定で駆動トルクだけを比較する。"
+  ],
+  "adr_required": false,
+  "adr_summary": "終端同期の選択肢追加と次の比較の事前確認で、物理モデルの採択は含まない。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "200 msと410 msの切り替えを含む保存軌道を確認し、終端後に共通QCと同じ2本の複数周期を比較する。"
+  ]
+}

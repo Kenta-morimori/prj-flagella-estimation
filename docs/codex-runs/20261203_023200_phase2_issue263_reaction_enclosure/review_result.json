@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "1 µs再生でも8.395 msで停止することを確認し、2 µs停止点の細分と範囲外の反力を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "移動できた1 µsの区間は局所257ステップで、初期からの1 µs完走は未確認。",
+    "箱型の許容範囲を課した反力比較は棄却された経路上の1点。連続経路での受理は未検証。",
+    "試験した誤差評価式は停止点の判定と仕事量を変えないため、現行式を維持する。"
+  ],
+  "tests_reviewed": [
+    "8.120 msの保存座標とSHA-256、再計算した8.138 msのねじり、1 µsの257受理ステップと停止理由を照合した。",
+    "同じ停止点の旧式と試験式で区間ごとの判定が一致した。区間の内訳と1 µsで受理した32ステップの終点座標を確認した。",
+    "棄却された経路上の1点で、制約のない反力、範囲を課した反力、法線速度、接触モードを照合した。",
+    "試験式で接触関連テスト34件。記録のみの差分でJSON構文とgit diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_023200_phase2_issue263_reaction_enclosure/evidence.json"
+  ],
+  "user_review_points": [
+    "0.05の候補を保留する根拠と、反力の許容範囲に対する接触モードの整合を確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の数値検証式の試行と候補選定に向けた記録。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54の固定0.10で両刻みを比較する。滑り中の反力の範囲と接触更新の整合を停止点でさらに切り分ける。"
+  ]
+}

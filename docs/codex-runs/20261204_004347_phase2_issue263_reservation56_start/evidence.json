@@ -1,0 +1,379 @@
+{
+  "observed_at_jst": "2026-12-04T00:49:09+09:00",
+  "state": "running",
+  "commit": "d2e39bfd697f3f83ca0a6a93d35f3823ef734ed0",
+  "conditions": {
+    "nf03_g1_guard60_slot2_zero": {
+      "execution": {
+        "completed_steps": 2500,
+        "total_steps": 500000,
+        "t_star": 0.2499999999999888,
+        "t_s": 0.00999999999999955,
+        "wall_time_s": 208.55603136168793,
+        "steps_per_s": 11.987186290788108,
+        "reason": "checkpoint"
+      },
+      "qc_prefix": "pass",
+      "maximum_metrics": {
+        "motor_drive_axial_error_ratio_max": 1.7502338297029806e-15,
+        "motor_force_balance_residual_ratio": 1.981896569953389e-15,
+        "motor_torque_balance_residual_ratio": 2.5348564162460494e-15,
+        "net_force_residual_ratio": 1.9864887991470417e-15,
+        "net_torque_residual_ratio": 2.4346618343813406e-15,
+        "motor_drive_raw_transverse_ratio_max": 21.51791964392755
+      },
+      "work_check_limit_us": 10000,
+      "work_0_to_10ms": [
+        {
+          "start_us": 0,
+          "end_us": 1000,
+          "work_defect_ratio": 0.000338939741409991,
+          "gross_work_J": 2.6862874703609457e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 1000,
+          "end_us": 2000,
+          "work_defect_ratio": 0.00037809704703584785,
+          "gross_work_J": 1.2650138063697514e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 2000,
+          "end_us": 3000,
+          "work_defect_ratio": 0.00043987961312957224,
+          "gross_work_J": 1.0789799674612497e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 3000,
+          "end_us": 4000,
+          "work_defect_ratio": 0.000854889356343959,
+          "gross_work_J": 4.451525643984066e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 4000,
+          "end_us": 5000,
+          "work_defect_ratio": 0.0006834385148866291,
+          "gross_work_J": 8.452491703864462e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 5000,
+          "end_us": 6000,
+          "work_defect_ratio": 0.0011950188739842222,
+          "gross_work_J": 1.3669506431176588e-18,
+          "status": "measured"
+        },
+        {
+          "start_us": 6000,
+          "end_us": 7000,
+          "work_defect_ratio": 0.00136972008331189,
+          "gross_work_J": 3.693286327159762e-18,
+          "status": "measured",
+          "difference_from_short_mac_ratio": 1.4814538484841933e-15
+        },
+        {
+          "start_us": 7000,
+          "end_us": 8000,
+          "work_defect_ratio": 0.001058443470823414,
+          "gross_work_J": 3.201021346738067e-18,
+          "status": "measured"
+        },
+        {
+          "start_us": 8000,
+          "end_us": 9000,
+          "work_defect_ratio": 0.000912383373553222,
+          "gross_work_J": 3.473604006666233e-18,
+          "status": "measured"
+        },
+        {
+          "start_us": 9000,
+          "end_us": 10000,
+          "work_defect_ratio": 0.0008182873404780566,
+          "gross_work_J": 3.794748234315045e-18,
+          "status": "measured"
+        }
+      ],
+      "work_6_to_7ms": {
+        "start_us": 6000,
+        "end_us": 7000,
+        "work_defect_ratio": 0.00136972008331189,
+        "gross_work_J": 3.693286327159762e-18,
+        "status": "measured",
+        "difference_from_short_mac_ratio": 1.4814538484841933e-15
+      },
+      "checked_work_sha256": "9eb022f1d2715a26938518914668d8c56ef29d69d26c9f67c21cfd9cb8eadcc8",
+      "source_sha256": {
+        "job_manifest.json": "e5f4b373ad30c6b0a24b90426a2093d4542c8161b8bc0c028247cf2f898714c9",
+        "progress.json": "d152fc764ac0330610fb2e6d8b9ae88528fb8eae165b95e21dc26f3e380c00ea",
+        "state_archive.partial.npz": "b075ad95cf6ab7652860d47e50a438f539ef5621507daf61bde1545566fb1e35",
+        "rotation_diagnostics.csv": "061ab41d4188dd35430bc5acce2b81ad44989059c7ea8232ae23d2e4d5418074"
+      },
+      "geometry_and_mac_prefix": {
+        "sample_count": 51,
+        "maximum_coordinate_error_m": 4.055170234979963e-20,
+        "all_samples_meet_geometry": true,
+        "minimum_bundle_um": 3.3283148665154596,
+        "local_mac_archive_sha256": "9a4a0779bc9e98e17f6ece868a1f92c16fb7190b4d655f24208eea36ed50863a"
+      },
+      "first_checkpoint_linear_runtime_h": 11.58644618676044
+    },
+    "nf03_g1_guard60_slot2_minus5": {
+      "execution": {
+        "completed_steps": 2500,
+        "total_steps": 500000,
+        "t_star": 0.2499999999999888,
+        "t_s": 0.00999999999999955,
+        "wall_time_s": 206.2062085228972,
+        "steps_per_s": 12.123786271558352,
+        "reason": "checkpoint"
+      },
+      "qc_prefix": "pass",
+      "maximum_metrics": {
+        "motor_drive_axial_error_ratio_max": 1.7502338297029806e-15,
+        "motor_force_balance_residual_ratio": 1.9437409800999015e-15,
+        "motor_torque_balance_residual_ratio": 2.3990198730490493e-15,
+        "net_force_residual_ratio": 1.9442194546852393e-15,
+        "net_torque_residual_ratio": 2.279642832447301e-15,
+        "motor_drive_raw_transverse_ratio_max": 21.816147924503404
+      },
+      "work_check_limit_us": 10000,
+      "work_0_to_10ms": [
+        {
+          "start_us": 0,
+          "end_us": 1000,
+          "work_defect_ratio": 0.0003469742090507384,
+          "gross_work_J": 2.7495269515085634e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 1000,
+          "end_us": 2000,
+          "work_defect_ratio": 0.00038891970930463873,
+          "gross_work_J": 1.266819873021821e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 2000,
+          "end_us": 3000,
+          "work_defect_ratio": 0.0004546340634052496,
+          "gross_work_J": 1.0962221615886422e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 3000,
+          "end_us": 4000,
+          "work_defect_ratio": 0.000845670397729642,
+          "gross_work_J": 4.64056693496336e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 4000,
+          "end_us": 5000,
+          "work_defect_ratio": 0.0006967671560711271,
+          "gross_work_J": 8.899828880152246e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 5000,
+          "end_us": 6000,
+          "work_defect_ratio": 0.0012777164023954892,
+          "gross_work_J": 1.3953451335391773e-18,
+          "status": "measured"
+        },
+        {
+          "start_us": 6000,
+          "end_us": 7000,
+          "work_defect_ratio": 0.0013752006267777615,
+          "gross_work_J": 3.747754205327913e-18,
+          "status": "measured",
+          "difference_from_short_mac_ratio": 2.2729214343986115e-15
+        },
+        {
+          "start_us": 7000,
+          "end_us": 8000,
+          "work_defect_ratio": 0.001067764465702502,
+          "gross_work_J": 3.2813054640266724e-18,
+          "status": "measured"
+        },
+        {
+          "start_us": 8000,
+          "end_us": 9000,
+          "work_defect_ratio": 0.0008752805855898317,
+          "gross_work_J": 3.501908948796997e-18,
+          "status": "measured"
+        },
+        {
+          "start_us": 9000,
+          "end_us": 10000,
+          "work_defect_ratio": 0.0008037302439900381,
+          "gross_work_J": 3.7612222940266245e-18,
+          "status": "measured"
+        }
+      ],
+      "work_6_to_7ms": {
+        "start_us": 6000,
+        "end_us": 7000,
+        "work_defect_ratio": 0.0013752006267777615,
+        "gross_work_J": 3.747754205327913e-18,
+        "status": "measured",
+        "difference_from_short_mac_ratio": 2.2729214343986115e-15
+      },
+      "checked_work_sha256": "d2c5fd1c58520105716208fe23bcd9622506f438d58681c3ba06d9255102b23d",
+      "source_sha256": {
+        "job_manifest.json": "e5f4b373ad30c6b0a24b90426a2093d4542c8161b8bc0c028247cf2f898714c9",
+        "progress.json": "59746802cb0f4819e4483445a45610cc718c3e857aa17c38c401324a70f54ddd",
+        "state_archive.partial.npz": "0f10e9a109caa498563c58819684dbee011069350486bed22a46465cc243e4be",
+        "rotation_diagnostics.csv": "688836fbce92e7443f189100d914c39b0c9407e67cec6d182dc53d64c4d43d3e"
+      },
+      "geometry_and_mac_prefix": {
+        "sample_count": 51,
+        "maximum_coordinate_error_m": 3.5151867311053464e-20,
+        "all_samples_meet_geometry": true,
+        "minimum_bundle_um": 3.3273457246363605,
+        "local_mac_archive_sha256": "23ecbc88dff515f99907a47e68d2ac1516c61af3a89e4421fc06a200d501e28d"
+      },
+      "first_checkpoint_linear_runtime_h": 11.455900473494289
+    },
+    "nf03_g1_guard60_slot2_plus5": {
+      "execution": {
+        "completed_steps": 2500,
+        "total_steps": 500000,
+        "t_star": 0.2499999999999888,
+        "t_s": 0.00999999999999955,
+        "wall_time_s": 199.976120444946,
+        "steps_per_s": 12.501492650410015,
+        "reason": "checkpoint"
+      },
+      "qc_prefix": "pass",
+      "maximum_metrics": {
+        "motor_drive_axial_error_ratio_max": 2.1002805956435766e-15,
+        "motor_force_balance_residual_ratio": 2.3290016035843507e-15,
+        "motor_torque_balance_residual_ratio": 2.531152527786557e-15,
+        "net_force_residual_ratio": 2.3078019007772112e-15,
+        "net_torque_residual_ratio": 2.5521516502960827e-15,
+        "motor_drive_raw_transverse_ratio_max": 21.24553204364574
+      },
+      "work_check_limit_us": 10000,
+      "work_0_to_10ms": [
+        {
+          "start_us": 0,
+          "end_us": 1000,
+          "work_defect_ratio": 0.00033013888855666195,
+          "gross_work_J": 2.620770530924962e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 1000,
+          "end_us": 2000,
+          "work_defect_ratio": 0.0003666872218946872,
+          "gross_work_J": 1.261528774068776e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 2000,
+          "end_us": 3000,
+          "work_defect_ratio": 0.00041913209509609025,
+          "gross_work_J": 1.0677803604286297e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 3000,
+          "end_us": 4000,
+          "work_defect_ratio": 0.0008623310769294989,
+          "gross_work_J": 4.1991821329963356e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 4000,
+          "end_us": 5000,
+          "work_defect_ratio": 0.0006653673990774142,
+          "gross_work_J": 8.338444447852051e-19,
+          "status": "measured"
+        },
+        {
+          "start_us": 5000,
+          "end_us": 6000,
+          "work_defect_ratio": 0.0011560225422644972,
+          "gross_work_J": 1.3328256347897742e-18,
+          "status": "measured"
+        },
+        {
+          "start_us": 6000,
+          "end_us": 7000,
+          "work_defect_ratio": 0.0014400920105679164,
+          "gross_work_J": 3.627807895992927e-18,
+          "status": "measured",
+          "difference_from_short_mac_ratio": 1.0460382560140147e-15
+        },
+        {
+          "start_us": 7000,
+          "end_us": 8000,
+          "work_defect_ratio": 0.0010276842585992,
+          "gross_work_J": 2.964055062014991e-18,
+          "status": "measured"
+        },
+        {
+          "start_us": 8000,
+          "end_us": 9000,
+          "work_defect_ratio": 0.0009054771031607832,
+          "gross_work_J": 3.514785308478147e-18,
+          "status": "measured"
+        },
+        {
+          "start_us": 9000,
+          "end_us": 10000,
+          "work_defect_ratio": 0.0008550741761479011,
+          "gross_work_J": 3.754870930446686e-18,
+          "status": "measured"
+        }
+      ],
+      "work_6_to_7ms": {
+        "start_us": 6000,
+        "end_us": 7000,
+        "work_defect_ratio": 0.0014400920105679164,
+        "gross_work_J": 3.627807895992927e-18,
+        "status": "measured",
+        "difference_from_short_mac_ratio": 1.0460382560140147e-15
+      },
+      "checked_work_sha256": "dc9a5806ea1d500fc798e0128d7d73e7ddd4c4fde19f88e7cd15f6f004ce1d73",
+      "source_sha256": {
+        "job_manifest.json": "e5f4b373ad30c6b0a24b90426a2093d4542c8161b8bc0c028247cf2f898714c9",
+        "progress.json": "8c3359f553ff86377f40428f5a9721892d1983bf6d74ebf8edee7d289168d51f",
+        "state_archive.partial.npz": "f2099b5347fce4d0ceb47813f5f45f12f5061721c1803ba7785db97100140863",
+        "rotation_diagnostics.csv": "bde8231ecf9124b5434eb5cef89cb232adfed492b1b3c3eeb834c2e3b68556d8"
+      },
+      "geometry_and_mac_prefix": {
+        "sample_count": 51,
+        "maximum_coordinate_error_m": 2.286988957586611e-20,
+        "all_samples_meet_geometry": true,
+        "minimum_bundle_um": 3.3285839182870225,
+        "local_mac_archive_sha256": "48c4fa85d8225314c50d53159dbd81cd59d514c424e9071cb4ac4e4baecf9f00"
+      },
+      "first_checkpoint_linear_runtime_h": 11.109784469163666
+    }
+  },
+  "launch": {
+    "created_at": "2026-12-04T00:44:49.023079+09:00",
+    "job_id": "issue263_nf3_g1_guard60_spring_tangent_phase_2s",
+    "git": {
+      "commit": "d2e39bfd697f3f83ca0a6a93d35f3823ef734ed0",
+      "branch": ""
+    },
+    "execution": {
+      "max_workers": 3,
+      "worker_policy": "cs10_qualified",
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
+    }
+  },
+  "reservation55_state": "queued",
+  "slowest_rate_completion_estimate_jst": "2026-12-04T12:20:51+09:00",
+  "local_snapshot_manifest_sha256": "e5f4b373ad30c6b0a24b90426a2093d4542c8161b8bc0c028247cf2f898714c9",
+  "scope": "Reservation 56 live prefix. Outcome for the full 2-second simulation is pending."
+}

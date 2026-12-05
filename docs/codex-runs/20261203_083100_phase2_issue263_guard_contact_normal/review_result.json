@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "200.551 msの接触停止を再現し、菌体とべん毛根元の離隔、駆動の重み付けを変えた場合の応答、30 nm補正の局所検証を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "10 nm補正は200.551 msで停止。力腕重み付けへ切り替えた204 msの軌道は196.92 ms以降で幅が不足した。",
+    "30 nm補正は196 msまでの保存状態からの局所比較。初期姿勢での再現、緩和後の周期、位相摂動、1秒への移行は保留。"
+  ],
+  "tests_reviewed": [
+    "10 nm補正の受理済み全5,015保存姿勢、共通QC、同じ停止直前の座標とモーター状態の再現。",
+    "停止時の1 µsと0.5 µs、内部積分を細かくした再生、192–193 msの2刻みと26保存姿勢。",
+    "固定した停止姿勢での線分間速度と力腕重み付けの40 µs、192 msから204 msまでの切り替えと全対象線分の離隔。",
+    "30 nm補正の固定1 µsの4,000ステップ、共通QC、101保存姿勢、同じ196 msの線分間距離。",
+    "JSON、SHA-256、差分チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_083100_phase2_issue263_guard_contact_normal/evidence.json"
+  ],
+  "user_review_points": [
+    "10 nm補正の停止時に近づいた線分、重み付けを切り替えた場合の幅と離隔、30 nm補正の初期比較。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の駆動設定を使った保存状態からの比較で、実装や出力契約の変更はない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "30 nm補正を204 msまで進め、旧停止時刻の前後で離隔と3本の共有束を確認する。",
+    "初期姿勢からの固定1 µsの比較と、緩和後および初期位相摂動からの束維持を評価する。"
+  ]
+}

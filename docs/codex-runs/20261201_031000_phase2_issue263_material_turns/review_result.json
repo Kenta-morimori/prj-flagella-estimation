@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "共通の束・回転解析に、初期2回転を全鎖が終えた共通時刻から各鎖の正方向の周期と菌体軸変位を測るオプションを追加した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": ["予約48・49は短期の固定コミットで実行待ち。各鎖の時計は同じ菌体軌道を共有する。"],
+  "tests_reviewed": [
+    "全pytest 1,206件・15サブテスト、対象22件が通過。Ruffとgit diff --checkも通過。",
+    "予約42・43・44・46のportable計132ファイルのSHA-256を照合。共通QC-PASSの13条件へ通常のCLIから適用した。",
+    "予約42の初期2回転後の31周期で、境界、周期長、符号付きの前方変位が独立実装と絶対誤差1e-12以内。QC FAIL条件は除外された。",
+    "予約43の短期4条件と予約44・46の1秒6条件で、初期2回転への未到達と、その後の観測期間不足を識別した。",
+    "逆行・再通過・符号付き変位、サンプルが不足する周期、無効な位相、粗い幾何保存、保存間の往復、ほぼ同時刻の終端、既定で再実行したときの出力を検証した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/phase2/phase2_263_g1_pivot_screen.md", "docs/codex-runs/20261201_031000_phase2_issue263_material_turns/validation.json"],
+  "user_review_points": ["各鎖の周期長・変位・逆行量、共通開始点と観測期間不足の扱い。"],
+  "adr_required": false,
+  "adr_reason": "保存済みの材料点位相を用いた任意の追加解析。物理モデルと共通QCの受入判定は従来のまま。",
+  "commit_type": "analysis",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["G1の0.12秒で各40 msの時間窓、共通QC、仕事収支、束、回転方向、固定視点再生を確認する。1秒以降は緩和後の周期数と分解できた周期の前方変位を併記する。"]
+}

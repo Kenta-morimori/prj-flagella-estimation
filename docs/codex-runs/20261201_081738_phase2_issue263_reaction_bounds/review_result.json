@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "線分の端点にある最近接点の移動範囲を確認し、固定刻みの接触判定を高速化。Mac・cs10の固定版との再生一致を検証した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "性能測定は接触する0.804 msの区間。0.12秒以降の接触頻度、束・周期・前進は未確定。"
+  ],
+  "tests_reviewed": [
+    "接触・幾何の対象82件、全pytest 1,231件とsubtest 15件、ruff check、ruff format --check、git diff --check。",
+    "2環境各2回の計測。各環境の固定版と全202姿勢・201区間の入力仕事と散逸がバイト一致。cs10の結果9ファイルの転送前後と手元のSHAを照合。",
+    "3位相21窓の軌道終点、12,000組の線分最近接点と距離、認証できた418曲線の10,450点の勾配と端点を照合。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_fixed_step_update.md",
+    "docs/codex-runs/20261201_081738_phase2_issue263_reaction_bounds/evidence.json"
+  ],
+  "user_review_points": [
+    "予約51は元の固定版で実行する。後続の観測長は0.12秒と1秒の運動に基づき判断する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "同じ接触力と許容誤差を用いるpending候補の数値計算と判定上界の改善。採択や出力契約の変更は含まない。",
+  "commit_type": "implementation",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約51の固定版で短期QC・仕事・回転を判断し、通過条件について長時間用コミットと実行時間を確認する。"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "新しい分割処理で、曲げ剛性0.05を同じ初期姿勢から40 msまで進め、旧版0.10の保存軌道と同じ時間・回転量で比較した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "ソルバーの版も異なるため、32 msまでの差を根元剛性だけに帰属するには同一固定版での比較が必要。",
+    "40 msの束長は2.818 µmで、開きと初期緩和後の完全回転は未確認。",
+    "現行予約54は剛性0.10の固定版。"
+  ],
+  "tests_reviewed": [
+    "初期位置、自然角、ばね自然長、初期離隔を照合した。",
+    "2 µsの20,000ステップ、0–32 msと32–40 msの共通QC、仕事収支、40 µs間隔の1,001姿勢を確認した。",
+    "32 msの座標・時刻・モーター状態を保存して継続し、28 msから40 µsの独立再生でも座標を照合した。",
+    "剛性0.10の旧保存軌道と同一時刻・回転量、鎖間距離、相対位相、符号付き変位を比較した。",
+    "すべての保存ファイルのハッシュ、JSON構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_030500_phase2_issue263_soft_root_40ms/evidence.json"
+  ],
+  "user_review_points": [
+    "候補の32 msでの束長の差、40 msまでに続いた開き、完全回転が未判定であることを確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存モデルの一条件の数値検証と保存軌道の評価記録。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54の0.10の2刻み比較を行い、0.05の同一固定版での追加条件を選ぶ。"
+  ]
+}

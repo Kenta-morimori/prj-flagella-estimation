@@ -1,0 +1,154 @@
+{
+  "source_issue": 263,
+  "source_runtime_revision": "3d9c758ac0737fb190a1957354f9f889188e41aa",
+  "source_short_screen": "docs/codex-runs/20261204_161255_phase2_issue263_root025_240ms/evidence.json",
+  "continued_branch_s": 0.238,
+  "requested_end_s": 0.42,
+  "diagnostic_baseline_compared_through_s": 0.4198,
+  "continuation": {
+    "condition": "nf03_g1_smooth_guard60_root_bend025",
+    "source_archive_sha256": "6db184335dfdfb97902b0990ce7d49a7c48fa487ca5d515d3a6700227205060d",
+    "dt_s": 4e-06,
+    "comparison_max_coordinate_errors_m": {
+      "238200": 3.7658026043742125e-18,
+      "239000": 1.2761550584565999e-17,
+      "240000": 3.700578420457671e-17
+    },
+    "last_accepted_s": 0.4199999999995546,
+    "requested_stop_s": 0.42,
+    "accepted_replayed_steps": 45500,
+    "wall_time_s": 506.7409927500412,
+    "total_turns_by_slot": {
+      "0": 2.1203363471756975,
+      "2": 1.7227590714836083,
+      "4": 1.569314066509167
+    },
+    "phase_resolves_by_slot": {
+      "0": true,
+      "2": true,
+      "4": true
+    },
+    "common_qc": true,
+    "common_qc_failure": null,
+    "simulation_error": null,
+    "combined_rotation_sha256": "7c859d7258d5bf13f8e66e40fe65ee5d0243556edb7442a7c534b4217d14ac98"
+  },
+  "common_qc": "PASS",
+  "root_bend_comparison": {
+    "0.100": {
+      "first_loss_s": 0.1984,
+      "last_window": {
+        "window_ms": [
+          320,
+          419.8
+        ],
+        "minimum_length_um": 1.7837464223163306,
+        "median_length_um": 1.902833012566193,
+        "fraction_supported_by_both_poses": 0.0,
+        "fraction_including_transitions": 0.0
+      },
+      "terminal_turns_by_slot": {
+        "0": 2.417177944111014,
+        "2": 1.773318281733872,
+        "4": 1.5702667483716537
+      }
+    },
+    "0.075": {
+      "first_loss_s": 0.23379999999999998,
+      "last_window": {
+        "window_ms": [
+          320,
+          419.8
+        ],
+        "minimum_length_um": 1.8578773334673748,
+        "median_length_um": 1.9483349470021563,
+        "fraction_supported_by_both_poses": 0.0,
+        "fraction_including_transitions": 0.0
+      },
+      "terminal_turns_by_slot": {
+        "0": 2.305400164310213,
+        "2": 1.7475116803469148,
+        "4": 1.556328118669353
+      }
+    },
+    "0.025": {
+      "first_loss_s": 0.2862,
+      "last_window": {
+        "window_ms": [
+          320,
+          419.8
+        ],
+        "minimum_length_um": 1.9460975634384086,
+        "median_length_um": 2.11028378414818,
+        "fraction_supported_by_both_poses": 0.0,
+        "fraction_including_transitions": 0.0
+      },
+      "terminal_turns_by_slot": {
+        "0": 2.119535822954923,
+        "2": 1.7232588862693827,
+        "4": 1.5702804010058113
+      }
+    }
+  },
+  "continuation_025_pair_diagnosis": {
+    "first_open": {
+      "first_open_saved_pose_s": 0.2861999999998665,
+      "first_requalified_saved_pose_s": 0.28639999999986604,
+      "requalified_saved_pose_count": 1,
+      "confirmed_requalification_episodes": []
+    },
+    "only_slots_0_2": {
+      "start_s": 0.3469999999997248,
+      "end_s": 0.372199999999666,
+      "duration_s": 0.025199999999941214
+    },
+    "no_pair": {
+      "start_s": 0.3727999999996646,
+      "end_s": 0.4197999999995551,
+      "duration_s": 0.04699999999989046
+    }
+  },
+  "artifacts": [
+    {
+      "path": "outputs/2026-12-04/161324/issue263_root_bend025_420ms/diagnostic_result.json",
+      "sha256": "ae1824b7be9739f8ba106af3186ffa7863c4c12098ae3486e7cbc81472fdc218"
+    },
+    {
+      "path": "outputs/2026-12-04/161324/issue263_root_bend025_420ms/comparison/evidence.json",
+      "sha256": "a5066786c6750447cbe2e1575a7c6f2d4e776845f1dd08b23b357e0b04b12711"
+    },
+    {
+      "path": "outputs/2026-12-04/161324/issue263_root_bend025_420ms/comparison/root_bend_420ms_fixed3d.png",
+      "sha256": "febdaa98511f3daeed35620f8d315842fe5c1ecdb0a93f94cc0f7b5867e13a45"
+    },
+    {
+      "path": "outputs/2026-12-04/161324/issue263_root_bend025_420ms/comparison/root_bend_comparison_420ms.png",
+      "sha256": "64235a7b8787f8a8ff66d2d1130dc3c85a5157c5bb70c6f46a6b578e688968cc"
+    },
+    {
+      "path": "outputs/2026-12-04/161324/issue263_root_bend025_420ms/nf03_g1_smooth_guard60_root_bend025/terminal_checkpoint.npz",
+      "sha256": "c93fd0d962a5d726a8d55e9b8cf4d014143c03d2e1c2006bff3b6ea2f8532e40"
+    },
+    {
+      "path": "outputs/2026-12-04/161324/issue263_root_bend025_420ms/nf03_g1_smooth_guard60_root_bend025/state_archive.partial.npz",
+      "sha256": "77c37dd5652f5bc7c1b37eb7363ee87fd4fe1cfed03033610bfd4a6262c3b85e"
+    },
+    {
+      "path": "outputs/2026-12-04/161324/issue263_root_bend025_420ms/nf03_g1_smooth_guard60_root_bend025/rotation_diagnostics_combined.csv",
+      "sha256": "7c859d7258d5bf13f8e66e40fe65ee5d0243556edb7442a7c534b4217d14ac98"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/replay_bend_phase_for_soft_root.py",
+      "sha256": "1f2b0db3daac3efe1f26caa00fa5b36c496a3f3c04828c40b91f6b6db79adc40"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/continue_root_bend025_to_420ms.py",
+      "sha256": "cd90507101816acf35f2444cfa2d870d14bdbb4810c0ff5ec4f59d51cff29b4c"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/compare_root_bend025_420ms.py",
+      "sha256": "607fe8ec780e5eab34c4288b53dfa20ab8c6bd55d979cf326fe4459bcd5bf84d"
+    }
+  ],
+  "decision": "剛性0.025では最初に束条件を外れるまでの時間が延び、320–419.8 msでは3本の束条件が0%。0.025を2秒候補に追加しない。"
+}

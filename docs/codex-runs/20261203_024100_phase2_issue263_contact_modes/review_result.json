@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "近接した接触モードの切り替えを追跡し、旧式・選択のみの試作・反力と切り替えをそろえた試作を同じ棄却ステップで比較した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "試作は単一の棄却ステップでの診断。経路検証には引き続き236区間が通らなかった。",
+    "試作の実行時変更は開発候補へ適用していない。予約54は既存の固定版で待機中。"
+  ],
+  "tests_reviewed": [
+    "元の位置・モーター状態・初期ねじり・設定・アーカイブSHA-256を各再生で照合した。",
+    "実際の棄却経路での接触モード、二つの反力計算、特異値を確認した。",
+    "経路検証を維持した2試作で、検査区間、棄却理由、棄却後の位置のハッシュを照合した。",
+    "JSON構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_024100_phase2_issue263_contact_modes/evidence.json"
+  ],
+  "user_review_points": [
+    "検査区間の減少と、接触方向の独立性を保証できなかった区間を確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "局所の数値診断を記録した。動力学や判定式の変更は伴わない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54で剛性0.10の2刻みを比較し、滑り接触の切り替えに関する区間検証を独立に調べる。"
+  ]
+}

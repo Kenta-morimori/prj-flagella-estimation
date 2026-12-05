@@ -1,0 +1,219 @@
+{
+  "source_issue": 263,
+  "run_revision": "6f30bcf1cd4d5c3651ae3443b07f4c25d5f08f8e",
+  "environment": "Mac",
+  "fixed_dt_s": 4e-06,
+  "requested_time_s": 0.12,
+  "run_status": "failed",
+  "reference_nm60_root_bend025_12_to_14ms": {
+    "proximal": {
+      "0": {
+        "net_turns": 0.045957419990875596,
+        "absolute_turns": 0.5101353552420981,
+        "cancellation_fraction": 0.9099113215372706,
+        "reversing_steps_fraction": 0.382,
+        "v_sd_turns_per_s": 287.3363741089059,
+        "sd_of_100us_rates": 258.60574438832595
+      },
+      "2": {
+        "net_turns": 0.017642285475433662,
+        "absolute_turns": 0.3679975287266106,
+        "cancellation_fraction": 0.952058684914321,
+        "reversing_steps_fraction": 0.448,
+        "v_sd_turns_per_s": 204.88623371067698,
+        "sd_of_100us_rates": 197.40528109901797
+      }
+    },
+    "distal": {
+      "0": {
+        "net_turns": 0.00639566059752231,
+        "absolute_turns": 0.00639566059752231,
+        "cancellation_fraction": 0.0,
+        "reversing_steps_fraction": 0.0,
+        "v_sd_turns_per_s": 1.701558286987858,
+        "sd_of_100us_rates": 1.5237914052794397
+      },
+      "2": {
+        "net_turns": 0.006362618505214719,
+        "absolute_turns": 0.006362618505214719,
+        "cancellation_fraction": 0.0,
+        "reversing_steps_fraction": 0.0,
+        "v_sd_turns_per_s": 1.612733710812256,
+        "sd_of_100us_rates": 1.4384928086403395
+      }
+    }
+  },
+  "candidates": [
+    {
+      "condition": "nf03_g1_guard60_bend025_proximal_five_half",
+      "first_nonbody_qc_failure": {
+        "step": 10334,
+        "t_s": 0.041339999999996095,
+        "category": "flag"
+      },
+      "reason": "stopped after common QC failure: flag_bend_err_max_deg",
+      "stop": {
+        "gate": "flag",
+        "metric": "flag_bend_err_max_deg",
+        "maximum": 63.31710344656992,
+        "limit": 60.0,
+        "maximum_t_s": 0.04195599999999603,
+        "detected_at_step": 10500,
+        "detected_at_t_s": 0.04199999999999603
+      },
+      "accepted_steps": 10500,
+      "final_pose_checkpoint_difference_m": 8.470329472543003e-22,
+      "sampled_pose_count": 1051,
+      "smallest_triple_bundle_um": 1.3782428036804943,
+      "pair_near_root_and_distal_motion_12_to_14ms": {
+        "proximal": {
+          "0": {
+            "net_turns": 0.004261943127937222,
+            "absolute_turns": 0.2451930832110932,
+            "cancellation_fraction": 0.9826180124164922,
+            "reversing_steps_fraction": 0.476,
+            "v_sd_turns_per_s": 137.85421566503913,
+            "sd_of_100us_rates": 127.38369306728046
+          },
+          "2": {
+            "net_turns": 0.01974041090905636,
+            "absolute_turns": 0.291138727655724,
+            "cancellation_fraction": 0.9321958604820184,
+            "reversing_steps_fraction": 0.484,
+            "v_sd_turns_per_s": 169.85756436226202,
+            "sd_of_100us_rates": 154.20789906631808
+          }
+        },
+        "distal": {
+          "0": {
+            "net_turns": 0.008785457025386927,
+            "absolute_turns": 0.008875716540556884,
+            "cancellation_fraction": 0.01016926518073491,
+            "reversing_steps_fraction": 0.04,
+            "v_sd_turns_per_s": 3.1655238906221497,
+            "sd_of_100us_rates": 2.9496828325365336
+          },
+          "2": {
+            "net_turns": 0.012845134129237237,
+            "absolute_turns": 0.012845134129237237,
+            "cancellation_fraction": 0.0,
+            "reversing_steps_fraction": 0.0,
+            "v_sd_turns_per_s": 2.1190434240266276,
+            "sd_of_100us_rates": 2.0148460379765405
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "path": "outputs/2026-12-04/164638/issue263_root_support_blend/runtime/children/001_nf03_g1_guard60_bend025_proximal_five_half/run/nf03_g1_guard60_bend025_proximal_five_half/failure_record.json",
+          "sha256": "5527a2ffc7c4884f1c7f9d9a339c9f595b28cb17f0aa1d8881c6bef1be84cd0c"
+        },
+        {
+          "path": "outputs/2026-12-04/164638/issue263_root_support_blend/runtime/children/001_nf03_g1_guard60_bend025_proximal_five_half/run/nf03_g1_guard60_bend025_proximal_five_half/state_archive.partial.npz",
+          "sha256": "0ff0e79120276651e29acbc796ebff7024c1c20964bc52ed56a8abd2dba2d532"
+        },
+        {
+          "path": "outputs/2026-12-04/164638/issue263_root_support_blend/runtime/children/001_nf03_g1_guard60_bend025_proximal_five_half/run/nf03_g1_guard60_bend025_proximal_five_half/terminal_checkpoint.npz",
+          "sha256": "6ca839892dd9c4763b3c2b2265d7bf49ac454fe7e007cab99eba82adb8b5c509"
+        },
+        {
+          "path": "outputs/2026-12-04/164638/issue263_root_support_blend/evaluation/nf03_g1_guard60_bend025_proximal_five_half/replay/grid_swim3d.mp4",
+          "sha256": "9b6bd58b8e3177efc2ef2c269cd10ecfa2f2b56f4a3db0ccb80720d3325f3d5d"
+        }
+      ]
+    },
+    {
+      "condition": "nf03_g1_guard60_bend025_proximal_five_full",
+      "first_nonbody_qc_failure": {
+        "step": 7620,
+        "t_s": 0.03048399999999729,
+        "category": "flag"
+      },
+      "reason": "stopped after common QC failure: flag_torsion_err_max_deg",
+      "stop": {
+        "gate": "flag",
+        "metric": "flag_torsion_err_max_deg",
+        "maximum": 179.76785545330625,
+        "limit": 120.0,
+        "maximum_t_s": 0.03048399999999729,
+        "detected_at_step": 7750,
+        "detected_at_t_s": 0.030999999999997235
+      },
+      "accepted_steps": 7750,
+      "final_pose_checkpoint_difference_m": 8.470329472543003e-22,
+      "sampled_pose_count": 776,
+      "smallest_triple_bundle_um": 1.2404176086101935,
+      "pair_near_root_and_distal_motion_12_to_14ms": {
+        "proximal": {
+          "0": {
+            "net_turns": 0.025500866888764774,
+            "absolute_turns": 0.025500866888764774,
+            "cancellation_fraction": 0.0,
+            "reversing_steps_fraction": 0.0,
+            "v_sd_turns_per_s": 0.34624537997820115,
+            "sd_of_100us_rates": 0.3456864435012033
+          },
+          "2": {
+            "net_turns": 0.04542308300120157,
+            "absolute_turns": 0.04542308300120157,
+            "cancellation_fraction": 0.0,
+            "reversing_steps_fraction": 0.0,
+            "v_sd_turns_per_s": 0.7427554143005819,
+            "sd_of_100us_rates": 0.7417922117215405
+          }
+        },
+        "distal": {
+          "0": {
+            "net_turns": 0.010020393172142388,
+            "absolute_turns": 0.010020393172142388,
+            "cancellation_fraction": 0.0,
+            "reversing_steps_fraction": 0.0,
+            "v_sd_turns_per_s": 0.04280542710654912,
+            "sd_of_100us_rates": 0.04274983677696273
+          },
+          "2": {
+            "net_turns": 0.015150753549658892,
+            "absolute_turns": 0.015150753549658892,
+            "cancellation_fraction": 0.0,
+            "reversing_steps_fraction": 0.0,
+            "v_sd_turns_per_s": 0.08825112616882913,
+            "sd_of_100us_rates": 0.08813977283783496
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "path": "outputs/2026-12-04/164638/issue263_root_support_blend/runtime/children/002_nf03_g1_guard60_bend025_proximal_five_full/run/nf03_g1_guard60_bend025_proximal_five_full/failure_record.json",
+          "sha256": "175f6cbbe9fa64a70bfc85c9c80b2ca6017ccad39759855af07b8a98cbc0a904"
+        },
+        {
+          "path": "outputs/2026-12-04/164638/issue263_root_support_blend/runtime/children/002_nf03_g1_guard60_bend025_proximal_five_full/run/nf03_g1_guard60_bend025_proximal_five_full/state_archive.partial.npz",
+          "sha256": "5968012739cdbc4b4287923439f4ac1b8ffff7e6be0f593fe85036e27fe84456"
+        },
+        {
+          "path": "outputs/2026-12-04/164638/issue263_root_support_blend/runtime/children/002_nf03_g1_guard60_bend025_proximal_five_full/run/nf03_g1_guard60_bend025_proximal_five_full/terminal_checkpoint.npz",
+          "sha256": "76f3b9eb2d9b65006039b2ae8ea0fa220518a0a9356eeba22fcda388286b417a"
+        },
+        {
+          "path": "outputs/2026-12-04/164638/issue263_root_support_blend/evaluation/nf03_g1_guard60_bend025_proximal_five_full/replay/grid_swim3d.mp4",
+          "sha256": "808f858399784a0451c5bde5dea74124e52107c28c39fbb3f9226b2245d2732e"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/2026-12-04/164638/issue263_root_support_blend/runtime/job_manifest.json",
+      "sha256": "496cb932b268ed6b8ce261625328bc9dc05223940215068b97e5bf80fa95f375"
+    },
+    {
+      "path": "outputs/2026-12-04/164638/issue263_root_support_blend/bundle_prefix.json",
+      "sha256": "30a5d1bc16aae83fd4c8f9013655007bccd836d271be0304287e707d14ef3b61"
+    },
+    {
+      "path": "outputs/2026-12-04/164638/issue263_root_support_blend/motion_audit/evidence.json",
+      "sha256": "422dba5cfc039843721e850d9accb8ee934b6e260ef64116b2c597ae11f95570"
+    }
+  ],
+  "decision": "根元5点の全配分では初期の往復は減ったが30.484 msからねじりQCを外れ、半分配分は41.340 msから曲げQCを外れた。両方とも長時間へ昇格しない。"
+}

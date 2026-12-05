@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "細分が増えた場合に同じ検証条件の分割を早めに試し、保存点から640 µsの受理と時間短縮を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "0.05は同じ保存点からの継続。初期姿勢からの短期走と完全回転は未確認。",
+    "最初のステップの計算時間は測定時のMac環境に依存する。",
+    "予約54の固定版は今回の変更より前。"
+  ],
+  "tests_reviewed": [
+    "通常の接触例2件の検査量を測った。",
+    "分割を保留した場合に元の経路検証へ戻り、終点と散逸が一致することを対象テストで確認した。",
+    "実軌道の停止点で分割の終点ハッシュが前回と一致し、検査量が119,700→622になった。続けて固定2 µsの320ステップと両継続区間の共通QCを照合した。",
+    "保存状態と要約のSHA-256、接触関連テスト34件、Ruff check、Ruff format、JSON構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_025200_phase2_issue263_early_partition/evidence.json"
+  ],
+  "user_review_points": [
+    "分割の試行を早める条件は計算量の判断で、経路の受理条件と独立している。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存と同じ検証付きの分割を試す順序を改善した。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54の剛性0.10の固定2刻みを比較し、0.05の追加条件を判断する。"
+  ]
+}

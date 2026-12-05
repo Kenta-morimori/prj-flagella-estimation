@@ -1,0 +1,300 @@
+{
+  "source_issue": 263,
+  "source_reservation": 61,
+  "source_revision": "aa101748c1448662fcf957c316e7e996ab9a694f",
+  "matched_control_dynamics_reservation": 63,
+  "paired_slots": [
+    2,
+    4
+  ],
+  "changed_setting": "motor.local_attach_frame_tangent_scale",
+  "proposed_value": 1.075,
+  "dt_s": 4e-06,
+  "candidate_job": "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_attachment_tangent_086s_job.yaml",
+  "planned_initial_phases_deg": [
+    0,
+    -5,
+    5
+  ],
+  "planned_duration_s_each": 0.86,
+  "planned_steps_each": 215000,
+  "local_matched_pose_replays": [
+    {
+      "window": "plus5_first_loss",
+      "span_s": [
+        0.794,
+        0.81
+      ],
+      "tangent_scale": 1.0,
+      "accepted_steps": 4000,
+      "common_qc": true,
+      "minimum_posterior_overlap_um": 0.0,
+      "median_posterior_overlap_um": 0.20085862693165504,
+      "saved_fraction_overlap_at_least_0p5um": 0.3333333333333333,
+      "pair_rotation_rate_turns_per_s": [
+        9.478028559551896,
+        11.835404743677078
+      ],
+      "pair_reverse_step_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_adjacent_root_velocity_change_nm_per_ms": 0.014681693455984801,
+      "certified_positive_interflagellum_distance_along_native_step_interpolation": true,
+      "state_archive_sha256": "69cb71a7faa98308ee53c6880368996ae711a8195b5aa62c32a24e99cc37f69f",
+      "terminal_checkpoint_sha256": "dbaa7b21c8dc6f50e9e5fa53444291ccc065f884a33c207e206782233b5ab5af"
+    },
+    {
+      "window": "plus5_first_loss",
+      "span_s": [
+        0.794,
+        0.81
+      ],
+      "tangent_scale": 1.15,
+      "accepted_steps": 4000,
+      "common_qc": true,
+      "minimum_posterior_overlap_um": 0.781997647725978,
+      "median_posterior_overlap_um": 0.9690311676127494,
+      "saved_fraction_overlap_at_least_0p5um": 1.0,
+      "pair_rotation_rate_turns_per_s": [
+        7.931111582452496,
+        7.625670953046801
+      ],
+      "pair_reverse_step_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_adjacent_root_velocity_change_nm_per_ms": 0.3330970990936439,
+      "certified_positive_interflagellum_distance_along_native_step_interpolation": true,
+      "state_archive_sha256": "91f9aae14a17b7e7a2ba63f817fcf7f6c3320561b474ff73d6ee5becdc1cfff2",
+      "terminal_checkpoint_sha256": "7b0abd50e80ea2ca6f07822a467f161f5ab40eac631833b416dabd24f318953f"
+    },
+    {
+      "window": "plus5_second_loss",
+      "span_s": [
+        1.544,
+        1.562
+      ],
+      "tangent_scale": 1.0,
+      "accepted_steps": 4500,
+      "common_qc": true,
+      "minimum_posterior_overlap_um": 0.0,
+      "median_posterior_overlap_um": 0.3932124326271545,
+      "saved_fraction_overlap_at_least_0p5um": 0.4065934065934066,
+      "pair_rotation_rate_turns_per_s": [
+        9.835131168018275,
+        5.528554417356364
+      ],
+      "pair_reverse_step_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_adjacent_root_velocity_change_nm_per_ms": 0.003494839884194169,
+      "certified_positive_interflagellum_distance_along_native_step_interpolation": true,
+      "state_archive_sha256": "ba7aa3eb2ea7f24c99804dea4e1fd7b39b3562f1351c47576bf384fccdab882b",
+      "terminal_checkpoint_sha256": "ab9d8db1020cb2642215d087fa46036d9fb52e87b4ecb56b85c52e24acacbd98"
+    },
+    {
+      "window": "plus5_second_loss",
+      "span_s": [
+        1.544,
+        1.562
+      ],
+      "tangent_scale": 1.15,
+      "accepted_steps": 4500,
+      "common_qc": true,
+      "minimum_posterior_overlap_um": 0.9182070905834767,
+      "median_posterior_overlap_um": 0.9680369047141595,
+      "saved_fraction_overlap_at_least_0p5um": 1.0,
+      "pair_rotation_rate_turns_per_s": [
+        8.357348354552302,
+        5.036839229048225
+      ],
+      "pair_reverse_step_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_adjacent_root_velocity_change_nm_per_ms": 0.76317705499365,
+      "certified_positive_interflagellum_distance_along_native_step_interpolation": true,
+      "state_archive_sha256": "f02acfdcd45cdbc85958d841d1f965be616e9456c3c64f2addc7bbb93d3206ca",
+      "terminal_checkpoint_sha256": "e61494de79d4e9446819cb9bdd79c459b54d1ea814c33f6c8ae1ac10ebb089c5"
+    },
+    {
+      "window": "minus5_late_loss",
+      "span_s": [
+        1.432,
+        1.45
+      ],
+      "tangent_scale": 1.0,
+      "accepted_steps": 4500,
+      "common_qc": true,
+      "minimum_posterior_overlap_um": 0.0,
+      "median_posterior_overlap_um": 0.46535443260058684,
+      "saved_fraction_overlap_at_least_0p5um": 0.4835164835164835,
+      "pair_rotation_rate_turns_per_s": [
+        9.775318163411646,
+        4.4930102553285085
+      ],
+      "pair_reverse_step_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_adjacent_root_velocity_change_nm_per_ms": 0.007624036830903071,
+      "certified_positive_interflagellum_distance_along_native_step_interpolation": true,
+      "state_archive_sha256": "4cb8a569edc7dafc81f0eb0c3bca8f7ca06b4ababe0347d2a74003b4a4f2db0b",
+      "terminal_checkpoint_sha256": "bd86b576c6c1541492f75f0bd0e7eb2d307b69a07039c0de396e716f13e4fd9c"
+    },
+    {
+      "window": "minus5_late_loss",
+      "span_s": [
+        1.432,
+        1.45
+      ],
+      "tangent_scale": 1.15,
+      "accepted_steps": 4500,
+      "common_qc": true,
+      "minimum_posterior_overlap_um": 0.7387710951399392,
+      "median_posterior_overlap_um": 1.342050724211854,
+      "saved_fraction_overlap_at_least_0p5um": 1.0,
+      "pair_rotation_rate_turns_per_s": [
+        8.150112920914403,
+        3.8896574727091626
+      ],
+      "pair_reverse_step_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_adjacent_root_velocity_change_nm_per_ms": 0.6133986763179111,
+      "certified_positive_interflagellum_distance_along_native_step_interpolation": true,
+      "state_archive_sha256": "044863600e0c027419bf41aaba4c4ee597ce6ff0e44f4a11b20106fa7b6a1f3f",
+      "terminal_checkpoint_sha256": "0211b79cec995beb722eb90fc5770d2140ac93caab359558e39c3338ebaf637e"
+    },
+    {
+      "window": "plus5_first_loss",
+      "span_s": [
+        0.794,
+        0.81
+      ],
+      "tangent_scale": 1.075,
+      "accepted_steps": 4000,
+      "common_qc": true,
+      "minimum_posterior_overlap_um": 0.7243161169352099,
+      "median_posterior_overlap_um": 0.7648264698682367,
+      "saved_fraction_overlap_at_least_0p5um": 1.0,
+      "pair_rotation_rate_turns_per_s": [
+        8.996453698554546,
+        9.289047817263105
+      ],
+      "pair_reverse_step_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_adjacent_root_velocity_change_nm_per_ms": 0.15865810470872954,
+      "certified_positive_interflagellum_distance_along_native_step_interpolation": true,
+      "state_archive_sha256": "02bec787bad9a8e89c774797d1d665d920cda1ca269f4796267a3aef54f6a599",
+      "terminal_checkpoint_sha256": "492034997c321111a372043d18ec17f01cde62f8cdf70a294dc0991d7e87588e"
+    },
+    {
+      "window": "plus5_second_loss",
+      "span_s": [
+        1.544,
+        1.562
+      ],
+      "tangent_scale": 1.075,
+      "accepted_steps": 4500,
+      "common_qc": true,
+      "minimum_posterior_overlap_um": 0.7121420342151651,
+      "median_posterior_overlap_um": 0.8405433061059338,
+      "saved_fraction_overlap_at_least_0p5um": 1.0,
+      "pair_rotation_rate_turns_per_s": [
+        9.624299364719192,
+        5.380296705836922
+      ],
+      "pair_reverse_step_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_adjacent_root_velocity_change_nm_per_ms": 0.38281491002145285,
+      "certified_positive_interflagellum_distance_along_native_step_interpolation": true,
+      "state_archive_sha256": "28e72a5fecc23d1079d9357d00cffcaef5ec6e9dabd57bf10dcfca7e29d24a9b",
+      "terminal_checkpoint_sha256": "d03d753d22ab5fd48930e19949b21b41bd3ef59941099e6eaf5b9c88f9edbfd4"
+    },
+    {
+      "window": "minus5_late_loss",
+      "span_s": [
+        1.432,
+        1.45
+      ],
+      "tangent_scale": 1.075,
+      "accepted_steps": 4500,
+      "common_qc": true,
+      "minimum_posterior_overlap_um": 0.9039343722156457,
+      "median_posterior_overlap_um": 1.12869726513116,
+      "saved_fraction_overlap_at_least_0p5um": 1.0,
+      "pair_rotation_rate_turns_per_s": [
+        9.352456132732769,
+        4.47327636254608
+      ],
+      "pair_reverse_step_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_adjacent_root_velocity_change_nm_per_ms": 0.2977219477680884,
+      "certified_positive_interflagellum_distance_along_native_step_interpolation": true,
+      "state_archive_sha256": "e7ab62d387a860a6187bf45258c0fcd0b4e677223b7bb0ff07426ab83e5277d8",
+      "terminal_checkpoint_sha256": "a7fb1b38108de22349249c7db3bb6f1787de7f76cc4b46f7ae8e1cd70d345377"
+    }
+  ],
+  "planning_validation": {
+    "yaml_sha256": "fae116a4c5dc320983c8ad07aac726919a055334fe6eb37e6cc3d6fed83c884b",
+    "compared_to_input_sha256": "a5e2c038fcf3b8ca7afffdd089645763e3e2311010b33991fe1fb88b1af54729",
+    "only_changed_dynamics": "motor.local_attach_frame_tangent_scale",
+    "step_s": 4e-06,
+    "steps": 215000,
+    "execution": {
+      "max_workers": 3,
+      "worker_policy": "cs10_qualified",
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "thread_environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
+    },
+    "conditions": [
+      {
+        "condition": "nf03_g1_attach_tangent_phase0",
+        "initial_extra_tangent_energy_J": 9.763059678244023e-53,
+        "initial_extra_force_norm_N": 6.666816729250307e-30
+      },
+      {
+        "condition": "nf03_g1_attach_tangent_phase_minus5",
+        "initial_extra_tangent_energy_J": 9.763059678244023e-53,
+        "initial_extra_force_norm_N": 6.667046398184727e-30
+      },
+      {
+        "condition": "nf03_g1_attach_tangent_phase_plus5",
+        "initial_extra_tangent_energy_J": 1.2691977581717231e-52,
+        "initial_extra_force_norm_N": 7.5930734684097e-30
+      }
+    ]
+  },
+  "interpretation_jp": [
+    "束を作っていた同じ2本の遠位部に逆回転は見られなかった。0.075の追加によって既知の短い局所窓で0.5 µm以上の後方重なりが維持された。",
+    "保存途中から係数を急に変えると根元の速度の振れが増えた。初期姿勢では追加の力がほぼゼロだった。初期状態からの比較で、束の持続と回転の滑らかさを確認する。",
+    "回転方位を拘束しない局所ポテンシャルの1ステップ応答は3区間でそろわなかった。今回の候補は既存のenergy-gradientの接線復元だけを使用する。"
+  ],
+  "local_evidence_sha256": {
+    "outputs/2026-12-05/132500/issue263_attachment_angle_probe/matched_16_18ms/evidence.json": "869720a129be5a4b6f384d526fd5016015e63bb11e310ed564dbf34c13fec500",
+    "outputs/2026-12-05/132500/issue263_attachment_angle_probe/matched_16_18ms_weak_support/evidence.json": "3c4ce648c9eb88eff9e65b33ed494b44decec4c1278954f556514135dc0bdcc4",
+    "outputs/2026-12-05/132500/issue263_attachment_angle_probe/tangent_switch_transient.json": "a35aadedb24e89bb8cefb9fc43ea176ca9d54060f2f6a393e1acb3df7b9a9ee0",
+    "outputs/2026-12-05/132500/issue263_attachment_angle_probe/spin_free_tangent_response.json": "c383a63c271c7c4fc69cfd4d48978f224cfc83b8dffc8c64f3f8cd19a47a8cbd",
+    "outputs/2026-12-05/132500/issue263_attachment_angle_probe/attachment_tangent_paired_windows.png": "6390ba1a213227a77f65913e72d90c3b2694ba679d2cbc86e8366cf14d2005f9",
+    "outputs/2026-12-05/132500/issue263_attachment_angle_probe/minus5_tangent_3d/replay.mp4": "109007dddd641cf714ecdce6b275f63e9de7f8e393cd785825bce35f7bc1c77c",
+    "outputs/2026-12-05/132500/issue263_attachment_angle_probe/weak_tangent_initial_verification.json": "2f285c7229c4de131300d1d23ba20d5824bbe24d96310c2745fba5e1761e1c72"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "固定版の予約53から根元3点の完走結果と対照の途中結果を照合し、細分した再計算で仕事収支差と横トルクを確認して1秒移行を保留した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "候補選定上、最も遅い鎖は0.610周で完全回転未観測。80–120 msの仕事収支差は15.8%。",
+    "対照は103.172 msで接触解法の細分化上限。根元4点の4 µs試作も接触イベント列の反復で停止した。"
+  ],
+  "tests_reviewed": [
+    "cs10の固定コミット、完走条件の件数、転送前後のSHA-256、共通QCを照合した。",
+    "固定した3D・2D再生の開始、60 ms、120 msを視認した。",
+    "保存軌道の窓別指標、材料回転、従来軸幅、符号付き変位を確認した。",
+    "停止条件の最後に保存された103 msまでの座標と二つの評価窓を照合した。",
+    "独立に計算した仕事・散逸・ポテンシャル、および同じ初期状態からの刻み比較を確認した。",
+    "同じ保存姿勢で根元への公称軸トルクの力・回転応答を比較した。",
+    "根元3点と4点に軸トルクを与えた試作で、接触停止、材料回転、束長、仕事収支を照合した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261203_005600_phase2_issue263_reservation53/evidence.json"
+  ],
+  "user_review_points": ["後方束の回復、周期の不足、仕事収支の悪化を確認する。"],
+  "adr_required": false,
+  "adr_reason": "固定版の評価と局所診断で、採択済み設定、積分方式、QC契約を変更していない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["根元4点の軸トルクと短期の接触更新を確認し、回転・仕事収支を保てる条件を次の正式比較に絞る。"]
+}

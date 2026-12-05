@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "元のG1と同軸G1の基準位相を、積分法・駆動を一致させて初期姿勢から22.528 msまで比較した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "完全周期に達していない。元のG1ではPCAと局所らせん軸で終端の束幅判定が異なる。"
+  ],
+  "tests_reviewed": [
+    "両予約の固定commitからcampaign・base config・初期座標のSHA-256を検証。実効overrideの差を列挙し、積分法をそろえた。菌体と他の2鎖は初期座標が一致し、slot 2の変化が平行移動であることを確認。",
+    "各条件で4 µs刻み5,632ステップと32 µs間隔705保存姿勢。過去軌道と元の配置257姿勢、同軸705姿勢をバイト照合。保存座標から独立に再計算した軸変位の差は最大5.7×10⁻⁹ nm。",
+    "2種の軸で束幅と角度、3本の材料点回転、軸変位、入力仕事と終端収支差を照合。文書・実行記録の追加につきfull pytestは再実行していない。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/codex-runs/20261201_084055_phase2_issue263_matched_geometry/evidence.json"
+  ],
+  "user_review_points": [
+    "同軸化は初期の正味前進を増やす一方で、初期束が広がる量も増えた。元の配置は16.864 msに累積変位が負に転じた。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の実験候補を用いた診断。設定・物理モデル・採択基準の変更はない。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "正式0.12秒で束の回復を各配置内で評価し、両者の長時間差を初期配置に帰すには同じ積分法による対照を用いる。"
+  ]
+}

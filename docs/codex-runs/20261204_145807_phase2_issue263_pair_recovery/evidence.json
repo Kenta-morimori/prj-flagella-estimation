@@ -1,0 +1,848 @@
+{
+  "source_issue": 263,
+  "source_reservation": 57,
+  "pair_recovery_diagnostics": {
+    "source_commit": "6f56c1cb05ddab1ddc6ec0962f5ed7777cfec2d2",
+    "diagnostic_only": true,
+    "method": "Two-filament cores use the same RMS width, overlap, and angle limits on the fitted pair axes. An omitted filament is identified only if exactly one pair is supported and the triplet fails. A duration requires agreement at both saved ends.",
+    "conditions": [
+      {
+        "condition": "nf03_g1_smooth_guard60",
+        "archive_sha256": "deeaad5c237939859161d1bc57d37c7a50a10fcd299851a7ccb21fa80e9f9291",
+        "archive_kind": "state_archive.partial.npz",
+        "recovery": {
+          "first_open_saved_pose_s": 0.19840000000000363,
+          "first_requalified_saved_pose_s": 0.19860000000000363,
+          "requalified_saved_pose_count": 2,
+          "confirmed_requalification_episodes": []
+        },
+        "windows": [
+          {
+            "observed_window_s": [
+              0.0,
+              1.1997999999999005
+            ],
+            "saved_frames": 6000,
+            "three_filament_support": {
+              "fraction_supported_by_both_poses": 0.1651941990331889,
+              "fraction_including_transitions": 0.16602767127856324,
+              "longest_confirmed_episode": {
+                "start_s": 0.0,
+                "end_s": 0.19820000000000362,
+                "duration_s": 0.19820000000000362
+              },
+              "confirmed_episode_count": 1
+            },
+            "no_qualifying_pair_while_triple_fails": {
+              "fraction_supported_by_both_poses": 0.6341056842806962,
+              "fraction_including_transitions": 0.6352725454242201,
+              "longest_confirmed_episode": {
+                "start_s": 0.4389999999999843,
+                "end_s": 1.1997999999999005,
+                "duration_s": 0.7607999999999162
+              },
+              "confirmed_episode_count": 1
+            },
+            "unresolved_geometry": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0,
+              "longest_confirmed_episode": null,
+              "confirmed_episode_count": 0
+            },
+            "pairs": {
+              "0-2": {
+                "omitted_filament_slot": 4,
+                "pair_length_median_um": 2.837815293207674,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.36472745457577993,
+                  "fraction_including_transitions": 0.3658943157193038,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.43759999999998445,
+                    "duration_s": 0.43759999999998445
+                  },
+                  "confirmed_episode_count": 1
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.11985330888481087,
+                  "fraction_including_transitions": 0.12185364227370897,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.2938000000000003,
+                    "end_s": 0.43759999999998445,
+                    "duration_s": 0.14379999999998416
+                  },
+                  "confirmed_episode_count": 1
+                }
+              },
+              "0-4": {
+                "omitted_filament_slot": 2,
+                "pair_length_median_um": 1.6329352310300387,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.24404067344559482,
+                  "fraction_including_transitions": 0.24487414569096905,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.2928000000000004,
+                    "duration_s": 0.2928000000000004
+                  },
+                  "confirmed_episode_count": 1
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              },
+              "2-4": {
+                "omitted_filament_slot": 0,
+                "pair_length_median_um": 1.0999190785981106,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.18686447741292128,
+                  "fraction_including_transitions": 0.18703117186199616,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.22420000000000437,
+                    "duration_s": 0.22420000000000437
+                  },
+                  "confirmed_episode_count": 1
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              }
+            }
+          },
+          {
+            "observed_window_s": [
+              1.0,
+              1.1997999999999005
+            ],
+            "saved_frames": 1000,
+            "three_filament_support": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0,
+              "longest_confirmed_episode": null,
+              "confirmed_episode_count": 0
+            },
+            "no_qualifying_pair_while_triple_fails": {
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0,
+              "longest_confirmed_episode": {
+                "start_s": 1.0,
+                "end_s": 1.1997999999999005,
+                "duration_s": 0.1997999999999005
+              },
+              "confirmed_episode_count": 1
+            },
+            "unresolved_geometry": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0,
+              "longest_confirmed_episode": null,
+              "confirmed_episode_count": 0
+            },
+            "pairs": {
+              "0-2": {
+                "omitted_filament_slot": 4,
+                "pair_length_median_um": 0.0,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              },
+              "0-4": {
+                "omitted_filament_slot": 2,
+                "pair_length_median_um": 0.0,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              },
+              "2-4": {
+                "omitted_filament_slot": 0,
+                "pair_length_median_um": 0.0,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              }
+            }
+          }
+        ],
+        "longest_episodes_phase_diagnostic": [
+          {
+            "status": "Three-filament bundle",
+            "start_s": 0.0,
+            "end_s": 0.19820000000000362,
+            "duration_s": 0.19820000000000362,
+            "material_phase_net_turns_by_slot": {
+              "0": 1.3293534306512518,
+              "2": 1.254575106701722,
+              "4": 1.0411549754714615
+            }
+          },
+          {
+            "status": "Slots 0 and 2 only",
+            "start_s": 0.2938000000000003,
+            "end_s": 0.43759999999998445,
+            "duration_s": 0.14379999999998416,
+            "material_phase_net_turns_by_slot": {
+              "0": 0.6624082305127506,
+              "2": 0.22318615215510684,
+              "4": 0.2036714451384667
+            }
+          },
+          {
+            "status": "No qualifying pair",
+            "start_s": 0.4389999999999843,
+            "end_s": 1.1997999999999005,
+            "duration_s": 0.7607999999999162,
+            "material_phase_net_turns_by_slot": {
+              "0": 4.04571805175683,
+              "2": 0.4953994342168937,
+              "4": 0.24131803338430058
+            }
+          }
+        ]
+      },
+      {
+        "condition": "nf03_g1_smooth_guard80",
+        "archive_sha256": "d0916ff1d03779f7dd54c94a90d95e6d3007fa44ed6df5b99201acd62879227b",
+        "archive_kind": "state_archive.partial.npz",
+        "recovery": {
+          "first_open_saved_pose_s": 0.18220000000000316,
+          "first_requalified_saved_pose_s": null,
+          "requalified_saved_pose_count": 0,
+          "confirmed_requalification_episodes": []
+        },
+        "windows": [
+          {
+            "observed_window_s": [
+              0.0,
+              1.1999999999999005
+            ],
+            "saved_frames": 6001,
+            "three_filament_support": {
+              "fraction_supported_by_both_poses": 0.15166666666668188,
+              "fraction_including_transitions": 0.15183333333334856,
+              "longest_confirmed_episode": {
+                "start_s": 0.0,
+                "end_s": 0.18200000000000316,
+                "duration_s": 0.18200000000000316
+              },
+              "confirmed_episode_count": 1
+            },
+            "no_qualifying_pair_while_triple_fails": {
+              "fraction_supported_by_both_poses": 0.6316666666666495,
+              "fraction_including_transitions": 0.6318333333333161,
+              "longest_confirmed_episode": {
+                "start_s": 0.44199999999998396,
+                "end_s": 1.1999999999999005,
+                "duration_s": 0.7579999999999165
+              },
+              "confirmed_episode_count": 1
+            },
+            "unresolved_geometry": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0,
+              "longest_confirmed_episode": null,
+              "confirmed_episode_count": 0
+            },
+            "pairs": {
+              "0-2": {
+                "omitted_filament_slot": 4,
+                "pair_length_median_um": 2.9199091278243405,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.36816666666668385,
+                  "fraction_including_transitions": 0.3683333333333505,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.441799999999984,
+                    "duration_s": 0.441799999999984
+                  },
+                  "confirmed_episode_count": 1
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.12483333333332994,
+                  "fraction_including_transitions": 0.12516666666666326,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.2920000000000005,
+                    "end_s": 0.441799999999984,
+                    "duration_s": 0.1497999999999835
+                  },
+                  "confirmed_episode_count": 1
+                }
+              },
+              "0-4": {
+                "omitted_filament_slot": 2,
+                "pair_length_median_um": 1.6656731936876985,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.24316666666668726,
+                  "fraction_including_transitions": 0.2433333333333539,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.2918000000000005,
+                    "duration_s": 0.2918000000000005
+                  },
+                  "confirmed_episode_count": 1
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              },
+              "2-4": {
+                "omitted_filament_slot": 0,
+                "pair_length_median_um": 1.2118849679465518,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.17883333333335158,
+                  "fraction_including_transitions": 0.17900000000001826,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.2146000000000041,
+                    "duration_s": 0.2146000000000041
+                  },
+                  "confirmed_episode_count": 1
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              }
+            }
+          },
+          {
+            "observed_window_s": [
+              1.0,
+              1.1999999999999005
+            ],
+            "saved_frames": 1001,
+            "three_filament_support": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0,
+              "longest_confirmed_episode": null,
+              "confirmed_episode_count": 0
+            },
+            "no_qualifying_pair_while_triple_fails": {
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0,
+              "longest_confirmed_episode": {
+                "start_s": 1.0,
+                "end_s": 1.1999999999999005,
+                "duration_s": 0.19999999999990048
+              },
+              "confirmed_episode_count": 1
+            },
+            "unresolved_geometry": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0,
+              "longest_confirmed_episode": null,
+              "confirmed_episode_count": 0
+            },
+            "pairs": {
+              "0-2": {
+                "omitted_filament_slot": 4,
+                "pair_length_median_um": 1.8432971468924593,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              },
+              "0-4": {
+                "omitted_filament_slot": 2,
+                "pair_length_median_um": 0.9497902273353765,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              },
+              "2-4": {
+                "omitted_filament_slot": 0,
+                "pair_length_median_um": 0.0,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              }
+            }
+          }
+        ],
+        "longest_episodes_phase_diagnostic": [
+          {
+            "status": "Three-filament bundle",
+            "start_s": 0.0,
+            "end_s": 0.18200000000000316,
+            "duration_s": 0.18200000000000316,
+            "material_phase_net_turns_by_slot": {
+              "0": 1.2383321187563276,
+              "2": 1.1817904828229788,
+              "4": 0.9679364960848583
+            }
+          },
+          {
+            "status": "Slots 0 and 2 only",
+            "start_s": 0.2920000000000005,
+            "end_s": 0.441799999999984,
+            "duration_s": 0.1497999999999835,
+            "material_phase_net_turns_by_slot": {
+              "0": 0.6877228500799819,
+              "2": 0.2181212380447195,
+              "4": 0.20039006498266754
+            }
+          },
+          {
+            "status": "No qualifying pair",
+            "start_s": 0.44199999999998396,
+            "end_s": 1.1999999999999005,
+            "duration_s": 0.7579999999999165,
+            "material_phase_net_turns_by_slot": {
+              "0": 3.758073464980442,
+              "2": 0.5008988022082133,
+              "4": 0.24643902016887864
+            }
+          }
+        ]
+      },
+      {
+        "condition": "nf03_g1_smooth_guard60_contact160",
+        "archive_sha256": "7f21d8580dcf91eecc1da24a9a03a0370fb79570f6529840764e7cefa634afa4",
+        "archive_kind": "state_archive.partial.npz",
+        "recovery": {
+          "first_open_saved_pose_s": 0.17800000000000304,
+          "first_requalified_saved_pose_s": null,
+          "requalified_saved_pose_count": 0,
+          "confirmed_requalification_episodes": []
+        },
+        "windows": [
+          {
+            "observed_window_s": [
+              0.0,
+              1.1999999999999005
+            ],
+            "saved_frames": 6001,
+            "three_filament_support": {
+              "fraction_supported_by_both_poses": 0.1481666666666815,
+              "fraction_including_transitions": 0.14833333333334817,
+              "longest_confirmed_episode": {
+                "start_s": 0.0,
+                "end_s": 0.17780000000000304,
+                "duration_s": 0.17780000000000304
+              },
+              "confirmed_episode_count": 1
+            },
+            "no_qualifying_pair_while_triple_fails": {
+              "fraction_supported_by_both_poses": 0.6006666666666504,
+              "fraction_including_transitions": 0.6014999999999836,
+              "longest_confirmed_episode": {
+                "start_s": 0.47919999999997986,
+                "end_s": 1.1999999999999005,
+                "duration_s": 0.7207999999999206
+              },
+              "confirmed_episode_count": 1
+            },
+            "unresolved_geometry": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0,
+              "longest_confirmed_episode": null,
+              "confirmed_episode_count": 0
+            },
+            "pairs": {
+              "0-2": {
+                "omitted_filament_slot": 4,
+                "pair_length_median_um": 2.783077543001473,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.39850000000001634,
+                  "fraction_including_transitions": 0.3993333333333497,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.47819999999998,
+                    "duration_s": 0.47819999999998
+                  },
+                  "confirmed_episode_count": 1
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.1633333333333289,
+                  "fraction_including_transitions": 0.16433333333332886,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.28220000000000156,
+                    "end_s": 0.47819999999998,
+                    "duration_s": 0.1959999999999784
+                  },
+                  "confirmed_episode_count": 1
+                }
+              },
+              "0-4": {
+                "omitted_filament_slot": 2,
+                "pair_length_median_um": 1.7278486057927014,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.2350000000000208,
+                  "fraction_including_transitions": 0.23516666666668748,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.2820000000000016,
+                    "duration_s": 0.2820000000000016
+                  },
+                  "confirmed_episode_count": 1
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              },
+              "2-4": {
+                "omitted_filament_slot": 0,
+                "pair_length_median_um": 1.098013333712028,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.1696666666666839,
+                  "fraction_including_transitions": 0.16983333333335057,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.20360000000000378,
+                    "duration_s": 0.20360000000000378
+                  },
+                  "confirmed_episode_count": 1
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              }
+            }
+          },
+          {
+            "observed_window_s": [
+              1.0,
+              1.1999999999999005
+            ],
+            "saved_frames": 1001,
+            "three_filament_support": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0,
+              "longest_confirmed_episode": null,
+              "confirmed_episode_count": 0
+            },
+            "no_qualifying_pair_while_triple_fails": {
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0,
+              "longest_confirmed_episode": {
+                "start_s": 1.0,
+                "end_s": 1.1999999999999005,
+                "duration_s": 0.19999999999990048
+              },
+              "confirmed_episode_count": 1
+            },
+            "unresolved_geometry": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0,
+              "longest_confirmed_episode": null,
+              "confirmed_episode_count": 0
+            },
+            "pairs": {
+              "0-2": {
+                "omitted_filament_slot": 4,
+                "pair_length_median_um": 2.391298357023269,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              },
+              "0-4": {
+                "omitted_filament_slot": 2,
+                "pair_length_median_um": 1.1989689307148412,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              },
+              "2-4": {
+                "omitted_filament_slot": 0,
+                "pair_length_median_um": 0.6745212293645763,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              }
+            }
+          }
+        ],
+        "longest_episodes_phase_diagnostic": [
+          {
+            "status": "Three-filament bundle",
+            "start_s": 0.0,
+            "end_s": 0.17780000000000304,
+            "duration_s": 0.17780000000000304,
+            "material_phase_net_turns_by_slot": {
+              "0": 1.192725989328104,
+              "2": 1.1358594243505542,
+              "4": 0.9047067033196515
+            }
+          },
+          {
+            "status": "Slots 0 and 2 only",
+            "start_s": 0.28220000000000156,
+            "end_s": 0.47819999999998,
+            "duration_s": 0.1959999999999784,
+            "material_phase_net_turns_by_slot": {
+              "0": 0.9056772156119843,
+              "2": 0.24321884666781024,
+              "4": 0.1867906117172191
+            }
+          },
+          {
+            "status": "No qualifying pair",
+            "start_s": 0.47919999999997986,
+            "end_s": 1.1999999999999005,
+            "duration_s": 0.7207999999999206,
+            "material_phase_net_turns_by_slot": {
+              "0": 3.71388115258158,
+              "2": 0.2775728374593114,
+              "4": 0.2614766349979454
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "root_bend_075_420ms_comparison": {
+    "source_commit": "2cd41cbe43d4d8616d363fd47e34af6ca7728228",
+    "diagnostic_only": true,
+    "method": "Two-filament cores use the same RMS width, overlap, and angle limits on the fitted pair axes. An omitted filament is identified only if exactly one pair is supported and the triplet fails. A duration requires agreement at both saved ends.",
+    "conditions": [
+      {
+        "condition": "nf03_g1_smooth_guard60_root_bend075",
+        "archive_sha256": "420af0383dee7161b6b7a1115e4722a0da3034634205cf94bdbbfc0ec296b37d",
+        "archive_kind": "state_archive.npz",
+        "recovery": {
+          "first_open_saved_pose_s": 0.23328000000002874,
+          "first_requalified_saved_pose_s": 0.23340000000002878,
+          "requalified_saved_pose_count": 9,
+          "confirmed_requalification_episodes": [
+            {
+              "start_s": 0.23340000000002878,
+              "end_s": 0.23360000000002884,
+              "duration_s": 0.00020000000000006124
+            },
+            {
+              "start_s": 0.23392000000002894,
+              "end_s": 0.23400000000002896,
+              "duration_s": 8.00000000000245e-05
+            }
+          ]
+        },
+        "windows": [
+          {
+            "observed_window_s": [
+              0.0,
+              0.4199999999995546
+            ],
+            "saved_frames": 10501,
+            "three_filament_support": {
+              "fraction_supported_by_both_poses": 0.5560000000006582,
+              "fraction_including_transitions": 0.5564761904768494,
+              "longest_confirmed_episode": {
+                "start_s": 0.0,
+                "end_s": 0.23324000000002873,
+                "duration_s": 0.23324000000002873
+              },
+              "confirmed_episode_count": 3
+            },
+            "no_qualifying_pair_while_triple_fails": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0,
+              "longest_confirmed_episode": null,
+              "confirmed_episode_count": 0
+            },
+            "unresolved_geometry": {
+              "fraction_supported_by_both_poses": 0.0,
+              "fraction_including_transitions": 0.0,
+              "longest_confirmed_episode": null,
+              "confirmed_episode_count": 0
+            },
+            "pairs": {
+              "0-2": {
+                "omitted_filament_slot": 4,
+                "pair_length_median_um": 3.333997835215428,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 1.0,
+                  "fraction_including_transitions": 1.0,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.4199999999995546,
+                    "duration_s": 0.4199999999995546
+                  },
+                  "confirmed_episode_count": 1
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.263714285713479,
+                  "fraction_including_transitions": 0.2639999999991935,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.3094400000000108,
+                    "end_s": 0.4199999999995546,
+                    "duration_s": 0.1105599999995438
+                  },
+                  "confirmed_episode_count": 2
+                }
+              },
+              "0-4": {
+                "omitted_filament_slot": 2,
+                "pair_length_median_um": 2.845053855538847,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.7360000000008066,
+                  "fraction_including_transitions": 0.736285714286521,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.30908000000001096,
+                    "duration_s": 0.30908000000001096
+                  },
+                  "confirmed_episode_count": 2
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              },
+              "2-4": {
+                "omitted_filament_slot": 0,
+                "pair_length_median_um": 2.868995680577452,
+                "all_pair_support": {
+                  "fraction_supported_by_both_poses": 0.597619047619761,
+                  "fraction_including_transitions": 0.5977142857149992,
+                  "longest_confirmed_episode": {
+                    "start_s": 0.0,
+                    "end_s": 0.2510000000000335,
+                    "duration_s": 0.2510000000000335
+                  },
+                  "confirmed_episode_count": 1
+                },
+                "unique_pair_while_triplet_fails": {
+                  "fraction_supported_by_both_poses": 0.0,
+                  "fraction_including_transitions": 0.0,
+                  "longest_confirmed_episode": null,
+                  "confirmed_episode_count": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "process_check_with_mixed_terminal_archives": [
+    {
+      "condition": "nf03_g1_smooth_guard60",
+      "archive_kind": "state_archive.partial.npz",
+      "verified_window_s": [
+        0.0,
+        1.9999999999999998e-05
+      ]
+    },
+    {
+      "condition": "nf03_g1_smooth_guard80",
+      "archive_kind": "state_archive.npz",
+      "verified_window_s": [
+        0.0,
+        8e-05
+      ]
+    }
+  ],
+  "artifact_refs": {
+    "q57_1200ms_pair_timeline.png": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/q57_1200ms_pair_timeline.png",
+      "sha256": "8f91e56c51d06dadc60e3cd31b00306af7a779770f56fa3e76c7d0927dca89a5"
+    },
+    "q57_1200ms_bundle_episodes.json": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/q57_1200ms_bundle_episodes.json",
+      "sha256": "876d5250b39d8e681816f93af9eee320f81c96ea248148ce575b455be42b5d8a"
+    },
+    "root_bend_420ms_bundle_episodes.json": {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_bend_420ms_bundle_episodes.json",
+      "sha256": "8eb9562a79702d196396e05d61bb95a4c1b894f0bc7b10b611dde8ade88013f7"
+    }
+  },
+  "terminal_analysis": "Run the same diagnostic after checksum-verified local transfer, alongside the unchanged common QC and the three-filament persistence gate."
+}

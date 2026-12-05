@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "べん毛ごとの粒子番号で曲げ係数を指定できるようにし、停止を再現した保存姿勢からの局所試験と、2位相の120 ms比較計画を検証した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "120 msの正式な物理QCと再生は実行後に判定する。局所34 msの結果は初期姿勢からの合格を意味しない。"
+  ],
+  "tests_reviewed": [
+    "tests/test_phase_work_root_response.py 22件合格。",
+    "変更した3 PythonファイルのRuffとgit diff --checkが合格。",
+    "Macのdry-runは固定4 µs、各30,000ステップ、2独立worker、両初期離隔PASS、出力先が別であることを確認。",
+    "予約58の物性・配置・駆動との差分は粒子3–5の曲げ係数だけ。同じ558 ms保存姿勢の1ステップは局所試験の係数変更と座標・力が完全一致。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261205_013509_phase2_issue263_proximal_bend_recovery/evidence.json",
+    "outputs/2026-12-05/012027/issue263_reservation58_phase0_stop/same_pose_bend_screen/same_pose_bend_screen.png"
+  ],
+  "user_review_points": [
+    "全3本に同じ粒子番号の倍率を適用し、元の根元の時刻切り替えと共通QCは設定どおりに使う。"
+  ],
+  "adr_required": false,
+  "adr_summary": "既存の曲げポテンシャルの局所係数を診断用に設定する変更で、canonical採択は含まない。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "正式な120 ms比較の前にcs10の固定入力、2worker、初期離隔と条件別出力を確認する。"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "同期先の実測終了時刻・ステップ数を各条件の実行計画と照合してから共通QCを集計する。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "同一時間・同一ステップ数の別条件を区別するには、従来どおり固定commit、入力・転送物のSHAも照合する。"
+  ],
+  "tests_reviewed": [
+    "予約43（0.04秒）と44（1秒）の2種類の混在例で変更前の誤受理と変更後の拒否を確認。正しい入力では両予約8条件の出力行は変更前と完全一致。",
+    "同期済み12 campaign・完了50条件で、実測行数・終了時刻と実行manifestの整合を確認。",
+    "終了時刻の違い・欠落、同期先と元のパスが両方存在する場合の回帰テストを追加。全pytest 1,235件と15 subtests、ruff、format、diff check成功。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261201_085700_phase2_issue263_source_qc/evidence.json",
+    "docs/phase2/phase2_263_g1_pivot_screen.md"
+  ],
+  "user_review_points": [
+    "要求時間ではなく実行manifestに記録した診断終端を使う。1秒条件で最終記録が1.000004秒となる例にも対応する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存run manifestとrun_summaryの照合を修正。出力形式・科学的採択基準を変更しない。",
+  "commit_type": "fix",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約48・51の短期結果が揃った時点で共通QC、仕事収支、固定カメラと40 msごとの運動を照合する。"
+  ]
+}

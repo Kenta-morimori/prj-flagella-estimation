@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "固定4 µsで1.35倍を40 ms再試験し、3トルクの比較を確定した。1.00倍の0.12秒試験を開始し、短期試験と最初の40 msを照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "1.35倍の4–5 msで仕事収支差13.8%が残る。1.00倍を0.12秒の候補として優先した。",
+    "3条件の40 msでは緩和後の完全回転を観測するには時間が不足しており、長時間での採否は保留。",
+    "比較した0.65倍と1.00倍は接触の再試行修正前に完走した。修正後の1.00倍では最初の40 msの仕事と材料位相を照合した。"
+  ],
+  "tests_reviewed": [
+    "3トルク全条件が40 msの共通QCに合格。各1,001保存点の束長と材料回転、仕事収支、実測速度。",
+    "1.35倍の初期姿勢からの再計算と停止点の通過。固定視点2D・3D再生の41フレームと40 msの表示。",
+    "1.00倍の0.12秒計画の参照τ、固定4 µs、30,000ステップ、初期離隔。開始から40 msまでの保存座標、モーター仕事、材料位相の照合。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_110200_phase2_issue263_torque_retest/evidence.json"
+  ],
+  "user_review_points": [
+    "1.35倍の4–5 msの仕事収支差、1.00倍を0.12秒に進めた理由、40 msの固定視点再生。"
+  ],
+  "adr_required": false,
+  "adr_reason": "固定した数値更新と物理条件の比較を記録する。標準モデルや出力契約の採択は保留。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "1.00倍の0.12秒を完走まで監視し、40–80、80–120 msの束、材料回転、仕事収支、離隔を集計する。",
+    "結果に応じて4 µsでの位相摂動と長時間検証の条件を決める。"
+  ]
+}

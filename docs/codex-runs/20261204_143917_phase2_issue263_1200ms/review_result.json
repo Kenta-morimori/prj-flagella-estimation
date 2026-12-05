@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約57の1.2秒保存点の共通QC、束の継続的な開きと各鎖の回転を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["1.0–1.2秒の束成立時間は全条件で0%。各2周による緩和の目安は周期不足。"],
+  "tests_reviewed": ["固定commit・設定と同期済み保存ファイルのSHA-256、共通QC、200 µsの窓別指標、鎖別の材料位相、固定視点3Dを照合。"],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_143917_phase2_issue263_1200ms/evidence.json"],
+  "user_review_points": ["3本の共通した後方区間の消失と、最遅鎖が2周に届くまでの残り時間。"],
+  "adr_required": false,
+  "adr_reason": "予約固定版の中間保存点を評価した。",
+  "commit_type": "complete",
+  "commit_hash": "6f56c1cb05ddab1ddc6ec0962f5ed7777cfec2d2",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約57の2秒終端で、共通QC、3本の緩和後の完全回転、後方束、固定視点3Dを確認する。"]
+}

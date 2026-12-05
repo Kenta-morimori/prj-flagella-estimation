@@ -1,0 +1,32 @@
+schema_version: 1
+job_id: issue263_nf3_g1_soft_torsion_phase_2s
+configs:
+- path: conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml
+  overrides:
+  - sweep.axes.contact_candidate.keys.torsion_scale=stiffness_scales.flag_torsion
+  - sweep.axes.contact_candidate.keys.phase=flagella.initial_phase_offsets_deg
+  - 'sweep.axes.contact_candidate.values=[{guard_m: 6.0e-8, amplitude_over_T: 1.0, torsion_scale: 0.65, phase: [0,0,0]}, {guard_m: 6.0e-8, amplitude_over_T: 1.0, torsion_scale: 0.65, phase: [0,5,0]}]'
+  - sweep.axes.contact_candidate.ids=[nf03_g1_switch200_torsion065_phase0,nf03_g1_switch200_torsion065_phase_plus5]
+  - 'sweep.axes.contact_candidate.labels=[Torsion 0.65 at 0 deg, Torsion 0.65 at +5 deg]'
+  - time.duration.value=50.0
+  - potentials.bend.root_stiffness_scale=0.025
+  - motor.torque_ramp_enabled=true
+  - motor.torque_ramp_duration_s=0.04
+  - motor.segment_force_placement=root_five
+  - motor.segment_force_placement_after=root_six
+  - motor.segment_force_placement_switch_s=0.20
+  - base_overrides.output.archive_interval_s=0.0002
+  - base_overrides.output.checkpoint_interval_steps=2500
+  - development_evaluation.stage=long_duration
+  - development_evaluation.expected_condition_count=2
+  - development_evaluation.short_screen=null
+  - development_evaluation.long_duration.status=null
+  - development_evaluation.long_duration.stop_on_common_qc_failure=true
+  - metadata.description=根元の駆動配分を200 msで切り替え、ねじり剛性0.65倍の0°と+5°を固定4 µsで2秒まで比較する。
+conditions:
+- nf03_g1_switch200_torsion065_phase0
+- nf03_g1_switch200_torsion065_phase_plus5
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

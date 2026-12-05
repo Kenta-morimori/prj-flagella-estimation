@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import importlib.util
 import json
 from pathlib import Path
@@ -1431,6 +1432,93 @@ def test_compact_summary_records_minimum_body_triangle_area_ratio() -> None:
     metric = summary.extrema["body_triangle_area_ratio_min"]
     assert metric["min"] == pytest.approx(0.75)
     assert metric["final"] == pytest.approx(0.75)
+
+
+@pytest.mark.light
+@pytest.mark.parametrize("stage", ["short_screen", "long_duration"])
+@pytest.mark.parametrize(
+    ("stop_enabled", "first_torsion_failure_step", "should_stop"),
+    [(True, 2, True), (False, 2, False), (True, 3, False)],
+)
+def test_generic_development_stage_can_stop_for_common_qc_at_checkpoint(
+    tmp_path: Path,
+    monkeypatch,
+    stage,
+    stop_enabled,
+    first_torsion_failure_step,
+    should_stop,
+) -> None:
+    original_record = OnlineRunSummary.record
+
+    def record(summary, row):
+        row = dict(row)
+        row.update(
+            shape_pass_nonbody=False,
+            first_fail_category_nonbody="hook",
+            hook_angle_err_max_deg=150.0,
+        )
+        if summary.count + 1 == first_torsion_failure_step:
+            row["flag_torsion_err_max_deg"] = 148.0
+        original_record(summary, row)
+
+    monkeypatch.setattr(OnlineRunSummary, "record", record)
+    monkeypatch.setattr("sim_swim.core.run_context._require_clean_git", lambda: None)
+    output_dir = tmp_path / "screen"
+    args = [
+        "--campaign-config",
+        "conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml",
+        "--sample-limit",
+        "1",
+        f"output.base_dir={output_dir}",
+        "output.timestamp_subdir=false",
+        "base_overrides.output.checkpoint_interval_steps=1",
+        "time.duration.value=0.0003",
+        f"development_evaluation.stage={stage}",
+        f"development_evaluation.{stage}.stop_on_common_qc_failure={stop_enabled}",
+    ]
+    if should_stop:
+        with pytest.raises(SystemExit) as stopped:
+            run_campaign(args)
+        assert stopped.value.code == 130
+    else:
+        run_campaign(args)
+
+    condition_dir = output_dir / "nf03_g1_smooth_guard60"
+    progress = json.loads((condition_dir / "progress.json").read_text())
+    assert progress["execution"]["completed_steps"] == (2 if should_stop else 3)
+    with (condition_dir / "diagnostic_samples.csv").open(newline="") as stream:
+        samples = list(csv.DictReader(stream))
+    assert [int(row["step"]) for row in samples] == list(
+        range(1, 3 if should_stop else 4)
+    )
+    assert samples[-1]["checkpoint_status"] == (
+        "partial" if should_stop else "completed"
+    )
+    if should_stop:
+        failure = json.loads((condition_dir / "failure_record.json").read_text())
+        assert failure["common_qc_stop"] == {
+            "gate": "flag",
+            "metric": "flag_torsion_err_max_deg",
+            "maximum": 148.0,
+            "limit": 120.0,
+            "maximum_t_s": pytest.approx(8e-6),
+            "detected_at_step": 2,
+            "detected_at_t_s": pytest.approx(8e-6),
+        }
+        assert failure["checkpoint"]["last_accepted_step"] == 2
+        with (
+            np.load(condition_dir / "state_archive.partial.npz") as archive,
+            np.load(condition_dir / "terminal_checkpoint.npz") as checkpoint,
+        ):
+            assert archive["t"][-1] == pytest.approx(8e-6)
+            np.testing.assert_allclose(
+                archive["bead_positions_um"][-1] * 1e-6,
+                checkpoint["positions_m"],
+                rtol=0.0,
+                atol=1e-18,
+            )
+    else:
+        assert (condition_dir / "state_archive.npz").is_file()
 
 
 def test_compact_summary_records_nonbody_first_failure() -> None:

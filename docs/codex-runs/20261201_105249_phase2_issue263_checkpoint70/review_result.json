@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約47の新しい10保存姿勢に対して固定ソースで受動エネルギーを再計算し、63～64 ms間で仕事収支が破綻したことを実機座標から確認した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "最終座標は69 ms。70 msは累積仕事・散逸で収支差の下限を評価した。後続の計算日は条件付き試算。"
+  ],
+  "tests_reviewed": [
+    "7ファイルを再同期し、送信元の前後とローカルのSHAが一致。書き込み中に不一致となった初回のコピーを破棄し、再同期した。",
+    "0～59 msの60保存姿勢が先行アーカイブと完全一致。固定commitから初期モデルと受動エネルギーを復元し、70姿勢すべてを1 ms間隔の仕事記録と同期。",
+    "69 msの座標込み収支差と70 msの終端エネルギーをゼロとする下限を別々に検算。現行予約順と短期・長期速度の仮定を明記して試算した。解析・文書のみの追記につき新たなfull pytestは省略。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261201_105249_phase2_issue263_checkpoint70/evidence.json",
+    "docs/phase2/phase2_263_time_update_short47.md"
+  ],
+  "user_review_points": [
+    "63 msでは累積絶対入力比0.0000113、64 msで94.69倍、69 msで1321.91倍。旧候補を除外した根拠が実機座標でも確認できる。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の仕事収支判定に実機座標の検証を追加した。物理モデル・選定基準の変更はない。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約47の終了とキュー状態を監視し、予約48・51の短期結果を共通QCで評価する。12月11日までに得た周期・摂動の証拠に応じて推奨または保留を報告する。"
+  ]
+}

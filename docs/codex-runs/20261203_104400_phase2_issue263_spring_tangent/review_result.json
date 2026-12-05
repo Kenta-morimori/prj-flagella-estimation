@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "既存の接触積分に、伸び制限に近いFENE–Fraenkelばねの軸方向剛性を加える設定を用意した。固定4 µsの保存点で効果を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "改善した1 msは保存点からの局所診断。初期姿勢からの40 ms、実測速度、緩和後の完全回転と位相摂動の確認が残る。",
+    "最初の比較は、試作で過伸長の低減と対象ばね数を照合した0.90を用いる。"
+  ],
+  "tests_reviewed": [
+    "積分の対象試験140件。軸方向の解析解、接触イベントへの切り替え、既存の接触・時間設定。",
+    "通常の実行経路での16 µsと1 msの保存点再現、4 µsを維持した仕事収支と最大伸び。",
+    "3トルクとも参照τ0.04秒、4 µs、10,000ステップと初期離隔。cs10_qualifiedの3ワーカーと独立した保存先。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_104400_phase2_issue263_spring_tangent/evidence.json"
+  ],
+  "user_review_points": [
+    "既存の接触応答で使うばねの軸方向剛性、通常刻み、同じ条件からの仕事収支と40 ms比較。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の固定ステップ接触積分に候補用のオプションを追加する。標準候補の採択判断は保留。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "0.90を有効にし、同じ固定4 µsの駆動トルク3条件を初期姿勢から各40 ms並列実行する。",
+    "共通QC、過伸長、仕事収支、束と回転、速度を変更前と照合し、次の観測長を判断する。"
+  ]
+}

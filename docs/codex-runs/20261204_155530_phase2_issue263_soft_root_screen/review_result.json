@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "根元曲げ剛性を変えた27窓の局所再生と0.025の短期設定の事前検査。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "局所2 msでは離脱予防を判定できない。0.025の初期状態からの240 msを別途実行する。"
+  ],
+  "tests_reviewed": [
+    "固定4 µsの500受理ステップを全27窓で確認。0.1の9終端を予約57の保存座標と比較し、共通QC、27点の終端チェックポイント、0.025の配置事前検査を照合した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_155530_phase2_issue263_soft_root_screen/evidence.json"
+  ],
+  "user_review_points": [
+    "初期・最初の開き・離脱の3窓で同じ傾向があるか。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の根元曲げ剛性を変える候補の短期評価。既定モデルや採択の変更はない。",
+  "commit_type": "complete",
+  "commit_hash": "90792d3feb995b228164ab52467773b007ee0e33",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "0.025の240 msで共通QC、束、各鎖の回転、固定視点再生を確認する。"
+  ]
+}

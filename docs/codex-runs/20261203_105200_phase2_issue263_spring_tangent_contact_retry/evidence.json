@@ -1,0 +1,279 @@
+{
+  "source_issue": 263,
+  "screen_commit": "be9d07155954b368d557e197fa81a369470fba8f",
+  "screen": {
+    "nf03_g1_guard20_torque_065": {
+      "status": "succeeded",
+      "failure": null,
+      "terminal_saved_us": 40000,
+      "terminal_turns": [
+        0.16323438102002225,
+        0.18710694078570186,
+        0.14742732643571663
+      ],
+      "qualify_time": {
+        "fraction_supported_by_both_poses": 1.0,
+        "fraction_including_transitions": 1.0
+      },
+      "qualified_pose_count": 1001,
+      "saved_pose_count": 1001,
+      "shortest_bundle_um": 2.542206668384558,
+      "end_bundle_um": 2.546570008790879,
+      "smallest_body_flag_gap_nm": 172.79157122918258,
+      "signed_axial_um": -0.016130989137005773,
+      "shortest_body_distance_reached_at_us": 5480,
+      "execution": {
+        "status": "completed",
+        "row_count": 10000,
+        "step_indices_contiguous_from_zero": true,
+        "observed_first_t_s": 0.0,
+        "observed_final_t_s": 0.03999999999999624,
+        "expected_total_steps": 10000,
+        "expected_final_step_summary_t_s": 0.039999999999999994,
+        "reason": "completed all planned steps"
+      },
+      "latest_all_step_maxima": {
+        "motor_drive_axial_error_ratio_max": 2.42340068728105e-15,
+        "motor_force_balance_residual_ratio": 2.2151139192728555e-15,
+        "motor_torque_balance_residual_ratio": 2.8506089213492276e-15,
+        "net_force_residual_ratio": 2.21057266036597e-15,
+        "net_torque_residual_ratio": 2.6762050455923614e-15,
+        "motor_drive_raw_transverse_ratio_max": 39.48978094937909
+      },
+      "qc_so_far": "pass",
+      "worst_work_window": {
+        "start_us": 8000,
+        "end_us": 9000,
+        "work_ratio": 0.0019437619509899042,
+        "gross_J": 2.6340540045198778e-18,
+        "transverse_ratio_at_end": 11.950801435106193,
+        "minimum_distance_nm": 184.246191029034,
+        "minimum_bundle_um": 3.335589925883604
+      },
+      "performance": {
+        "wall_time_s": 248.9468811249826,
+        "steps_per_s": 40.1692118206516,
+        "total_steps": 10000,
+        "completed_steps": 10000,
+        "archive_sampling_interval_s": 4e-05,
+        "saved_state_count": 1001,
+        "output_policy": "compact"
+      },
+      "whole_work_ratio": 0.0006597064097474402
+    },
+    "nf03_g1_guard20_torque_100": {
+      "status": "succeeded",
+      "failure": null,
+      "terminal_saved_us": 40000,
+      "terminal_turns": [
+        0.24498109305073942,
+        0.27494446984630483,
+        0.21324439179411822
+      ],
+      "qualify_time": {
+        "fraction_supported_by_both_poses": 1.0,
+        "fraction_including_transitions": 1.0
+      },
+      "qualified_pose_count": 1001,
+      "saved_pose_count": 1001,
+      "shortest_bundle_um": 2.7720138005891,
+      "end_bundle_um": 2.7720138005891,
+      "smallest_body_flag_gap_nm": 164.41613600431836,
+      "signed_axial_um": -0.019557040107049336,
+      "shortest_body_distance_reached_at_us": 3640,
+      "execution": {
+        "status": "completed",
+        "row_count": 10000,
+        "step_indices_contiguous_from_zero": true,
+        "observed_first_t_s": 0.0,
+        "observed_final_t_s": 0.03999999999999624,
+        "expected_total_steps": 10000,
+        "expected_final_step_summary_t_s": 0.039999999999999994,
+        "reason": "completed all planned steps"
+      },
+      "latest_all_step_maxima": {
+        "motor_drive_axial_error_ratio_max": 2.450327361584173e-15,
+        "motor_force_balance_residual_ratio": 2.8913795192826365e-15,
+        "motor_torque_balance_residual_ratio": 2.8178117778777275e-15,
+        "net_force_residual_ratio": 2.780746479586254e-15,
+        "net_torque_residual_ratio": 2.742927073481172e-15,
+        "motor_drive_raw_transverse_ratio_max": 52.43958691642562
+      },
+      "qc_so_far": "pass",
+      "worst_work_window": {
+        "start_us": 5000,
+        "end_us": 6000,
+        "work_ratio": 0.0016868940094968104,
+        "gross_J": 2.006458652619625e-18,
+        "transverse_ratio_at_end": 26.625678561997272,
+        "minimum_distance_nm": 180.15219106838933,
+        "minimum_bundle_um": 3.3352272294964402
+      },
+      "performance": {
+        "wall_time_s": 276.0452019999502,
+        "steps_per_s": 36.2259511397043,
+        "total_steps": 10000,
+        "completed_steps": 10000,
+        "archive_sampling_interval_s": 4e-05,
+        "saved_state_count": 1001,
+        "output_policy": "compact"
+      },
+      "whole_work_ratio": 0.0006967995170870161
+    },
+    "nf03_g1_guard20_torque_135": {
+      "status": "failed",
+      "failure": {
+        "status": "failed",
+        "condition_id": "nf03_g1_guard20_torque_135",
+        "condition_index": 0,
+        "error_type": "RuntimeError",
+        "error": "Discrete contact failed the energy secant",
+        "failed_at": "2026-12-03T10:46:53.193963+09:00"
+      },
+      "terminal_saved_us": 2600,
+      "terminal_turns": [
+        0.025973876767090905,
+        0.024541360309610863,
+        0.023211932931030937
+      ],
+      "qualify_time": {
+        "fraction_supported_by_both_poses": 1.0,
+        "fraction_including_transitions": 1.0
+      },
+      "qualified_pose_count": 66,
+      "saved_pose_count": 66,
+      "shortest_bundle_um": 3.3381645159090523,
+      "end_bundle_um": 3.3381645159090523,
+      "smallest_body_flag_gap_nm": 165.80806874069677,
+      "signed_axial_um": -0.010333376450650257,
+      "shortest_body_distance_reached_at_us": 2600,
+      "execution": {
+        "status": "partial",
+        "row_count": 652,
+        "step_indices_contiguous_from_zero": true,
+        "observed_first_t_s": 0.0,
+        "observed_final_t_s": 0.002608000000000033,
+        "expected_total_steps": 10000,
+        "expected_final_step_summary_t_s": 0.039999999999999994,
+        "reason": "exception: RuntimeError: Discrete contact failed the energy secant"
+      },
+      "latest_all_step_maxima": {
+        "motor_drive_axial_error_ratio_max": 1.0371756027869513e-15,
+        "motor_force_balance_residual_ratio": 1.7271507239063616e-15,
+        "motor_torque_balance_residual_ratio": 1.9070237205541934e-15,
+        "net_force_residual_ratio": 1.736982105530228e-15,
+        "net_torque_residual_ratio": 1.9236255056678324e-15,
+        "motor_drive_raw_transverse_ratio_max": 3.5421160818009096
+      },
+      "qc_so_far": "pass",
+      "worst_work_window": {
+        "start_us": 1000,
+        "end_us": 2000,
+        "work_ratio": 0.0005233402117417225,
+        "gross_J": 2.012020791148914e-19,
+        "transverse_ratio_at_end": 2.2659187469586857,
+        "minimum_distance_nm": 195.332889589453,
+        "minimum_bundle_um": 3.340444822647088
+      }
+    }
+  },
+  "contact_rejection": {
+    "observed_at": "2026-12-03T10:49:38.486646+09:00",
+    "accepted_time_us": 2608,
+    "archive_coordinate_difference_m": 6.03510974918689e-21,
+    "checkpoint_sha256": "152bcef960beb96df49e716b4f5624a19e98906ab9dfdb12559696d8acdb2e46",
+    "cases": {
+      "baseline": {
+        "accepted": false,
+        "error_type": "RuntimeError",
+        "error": "Discrete contact failed the energy secant",
+        "secant": {
+          "precise": false,
+          "beads": [
+            2,
+            8,
+            41,
+            42
+          ],
+          "error_m": 1.158155014379889e-18,
+          "limit_m": 6.815230072721277e-19,
+          "initial_gap_from_cutoff_nm": -34.71664656425793,
+          "final_gap_from_cutoff_nm": -34.97520762583494
+        },
+        "preceding": []
+      },
+      "precise": {
+        "accepted": true,
+        "maximum_extension_over_s": 0.9717909489955101,
+        "frozen_contact_dissipation_J": 1.802320707801381e-21,
+        "preceding": [
+          {
+            "precise": false,
+            "beads": [
+              2,
+              8,
+              41,
+              42
+            ],
+            "error_m": 1.158155014379889e-18,
+            "limit_m": 6.815230072721277e-19,
+            "initial_gap_from_cutoff_nm": -34.71664656425793,
+            "final_gap_from_cutoff_nm": -34.97520762583494
+          }
+        ]
+      },
+      "event": {
+        "accepted": true,
+        "maximum_extension_over_s": 0.9717909489955101,
+        "frozen_contact_dissipation_J": 1.802320707801381e-21,
+        "preceding": [
+          {
+            "precise": false,
+            "beads": [
+              2,
+              8,
+              41,
+              42
+            ],
+            "error_m": 1.158155014379889e-18,
+            "limit_m": 6.815230072721277e-19,
+            "initial_gap_from_cutoff_nm": -34.71664656425793,
+            "final_gap_from_cutoff_nm": -34.97520762583494
+          }
+        ]
+      }
+    }
+  },
+  "integrated_endpoint_retry": {
+    "start_us": 2608,
+    "end_us": 2612,
+    "dt_us": 4,
+    "source_sha256": "152bcef960beb96df49e716b4f5624a19e98906ab9dfdb12559696d8acdb2e46",
+    "observed_at": "2026-12-03T10:50:51.414988+09:00",
+    "maximum_extension_over_s": 0.9717909489955101,
+    "dissipation_J": 1.802320707801381e-21,
+    "accepted": true
+  },
+  "local_file_sha256": {
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/job_manifest.json": "5e84758fb3a39330e2a5f2eb672da55a8a6a12ba2eaaa1e02af5a0670e1ce6c4",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/survivors_and_stop_summary.json": "a5c2710ad50077a977384b96a932f8175bf706de564eb3cf1c2bb5a96cfd3e61",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/diagnosis_135_stop/exact_contact_rejection.json": "d9acc8f101e42688773a8b31bd9a979ec46bed737384ccd360fc8e417429706e",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/diagnosis_135_stop/integrated_precise_retry.json": "5b289d4bf094f3b322afe21c6c2fd1d27a55ea0a7644a180825719ac3eb4506b",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_survivor_evaluation/summary.csv": "cb563b16dfe9117bea72ab227c87314b54a49825c93dcadc330896be9a9a1bbc",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_survivor_evaluation/evaluation_manifest.json": "60ac1d72202653b68ad685f3e44d952dc41e05175865f70631272896da79e2cc",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/diagnose_guard20_tangent_contact_stop.py": "f4a1e6d77517da16a38160e1e20cdffc449f51416d883fdb261d5e405a7aaaf5",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_survivor_evaluation/replay/dt1e-04/nf03/grid_swim3d.mp4": "188383c2b0d8f1cefa6d4ba2163af75d8a70d68787eaf9ffd0017b3b129620f4",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_survivor_evaluation/replay/dt1e-04/nf03/grid_projection2d.mp4": "10666469b838969131ab81feccd0f054299aa348dc7898d14c2a500856d6df7e",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/001_nf03_g1_guard20_torque_065/run/nf03_g1_guard20_torque_065/performance.json": "6e44d500ab157bb1f26169e4d70472135b9d76620b80abf722de885cf687d0c1",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/001_nf03_g1_guard20_torque_065/run/nf03_g1_guard20_torque_065/run_summary.json": "3d8922f12c9f873a22134202defda1e1c7118f95229793b8667905b7f29e544e",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/001_nf03_g1_guard20_torque_065/run/nf03_g1_guard20_torque_065/diagnostic_samples.csv": "cc97a44430acbb15c548ecbd964a24d29a4f34e1bea371f6100e6d696d6d10b1",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/002_nf03_g1_guard20_torque_100/run/nf03_g1_guard20_torque_100/performance.json": "c41bb5dfc7b76981de6e4ff54ac5f3960e407caccbad573525587226b7e7e57c",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/002_nf03_g1_guard20_torque_100/run/nf03_g1_guard20_torque_100/run_summary.json": "b9d42be41c5d49ed8b1f44c6d475108f5ef7922edd8b76bbe476f6ca22285817",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_mac40/children/002_nf03_g1_guard20_torque_100/run/nf03_g1_guard20_torque_100/diagnostic_samples.csv": "ef9d4b5b060b1538d5db25000f198af4d726d47b696445d090f7e321dad6aff8",
+    "outputs/2026-12-03/011610/issue263_weighted_step_screen/guard20_4us_spring_tangent_135_retry_plan.json": "d9b018eb50fce7a80ba80ad9a3cd5e49939ff7ad5480eaa774ecbf2f0b6596a9"
+  },
+  "high_drive_retest_preflight": {
+    "condition": "nf03_g1_guard20_torque_135",
+    "initial_clearance": "PASS"
+  }
+}

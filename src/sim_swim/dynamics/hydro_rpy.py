@@ -18,25 +18,35 @@ def compute_rpy_pair_mobility(
     The finite-size branch also makes this well defined at a bead centre.
     """
 
-    eye3 = np.eye(3, dtype=float)
+    return _pair_blocks(
+        np.asarray(displacement_m, dtype=float)[None, :], bead_radius_m, viscosity_Pa_s
+    )[0]
+
+
+def _pair_blocks(
+    displacements: np.ndarray, bead_radius_m: float, viscosity_Pa_s: float
+) -> np.ndarray:
+    """Evaluate the free-space RPY formula for a row of bead pairs."""
     a = max(float(bead_radius_m), 1e-12)
     eta = max(float(viscosity_Pa_s), 1e-12)
-    self_block = (1.0 / (6.0 * math.pi * eta * a)) * eye3
-    displacement = np.asarray(displacement_m, dtype=float)
-    dist = float(np.linalg.norm(displacement))
-    if dist < 1e-15:
-        return self_block
-    rhat = displacement / dist
-    rr = np.outer(rhat, rhat)
-    if dist >= 2.0 * a:
-        c1 = 1.0 / (8.0 * math.pi * eta * dist)
-        return c1 * (
-            (1.0 + (2.0 * a * a) / (3.0 * dist * dist)) * eye3
-            + (1.0 - (2.0 * a * a) / (dist * dist)) * rr
-        )
-    c2 = 1.0 / (6.0 * math.pi * eta * a)
-    return c2 * (
-        (1.0 - (9.0 * dist) / (32.0 * a)) * eye3 + (3.0 * dist / (32.0 * a)) * rr
+    # Match the scalar three-vector dot product used by np.linalg.norm(v).
+    distance = np.sqrt(np.vecdot(displacements, displacements))
+    coincident = distance < 1e-15
+    direction = displacements / np.where(coincident, 1.0, distance)[:, None]
+    outer = direction[:, :, None] * direction[:, None, :]
+
+    far = distance >= 2.0 * a
+    near_distance = np.where(coincident | far, 0.0, distance)
+    prefactor = np.full(distance.shape, 1.0 / (6.0 * math.pi * eta * a))
+    isotropic = 1.0 - 9.0 * near_distance / (32.0 * a)
+    axial = 3.0 * near_distance / (32.0 * a)
+
+    d = distance[far]
+    prefactor[far] = 1.0 / (8.0 * math.pi * eta * d)
+    isotropic[far] = 1.0 + (2.0 * a * a) / (3.0 * d * d)
+    axial[far] = 1.0 - (2.0 * a * a) / (d * d)
+    return prefactor[:, None, None] * (
+        isotropic[:, None, None] * np.eye(3) + axial[:, None, None] * outer
     )
 
 
@@ -56,27 +66,14 @@ def compute_rpy_mobility(
         mobility行列 H。shape=(3N,3N)
     """
 
-    n = int(positions_m.shape[0])
-    h = np.zeros((3 * n, 3 * n), dtype=float)
-    eye3 = np.eye(3, dtype=float)
-
-    a = max(bead_radius_m, 1e-12)
-    eta = max(viscosity_Pa_s, 1e-12)
-    self_block = (1.0 / (6.0 * math.pi * eta * a)) * eye3
-
+    n = len(positions_m)
+    h = np.empty((n, 3, n, 3), dtype=float)
+    blocks = h.swapaxes(1, 2)
+    # Keep temporary storage linear in bead count and compute each pair once.
     for i in range(n):
-        h[3 * i : 3 * i + 3, 3 * i : 3 * i + 3] = self_block
-
-    for i in range(n):
-        ri = positions_m[i]
-        for j in range(i + 1, n):
-            rj = positions_m[j]
-            rij = ri - rj
-            block = compute_rpy_pair_mobility(rij, a, eta)
-
-            i_slice = slice(3 * i, 3 * i + 3)
-            j_slice = slice(3 * j, 3 * j + 3)
-            h[i_slice, j_slice] = block
-            h[j_slice, i_slice] = block.T
-
-    return 0.5 * (h + h.T)
+        delta = np.asarray(positions_m[i] - positions_m[i:], dtype=float)
+        delta[0] = 0.0
+        row = _pair_blocks(delta, bead_radius_m, viscosity_Pa_s)
+        blocks[i, i:] = row
+        blocks[i:, i] = row.swapaxes(1, 2)
+    return h.reshape(3 * n, 3 * n)

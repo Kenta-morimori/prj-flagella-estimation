@@ -1,0 +1,12 @@
+schema_version: 1
+job_id: issue263_nf3_g1_smooth_contact_012s
+configs:
+- conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml
+conditions:
+- nf03_g1_smooth_guard60
+- nf03_g1_smooth_guard80
+- nf03_g1_smooth_guard60_contact160
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

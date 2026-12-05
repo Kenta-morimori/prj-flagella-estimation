@@ -1,0 +1,203 @@
+{
+  "reference_commit": "d00e46cb41a3f8fe46acf7be815092a42c0d328e",
+  "output_directory": "outputs/2026-12-01/025330/issue263_contact_search",
+  "sha256": {
+    "compare.py": "cdc5b3ba4c4148d80c0e25b1e1cd2056c2e2ff2e217ac7e23d8dafde27004f97",
+    "static_probe.py": "e1b8acb02802c1602d8fca1f3f6a21bfd86b605131d3e8e646b059fa39b432f6",
+    "reference_forces.py": "8711ba1f1587d448d0672b1d15a5aebc355cc3939b5bcbebfa69b5567b522df1",
+    "proposed_forces.py": "e88773764c143d11cf2203c7b4210b5640302dbec86d490705ea0b35bef27624",
+    "segment_contact_diagnostics.py": "809317a45cc75e2ee3f361f67d3f09a273e79d581500a93712f69107841a4c03",
+    "inputs.npz": "10aafca1d1b1753fcf9b8d5072cac3c9a7a7ed81967945caf8c5ea11c43a59e2",
+    "paired_results.json": "55d4f1063470d3037d2a27099de4424b124b63396d29110ce7f82162b46f8ead",
+    "nominal_replay.json": "98a8f3fdc229fea4e40ba529c0b931067f36f5a1675f6e0b7b8a417403ab0669",
+    "mac_static.json": "519bae819781baef522169589cc3dd121a85002adab4b0bc1f7eac6db65c92ad",
+    "cs10_static.json": "fe8766cb9fdf48c57d4bd4b3fb0db54ae23b7afbf17970ef43a35dd2bfeabe6c"
+  },
+  "mac_exhaustive": {
+    "phases_deg": [
+      0,
+      -5,
+      5
+    ],
+    "frames_ms": [
+      0,
+      4.096,
+      7.936,
+      8.192
+    ],
+    "total_distances": 46080,
+    "all_bounds_enclosed_exact_distance": true,
+    "all_force_arrays_and_step_telemetry_equal": true,
+    "travel_envelopes_per_pose": 3,
+    "all_ordered_selections_including_first_equal": true,
+    "nominal_at_7p936_ms": {
+      "previous_scalar_pairs": 222,
+      "new_scalar_pairs": 11
+    }
+  },
+  "static_force_and_telemetry": {
+    "repeats_per_host_case_method": 6,
+    "saved_poses": 12,
+    "compressed_probes": 3,
+    "hosts": {
+      "mac": {
+        "numpy": "2.4.1",
+        "force_and_diagnostics_equal": true,
+        "ordinary_median_ms": {
+          "baseline_ms": 5.326145488652401,
+          "new_ms": 1.100416760891676
+        },
+        "compressed_active_by_group": [
+          [
+            50,
+            0,
+            0
+          ],
+          [
+            50,
+            0,
+            0
+          ],
+          [
+            50,
+            0,
+            0
+          ]
+        ],
+        "compressed_median_ms": {
+          "baseline_ms": 6.10097948811017,
+          "new_ms": 2.5988119887188077
+        }
+      },
+      "cs10": {
+        "numpy": "2.2.6",
+        "force_and_diagnostics_equal": true,
+        "ordinary_median_ms": {
+          "baseline_ms": 10.354695143178105,
+          "new_ms": 2.403083723038435
+        },
+        "compressed_active_by_group": [
+          [
+            50,
+            0,
+            0
+          ],
+          [
+            50,
+            0,
+            0
+          ],
+          [
+            50,
+            0,
+            0
+          ]
+        ],
+        "compressed_median_ms": {
+          "baseline_ms": 11.222737608477473,
+          "new_ms": 5.176164209842682
+        }
+      }
+    }
+  },
+  "mac_integration": {
+    "paired_order": [
+      "previous,new",
+      "new,previous"
+    ],
+    "coordinates_and_dissipation_match_all_steps": true,
+    "windows": [
+      {
+        "deg": 0,
+        "start_ms": 0.0,
+        "steps": 64,
+        "baseline_s": [
+          0.807368999987375,
+          0.7936465830425732
+        ],
+        "optimized_s": [
+          0.39828154200222343,
+          0.39557062496896833
+        ],
+        "reduction": 0.504157126647816
+      },
+      {
+        "deg": 0,
+        "start_ms": 7.936,
+        "steps": 64,
+        "baseline_s": [
+          2.6714977090014145,
+          2.666941332980059
+        ],
+        "optimized_s": [
+          2.102095708018169,
+          2.177342458977364
+        ],
+        "reduction": 0.19837275777768748
+      },
+      {
+        "deg": -5,
+        "start_ms": 0.0,
+        "steps": 64,
+        "baseline_s": [
+          0.7897274999995716,
+          0.7866046249982901
+        ],
+        "optimized_s": [
+          0.38883883302332833,
+          0.39228874997934327
+        ],
+        "reduction": 0.5044650993179935
+      },
+      {
+        "deg": -5,
+        "start_ms": 7.936,
+        "steps": 64,
+        "baseline_s": [
+          2.709562541975174,
+          2.6846242919564247
+        ],
+        "optimized_s": [
+          2.230894500040449,
+          2.1436981249717064
+        ],
+        "reduction": 0.18901722174430202
+      },
+      {
+        "deg": 5,
+        "start_ms": 0.0,
+        "steps": 64,
+        "baseline_s": [
+          0.926241957989987,
+          0.8075035829679109
+        ],
+        "optimized_s": [
+          0.39495912502752617,
+          0.3948662499897182
+        ],
+        "reduction": 0.544439852124514
+      },
+      {
+        "deg": 5,
+        "start_ms": 7.936,
+        "steps": 64,
+        "baseline_s": [
+          2.844269792025443,
+          2.837411582993809
+        ],
+        "optimized_s": [
+          2.286055792006664,
+          2.3501657909946516
+        ],
+        "reduction": 0.18400535387544403
+      }
+    ],
+    "nominal_public_replay": {
+      "steps": 2048,
+      "saved_poses_including_initial": 257,
+      "matched_all": true,
+      "drag_difference_over_T_max": 0.0
+    }
+  },
+  "limitation": "cs10の同一姿勢で接触力・診断にかかる時間を比較した。長時間での接触発生頻度と積分費用は未計測。"
+}

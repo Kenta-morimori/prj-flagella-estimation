@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "scientific_acceptance": false,
+  "summary": "共通の束・回転解析に、遠位ビーズから測る後方位置、断面ごとの幅、相互角と後方角の同時達成率、各鎖の周期境界での束形状を追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["予約48・49のG1短期6条件はcs10で実行待ち。局所の保存姿勢は数周期の選定証拠には届かない。"],
+  "tests_reviewed": [
+    "全pytest、対象の束・周期・campaign統合試験、Ruff、git diff --checkを実行。",
+    "予約42・44・46の固定入力95ファイルのSHA-256を検証。既存の共通QCでFAILとなった予約42のJは解析から除外。",
+    "予約44・46の6条件について、既存の軸診断と共通する6,006保存時刻で幅、両角度、共通長と3条件の同時判定を照合。",
+    "上記6条件は0.65–1秒の各351姿勢すべてで全遠位ビーズが菌体後方にあり、束の3条件の同時達成はすべて0件。G1同軸の3位相は0–8.192 msの各257姿勢で同時達成。",
+    "既存の3.5秒3条件を含む計66の周期境界で寸法と角度の補間を検算。退化軸、逆向き軸、重なり不足、無効境界、座標系変換を試験。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/phase2/phase2_263_g1_pivot_screen.md", "docs/codex-runs/20261201_032700_phase2_issue263_distal_bundle/validation.json"],
+  "user_review_points": ["位置は最後方の菌体ビーズ中心を通る面に対する距離。後方位置、束形状と回転周期を個別に記録する。"],
+  "adr_required": false,
+  "adr_reason": "既定で無効の保存座標の補助解析を追加。従来の物理モデルと共通QCを使用。",
+  "commit_type": "analysis",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約48・49の短期完走後、全体と各40 ms窓の束形状、後方位置、前進、各鎖の正味回転、仕事収支と固定視点再生を確認する。"]
+}

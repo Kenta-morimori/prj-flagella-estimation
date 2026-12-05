@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "ばね剛性候補の2トルクが40 msを完走し、1.35倍の接触棄却を再現した。既存の精密な接触計算に切り替えて、同じ4 µsを受理した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "1.35倍は停止点からの1ステップで修正を検証した。初期姿勢からの40 ms再試験と長期検証は保留。",
+    "40 msを完走した0.65倍と1.00倍は緩和後の回転数に達していない。"
+  ],
+  "tests_reviewed": [
+    "0.65倍と1.00倍の各10,000ステップ、共通QC、固定視点再生、束と仕事収支。",
+    "1.35倍の2.608 msまでの座標を再現し、既存の精密な計算へ切り替えて4 µs後に受理。",
+    "接触、ねじり積分と設定に関する対象試験140件。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_105200_phase2_issue263_spring_tangent_contact_retry/evidence.json"
+  ],
+  "user_review_points": [
+    "完走した2条件の仕事収支、1.35倍の棄却理由、高精度計算での受理。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の精密な接触経路への切り替え対象を調整した。仕事整合性チェックと許容値を維持する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "1.35倍を初期姿勢から4 µs・40 msで再試験する。",
+    "3条件の束、材料回転、仕事収支、計算時間を同じ基準で照合する。"
+  ]
+}

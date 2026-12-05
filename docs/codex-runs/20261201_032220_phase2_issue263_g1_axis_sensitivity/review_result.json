@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "scientific_acceptance": false,
+  "summary": "G1同軸配置の保存座標で遠位の主成分軸とねじ軸を照合し、駆動時の束幅増加を断面別、鎖間距離別に定量化した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["局所の最大時刻は16.128 ms。0.12秒での幅・形状・持続回転は予約49で確認する。"],
+  "tests_reviewed": [
+    "入力7アーカイブと駆動分岐4本の時刻ファイルのSHA-256を以前のレビュー記録と照合。",
+    "初期3条件・各257保存姿勢のPCA最大幅を以前の集計と照合。適切な回転と並進を加えた終端座標で両軸の距離・角度の一致を検算。",
+    "両軸の各断面で3組の鎖間距離の二乗和とRMS広がりの等式を確認。固定2断面が各保存姿勢で全鎖の共通区間内に入ることを検証。",
+    "駆動継続・停止の同一開始姿勢、観測時刻、4 µsと2 µsの対応を確認。証拠JSONを再生成してgit diff --checkを実行。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/phase2/phase2_263_g1_coaxial_slot2.md", "docs/codex-runs/20261201_032220_phase2_issue263_g1_axis_sensitivity/axis_evidence.json"],
+  "user_review_points": ["PCAとねじ軸の適合範囲、短い区間における菌体側と先端側の幅変化。"],
+  "adr_required": false,
+  "adr_reason": "既存シミュレーションの保存姿勢に対する補助診断。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約49の0.12秒で断面別の広がりと再収束の有無を、判定時間窓、束の後方位置、回転、前進と併せて確認する。"]
+}

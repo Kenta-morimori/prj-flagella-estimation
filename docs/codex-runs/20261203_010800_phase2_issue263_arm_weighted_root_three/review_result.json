@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "既存の力腕による重み付けを根元3点への局所化で利用可能にし、力と菌体反力を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "局所試作は2 µs刻みの8 msで、材料回転は0.049～0.057周。24 msの既存入口試験は進行中。"
+  ],
+  "tests_reviewed": [
+    "固定重み、力腕重みの双方について、初期と変形姿勢で根元3点への力、全トルク、菌体反力、合力を確認した。",
+    "予約53の12保存姿勢で、通常の力計算を独立な式から組み立てた力と比較した。力成分の最大差は6.39e-26 N。",
+    "8 msの局所試作で共通QC、材料回転、束長、仕事収支を確認した。",
+    "根元局所化、frame drive、束配置、設定の対象テスト137件。",
+    "Ruff check、Ruff format、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261203_010800_phase2_issue263_arm_weighted_root_three/evidence.json"
+  ],
+  "user_review_points": ["重み付けと局所化を組み合わせたときの駆動・反力と、8 msの束を照合する。"],
+  "adr_required": false,
+  "adr_reason": "pendingモデルで2つの既存設定を併用できるようにする。canonicalの設定と出力契約は維持する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["24 msの局所結果から次の短期比較の時間刻みと条件を確定する。"]
+}

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "成立済みの束からの5点配分移行と、次の起動トルク比較を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "20 msは成立後からの局所再生。初期姿勢や複数周期を確認する短期計算の結果は別途扱う。"
+  ],
+  "tests_reviewed": [
+    "6窓の端点座標、共通QC、力配分でのトルク、5000ステップ、2本の遠位回転と共通区間。",
+    "起動時の40・80 msの事前検査と2ワーカーの出力分離。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_165229_phase2_issue263_motor_support_after_bundle/evidence.json"
+  ],
+  "user_review_points": [
+    "80 nm条件の最後の5 msで2本とも進む遠位回転。"
+  ],
+  "adr_required": false,
+  "adr_reason": "現行設定の範囲内で調べる未採択試験。",
+  "commit_type": "complete",
+  "commit_hash": "6f30bcf1cd4d5c3651ae3443b07f4c25d5f08f8e",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "初期状態から起動トルクを40 msまたは80 msで増やし、既存の急な起動との差を確認する。"
+  ]
+}

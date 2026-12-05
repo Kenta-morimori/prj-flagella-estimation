@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "固定1 µsの10 nm補正0°を168 msまで進め、全保存姿勢で後方束が残り、2本目が開始から1周したことを確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "168 msで3本目は0.889周。緩和後の3本の完全回転、初期位相を変えた長い比較、正式な0.12秒の同刻み2条件比較は保留。"
+  ],
+  "tests_reviewed": [
+    "固定1 µsの12,000ステップ、共通QC、156 ms保存状態の完全一致、全4,201保存姿勢と幅・長さ・角度・鎖間距離、仕事収支。",
+    "材料回転の1周到達と保存姿勢、合否外の符号付き軸変位。",
+    "0.12秒の2条件の初期離隔と個別出力をdry-runで確認、SHA-256と差分チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_075602_phase2_issue263_guard_168ms/evidence.json"
+  ],
+  "user_review_points": [
+    "2本目が1周した時点、3本目を含む遠位軸間距離の変化、168 msの束長。",
+    "緩和後の周期判定が保留であること。"
+  ],
+  "adr_required": false,
+  "adr_reason": "同じモデルとソルバーによる保存状態からの続行で、物理実装の変更はない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "192 msまで進め、3本目が1周する前後で連続束と鎖間距離を確認する。",
+    "正式な0.12秒の同刻み比較と、複数周・初期位相摂動後の束を引き続き評価する。"
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "method": "body-registered signed curvature-marker angle after shortest transport of the oriented local screw axis from each four consecutive distal beads. Independent of chain-wide rigid-fit projection. Local phase only; not proof of complete periodic swimming.",
+  "acceptance_gate": false,
+  "source_directory": "outputs/2026-12-01/012000/issue263_material_rotation",
+  "source": {
+    "runtime_commit": "43bb6cd6bce15e68b05b57af495029c343b60bd8",
+    "historical_commit": "59890c05460ba3032d50813afaa488ed3440f271",
+    "scope": "offline material rotation",
+    "artifacts": {
+      "compare.py": "63f18f6cdea2ada416bc45bee39e8b8b57e038b3bac2de26c5f3e7d309653d8c",
+      "phase_check.json": "41e1cbb04d7741d7a9221bbd7f409da987337f05a45d6d016fedd9dbe3cc836c",
+      "run.log": "84fbf0399e91984c114268b5313aae88728708fee47ebea0b4a130ba7b67d20f"
+    },
+    "source_sha256": {
+      "outputs/2026-12-01/005613/issue263_single_phase/free_public_0.npz": "d45d06bd35f28f83c2649b7a3a2a59fb16ddde45910e6dcdfd07c5cf23fc348e",
+      "outputs/2026-12-01/005613/issue263_single_phase/free_public_0.json": "f605197efaa9d54a8cbc6567dd6379a1913165038cae072011c18e4a0d487449",
+      "outputs/2026-12-01/005613/issue263_single_phase/free_public_-5.npz": "ab0b90e70744d54676f3e2aa46cd302c7b42899c7738a59c89009d4e13290131",
+      "outputs/2026-12-01/005613/issue263_single_phase/free_public_-5.json": "09595fae241452cbf3eb3783081898bc0c48bb594d5fcd0fafb393efaea80a81",
+      "outputs/2026-12-01/005613/issue263_single_phase/free_public_5.npz": "2eb930ef5e1ccfa133fc6e059c1f31a04f3360ed38d1cbe123b1160ed43fbad1",
+      "outputs/2026-12-01/005613/issue263_single_phase/free_public_5.json": "c76072a233f877ca37aac2e28f54327ceb76dd2e364269742f22d2bb7770e47d",
+      "outputs/2026-11-11/181925/issue263_main42_review/portable/campaign/conditions/nf03__slots024__R_clearance_control/state_archive.npz": "387ae20963c4f5a25dd79e006d486d9cc9de7c58a21a1a4b339b31bfc24026d7",
+      "outputs/2026-11-11/181925/issue263_main42_review/portable/campaign/conditions/nf03__slots024__R_clearance_control/rotation_diagnostics.csv": "213758c8ed065dac02c2a7ed770aff915d19dfaf653afd00914524f54f3646ef",
+      "outputs/2026-11-11/181925/issue263_main42_review/portable/campaign/conditions/nf03__slots024__D_clearance_vector/state_archive.npz": "445842f748091aff75dbc39cb7515b8f46790d5c8d676127632d0ec2c60b8cff",
+      "outputs/2026-11-11/181925/issue263_main42_review/portable/campaign/conditions/nf03__slots024__D_clearance_vector/rotation_diagnostics.csv": "69e7c466239288ce7e66af1e849c22c85119f0899c5a0b49336c01c0729049df",
+      "outputs/2026-11-11/181925/issue263_main42_review/portable/campaign/conditions/nf03__slots024__DJ_combined/state_archive.npz": "23651feb3deb6aa87bb872dfaa70e6803ea110a9411cf203def8b32f777845d7",
+      "outputs/2026-11-11/181925/issue263_main42_review/portable/campaign/conditions/nf03__slots024__DJ_combined/rotation_diagnostics.csv": "13ebf1871edaba333ca85d258cf6d9f61a23d4f994780b3163669174071b7c1d"
+    }
+  },
+  "coaxial_local_8192us": [
+    {
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "samples": 257,
+      "body_material_deg": 3.8442706089518737,
+      "marker_resampling_max_difference_deg": 3.652000333964622e-05,
+      "flags": [
+        {
+          "online_deg": 13.312006867238145,
+          "marker_deg_min": 13.93566551637021,
+          "marker_deg_max": 14.394865673878302,
+          "min_interval_deg": 0.04609906096793262
+        },
+        {
+          "online_deg": 14.321253851503586,
+          "marker_deg_min": 14.542979331919666,
+          "marker_deg_max": 15.156794815031926,
+          "min_interval_deg": 0.056145424306997344
+        },
+        {
+          "online_deg": 12.958586497389657,
+          "marker_deg_min": 13.606053254034157,
+          "marker_deg_max": 13.909080761460078,
+          "min_interval_deg": 0.05145745734786675
+        }
+      ]
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "samples": 257,
+      "body_material_deg": 3.839936548324072,
+      "marker_resampling_max_difference_deg": 3.6052952586018705e-05,
+      "flags": [
+        {
+          "online_deg": 13.303635128343068,
+          "marker_deg_min": 13.930296060443922,
+          "marker_deg_max": 14.353986399930916,
+          "min_interval_deg": 0.04609495340238609
+        },
+        {
+          "online_deg": 14.357129694806416,
+          "marker_deg_min": 14.582325884813475,
+          "marker_deg_max": 15.196257193883008,
+          "min_interval_deg": 0.05608821458044585
+        },
+        {
+          "online_deg": 12.972850550375584,
+          "marker_deg_min": 13.550816328247798,
+          "marker_deg_max": 13.923433940657565,
+          "min_interval_deg": 0.051009621155581136
+        }
+      ]
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "samples": 257,
+      "body_material_deg": 3.847843393160445,
+      "marker_resampling_max_difference_deg": 3.660531366911357e-05,
+      "flags": [
+        {
+          "online_deg": 13.309378490217235,
+          "marker_deg_min": 13.929316295307071,
+          "marker_deg_max": 14.424777940024846,
+          "min_interval_deg": 0.04611392952460195
+        },
+        {
+          "online_deg": 14.261774821417363,
+          "marker_deg_min": 14.478105867344116,
+          "marker_deg_max": 15.127043084275774,
+          "min_interval_deg": 0.055904309276326024
+        },
+        {
+          "online_deg": 12.9259853657465,
+          "marker_deg_min": 13.645573964712874,
+          "marker_deg_max": 13.875903533783104,
+          "min_interval_deg": 0.05179672228605786
+        }
+      ]
+    }
+  ],
+  "rigid_calibration": [
+    {
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "true_deg_per_step": 1,
+      "chain_clock_per_turn_deg": 359.2796468205979,
+      "marker_per_turn_deg": [
+        359.9999999999999,
+        360.00000000000006,
+        360.0,
+        359.99999999999983,
+        359.99999999999994
+      ],
+      "chain_pca_screw_angle_deg": 3.6251965918646594
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "true_deg_per_step": 1,
+      "chain_clock_per_turn_deg": 359.2796468205995,
+      "marker_per_turn_deg": [
+        359.9999999999999,
+        360.0,
+        360.00000000000017,
+        359.9999999999999,
+        359.99999999999994
+      ],
+      "chain_pca_screw_angle_deg": 3.6251965918396087
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "true_deg_per_step": 1,
+      "chain_clock_per_turn_deg": 359.2796468205977,
+      "marker_per_turn_deg": [
+        359.99999999999983,
+        360.00000000000006,
+        359.99999999999994,
+        359.99999999999983,
+        359.9999999999999
+      ],
+      "chain_pca_screw_angle_deg": 3.625196591843029
+    }
+  ],
+  "reservation42_full_3p5s": [
+    {
+      "condition": "nf03__slots024__R_clearance_control",
+      "samples": 3501,
+      "body_turns": 0.4818511932463709,
+      "flags": [
+        {
+          "whole_deg": 1736.244962504946,
+          "whole_clock": null,
+          "marker_deg_range": [
+            1789.0151257365767,
+            1795.4112437247747
+          ],
+          "marker_post_relax_cycles": [
+            null,
+            null,
+            2,
+            2,
+            2
+          ],
+          "marker_last_six_cv": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "all_distal_last_cycle_rms_um": [
+            null,
+            null,
+            0.43802337650369055,
+            0.43653880461045025,
+            0.4373519071902781
+          ]
+        },
+        {
+          "whole_deg": 1814.771175121279,
+          "whole_clock": null,
+          "marker_deg_range": [
+            1862.2828177920155,
+            1868.6032748847028
+          ],
+          "marker_post_relax_cycles": [
+            null,
+            null,
+            3,
+            3,
+            3
+          ],
+          "marker_last_six_cv": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "all_distal_last_cycle_rms_um": [
+            null,
+            null,
+            0.7148340343770471,
+            0.712750518574526,
+            0.7142328400083933
+          ]
+        },
+        {
+          "whole_deg": 1645.9101008558273,
+          "whole_clock": null,
+          "marker_deg_range": [
+            1702.4504217251617,
+            1705.9296156343926
+          ],
+          "marker_post_relax_cycles": [
+            null,
+            null,
+            2,
+            2,
+            2
+          ],
+          "marker_last_six_cv": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "all_distal_last_cycle_rms_um": [
+            null,
+            null,
+            0.426106545967341,
+            0.4273751144463839,
+            0.4268036276758036
+          ]
+        }
+      ]
+    },
+    {
+      "condition": "nf03__slots024__D_clearance_vector",
+      "samples": 3501,
+      "body_turns": 0.5100678721649387,
+      "flags": [
+        {
+          "whole_deg": 1792.675036889858,
+          "whole_clock": {
+            "turns_after_first_two": 2,
+            "all_distal_same_phase_rms_um": [
+              0.27245430256508213,
+              0.21722556364081058
+            ],
+            "last_six_cv": null
+          },
+          "marker_deg_range": [
+            1819.1930240254876,
+            1825.3601756153967
+          ],
+          "marker_post_relax_cycles": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "marker_last_six_cv": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "all_distal_last_cycle_rms_um": [
+            0.18610631141818218,
+            0.18666746683934984,
+            0.18694414071511892,
+            0.18720053761932387,
+            0.18891641897142317
+          ]
+        },
+        {
+          "whole_deg": 1792.3332984497338,
+          "whole_clock": {
+            "turns_after_first_two": 2,
+            "all_distal_same_phase_rms_um": [
+              0.27263784832849103,
+              0.21764864338750045
+            ],
+            "last_six_cv": null
+          },
+          "marker_deg_range": [
+            1818.7806659009063,
+            1825.053345107636
+          ],
+          "marker_post_relax_cycles": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "marker_last_six_cv": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "all_distal_last_cycle_rms_um": [
+            0.18591211525305507,
+            0.18668628384339794,
+            0.1870448803009692,
+            0.18727244519511188,
+            0.1892281800954457
+          ]
+        },
+        {
+          "whole_deg": 1791.9729176954884,
+          "whole_clock": {
+            "turns_after_first_two": 2,
+            "all_distal_same_phase_rms_um": [
+              0.2725173325691187,
+              0.2180451122524251
+            ],
+            "last_six_cv": null
+          },
+          "marker_deg_range": [
+            1818.4410030070082,
+            1824.704592487075
+          ],
+          "marker_post_relax_cycles": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "marker_last_six_cv": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "all_distal_last_cycle_rms_um": [
+            0.18622713089043083,
+            0.18740523749103538,
+            0.18785585019236606,
+            0.188011146540119,
+            0.1903360902736251
+          ]
+        }
+      ]
+    },
+    {
+      "condition": "nf03__slots024__DJ_combined",
+      "samples": 3501,
+      "body_turns": 0.9021859721102791,
+      "flags": [
+        {
+          "whole_deg": 2789.0434808853997,
+          "whole_clock": {
+            "turns_after_first_two": 5,
+            "all_distal_same_phase_rms_um": [
+              0.3306496903197002,
+              0.373846958415941,
+              0.4683745838776149,
+              0.5648009082473043,
+              0.4385091916982463
+            ],
+            "last_six_cv": null
+          },
+          "marker_deg_range": [
+            2927.4050248787707,
+            2934.018759230152
+          ],
+          "marker_post_relax_cycles": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "marker_last_six_cv": [
+            0.08814976483859041,
+            0.08838928621966524,
+            0.08825729669001725,
+            0.08832470723888762,
+            0.08836555345593401
+          ],
+          "all_distal_last_cycle_rms_um": [
+            0.20745935144186037,
+            0.2099914380530345,
+            0.20304554123715934,
+            0.20623472552796712,
+            0.20585375623117133
+          ]
+        },
+        {
+          "whole_deg": 3173.2551115749443,
+          "whole_clock": {
+            "turns_after_first_two": 6,
+            "all_distal_same_phase_rms_um": [
+              0.3099363622511142,
+              0.29176478168721615,
+              0.30386800654202784,
+              0.26450602718363636,
+              0.2830622064767587,
+              0.6257239607968751
+            ],
+            "last_six_cv": 0.06538550273525555
+          },
+          "marker_deg_range": [
+            3284.0652143958505,
+            3292.476812960754
+          ],
+          "marker_post_relax_cycles": [
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "marker_last_six_cv": [
+            0.08954502659520809,
+            0.09202255011665077,
+            0.09256017322701793,
+            0.09313426369736472,
+            0.09291519954024291
+          ],
+          "all_distal_last_cycle_rms_um": [
+            0.24783027383571216,
+            0.2422989050027861,
+            0.2295525397791475,
+            0.23889027714644162,
+            0.23836155916459043
+          ]
+        },
+        {
+          "whole_deg": 3550.287737067108,
+          "whole_clock": {
+            "turns_after_first_two": 7,
+            "all_distal_same_phase_rms_um": [
+              0.28060985914081527,
+              0.3016895869963758,
+              0.41204324324100317,
+              0.6334810436756434,
+              0.3220568825587896,
+              0.3569182647523069,
+              0.6569290161768961
+            ],
+            "last_six_cv": 0.05652756238395463
+          },
+          "marker_deg_range": [
+            3641.8196892568812,
+            3646.3722504152406
+          ],
+          "marker_post_relax_cycles": [
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "marker_last_six_cv": [
+            0.07803550661988186,
+            0.07832295818125658,
+            0.07838294280846517,
+            0.07886813254558803,
+            0.07906074032896485
+          ],
+          "all_distal_last_cycle_rms_um": [
+            0.25698073908914676,
+            0.25492311689593833,
+            0.25207010388929746,
+            0.25513935806002225,
+            0.2537340503728313
+          ]
+        }
+      ]
+    }
+  ],
+  "DJ_change_from_1_to_2ms_sampling_deg_max": 0.00747696017697308
+}

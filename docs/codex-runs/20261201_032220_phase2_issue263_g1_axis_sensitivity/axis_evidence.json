@@ -1,0 +1,295 @@
+{
+  "scope": "Saved local coaxial G1 trajectories, per-flag distal bead 3 through tip. No new simulation.",
+  "input_archives_with_prior_hashes": 7,
+  "initial_and_extended": [
+    {
+      "phase_deg": 0,
+      "interval": "initial_8p192ms",
+      "frames": 257,
+      "PCA": [
+        0.27037878538219523,
+        1.576024023676398,
+        2.188577066501388,
+        257
+      ],
+      "screw": [
+        0.2710583439962026,
+        1.5836348580697988,
+        0.9170837823757241,
+        257,
+        5.014886084181038
+      ]
+    },
+    {
+      "phase_deg": 0,
+      "interval": "driven_7p936_to_16p128ms",
+      "frames": 257,
+      "PCA": [
+        0.27942585391714186,
+        3.153329536310472,
+        2.611027458854709,
+        257
+      ],
+      "screw": [
+        0.2807798116080453,
+        3.144163093137294,
+        1.9275443084915032,
+        257,
+        7.366841798951056
+      ]
+    },
+    {
+      "phase_deg": -5,
+      "interval": "initial_8p192ms",
+      "frames": 257,
+      "PCA": [
+        0.26901740506084015,
+        1.5601224075494102,
+        2.22655760997651,
+        257
+      ],
+      "screw": [
+        0.27097073834759466,
+        1.5536027654371518,
+        0.9469604344981146,
+        257,
+        5.294238505571937
+      ]
+    },
+    {
+      "phase_deg": 5,
+      "interval": "initial_8p192ms",
+      "frames": 257,
+      "PCA": [
+        0.27195269499764746,
+        1.597640688713238,
+        2.1458601286623344,
+        257
+      ],
+      "screw": [
+        0.2711833549695649,
+        1.6073875706091278,
+        0.885560788277272,
+        257,
+        4.735618455814283
+      ]
+    }
+  ],
+  "axis_summary_columns": [
+    "maximum width (um)",
+    "maximum inter-axis angle (deg)",
+    "maximum rear angle (deg)",
+    "frames inside all three limits",
+    "screw only: maximum rigid-step RMS residual (nm)"
+  ],
+  "paired_7p936ms_fork_by_step_us": {
+    "4": {
+      "pca": {
+        "on": {
+          "common_interval_width_at_start_um": [
+            0.2701522919990303,
+            0.2626093034695788
+          ],
+          "width_at_3p968_ms_um": [
+            0.2741200074372392,
+            0.2616556697077203
+          ],
+          "body_fixed_10_and_90pct_width_change_nm": [
+            3.0667500043836116,
+            -0.8817754532869926
+          ],
+          "width_at_8p192_ms_um": [
+            0.27942585391714186,
+            0.26070374162651666
+          ],
+          "proximal_pair_spacing_change_nm": [
+            9.992515116398536,
+            5.989144647901512,
+            3.9402397540556633
+          ],
+          "proximal_squared_width_change_shares": [
+            0.5441782922422825,
+            0.2949675007810161,
+            0.16085420697670133
+          ]
+        },
+        "off": {
+          "common_interval_width_at_start_um": [
+            0.2701522919990303,
+            0.2626093034695788
+          ],
+          "width_at_3p968_ms_um": [
+            0.2700919169240744,
+            0.2627986721313889
+          ],
+          "body_fixed_10_and_90pct_width_change_nm": [
+            -0.05803904948475935,
+            0.1443285718153442
+          ]
+        }
+      },
+      "screw": {
+        "on": {
+          "common_interval_width_at_start_um": [
+            0.270801772404209,
+            0.2624018149465954
+          ],
+          "width_at_3p968_ms_um": [
+            0.27518264016550914,
+            0.2611038642134924
+          ],
+          "body_fixed_10_and_90pct_width_change_nm": [
+            3.474420605939943,
+            -1.1076573427060143
+          ],
+          "width_at_8p192_ms_um": [
+            0.28077981160804527,
+            0.2598140271378761
+          ],
+          "proximal_pair_spacing_change_nm": [
+            10.633432842569345,
+            7.010541467024456,
+            4.404290646347508
+          ],
+          "proximal_squared_width_change_shares": [
+            0.5240082394209812,
+            0.3134796681286728,
+            0.16251209245034606
+          ]
+        },
+        "off": {
+          "common_interval_width_at_start_um": [
+            0.270801772404209,
+            0.2624018149465954
+          ],
+          "width_at_3p968_ms_um": [
+            0.27129160636240146,
+            0.26217493983992235
+          ],
+          "body_fixed_10_and_90pct_width_change_nm": [
+            0.3989607913829074,
+            -0.17118950055200477
+          ]
+        }
+      }
+    },
+    "2": {
+      "pca": {
+        "on": {
+          "common_interval_width_at_start_um": [
+            0.2701522919990303,
+            0.2626093034695788
+          ],
+          "width_at_3p968_ms_um": [
+            0.27412010581289037,
+            0.2616555792758815
+          ],
+          "body_fixed_10_and_90pct_width_change_nm": [
+            3.066830922127617,
+            -0.8818465762910899
+          ],
+          "width_at_8p192_ms_um": [
+            0.2794260609878364,
+            0.26070353551138975
+          ],
+          "proximal_pair_spacing_change_nm": [
+            9.99275472294947,
+            5.989240772233839,
+            3.940411331588123
+          ],
+          "proximal_squared_width_change_shares": [
+            0.5441778733470877,
+            0.29496489787636365,
+            0.1608572287765487
+          ]
+        },
+        "off": {
+          "common_interval_width_at_start_um": [
+            0.2701522919990303,
+            0.2626093034695788
+          ],
+          "width_at_3p968_ms_um": [
+            0.270091918680175,
+            0.26279865468174013
+          ],
+          "body_fixed_10_and_90pct_width_change_nm": [
+            -0.05803731146963864,
+            0.14431451227947534
+          ]
+        }
+      },
+      "screw": {
+        "on": {
+          "common_interval_width_at_start_um": [
+            0.270801772404209,
+            0.2624018149465954
+          ],
+          "width_at_3p968_ms_um": [
+            0.2751827248955836,
+            0.2611037889471894
+          ],
+          "body_fixed_10_and_90pct_width_change_nm": [
+            3.4744905798262393,
+            -1.1077166750094736
+          ],
+          "width_at_8p192_ms_um": [
+            0.28077998430848344,
+            0.25981385741545987
+          ],
+          "proximal_pair_spacing_change_nm": [
+            10.633623592738118,
+            7.010626244407236,
+            4.404457300326681
+          ],
+          "proximal_squared_width_change_shares": [
+            0.5240075175662329,
+            0.31347737500452,
+            0.1625151074292471
+          ]
+        },
+        "off": {
+          "common_interval_width_at_start_um": [
+            0.270801772404209,
+            0.2624018149465954
+          ],
+          "width_at_3p968_ms_um": [
+            0.2712915219620932,
+            0.26217499339379857
+          ],
+          "body_fixed_10_and_90pct_width_change_nm": [
+            0.3988912072128703,
+            -0.17114917733374035
+          ]
+        }
+      }
+    }
+  },
+  "plane_near_far_order": [
+    "proximal",
+    "distal"
+  ],
+  "pair_order": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "output_dir": "outputs/2026-12-01/032220/issue263_g1_axis_sensitivity",
+  "files_sha256": {
+    "package.py": "25eeee31eea9eba90b670e7f2a6035f4f954ce4e0fae18230f4726d52046a17c",
+    "sections.py": "4ff2d2fb0e0f8de112d60877dcbd2a7e59758a8a442f790f1a033ef9d1dddf42",
+    "result.json": "26d062f869771fee4955f3944317175bb01c7790e1aa833a8985d851befb2f4b",
+    "fixed_planes.json": "e434fbbda9d47dedf7d691f4cfa4935dc15e8e56e61db0ece2cbf35405e42661",
+    "fixed_planes.py": "5e3027425dca8be5236e6c06af4b5adb7023ba7a082d159c3e3a85c4a73c5f52",
+    "sections.json": "c13a936ba4080d8fa5404ac05d6de3ee461a59a52a90cf565e22fc49584ba106",
+    "axis_check.py": "2d6ba581911da96b9f07efa13bd99b17463567c026653b15300aa95f5c899261"
+  }
+}

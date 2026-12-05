@@ -1,0 +1,86 @@
+{
+  "scope": "Read saved trajectories using the common bundle criteria; no simulation.",
+  "source_issue": 263,
+  "reservation_42": {
+    "nf03__slots024__R_clearance_control": {
+      "status": "misses_provisional_criterion",
+      "evaluation_window_s": [
+        1.3637138701566243,
+        3.5000000000712457
+      ],
+      "resolved_complete_turns": [
+        2,
+        3,
+        2
+      ],
+      "fraction_supported_by_both_poses": 0.0,
+      "fraction_including_transitions": 0.0,
+      "longest_opening_supported_by_both_poses_s": 2.1362861299146214,
+      "longest_opening_including_transitions_s": 2.1362861299146214
+    },
+    "nf03__slots024__D_clearance_vector": {
+      "status": "misses_provisional_criterion",
+      "evaluation_window_s": [
+        1.202668544561018,
+        3.5000000000712457
+      ],
+      "resolved_complete_turns": [
+        2,
+        2,
+        2
+      ],
+      "fraction_supported_by_both_poses": 0.0,
+      "fraction_including_transitions": 0.0,
+      "longest_opening_supported_by_both_poses_s": 2.2973314555102275,
+      "longest_opening_including_transitions_s": 2.2973314555102275
+    },
+    "nf03__slots024__DJ_combined": {
+      "status": "misses_provisional_criterion",
+      "evaluation_window_s": [
+        0.6436296886400825,
+        3.5000000000712457
+      ],
+      "resolved_complete_turns": [
+        5,
+        6,
+        7
+      ],
+      "fraction_supported_by_both_poses": 0.0,
+      "fraction_including_transitions": 0.0,
+      "longest_opening_supported_by_both_poses_s": 2.856370311431163,
+      "longest_opening_including_transitions_s": 2.856370311431163
+    }
+  },
+  "nonhex_2010_control": {
+    "status": "misses_provisional_criterion",
+    "evaluation_window_s": [
+      1.3015842249476872,
+      5.000040000009312
+    ],
+    "resolved_complete_turns": [
+      9,
+      9,
+      9
+    ],
+    "fraction_supported_by_both_poses": 0.0,
+    "fraction_including_transitions": 0.0,
+    "longest_opening_supported_by_both_poses_s": 3.6984557750616247,
+    "longest_opening_including_transitions_s": 3.6984557750616247
+  },
+  "nonhex_existing_fields_match": true,
+  "guard60_three_short_trajectories_exact_assessment_match": true,
+  "guard60_statuses": {
+    "nf03_g1_guard60_slot2_zero": "pending_turn_coverage",
+    "nf03_g1_guard60_slot2_minus5": "pending_turn_coverage",
+    "nf03_g1_guard60_slot2_plus5": "pending_turn_coverage"
+  },
+  "reservation_42_run_manifest_sha256": "948595a293661a54c373467f372b9e3eb2c12e60ef05e026e570dec01833309f",
+  "nonhex_control_archive_sha256": "1b0fca8fe633ce13114a4173c2068aeacd04f913485561070a5b7b96d0806394",
+  "outputs_sha256": {
+    "outputs/2026-12-03/115600/issue263_cycle_openings/reservation42/bundle_persistence.json": "f70c85fb0c274c0300b018f19df3e1e29b531e54b0e70556ff6208800f92ff7d",
+    "outputs/2026-12-03/115600/issue263_cycle_openings/nonhex_control/comparison.json": "feaeae301b667d55e9e42a93501a13cc403a7d6e1a976b642c7692ee6c857126",
+    "outputs/2026-12-03/115600/issue263_cycle_openings/guard60/bundle_persistence.json": "e88cf527e33ed7f036d21995e15b702b6a341efcb7aeadf27d9ddd69cb8cbfca",
+    "outputs/2026-12-03/115600/issue263_cycle_openings/reservation42/manifest.json": "5d4105812a6e94260b83f3300ec20d17bda23d37b309d747f6622829bda91dc6",
+    "outputs/2026-12-03/115600/issue263_cycle_openings/guard60/manifest.json": "c421319740b60be9a4ec7acec54f40764b67e2690c9910de92be4f978e837c6f"
+  }
+}

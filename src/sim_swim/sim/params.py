@@ -8,6 +8,8 @@ from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any
 
+from sim_swim.dynamics.forces import ROOT_MOTOR_SUPPORT_COUNTS
+
 K_B = 1.380649e-23
 DT_STAR_TARGET = 1.0e-3
 MOTOR_LOCAL_SCALE_DEFAULT = 1.0
@@ -16,6 +18,8 @@ MOTOR_FORCE_DISTRIBUTIONS = frozenset(
     {
         "triplet",
         "hook_coupled_body_reaction",
+        "effective_vector_torque",
+        "relative_phase_work",
         "root_torque_segment_couples",
         "root_torque_axis_projection",
     }
@@ -85,6 +89,33 @@ def _get(raw: dict[str, Any], key: str, default: Any) -> Any:
     """辞書から値を取得し、None/空文字はデフォルトへ置換する。"""
     val = raw.get(key, default)
     return default if val in (None, "") else val
+
+
+def _ordered_time_changes(
+    raw: object, key: str, value_keys: tuple[str, ...]
+) -> tuple[tuple[float, dict[str, Any]], ...]:
+    if raw is None:
+        return ()
+    if not isinstance(raw, (list, tuple)):
+        raise ValueError(f"{key} requires a sequence of time changes")
+    changes = []
+    previous_time = 0.0
+    for entry in raw:
+        if not isinstance(entry, dict) or set(entry) - {"time_s", *value_keys}:
+            raise ValueError(f"{key} contains an invalid change")
+        time_s = entry.get("time_s")
+        if (
+            not isinstance(time_s, (int, float))
+            or isinstance(time_s, bool)
+            or not math.isfinite(time_s)
+            or time_s <= previous_time
+        ):
+            raise ValueError(
+                f"{key} times must be positive, finite and strictly increasing"
+            )
+        changes.append((float(time_s), entry))
+        previous_time = time_s
+    return tuple(changes)
 
 
 def _state_angles(
@@ -392,6 +423,11 @@ class FlagellumParams:
     initial_helix_axis_from_rear_deg: float | None = None
     initial_hook_force_neutral: bool = False
     initial_hook_body_axis_perpendicular: bool = False
+    initial_bundle_mode: str = "none"
+    initial_bundle_state_path: str | None = None
+    initial_bundle_state_sha256: str | None = None
+    initial_phase_offsets_deg: tuple[float, ...] | None = None
+    initial_root_tangent_angle_deg: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -399,6 +435,12 @@ class FluidParams:
     """流体設定。"""
 
     viscosity_Pa_s: float = 1.0e-3
+
+
+@dataclass(frozen=True)
+class MotorPlacementChange:
+    time_s: float
+    placement: str
 
 
 @dataclass(frozen=True)
@@ -414,6 +456,14 @@ class MotorParams:
     body_reaction_support: str = "all_body"
     attach_frame_reaction: str = "legacy"
     segment_torque_correction: str = "none"
+    segment_torque_distribution: str = "fixed_weights"
+    segment_torque_lever_guard_m: float = 0.0
+    segment_force_placement: str = "distributed"
+    segment_force_placement_after: str | None = None
+    segment_force_placement_switch_s: float | None = None
+    segment_force_placement_schedule: tuple[MotorPlacementChange, ...] = ()
+    root_three_distributed_fraction: float = 0.0
+    root_three_proximal_five_fraction: float = 0.0
     torque_distribution_profile: str = MOTOR_TORQUE_DISTRIBUTION_PROFILE_DEFAULT
     reverse_n_flagella: int = 1
     enable_switching: bool = False
@@ -442,11 +492,33 @@ class SpringPotentialParams:
 
 
 @dataclass(frozen=True)
+class BendStiffnessChange:
+    time_s: float
+    root_triplet_stiffness_scales: tuple[float, ...] | None = None
+    flag_triplet_stiffness_scales: tuple[float, ...] | None = None
+
+
+@dataclass(frozen=True)
 class BendPotentialParams:
     """bendingポテンシャル設定。"""
 
     kb_over_T: float = 20.0
     theta0_deg: dict[str, float] | None = None
+    root_response: str = "cosine"
+    root_stiffness_scale: float = 1.0
+    root_triplet_stiffness_scales: tuple[float, ...] | None = None
+    root_triplet_stiffness_scales_after: tuple[float, ...] | None = None
+    root_triplet_stiffness_switch_s: float | None = None
+    flag_triplet_stiffness_scales: tuple[float, ...] | None = None
+    stiffness_schedule: tuple[BendStiffnessChange, ...] = ()
+    near_straight_bend_gain: float = 0.0
+
+    def __post_init__(self) -> None:
+        gain = self.near_straight_bend_gain
+        if not math.isfinite(gain) or gain < 0:
+            raise ValueError(
+                "potentials.bend.near_straight_bend_gain must be finite and nonnegative"
+            )
 
 
 @dataclass(frozen=True)
@@ -457,6 +529,7 @@ class TorsionPotentialParams:
     phi0_deg: dict[str, float] | None = None
     fd_eps_over_b: float = 0.1
     force_method: str = "finite_difference"
+    root_response: str = "positional"
 
 
 @dataclass(frozen=True)
@@ -470,6 +543,32 @@ class SpringSpringRepulsionParams:
     # body--flagella and flagella--flagella pairs independently.
     body_flagella_enabled: bool = True
     flagella_flagella_enabled: bool = True
+    force_curve: str = "exponential_cutoff"
+    near_contact_radius_over_b: float = 0.0
+    near_contact_force_scale: float = 0.0
+
+    def __post_init__(self) -> None:
+        radius = self.near_contact_radius_over_b
+        scale = self.near_contact_force_scale
+        if not all(math.isfinite(value) and value >= 0.0 for value in (radius, scale)):
+            raise ValueError(
+                "Near-contact radius and force scale must be finite and nonnegative"
+            )
+        if (radius == 0.0) != (scale == 0.0):
+            raise ValueError(
+                "Near-contact radius and force scale must be enabled together"
+            )
+        if radius > 0.0 and not (
+            self.force_curve == "continuous_cutoff"
+            and self.flagella_flagella_enabled
+            and 0.0 < radius < self.cutoff_over_b
+            and math.isfinite(self.A_ss_over_T)
+            and self.A_ss_over_T > 0.0
+        ):
+            raise ValueError(
+                "Near-contact repulsion requires continuous inter-flagellum repulsion "
+                "and an activation radius inside the cutoff"
+            )
 
 
 @dataclass(frozen=True)
@@ -547,6 +646,46 @@ class TimeParams:
     legacy_duration_s: float | None = None
     legacy_dt_star: float | None = None
     scale_policy: str = TIME_SCALE_POLICY_PROFILE_DEFAULT
+    integration_method: str = "euler"
+    spring_tangent_activation_fraction: float | None = None
+    near_contact_tangent: bool = False
+
+    def __post_init__(self) -> None:
+        if self.integration_method not in (
+            "euler",
+            "torsion_exponential",
+            "torsion_exponential_discrete_contact",
+            "torsion_event_contact",
+        ):
+            raise ValueError(
+                f"Unsupported time.integration.method: {self.integration_method!r}"
+            )
+        threshold = self.spring_tangent_activation_fraction
+        if threshold is not None and (
+            self.integration_method
+            not in ("torsion_event_contact", "torsion_exponential")
+            or not 0.0 <= threshold < 1.0
+        ):
+            raise ValueError(
+                "time.integration.spring_tangent_activation_fraction must be in "
+                "[0, 1) and requires torsion_event_contact or torsion_exponential"
+            )
+        if not isinstance(self.near_contact_tangent, bool):
+            raise ValueError("time.integration.near_contact_tangent must be a boolean")
+        if (
+            self.near_contact_tangent
+            and self.integration_method != "torsion_exponential"
+        ):
+            raise ValueError(
+                "time.integration.near_contact_tangent requires torsion_exponential"
+            )
+
+    @property
+    def uses_contact_integration(self) -> bool:
+        return self.integration_method in (
+            "torsion_exponential_discrete_contact",
+            "torsion_event_contact",
+        )
 
 
 @dataclass(frozen=True)
@@ -603,6 +742,7 @@ class OutputParams:
     archive_interval_s: float = 0.001
     checkpoint_interval_steps: int = 2500
     rotation_diagnostics: bool = False
+    segment_contact_diagnostics: bool = False
 
 
 @dataclass(frozen=True)
@@ -701,12 +841,22 @@ def _parse_time_params(raw: dict[str, Any]) -> TimeParams:
     has_canonical_integration = integration_raw not in (None, "")
     if has_canonical_integration and not isinstance(integration_raw, dict):
         raise ValueError("time.integration must be a mapping with dt_star")
+    integration_method = (integration_raw or {}).get(
+        "method", time_raw.get("integration_method", "euler")
+    )
+    spring_tangent_activation_fraction = (integration_raw or {}).get(
+        "spring_tangent_activation_fraction",
+        time_raw.get("spring_tangent_activation_fraction"),
+    )
+    near_contact_tangent = (integration_raw or {}).get(
+        "near_contact_tangent", time_raw.get("near_contact_tangent", False)
+    )
 
     legacy_dt_star_present = time_raw.get("dt_star") not in (None, "")
     if legacy_dt_star_present:
         legacy_keys_used.append("time.dt_star")
 
-    if has_canonical_integration:
+    if has_canonical_integration and "dt_star" in integration_raw:
         canonical_dt = integration_raw.get("dt_star")
         integration_dt_star = (
             float(canonical_dt) if canonical_dt not in (None, "") else None
@@ -784,6 +934,13 @@ def _parse_time_params(raw: dict[str, Any]) -> TimeParams:
         ),
         legacy_dt_star=(float(time_raw["dt_star"]) if legacy_dt_star_present else None),
         scale_policy=scale_policy,
+        integration_method=integration_method,
+        spring_tangent_activation_fraction=(
+            None
+            if spring_tangent_activation_fraction is None
+            else float(spring_tangent_activation_fraction)
+        ),
+        near_contact_tangent=near_contact_tangent,
     )
 
 
@@ -838,8 +995,38 @@ class SimulationConfig:
             legacy_duration_s=self.time.legacy_duration_s,
             legacy_dt_star=self.time.legacy_dt_star,
             scale_policy=self.time.scale_policy,
+            integration_method=self.time.integration_method,
+            spring_tangent_activation_fraction=self.time.spring_tangent_activation_fraction,
+            near_contact_tangent=self.time.near_contact_tangent,
         )
         object.__setattr__(self, "time", resolved_time)
+        if self.time.integration_method != "euler" and self.brownian.enabled:
+            raise ValueError(
+                f"{self.time.integration_method} requires deterministic dynamics (Brownian off)"
+            )
+        if (
+            self.time.spring_tangent_activation_fraction is not None
+            and self.potentials.spring.formulation != "fene_fraenkel"
+        ):
+            raise ValueError(
+                "Spring tangent integration requires fene_fraenkel springs"
+            )
+        if (
+            self.time.near_contact_tangent
+            and self.potentials.spring_spring_repulsion.near_contact_radius_over_b
+            == 0.0
+        ):
+            raise ValueError(
+                "Near-contact tangent integration requires near-contact repulsion"
+            )
+        if (
+            self.time.uses_contact_integration
+            and self.potentials.spring_spring_repulsion.force_curve
+            != "exponential_cutoff"
+        ):
+            raise ValueError(
+                "Discrete contact requires the exponential_cutoff potential"
+            )
 
     def validate_execution_supported(self) -> None:
         """Reject profiles that are not ready even for evaluation runs."""
@@ -982,6 +1169,47 @@ class SimulationConfig:
             dynamics["attach_frame_reaction"] = self.motor.attach_frame_reaction
         if self.motor.segment_torque_correction != "none":
             dynamics["segment_torque_correction"] = self.motor.segment_torque_correction
+        if self.motor.segment_torque_distribution != "fixed_weights":
+            dynamics["segment_torque_distribution"] = (
+                self.motor.segment_torque_distribution
+            )
+        if self.motor.segment_torque_lever_guard_m:
+            dynamics["segment_torque_lever_guard_m"] = (
+                self.motor.segment_torque_lever_guard_m
+            )
+        if self.motor.segment_force_placement != "distributed":
+            dynamics["segment_force_placement"] = self.motor.segment_force_placement
+        if self.motor.segment_force_placement_after is not None:
+            dynamics["segment_force_placement_after"] = (
+                self.motor.segment_force_placement_after
+            )
+            dynamics["segment_force_placement_switch_s"] = (
+                self.motor.segment_force_placement_switch_s
+            )
+        if self.motor.segment_force_placement_schedule:
+            dynamics["segment_force_placement_schedule"] = [
+                asdict(change) for change in self.motor.segment_force_placement_schedule
+            ]
+        if self.motor.root_three_distributed_fraction:
+            dynamics["root_three_distributed_fraction"] = (
+                self.motor.root_three_distributed_fraction
+            )
+        if self.motor.root_three_proximal_five_fraction:
+            dynamics["root_three_proximal_five_fraction"] = (
+                self.motor.root_three_proximal_five_fraction
+            )
+        if self.potentials.spring_spring_repulsion.force_curve != "exponential_cutoff":
+            dynamics["repulsion_force_curve"] = (
+                self.potentials.spring_spring_repulsion.force_curve
+            )
+        repulsion = self.potentials.spring_spring_repulsion
+        if repulsion.near_contact_radius_over_b:
+            dynamics["inter_flagellum_near_contact"] = {
+                "radius_m": repulsion.near_contact_radius_over_b * self.b_m,
+                "scale_over_base_contact_force": repulsion.near_contact_force_scale,
+            }
+        if self.potentials.torsion.root_response != "positional":
+            dynamics["root_torsion_response"] = self.potentials.torsion.root_response
         if self.potentials.torsion.force_method != "finite_difference":
             dynamics["torsion_force_method"] = self.potentials.torsion.force_method
         if force_distribution == "hook_coupled_body_reaction":
@@ -1003,7 +1231,12 @@ class SimulationConfig:
             if reaction_fallback_used is not None:
                 dynamics["reaction_fallback_used"] = bool(reaction_fallback_used)
         elif (
-            force_distribution == "root_torque_segment_couples"
+            force_distribution
+            in {
+                "root_torque_segment_couples",
+                "effective_vector_torque",
+                "relative_phase_work",
+            }
             and self.motor.body_reaction_full_vector
         ):
             dynamics["body_reaction_model"] = (
@@ -1021,6 +1254,63 @@ class SimulationConfig:
                 if reaction_fallback_used is not None:
                     dynamics["reaction_fallback_used"] = bool(reaction_fallback_used)
 
+        if force_distribution == "effective_vector_torque":
+            dynamics.update(
+                {
+                    "motor_axis_model": "whole_filament_svd",
+                    "drive_contract_version": 1,
+                    "drive_construction": "pure_vector_minimum_norm_from_zero",
+                    "torque_transmission": "effective_output_torque_not_material_twist",
+                    "diffusive_activity_used": False,
+                }
+            )
+        if force_distribution == "relative_phase_work":
+            dynamics.update(
+                {
+                    "motor_axis_model": "oriented_pca_with_labelled_material_frames",
+                    "drive_construction": "analytic_gradient_of_relative_swing_twist_phase",
+                    "torque_transmission": "effective_joint_not_material_twist",
+                    "specified_torque": "output_axis_projection; full_vector_and_work_vary",
+                    "drive_contract_version": 2,
+                    "not_applicable_diagnostics": ["motor_drive_axial_error_ratio_max"],
+                    "phase_numerical_condition_guard": 1e-8,
+                    "max_resolved_phase_increment_rad": 0.25,
+                    "phase_work": "sum T*dchi at internal steps; not labelled-chain spin",
+                    "diffusive_activity_used": False,
+                }
+            )
+        if self.potentials.bend.root_response != "cosine":
+            dynamics["root_bend_response"] = self.potentials.bend.root_response
+            dynamics["root_bend_tangent_reference"] = (
+                "kb*sin(normal_rest_angle)^2; fixed root natural angles"
+            )
+        if self.potentials.bend.near_straight_bend_gain > 0.0:
+            dynamics["near_straight_bend_gain"] = (
+                self.potentials.bend.near_straight_bend_gain
+            )
+        if self.potentials.bend.root_stiffness_scale != 1.0:
+            dynamics["root_bend_stiffness_scale"] = (
+                self.potentials.bend.root_stiffness_scale
+            )
+        if self.potentials.bend.root_triplet_stiffness_scales is not None:
+            dynamics["root_bend_triplet_stiffness_scales"] = list(
+                self.potentials.bend.root_triplet_stiffness_scales
+            )
+        if self.potentials.bend.root_triplet_stiffness_scales_after is not None:
+            dynamics["root_bend_triplet_stiffness_scales_after"] = list(
+                self.potentials.bend.root_triplet_stiffness_scales_after
+            )
+            dynamics["root_bend_triplet_stiffness_switch_s"] = (
+                self.potentials.bend.root_triplet_stiffness_switch_s
+            )
+        if self.potentials.bend.flag_triplet_stiffness_scales is not None:
+            dynamics["flag_bend_triplet_stiffness_scales"] = list(
+                self.potentials.bend.flag_triplet_stiffness_scales
+            )
+        if self.potentials.bend.stiffness_schedule:
+            dynamics["bend_stiffness_schedule"] = [
+                asdict(change) for change in self.potentials.bend.stiffness_schedule
+            ]
         manifest = {
             "dynamics": dynamics,
             "geometry": {"implementation_status": "implemented"},
@@ -1238,6 +1528,21 @@ class SimulationConfig:
             "dt_star": float(self.dt_star),
             "tau_s": float(self.tau_s),
             "dt_internal_s": float(self.dt_s),
+            **(
+                {"integration_method": self.time.integration_method}
+                if self.time.integration_method != "euler"
+                else {}
+            ),
+            **(
+                {
+                    "spring_tangent_activation_fraction": self.time.spring_tangent_activation_fraction
+                }
+                if self.time.spring_tangent_activation_fraction is not None
+                else {}
+            ),
+            **(
+                {"near_contact_tangent": True} if self.time.near_contact_tangent else {}
+            ),
             "total_steps": int(self.total_steps),
             "final_state_t_s": float(self.final_state_t_s),
             "final_step_summary_t_s": float(self.final_step_summary_t_s),
@@ -1392,6 +1697,51 @@ class SimulationConfig:
             "potentials.bend.theta0_deg",
             self.potentials.bend.theta0_deg or expected_bend,
             expected_bend,
+        )
+        add(
+            "potentials.bend.root_response",
+            self.potentials.bend.root_response,
+            "cosine",
+        )
+        add(
+            "potentials.bend.near_straight_bend_gain",
+            self.potentials.bend.near_straight_bend_gain,
+            0.0,
+        )
+        add(
+            "potentials.bend.root_stiffness_scale",
+            self.potentials.bend.root_stiffness_scale,
+            1.0,
+        )
+        add(
+            "potentials.bend.root_triplet_stiffness_scales",
+            self.potentials.bend.root_triplet_stiffness_scales,
+            None,
+        )
+        add(
+            "potentials.bend.root_triplet_stiffness_scales_after",
+            self.potentials.bend.root_triplet_stiffness_scales_after,
+            None,
+        )
+        add(
+            "potentials.bend.root_triplet_stiffness_switch_s",
+            self.potentials.bend.root_triplet_stiffness_switch_s,
+            None,
+        )
+        add(
+            "potentials.bend.flag_triplet_stiffness_scales",
+            self.potentials.bend.flag_triplet_stiffness_scales,
+            None,
+        )
+        add(
+            "potentials.bend.stiffness_schedule",
+            self.potentials.bend.stiffness_schedule,
+            (),
+        )
+        add(
+            "potentials.torsion.root_response",
+            self.potentials.torsion.root_response,
+            "positional",
         )
         expected_torsion = (
             {"normal": -30.0, "semicoiled": 32.5, "curly1": 60.0}
@@ -1611,7 +1961,36 @@ class SimulationConfig:
             initial_hook_body_axis_perpendicular=bool(
                 _get(flag_raw, "initial_hook_body_axis_perpendicular", False)
             ),
+            initial_bundle_mode=str(_get(flag_raw, "initial_bundle_mode", "none")),
+            initial_bundle_state_path=(
+                str(flag_raw["initial_bundle_state_path"])
+                if flag_raw.get("initial_bundle_state_path") not in (None, "")
+                else None
+            ),
+            initial_bundle_state_sha256=(
+                str(flag_raw["initial_bundle_state_sha256"])
+                if flag_raw.get("initial_bundle_state_sha256") not in (None, "")
+                else None
+            ),
+            initial_phase_offsets_deg=(
+                tuple(float(value) for value in flag_raw["initial_phase_offsets_deg"])
+                if flag_raw.get("initial_phase_offsets_deg") is not None
+                else None
+            ),
+            initial_root_tangent_angle_deg=float(
+                _get(flag_raw, "initial_root_tangent_angle_deg", 0.0)
+            ),
         )
+        root_angle = flagella.initial_root_tangent_angle_deg
+        if root_angle != 0.0 and (
+            not math.isfinite(root_angle)
+            or not -90.0 < root_angle < 90.0
+            or flagella.initial_bundle_mode != "compact_rear"
+        ):
+            raise ValueError(
+                "initial_root_tangent_angle_deg requires compact_rear and a finite "
+                "angle strictly between -90 and 90 degrees"
+            )
 
         fluid_raw = raw.get("fluid", {}) or {}
         fluid = FluidParams(
@@ -1630,6 +2009,23 @@ class SimulationConfig:
                 FutureWarning,
                 stacklevel=2,
             )
+        placement_after_raw = motor_raw.get("segment_force_placement_after")
+        switch_s_raw = motor_raw.get("segment_force_placement_switch_s")
+        placement_schedule = []
+        for time_s, change in _ordered_time_changes(
+            motor_raw.get("segment_force_placement_schedule"),
+            "motor.segment_force_placement_schedule",
+            ("placement",),
+        ):
+            placement = change.get("placement")
+            if (
+                not isinstance(placement, str)
+                or placement not in ROOT_MOTOR_SUPPORT_COUNTS
+            ):
+                raise ValueError(
+                    "motor.segment_force_placement_schedule requires root placements"
+                )
+            placement_schedule.append(MotorPlacementChange(time_s, placement))
         motor = MotorParams(
             enabled=bool(_get(motor_raw, "enabled", True)),
             torque_Nm=float(_get(motor_raw, "torque_Nm", 2.5e-20)),
@@ -1659,6 +2055,28 @@ class SimulationConfig:
             ),
             segment_torque_correction=str(
                 _get(motor_raw, "segment_torque_correction", "none")
+            ),
+            segment_torque_distribution=str(
+                _get(motor_raw, "segment_torque_distribution", "fixed_weights")
+            ),
+            segment_torque_lever_guard_m=float(
+                _get(motor_raw, "segment_torque_lever_guard_m", 0.0)
+            ),
+            segment_force_placement=str(
+                _get(motor_raw, "segment_force_placement", "distributed")
+            ),
+            segment_force_placement_after=(
+                str(placement_after_raw) if placement_after_raw is not None else None
+            ),
+            segment_force_placement_switch_s=(
+                float(switch_s_raw) if switch_s_raw is not None else None
+            ),
+            segment_force_placement_schedule=tuple(placement_schedule),
+            root_three_distributed_fraction=float(
+                _get(motor_raw, "root_three_distributed_fraction", 0.0)
+            ),
+            root_three_proximal_five_fraction=float(
+                _get(motor_raw, "root_three_proximal_five_fraction", 0.0)
             ),
             torque_distribution_profile=normalize_motor_torque_distribution_profile(
                 profile_raw
@@ -1737,6 +2155,117 @@ class SimulationConfig:
             raise ValueError(
                 "motor.segment_torque_correction must be none or minimum_norm"
             )
+        if motor.segment_force_placement not in {
+            "distributed",
+            *ROOT_MOTOR_SUPPORT_COUNTS,
+        }:
+            raise ValueError(
+                "motor.segment_force_placement must be distributed or one of "
+                + ", ".join(ROOT_MOTOR_SUPPORT_COUNTS)
+            )
+        if not 0.0 <= motor.root_three_distributed_fraction <= 1.0 or (
+            motor.root_three_distributed_fraction
+            and motor.segment_force_placement != "root_three"
+        ):
+            raise ValueError(
+                "motor.root_three_distributed_fraction must be in [0, 1] "
+                "and requires root_three placement when nonzero"
+            )
+        five_fraction = motor.root_three_proximal_five_fraction
+        if not 0.0 <= five_fraction <= 1.0 or (
+            five_fraction
+            and (
+                motor.segment_force_placement != "root_three"
+                or motor.root_three_distributed_fraction
+            )
+        ):
+            raise ValueError(
+                "motor.root_three_proximal_five_fraction must be in [0, 1] "
+                "and requires root_three without distributed blending when nonzero"
+            )
+        if motor.segment_force_placement != "distributed" and (
+            motor.force_distribution != "root_torque_segment_couples"
+            or not motor.body_reaction_full_vector
+            or motor.segment_torque_correction != "none"
+        ):
+            raise ValueError(
+                f"{motor.segment_force_placement} requires uncorrected segment couples "
+                "and full-vector body reaction"
+            )
+        placement_after = motor.segment_force_placement_after
+        switch_s = motor.segment_force_placement_switch_s
+        if motor.segment_force_placement_schedule:
+            if placement_after is not None or switch_s is not None:
+                raise ValueError("Use either motor placement schedule or single switch")
+            placements = (
+                motor.segment_force_placement,
+                *(
+                    change.placement
+                    for change in motor.segment_force_placement_schedule
+                ),
+            )
+            if (
+                placements[0] not in ROOT_MOTOR_SUPPORT_COUNTS
+                or any(
+                    a == b for a, b in zip(placements[:-1], placements[1:], strict=True)
+                )
+                or motor.root_three_distributed_fraction
+                or five_fraction
+            ):
+                raise ValueError(
+                    "A motor placement schedule requires distinct consecutive root supports without blending"
+                )
+        if placement_after is not None or switch_s is not None:
+            if switch_s is None or not math.isfinite(switch_s) or switch_s <= 0.0:
+                raise ValueError(
+                    "segment_force_placement_switch_s must be finite and positive"
+                )
+            if (
+                motor.segment_force_placement not in ROOT_MOTOR_SUPPORT_COUNTS
+                or placement_after not in ROOT_MOTOR_SUPPORT_COUNTS
+                or placement_after == motor.segment_force_placement
+                or motor.root_three_distributed_fraction
+                or five_fraction
+            ):
+                raise ValueError(
+                    "A motor placement switch requires two distinct root supports without blending"
+                )
+        if motor.segment_torque_distribution not in {
+            "fixed_weights",
+            "arm_weighted_minimum_norm",
+        }:
+            raise ValueError(
+                "motor.segment_torque_distribution must be fixed_weights or "
+                "arm_weighted_minimum_norm"
+            )
+        guard_m = motor.segment_torque_lever_guard_m
+        if not math.isfinite(guard_m) or guard_m < 0.0:
+            raise ValueError(
+                "motor.segment_torque_lever_guard_m must be finite and nonnegative"
+            )
+        if guard_m and (
+            motor.force_distribution != "root_torque_segment_couples"
+            or motor.segment_torque_distribution != "fixed_weights"
+        ):
+            raise ValueError(
+                "motor.segment_torque_lever_guard_m requires fixed-weight segment couples"
+            )
+        if motor.segment_torque_distribution != "fixed_weights" and (
+            motor.force_distribution != "root_torque_segment_couples"
+            or not motor.body_reaction_full_vector
+        ):
+            raise ValueError(
+                "arm_weighted_minimum_norm requires segment couples and "
+                "full-vector reaction"
+            )
+        if (
+            motor.segment_torque_distribution != "fixed_weights"
+            and motor.segment_torque_correction != "none"
+        ):
+            raise ValueError(
+                "arm_weighted_minimum_norm and segment_torque_correction "
+                "must be evaluated separately"
+            )
         if (
             motor.attach_frame_reaction == "energy_gradient"
             and motor.local_attach_frame_tangent_mode != "vector"
@@ -1754,12 +2283,42 @@ class SimulationConfig:
                 "motor.body_reaction_support must be all_body or attach_one_ring"
             )
         if motor.body_reaction_support == "attach_one_ring" and (
-            motor.force_distribution != "root_torque_segment_couples"
+            motor.force_distribution
+            not in {
+                "root_torque_segment_couples",
+                "effective_vector_torque",
+                "relative_phase_work",
+            }
             or not motor.body_reaction_full_vector
         ):
             raise ValueError(
                 "motor.body_reaction_support=attach_one_ring requires "
                 "root_torque_segment_couples and body_reaction_full_vector=true"
+            )
+
+        if motor.force_distribution in {
+            "effective_vector_torque",
+            "relative_phase_work",
+        } and (
+            not motor.body_reaction_full_vector
+            or motor.body_reaction_support != "attach_one_ring"
+            or motor.segment_torque_correction != "none"
+            or motor.segment_torque_distribution != "fixed_weights"
+            or motor.segment_force_placement != "distributed"
+        ):
+            raise ValueError(
+                f"{motor.force_distribution} requires pure-vector local reaction without segment modifiers"
+            )
+        if flagella.initial_bundle_mode == "axis_transition_rear" and (
+            motor.enable_switching
+            or flagella.n_beads_per_flagellum < 7
+            or flagella.initial_root_tangent_angle_deg != 0.0
+            or flagella.initial_hook_body_axis_perpendicular
+            or flagella.initial_hook_force_neutral
+            or flagella.initial_helix_axis_from_rear_deg != 0.0
+        ):
+            raise ValueError(
+                "axis_transition_rear requires full chains, switching/preprocessing/relocation disabled"
             )
 
         thermal = K_B * max(brownian.temperature_K, 1e-9)
@@ -1795,13 +2354,119 @@ class SimulationConfig:
         kb_over = bend_raw.get("kb_over_T")
         if kb_over is None and "kb" in bend_raw:
             kb_over = float(bend_raw["kb"]) / max(thermal, 1e-30)
+
+        def root_triplet_scales(raw_scales, key: str) -> tuple[float, ...] | None:
+            if raw_scales is None:
+                return None
+            if not isinstance(raw_scales, (list, tuple)) or len(raw_scales) != 3:
+                raise ValueError(f"potentials.bend.{key} requires three coefficients")
+            scales = tuple(float(value) for value in raw_scales)
+            if not all(math.isfinite(value) and value > 0 for value in scales):
+                raise ValueError(f"potentials.bend.{key} must be finite and positive")
+            return scales
+
+        def flag_triplet_scales(raw_scales) -> tuple[float, ...] | None:
+            if raw_scales is None:
+                return None
+            if not isinstance(raw_scales, (list, tuple)) or not raw_scales:
+                raise ValueError(
+                    "potentials.bend.flag_triplet_stiffness_scales requires a nonempty sequence"
+                )
+            scales = tuple(float(value) for value in raw_scales)
+            if not all(math.isfinite(value) and value > 0 for value in scales):
+                raise ValueError(
+                    "potentials.bend.flag_triplet_stiffness_scales must be finite and positive"
+                )
+            return scales
+
+        root_key = "root_triplet_stiffness_scales"
+        flag_key = "flag_triplet_stiffness_scales"
+        root_triplet_switch_s = bend_raw.get("root_triplet_stiffness_switch_s")
+        stiffness_schedule = []
+        for time_s, change in _ordered_time_changes(
+            bend_raw.get("stiffness_schedule"),
+            "potentials.bend.stiffness_schedule",
+            (root_key, flag_key),
+        ):
+            root_scales = root_triplet_scales(change.get(root_key), root_key)
+            flag_scales = flag_triplet_scales(change.get(flag_key))
+            if root_scales is None and flag_scales is None:
+                raise ValueError(
+                    "Each bend stiffness change requires root or flag triplet scales"
+                )
+            stiffness_schedule.append(
+                BendStiffnessChange(time_s, root_scales, flag_scales)
+            )
         bend = BendPotentialParams(
             kb_over_T=float(kb_over if kb_over is not None else 20.0),
             theta0_deg=_state_angles(
                 bend_raw.get("theta0_deg"),
                 {"normal": 142.0, "semicoiled": 90.0, "curly1": 105.0},
             ),
+            root_response=str(bend_raw.get("root_response", "cosine")),
+            root_stiffness_scale=float(bend_raw.get("root_stiffness_scale", 1.0)),
+            root_triplet_stiffness_scales=root_triplet_scales(
+                bend_raw.get(root_key), root_key
+            ),
+            root_triplet_stiffness_scales_after=root_triplet_scales(
+                bend_raw.get("root_triplet_stiffness_scales_after"),
+                "root_triplet_stiffness_scales_after",
+            ),
+            root_triplet_stiffness_switch_s=(
+                float(root_triplet_switch_s)
+                if root_triplet_switch_s is not None
+                else None
+            ),
+            flag_triplet_stiffness_scales=flag_triplet_scales(bend_raw.get(flag_key)),
+            stiffness_schedule=tuple(stiffness_schedule),
+            near_straight_bend_gain=float(bend_raw.get("near_straight_bend_gain", 0.0)),
         )
+        if bend.root_response not in {"cosine", "normalized_tangent"}:
+            raise ValueError(
+                "potentials.bend.root_response must be cosine or normalized_tangent"
+            )
+        if (
+            bend.root_response == "normalized_tangent"
+            and flagella.initial_bundle_mode != "axis_transition_rear"
+        ):
+            raise ValueError(
+                "normalized_tangent requires fixed axis_transition_rear root references"
+            )
+        if (
+            not math.isfinite(bend.root_stiffness_scale)
+            or bend.root_stiffness_scale <= 0.0
+        ):
+            raise ValueError(
+                "potentials.bend.root_stiffness_scale must be finite and positive"
+            )
+        if (
+            bend.root_stiffness_scale != 1.0
+            or bend.root_triplet_stiffness_scales is not None
+            or bend.root_triplet_stiffness_scales_after is not None
+            or any(
+                change.root_triplet_stiffness_scales is not None
+                for change in bend.stiffness_schedule
+            )
+        ) and flagella.initial_bundle_mode != "axis_transition_rear":
+            raise ValueError(
+                "Root bending stiffness scales require fixed axis_transition_rear "
+                "root references"
+            )
+        switch_s = bend.root_triplet_stiffness_switch_s
+        after = bend.root_triplet_stiffness_scales_after
+        if bend.stiffness_schedule and (switch_s is not None or after is not None):
+            raise ValueError(
+                "Use either bend stiffness schedule or single root stiffness switch"
+            )
+        if (switch_s is None) != (after is None):
+            raise ValueError(
+                "root_triplet_stiffness_scales_after and root_triplet_stiffness_switch_s "
+                "must be set together"
+            )
+        if switch_s is not None and (not math.isfinite(switch_s) or switch_s <= 0):
+            raise ValueError(
+                "root_triplet_stiffness_switch_s must be finite and positive"
+            )
 
         torsion_raw = (raw.get("potentials", {}) or {}).get("torsion", {}) or {}
         kt_over = torsion_raw.get("kt_over_T")
@@ -1820,7 +2485,19 @@ class SimulationConfig:
             ),
             fd_eps_over_b=float(fd_eps_over_b if fd_eps_over_b is not None else 0.1),
             force_method=str(torsion_raw.get("force_method", "finite_difference")),
+            root_response=str(torsion_raw.get("root_response", "positional")),
         )
+        if torsion.root_response not in {"positional", "omit_positional"}:
+            raise ValueError(
+                "potentials.torsion.root_response must be positional or omit_positional"
+            )
+        if (
+            torsion.root_response == "omit_positional"
+            and flagella.initial_bundle_mode != "axis_transition_rear"
+        ):
+            raise ValueError(
+                "omit_positional requires axis_transition_rear proximal reference rows"
+            )
         if torsion.force_method not in {"finite_difference", "analytic"}:
             raise ValueError(
                 "potentials.torsion.force_method must be finite_difference or analytic"
@@ -1857,7 +2534,25 @@ class SimulationConfig:
             cutoff_over_b=float(cutoff if cutoff is not None else 0.2),
             body_flagella_enabled=body_flagella_enabled,
             flagella_flagella_enabled=flagella_flagella_enabled,
+            force_curve=str(rep_raw.get("force_curve", "exponential_cutoff")),
+            near_contact_radius_over_b=float(
+                rep_raw.get("near_contact_radius_over_b", 0.0)
+            ),
+            near_contact_force_scale=float(
+                rep_raw.get("near_contact_force_scale", 0.0)
+            ),
         )
+        if repulsion.force_curve not in {"exponential_cutoff", "continuous_cutoff"}:
+            raise ValueError("Unsupported spring_spring_repulsion.force_curve")
+        if repulsion.force_curve == "continuous_cutoff" and (
+            not math.isfinite(repulsion.a_ss_over_b)
+            or not math.isfinite(repulsion.cutoff_over_b)
+            or repulsion.a_ss_over_b <= 0
+            or repulsion.cutoff_over_b <= 0
+        ):
+            raise ValueError(
+                "continuous_cutoff requires positive finite decay and cutoff"
+            )
 
         potentials = PotentialsParams(
             spring=spring,
@@ -1958,6 +2653,8 @@ class SimulationConfig:
         )
 
         output_raw = raw.get("output", {}) or {}
+        if not isinstance(output_raw.get("segment_contact_diagnostics", False), bool):
+            raise ValueError("output.segment_contact_diagnostics must be boolean")
         if not isinstance(output_raw.get("rotation_diagnostics", False), bool):
             raise ValueError("output.rotation_diagnostics must be boolean")
         output = OutputParams(
@@ -1966,6 +2663,9 @@ class SimulationConfig:
             policy=str(_get(output_raw, "policy", "debug")),
             archive_interval_s=float(_get(output_raw, "archive_interval_s", 0.001)),
             rotation_diagnostics=output_raw.get("rotation_diagnostics", False),
+            segment_contact_diagnostics=output_raw.get(
+                "segment_contact_diagnostics", False
+            ),
             checkpoint_interval_steps=int(
                 _get(output_raw, "checkpoint_interval_steps", 2500)
             ),
@@ -2064,6 +2764,14 @@ class SimulationConfig:
                 if "duration_s" in time_overrides:
                     merged_time.pop("duration", None)
                 if "integration" in time_overrides:
+                    # A method-only override must retain the physical integration step.
+                    if isinstance(time_overrides["integration"], dict) and (
+                        "dt_star" not in time_overrides["integration"]
+                        and "dt_star" not in time_overrides
+                    ):
+                        merged_time["integration"] = {
+                            "dt_star": self.time.integration_dt_star
+                        }
                     merged_time.pop("dt_star", None)
                     merged_time.pop("integration_dt_star", None)
                     merged_time.pop("legacy_dt_star", None)

@@ -274,7 +274,31 @@ def _manifest_succeeded(record: dict[str, Any]) -> tuple[bool, str]:
         or not records
         or any(record.get("status") != "succeeded" for record in records)
     ):
-        return False, "job manifest reports incomplete or failed configs"
+        failures = []
+        for item in records:
+            if item.get("status") == "succeeded":
+                continue
+            condition_id = item.get("condition_id")
+            output_dir = item.get("output_dir")
+            if not condition_id or not output_dir:
+                continue
+            condition = Path(output_dir) / condition_id
+            if not condition.resolve().is_relative_to(root.resolve()):
+                continue
+            try:
+                failure = json.loads((condition / "failure_record.json").read_text())
+                cause = str(failure["error"]).replace("\n", " ")
+                checkpoint = failure.get("checkpoint") or {}
+                step = checkpoint.get("last_accepted_step")
+                attempted = checkpoint.get("attempted_step")
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                continue
+            failures.append(
+                f"{condition_id}: {cause} (accepted step {step}, attempted step {attempted})"
+            )
+        return False, "; ".join(
+            failures
+        ) or "job manifest reports incomplete or failed configs"
     if not completion.is_file():
         return True, "job manifest completed"
     campaign = json.loads(completion.read_text(encoding="utf-8"))
@@ -509,7 +533,15 @@ def reconcile(store: QueueStore) -> None:
         store.event(reservation.id, "blocked", detail)
 
 
-def dispatch(store: QueueStore, *, once: bool, poll_seconds: float) -> int:
+def dispatch(
+    store: QueueStore,
+    *,
+    once: bool,
+    poll_seconds: float,
+    only_reservation: int | None = None,
+) -> int:
+    if only_reservation is not None and not once:
+        raise ValueError("A restricted dispatch requires --once")
     validate_notification_setup()
     with dispatcher_lock(store):
         reconcile(store)
@@ -517,6 +549,12 @@ def dispatch(store: QueueStore, *, once: bool, poll_seconds: float) -> int:
             if store.paused():
                 return 0
             reservation = store.next()
+            if only_reservation is not None and (
+                reservation is None or reservation.id != only_reservation
+            ):
+                raise RuntimeError(
+                    f"Reservation {only_reservation} is no longer first in the queue"
+                )
             if reservation is None:
                 if once:
                     return 0
@@ -565,6 +603,7 @@ def main(argv: list[str] | None = None) -> int:
     enqueue_parser.add_argument("--priority", type=int, default=0)
     run_parser = subparsers.add_parser("run")
     run_parser.add_argument("--once", action="store_true")
+    run_parser.add_argument("--only-reservation", type=int)
     run_parser.add_argument("--poll-seconds", type=float, default=30.0)
     subparsers.add_parser("status")
     subparsers.add_parser("pause")
@@ -584,7 +623,12 @@ def main(argv: list[str] | None = None) -> int:
             )
             _print(reservation)
         elif args.action == "run":
-            return dispatch(store, once=args.once, poll_seconds=args.poll_seconds)
+            return dispatch(
+                store,
+                once=args.once,
+                poll_seconds=args.poll_seconds,
+                only_reservation=args.only_reservation,
+            )
         elif args.action == "status":
             _print(
                 {

@@ -1,0 +1,87 @@
+{
+  "prototype_8ms": {
+    "torque_Nm": 6.87740229227711e-20,
+    "support_count": 3,
+    "method": "arm_weighted",
+    "dt_us": 2,
+    "requested_us": 8000,
+    "elapsed_us": 8000,
+    "error": null,
+    "common_qc_for_accepted_steps": "pass",
+    "terminal_bundle_geometry": [
+      3.3341330455426648,
+      0.6936586387305573,
+      4.025136665031477,
+      0.557723109778672,
+      2.2866989207452177
+    ],
+    "rotation_sample_us": 8000,
+    "net_turns": [
+      0.05010058954578434,
+      0.056690195096452796,
+      0.04928340032636571
+    ],
+    "rates_4_8ms_turns_s": [
+      5.485240756882024,
+      7.43702600751056,
+      6.2527865436010535
+    ],
+    "min_body_flagellum_um": 0.16458693653668507,
+    "peak_motor_force_N": 2.8147665629979803e-12,
+    "peak_transverse_torque_ratio": 7.933370128235711,
+    "work_residual_relative": 0.00035418890350283355
+  },
+  "native_force_vs_independent_expression": {
+    "source_sha256": "3b25df5e1797e680b9c5fe669da797f47e6e587e405fd94e13d3af86c14676f3",
+    "results": {
+      "0": {
+        "max_force_component_error_N": 8.077935669463161e-28,
+        "localization_torque_error_ratio": 8.417514832078902e-15
+      },
+      "4000": {
+        "max_force_component_error_N": 5.856503360360792e-27,
+        "localization_torque_error_ratio": 5.6567018548353445e-15
+      },
+      "8000": {
+        "max_force_component_error_N": 6.381569178875897e-26,
+        "localization_torque_error_ratio": 7.517860437774052e-15
+      },
+      "20000": {
+        "max_force_component_error_N": 9.895471195092372e-27,
+        "localization_torque_error_ratio": 1.0857799541372819e-14
+      },
+      "40000": {
+        "max_force_component_error_N": 4.4428646182047385e-27,
+        "localization_torque_error_ratio": 9.574035020750577e-15
+      },
+      "60000": {
+        "max_force_component_error_N": 1.2116903504194741e-27,
+        "localization_torque_error_ratio": 6.968590665661118e-15
+      },
+      "80000": {
+        "max_force_component_error_N": 2.4233807008389483e-27,
+        "localization_torque_error_ratio": 4.8385340052676544e-15
+      },
+      "95000": {
+        "max_force_component_error_N": 3.8370194429950014e-27,
+        "localization_torque_error_ratio": 6.0927560263453525e-15
+      },
+      "96000": {
+        "max_force_component_error_N": 1.8175355256292112e-27,
+        "localization_torque_error_ratio": 1.2179540071754976e-14
+      },
+      "112000": {
+        "max_force_component_error_N": 3.2311742677852644e-27,
+        "localization_torque_error_ratio": 9.65934451854606e-15
+      },
+      "113000": {
+        "max_force_component_error_N": 2.0194839173657902e-27,
+        "localization_torque_error_ratio": 1.454485382372249e-14
+      },
+      "119000": {
+        "max_force_component_error_N": 1.4136387421560532e-27,
+        "localization_torque_error_ratio": 3.8467834263514504e-15
+      }
+    }
+  }
+}

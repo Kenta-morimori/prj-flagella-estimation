@@ -1,0 +1,350 @@
+{
+  "source_archive_sha256": "1b0fca8fe633ce13114a4173c2068aeacd04f913485561070a5b7b96d0806394",
+  "source_commit": "f2d0ce82ff68ce0f41ce77e8d343213d6f2df296",
+  "profile": {
+    "year": 2010,
+    "variant": "project",
+    "resolution": "legacy_project",
+    "implementation_status": "supported",
+    "body_beads": 15,
+    "flagellum_beads_per_filament": 11,
+    "nominal_flagella_count": 3,
+    "nominal_total_beads": 48
+  },
+  "condition": "as000__ps000__nf03",
+  "source_subset_sha256": "3d32307fa0120dcbdb8fbbe1acd3986e53d79f128644a0e6875a4c09c625f63f",
+  "finite_phase_at_end": [
+    true,
+    true,
+    true
+  ],
+  "first_120ms_dense_vs_0p4ms_max_phase_rad": 8.099728869615658e-05,
+  "phase_definition": "Labelled distal chain rigid motion in the fitted body frame, reconstructed from saved poses.",
+  "windows": {
+    "0.0-0.04": {
+      "distal_rear_bundle_fraction_supported_by_both_poses": 0.0,
+      "distal_rear_bundle_fraction_including_transitions": 0.0,
+      "distal_width_qualified_length_um_median": 0.0,
+      "distal_width_qualified_rear_start_um_median": null,
+      "distal_width_qualified_rear_end_um_median": null,
+      "distal_rear_bundle_length_um_median": 0.0,
+      "distal_rear_bundle_start_um_median": null,
+      "distal_rear_bundle_end_um_median": null,
+      "distal_pair_0_1_shared_max_um_median": 1.903736842936659,
+      "distal_pair_0_1_rear_bundle_max_um_median": null,
+      "distal_pair_0_2_shared_max_um_median": 0.7956901780584914,
+      "distal_pair_0_2_rear_bundle_max_um_median": null,
+      "distal_pair_1_2_shared_max_um_median": 1.8847119630335274,
+      "distal_pair_1_2_rear_bundle_max_um_median": null,
+      "relative_phase_0_1_start_rad": 0.0,
+      "relative_phase_0_1_end_rad": 0.3650778727959758,
+      "relative_phase_0_1_range_rad": 0.3671188516677907,
+      "relative_phase_0_2_start_rad": 0.0,
+      "relative_phase_0_2_end_rad": 0.2954146200059433,
+      "relative_phase_0_2_range_rad": 0.2972016251785634,
+      "relative_phase_1_2_start_rad": 0.0,
+      "relative_phase_1_2_end_rad": -0.06966325279003249,
+      "relative_phase_1_2_range_rad": 0.0700708241711597,
+      "legacy_median_full_width_um": 0.8971040311551072,
+      "signed_forward_um": 0.02605555707534897
+    },
+    "0.04-0.08": {
+      "distal_rear_bundle_fraction_supported_by_both_poses": 0.0,
+      "distal_rear_bundle_fraction_including_transitions": 0.0,
+      "distal_width_qualified_length_um_median": 0.0,
+      "distal_width_qualified_rear_start_um_median": null,
+      "distal_width_qualified_rear_end_um_median": null,
+      "distal_rear_bundle_length_um_median": 0.0,
+      "distal_rear_bundle_start_um_median": null,
+      "distal_rear_bundle_end_um_median": null,
+      "distal_pair_0_1_shared_max_um_median": 1.9349401050489954,
+      "distal_pair_0_1_rear_bundle_max_um_median": null,
+      "distal_pair_0_2_shared_max_um_median": 0.8440544893690943,
+      "distal_pair_0_2_rear_bundle_max_um_median": null,
+      "distal_pair_1_2_shared_max_um_median": 1.8312260616202802,
+      "distal_pair_1_2_rear_bundle_max_um_median": null,
+      "relative_phase_0_1_start_rad": 0.3650778727959758,
+      "relative_phase_0_1_end_rad": 0.3427573996669697,
+      "relative_phase_0_1_range_rad": 0.12295459802350872,
+      "relative_phase_0_2_start_rad": 0.2954146200059433,
+      "relative_phase_0_2_end_rad": 0.4984369467842822,
+      "relative_phase_0_2_range_rad": 0.20302232677833887,
+      "relative_phase_1_2_start_rad": -0.06966325279003249,
+      "relative_phase_1_2_end_rad": 0.15567954711731247,
+      "relative_phase_1_2_range_rad": 0.22534999691929924,
+      "legacy_median_full_width_um": 0.9321815045456889,
+      "signed_forward_um": 0.009149242225358768
+    },
+    "0.08-0.12": {
+      "distal_rear_bundle_fraction_supported_by_both_poses": 0.0,
+      "distal_rear_bundle_fraction_including_transitions": 0.0,
+      "distal_width_qualified_length_um_median": 0.0,
+      "distal_width_qualified_rear_start_um_median": null,
+      "distal_width_qualified_rear_end_um_median": null,
+      "distal_rear_bundle_length_um_median": 0.0,
+      "distal_rear_bundle_start_um_median": null,
+      "distal_rear_bundle_end_um_median": null,
+      "distal_pair_0_1_shared_max_um_median": 1.9228417320622126,
+      "distal_pair_0_1_rear_bundle_max_um_median": null,
+      "distal_pair_0_2_shared_max_um_median": 0.9093633397952366,
+      "distal_pair_0_2_rear_bundle_max_um_median": null,
+      "distal_pair_1_2_shared_max_um_median": 1.9562594122351673,
+      "distal_pair_1_2_rear_bundle_max_um_median": null,
+      "relative_phase_0_1_start_rad": 0.3427573996669697,
+      "relative_phase_0_1_end_rad": 0.06597763133149837,
+      "relative_phase_0_1_range_rad": 0.27677976833547135,
+      "relative_phase_0_2_start_rad": 0.4984369467842822,
+      "relative_phase_0_2_end_rad": 0.6270561445860392,
+      "relative_phase_0_2_range_rad": 0.1300229889351605,
+      "relative_phase_1_2_start_rad": 0.15567954711731247,
+      "relative_phase_1_2_end_rad": 0.5610785132545408,
+      "relative_phase_1_2_range_rad": 0.40539896613722837,
+      "legacy_median_full_width_um": 0.9318551275086138,
+      "signed_forward_um": -0.0005520652770211812
+    },
+    "0.0-0.12": {
+      "distal_rear_bundle_fraction_supported_by_both_poses": 0.0,
+      "distal_rear_bundle_fraction_including_transitions": 0.0,
+      "distal_width_qualified_length_um_median": 0.0,
+      "distal_width_qualified_rear_start_um_median": null,
+      "distal_width_qualified_rear_end_um_median": null,
+      "distal_rear_bundle_length_um_median": 0.0,
+      "distal_rear_bundle_start_um_median": null,
+      "distal_rear_bundle_end_um_median": null,
+      "distal_pair_0_1_shared_max_um_median": 1.9205111666712806,
+      "distal_pair_0_1_rear_bundle_max_um_median": null,
+      "distal_pair_0_2_shared_max_um_median": 0.8440544893690943,
+      "distal_pair_0_2_rear_bundle_max_um_median": null,
+      "distal_pair_1_2_shared_max_um_median": 1.8920299947590162,
+      "distal_pair_1_2_rear_bundle_max_um_median": null,
+      "relative_phase_0_1_start_rad": 0.0,
+      "relative_phase_0_1_end_rad": 0.06597763133149837,
+      "relative_phase_0_1_range_rad": 0.4677529765622933,
+      "relative_phase_0_2_start_rad": 0.0,
+      "relative_phase_0_2_end_rad": 0.6270561445860392,
+      "relative_phase_0_2_range_rad": 0.6302469408920628,
+      "relative_phase_1_2_start_rad": 0.0,
+      "relative_phase_1_2_end_rad": 0.5610785132545408,
+      "relative_phase_1_2_range_rad": 0.6307489630565276,
+      "legacy_median_full_width_um": 0.9258373409840136,
+      "signed_forward_um": 0.03465273402368656
+    },
+    "0.0-5.0": {
+      "distal_rear_bundle_fraction_supported_by_both_poses": 0.0,
+      "distal_rear_bundle_fraction_including_transitions": 0.0,
+      "distal_width_qualified_length_um_median": 0.8044922236491837,
+      "distal_width_qualified_rear_start_um_median": 1.3786647350232526,
+      "distal_width_qualified_rear_end_um_median": 3.334651725665069,
+      "distal_rear_bundle_length_um_median": 0.8044922236491837,
+      "distal_rear_bundle_start_um_median": 1.3786647350232526,
+      "distal_rear_bundle_end_um_median": 3.334651725665069,
+      "distal_pair_0_1_shared_max_um_median": 1.1715342321225355,
+      "distal_pair_0_1_rear_bundle_max_um_median": 0.5163133713277067,
+      "distal_pair_0_2_shared_max_um_median": 0.9254050363046624,
+      "distal_pair_0_2_rear_bundle_max_um_median": 0.5208562716644111,
+      "distal_pair_1_2_shared_max_um_median": 1.3511109217957407,
+      "distal_pair_1_2_rear_bundle_max_um_median": 0.5453683498828854,
+      "relative_phase_0_1_start_rad": 0.0,
+      "relative_phase_0_1_end_rad": -8.512969007199843,
+      "relative_phase_0_1_range_rad": 9.79257795742176,
+      "relative_phase_0_2_start_rad": 0.0,
+      "relative_phase_0_2_end_rad": 1.814774029990275,
+      "relative_phase_0_2_range_rad": 2.97793258286615,
+      "relative_phase_1_2_start_rad": 0.0,
+      "relative_phase_1_2_end_rad": 10.327743037190118,
+      "relative_phase_1_2_range_rad": 10.904193888154065,
+      "legacy_median_full_width_um": 0.6713884111523785,
+      "signed_forward_um": 1.0238509555366655
+    }
+  },
+  "short_assessment": {
+    "status": "pending_turn_coverage",
+    "reason": "insufficient coverage: not all flags completed two turns in one direction",
+    "phase_coverage": [
+      {
+        "flag": 0,
+        "direction": 1,
+        "whole_resolved_turns_in_direction": 0,
+        "whole_net_turns": 0.3739058624340686,
+        "whole_max_retreat_turns": 0.0
+      },
+      {
+        "flag": 1,
+        "direction": 1,
+        "whole_resolved_turns_in_direction": 0,
+        "whole_net_turns": 0.3844065285939713,
+        "whole_max_retreat_turns": 0.0
+      },
+      {
+        "flag": 2,
+        "direction": 1,
+        "whole_resolved_turns_in_direction": 0,
+        "whole_net_turns": 0.47370494744108294,
+        "whole_max_retreat_turns": 0.0
+      }
+    ]
+  },
+  "long_assessment": {
+    "status": "misses_provisional_criterion",
+    "evaluation_window_s": [
+      1.3015842249476872,
+      5.000040000009312
+    ],
+    "minimum_fraction": 0.9,
+    "flag_directions": [
+      1,
+      1,
+      1
+    ],
+    "resolved_complete_turns": [
+      9,
+      9,
+      9
+    ],
+    "resolved_turns_by_flag": [
+      [
+        {
+          "start_s": 1.3015842249476872,
+          "end_s": 1.841783755500904,
+          "direction": 1
+        },
+        {
+          "start_s": 1.841783755500904,
+          "end_s": 2.2910291335575206,
+          "direction": 1
+        },
+        {
+          "start_s": 2.2910291335575206,
+          "end_s": 2.624459448524277,
+          "direction": 1
+        },
+        {
+          "start_s": 2.624459448524277,
+          "end_s": 3.022287975689519,
+          "direction": 1
+        },
+        {
+          "start_s": 3.022287975689519,
+          "end_s": 3.4336430130555278,
+          "direction": 1
+        },
+        {
+          "start_s": 3.4336430130555278,
+          "end_s": 3.7744067011914684,
+          "direction": 1
+        },
+        {
+          "start_s": 3.7744067011914684,
+          "end_s": 4.120359680094092,
+          "direction": 1
+        },
+        {
+          "start_s": 4.120359680094092,
+          "end_s": 4.474962582675296,
+          "direction": 1
+        },
+        {
+          "start_s": 4.474962582675296,
+          "end_s": 4.813709522692804,
+          "direction": 1
+        }
+      ],
+      [
+        {
+          "start_s": 1.3015842249476872,
+          "end_s": 1.7673347440075644,
+          "direction": 1
+        },
+        {
+          "start_s": 1.7673347440075644,
+          "end_s": 2.411187786283994,
+          "direction": 1
+        },
+        {
+          "start_s": 2.411187786283994,
+          "end_s": 2.8431288968379067,
+          "direction": 1
+        },
+        {
+          "start_s": 2.8431288968379067,
+          "end_s": 3.250271840051311,
+          "direction": 1
+        },
+        {
+          "start_s": 3.250271840051311,
+          "end_s": 3.618968685980236,
+          "direction": 1
+        },
+        {
+          "start_s": 3.618968685980236,
+          "end_s": 3.9458542053814853,
+          "direction": 1
+        },
+        {
+          "start_s": 3.9458542053814853,
+          "end_s": 4.290165582945082,
+          "direction": 1
+        },
+        {
+          "start_s": 4.290165582945082,
+          "end_s": 4.6305781360395715,
+          "direction": 1
+        },
+        {
+          "start_s": 4.6305781360395715,
+          "end_s": 4.987407577318704,
+          "direction": 1
+        }
+      ],
+      [
+        {
+          "start_s": 1.3015842249476872,
+          "end_s": 1.7350708217623603,
+          "direction": 1
+        },
+        {
+          "start_s": 1.7350708217623603,
+          "end_s": 2.244590422317457,
+          "direction": 1
+        },
+        {
+          "start_s": 2.244590422317457,
+          "end_s": 2.5628861579087,
+          "direction": 1
+        },
+        {
+          "start_s": 2.5628861579087,
+          "end_s": 2.9348186636110865,
+          "direction": 1
+        },
+        {
+          "start_s": 2.9348186636110865,
+          "end_s": 3.3711727072666173,
+          "direction": 1
+        },
+        {
+          "start_s": 3.3711727072666173,
+          "end_s": 3.734199542707266,
+          "direction": 1
+        },
+        {
+          "start_s": 3.734199542707266,
+          "end_s": 4.0671835337904625,
+          "direction": 1
+        },
+        {
+          "start_s": 4.0671835337904625,
+          "end_s": 4.395726841776414,
+          "direction": 1
+        },
+        {
+          "start_s": 4.395726841776414,
+          "end_s": 4.722359412948411,
+          "direction": 1
+        }
+      ]
+    ],
+    "fraction_supported_by_both_poses": 0.0,
+    "fraction_including_transitions": 0.0
+  }
+}

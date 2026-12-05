@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "10 nm補正0°の固定2 µsを32 msまで検証し、形状が近い場合でも残る局所仕事収支差から正式比較の1 µsを維持する判断を記録した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "2 µsは32 msの幾何と共通QCを満たした。局所仕事収支差が大きく、完全回転の比較は保留。"
+  ],
+  "tests_reviewed": [
+    "通常経路の16,000ステップ、共通QC、固定視点2D・3D各41フレーム、旧停止点の同じ保存状態から3ステップ。",
+    "両刻みの801保存姿勢、同じ時刻と回転量、仕事収支・相対位相・符号付き軸変位。",
+    "6.240–6.280 msを同じ座標・モーター状態から2/1/0.5 µsで再生し、元の2 µs軌道と散逸を照合。",
+    "JSON構文、SHA-256、git diff --check、コミット時の軽量チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_070220_phase2_issue263_guard_dt2_32ms/evidence.json"
+  ],
+  "user_review_points": [
+    "2 µsの完走、0–32 msの幾何の近さ、局所仕事収支差と正式比較の刻み。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存モデルと固定刻みの比較であり、実装と出力契約に変更はない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "1 µsの0.12秒で10 nm補正と力腕重み付けを比較し、複数周期の検証へ進む候補を絞る。"
+  ]
+}

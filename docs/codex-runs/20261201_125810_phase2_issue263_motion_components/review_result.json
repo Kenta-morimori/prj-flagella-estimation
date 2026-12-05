@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "共通の保存軌道解析に任意のRPY変位分解を追加し、基準位相の軸変位の反転と元のG1との初期差を照合した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "各ビーズの運動への線形な帰属。拘束変更の応答や長時間の周期平均は未評価。診断の残差は保存間隔に依存する。"
+  ],
+  "tests_reviewed": [
+    "関連32テスト、全1,237テストと15 subtestsが通過。Ruff format、Ruff check、git diff --checkが通過。",
+    "7姿勢でビーズ力・剛体速度の連立方程式を独立に解き、各成分の最大差は7.6×10⁻¹⁵ pm。剛体座標変換と外力の必要な純剛体運動を照合。",
+    "駆動と停止、3姿勢、3刻みの18分岐で全162保存姿勢が既存アーカイブと一致。根元寄与の変化が占める比率は4、2、1 µsとも87.3%。",
+    "保存間隔32 µsから4 msまでを比較。実行用モジュールと独立実装が1 ms間隔で一致。予約46の検証済み21ファイルを再照合し、通常CLIで2条件16時間窓の全成分和・各鎖和を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/codex-runs/20261201_125810_phase2_issue263_motion_components/evidence.json"
+  ],
+  "user_review_points": [
+    "最後の256 µsで遠位剛体成分は+28.816 pm、根元側は−30.204 pm。負の寄与の大きさと、その寄与が増えた量では各鎖の順位が異なる。"
+  ],
+  "adr_required": false,
+  "adr_reason": "保存済み軌道の任意診断であり、物理モデルや共通QC、採択基準の変更はない。",
+  "commit_type": "analysis",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約48・51の共通QCを通った正式0.12秒軌道で各40 ms窓の変位・束幅・回転・変位の内訳を照合し、1秒への移行を判断する。"
+  ]
+}

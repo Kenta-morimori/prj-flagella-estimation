@@ -1,0 +1,283 @@
+{
+  "scope": "Local deterministic replay of both fixed #52 inputs to 40 ms; full 120 ms common QC and replay pending on cs10.",
+  "source": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+  "dt_us": 4,
+  "accepted_steps_per_condition": 10000,
+  "conditions": {
+    "D_positional": {
+      "condition_id": "nf03__slots024__D_positional",
+      "source_trajectory_sha256": "6e2b2991268935e93d442feac6fc806bb777210cfcba05195747f7ad9b8e912c",
+      "input_summary_sha256": "42a5129420af52098bed1570c8fc6fc476b8463e43d94f6b9e94088195bc6739",
+      "previous_source_sha256": "5a102afa98e5f8aa507bec94dd37badec8ab5950c9f5b05d171971423f0b0170",
+      "positions_in_overlap": 705,
+      "max_displacement_difference_um": 0.0,
+      "prefix_bitwise_equal": true,
+      "elapsed_s": 182.26673879096052,
+      "first_negative_after_peak_us": 23808,
+      "peak_forward_nm": 0.19088636705816664,
+      "peak_time_us": 13920,
+      "failed_geometry_ranges_us": [
+        [
+          20096,
+          40000
+        ]
+      ],
+      "all_three_positive_every_32us": true,
+      "minimum_rear_offset_um": 0.6712854787405267,
+      "max_pair_deg": 8.723367880084531,
+      "max_rear_deg": 3.1214695868241686,
+      "max_cumulative_work_defect_over_abs_motor_work": 0.0003373426213079509,
+      "end": {
+        "us": 40000,
+        "forward_nm": -0.6154965235101517,
+        "spin_deg": [
+          63.54513631849584,
+          65.66093223954095,
+          57.112975565621404
+        ],
+        "prox_um": 0.3355091779151454,
+        "tip_um": 0.26681754285519604,
+        "pair_deg": 8.723367880084531,
+        "rear_deg": 3.1214695868241686,
+        "offset_um": 0.6713164109098282,
+        "joint": false,
+        "work_J": 8.478584298790037e-20,
+        "abs_work_J": 8.478584298790037e-20,
+        "loss_J": 8.190751217472388e-20,
+        "defect_J": 1.6125300923279904e-24
+      },
+      "windows": [
+        {
+          "start_us": 0,
+          "end_us": 8000,
+          "forward_nm": 0.12446978681959729,
+          "joint_pass_saved": 251,
+          "samples": 251
+        },
+        {
+          "start_us": 8000,
+          "end_us": 16000,
+          "forward_nm": 0.057047877115438225,
+          "joint_pass_saved": 251,
+          "samples": 251
+        },
+        {
+          "start_us": 16000,
+          "end_us": 24000,
+          "forward_nm": -0.18845283309726898,
+          "joint_pass_saved": 128,
+          "samples": 251
+        },
+        {
+          "start_us": 24000,
+          "end_us": 32000,
+          "forward_nm": -0.28759884043463485,
+          "joint_pass_saved": 0,
+          "samples": 251
+        },
+        {
+          "start_us": 32000,
+          "end_us": 40000,
+          "forward_nm": -0.3209625139132834,
+          "joint_pass_saved": 0,
+          "samples": 251
+        },
+        {
+          "start_us": 0,
+          "end_us": 40000,
+          "forward_nm": -0.6154965235101517,
+          "joint_pass_saved": 628,
+          "samples": 1251
+        }
+      ],
+      "archive_cadence_forward": {
+        "32": {
+          "max_abs_diff_nm": 7.921936301391597e-09,
+          "end_nm": -0.6154965226761825
+        },
+        "1000": {
+          "max_abs_diff_nm": 9.018274321259678e-06,
+          "end_nm": -0.6154944790751959
+        }
+      },
+      "refinement": {
+        "condition": "D_positional",
+        "scope": "256 us local intervals restarted from each 4 us trajectory; not a global error estimate.",
+        "windows": [
+          {
+            "start_us": 32000,
+            "end_us": 32256,
+            "forward_nm_by_step_us": {
+              "4": -0.010068157925343994,
+              "2": -0.010069149773506269,
+              "1": -0.010069647156425178
+            }
+          },
+          {
+            "start_us": 35968,
+            "end_us": 36224,
+            "forward_nm_by_step_us": {
+              "4": -0.010344495447755588,
+              "2": -0.01034539074645167,
+              "1": -0.010345839739307423
+            }
+          },
+          {
+            "start_us": 39744,
+            "end_us": 40000,
+            "forward_nm_by_step_us": {
+              "4": -0.01021375816441352,
+              "2": -0.01021458230388886,
+              "1": -0.01021499557659009
+            }
+          }
+        ],
+        "elapsed_s": 15.530025499989279,
+        "sha256": "df96fda39b8a1d0505167a51dee60f9a11b57bc1eee4d41d00ed610bdc8923bf"
+      }
+    },
+    "D_relaxed": {
+      "condition_id": "nf03__slots024__D_relaxed",
+      "source_trajectory_sha256": "5a24d33f387423d77c1746d732052b049484a720725aabbdb47195dcb78eaacf",
+      "input_summary_sha256": "6143f1b78118203118f9c623ffa3a075c61d268533f7b09e2cdf9b8842fc739f",
+      "previous_source_sha256": "aed9e867979e5688111c3089199ffd38371bf297480a4888bec480f40f36727d",
+      "positions_in_overlap": 705,
+      "max_displacement_difference_um": 0.0,
+      "prefix_bitwise_equal": true,
+      "elapsed_s": 195.07097070798045,
+      "first_negative_after_peak_us": 16864,
+      "peak_forward_nm": 0.05954939543511509,
+      "peak_time_us": 10656,
+      "failed_geometry_ranges_us": [
+        [
+          23136,
+          40000
+        ]
+      ],
+      "all_three_positive_every_32us": true,
+      "minimum_rear_offset_um": 0.6756443226374861,
+      "max_pair_deg": 7.538693020872076,
+      "max_rear_deg": 4.47684060917826,
+      "max_cumulative_work_defect_over_abs_motor_work": 0.00033721521358246663,
+      "end": {
+        "us": 40000,
+        "forward_nm": -0.7718341262095251,
+        "spin_deg": [
+          65.28873988351272,
+          66.13291144613142,
+          60.04941909192515
+        ],
+        "prox_um": 0.3178159943084819,
+        "tip_um": 0.26948946530839973,
+        "pair_deg": 7.538693020872076,
+        "rear_deg": 4.47684060917826,
+        "offset_um": 0.6756443226374861,
+        "joint": false,
+        "work_J": 8.703808534418753e-20,
+        "abs_work_J": 8.703808534418753e-20,
+        "loss_J": 8.455774175016224e-20,
+        "defect_J": 1.5799352109010342e-24
+      },
+      "windows": [
+        {
+          "start_us": 0,
+          "end_us": 8000,
+          "forward_nm": 0.049401424927052365,
+          "joint_pass_saved": 251,
+          "samples": 251
+        },
+        {
+          "start_us": 8000,
+          "end_us": 16000,
+          "forward_nm": -0.03410399555827279,
+          "joint_pass_saved": 251,
+          "samples": 251
+        },
+        {
+          "start_us": 16000,
+          "end_us": 24000,
+          "forward_nm": -0.21766891439786087,
+          "joint_pass_saved": 223,
+          "samples": 251
+        },
+        {
+          "start_us": 24000,
+          "end_us": 32000,
+          "forward_nm": -0.27145758806971254,
+          "joint_pass_saved": 0,
+          "samples": 251
+        },
+        {
+          "start_us": 32000,
+          "end_us": 40000,
+          "forward_nm": -0.2980050531107313,
+          "joint_pass_saved": 0,
+          "samples": 251
+        },
+        {
+          "start_us": 0,
+          "end_us": 40000,
+          "forward_nm": -0.7718341262095251,
+          "joint_pass_saved": 723,
+          "samples": 1251
+        }
+      ],
+      "archive_cadence_forward": {
+        "32": {
+          "max_abs_diff_nm": 4.699394890589348e-09,
+          "end_nm": -0.7718341257257314
+        },
+        "1000": {
+          "max_abs_diff_nm": 7.641605465277812e-06,
+          "end_nm": -0.7718304223326921
+        }
+      },
+      "refinement": {
+        "condition": "D_relaxed",
+        "scope": "256 us local intervals restarted from each 4 us trajectory; not a global error estimate.",
+        "windows": [
+          {
+            "start_us": 32000,
+            "end_us": 32256,
+            "forward_nm_by_step_us": {
+              "4": -0.00916251056232286,
+              "2": -0.009163356941620251,
+              "1": -0.009163781156499861
+            }
+          },
+          {
+            "start_us": 35968,
+            "end_us": 36224,
+            "forward_nm_by_step_us": {
+              "4": -0.009551013265642115,
+              "2": -0.00955179455392141,
+              "1": -0.009552186118709683
+            }
+          },
+          {
+            "start_us": 39744,
+            "end_us": 40000,
+            "forward_nm_by_step_us": {
+              "4": -0.009888465880169678,
+              "2": -0.009889186139716516,
+              "1": -0.009889547126070397
+            }
+          }
+        ],
+        "elapsed_s": 15.066748542012647,
+        "sha256": "df96fda39b8a1d0505167a51dee60f9a11b57bc1eee4d41d00ed610bdc8923bf"
+      }
+    }
+  },
+  "input_sha256": {
+    "conf/phase2_multi_run/2010_hex_nf3_g1_root_torsion_012s_issue263.yaml": "bb86b5b92555005cc38b0c89313eb1e7148af0e4a6bc4688567a77ee33cb9e43",
+    "conf/sim_swim_2010_hex.yaml": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+    "conf/phase2_initial/2010_hex_nf3_g1_proximal_pivot.json": "cd38db16749b199cdde94a00fb931cce0bc33e5223e1c7802d07668a9be161eb"
+  },
+  "analysis_sha256": "ee3ee0c45a168a17555935a638759860a65d45b61ba8e92b9e698b032f70efe6",
+  "simulation_driver_sha256": "fc7980d1496499f4c0a38296c3661379724340e18b7bdb6f260c83af2f1f3fa1",
+  "figure_sha256": "1a9bfe3867faf06efe35125830fae7d807b2662fbe3bb32330effd147dd9c35a",
+  "local_directory": "outputs/2026-12-01/152410/issue263_root_window",
+  "issue": 263,
+  "conditions_varied": "potentials.torsion.root_response"
+}

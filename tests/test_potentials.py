@@ -125,6 +125,53 @@ def test_bending_force_restores_both_sides_of_equilibrium(offset: float) -> None
     assert np.allclose(forces.sum(axis=0), 0.0, atol=1.0e-12)
 
 
+def test_near_straight_bend_is_conservative_and_has_local_support() -> None:
+    rest = math.radians(142.0)
+    knee = rest + 0.60 * (math.pi - rest)
+    gain = 0.15
+    stiffness = 3.0
+    vertices = np.array([[0, 1, 2]])
+
+    def extra_force(positions):
+        plain = compute_bending_forces(positions, vertices, np.array([rest]), stiffness)
+        changed = compute_bending_forces(
+            positions,
+            vertices,
+            np.array([rest]),
+            stiffness,
+            near_straight_gains=np.array([gain]),
+        )
+        return changed - plain
+
+    np.testing.assert_array_equal(extra_force(_angle_triplet(knee - 0.01)), 0.0)
+    points = _angle_triplet(math.radians(173.0))
+    extra = extra_force(points)
+
+    def energy(positions):
+        u, v = positions[[0, 2]] - positions[1]
+        theta = math.atan2(np.linalg.norm(np.cross(u, v)), float(u @ v))
+        return (
+            gain
+            * stiffness
+            * max(0.0, theta - knee) ** 3
+            / (3.0 * (math.pi - knee) ** 2)
+        )
+
+    eps = 1e-6
+    derivative = np.array(
+        [
+            -(energy(points + eps * direction) - energy(points - eps * direction))
+            / (2.0 * eps)
+            for direction in np.eye(points.size).reshape(-1, *points.shape)
+        ]
+    ).reshape(points.shape)
+    np.testing.assert_allclose(extra, derivative, atol=1e-10)
+    np.testing.assert_allclose(extra.sum(axis=0), 0.0, atol=1e-12)
+    np.testing.assert_allclose(np.cross(points, extra).sum(axis=0), 0.0, atol=1e-12)
+    with pytest.raises(RuntimeError, match="Undefined plane"):
+        extra_force(np.array([[1, 0, 0], [0, 0, 0], [-1, 0, 0]], dtype=float))
+
+
 def _dihedral_quad(phi: float) -> np.ndarray:
     return np.array(
         [

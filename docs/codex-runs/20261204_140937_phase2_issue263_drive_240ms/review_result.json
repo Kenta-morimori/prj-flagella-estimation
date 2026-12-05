@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "駆動5%分散・根元曲げ剛性0.075の240 msを既存の根元3点対照と比較し、2秒候補から外した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["共通QCは合格した。200–240 msの束成立時間が5%で、3本の緩和後の回転判定には周期不足。"],
+  "tests_reviewed": ["固定4 µsの60,000ステップ、共通QC、各鎖の材料回転、束の開き始め、240窓の仕事収支、固定視点3D。", "予約57の0.8–1.0秒の菌体と各鎖の最近接距離および位相の有効サンプルを照合。"],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_140937_phase2_issue263_drive_240ms/evidence.json"],
+  "user_review_points": ["最遅鎖の回転が早まった時間と、束が開き始めた時間の差。"],
+  "adr_required": false,
+  "adr_reason": "採択前の候補の検証結果。",
+  "commit_type": "complete",
+  "commit_hash": "1c5be3e4721acbd2ba3d5daa59898bfa87a9863d",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約57の2秒の終端を回収して、各鎖の完全回転と束の再形成を確認する。"]
+}
