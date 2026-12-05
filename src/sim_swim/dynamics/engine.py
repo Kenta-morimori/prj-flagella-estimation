@@ -302,6 +302,19 @@ class DynamicsEngine:
                 self.flag_local_torsion_rows,
                 assume_unique=False,
             )
+        self.near_straight_bend_gains = None
+        if bend.near_straight_bend_gain > 0.0:
+            filament_quads = model.torsion_quads[self.flag_torsion_rows]
+            torsion_planes = {
+                tuple(triplet)
+                for quad in filament_quads
+                for triplet in (quad[:3], quad[1:])
+            }
+            gains = np.zeros(len(model.bending_triplets))
+            for row in self.flag_bending_rows:
+                if tuple(model.bending_triplets[row]) in torsion_planes:
+                    gains[row] = bend.near_straight_bend_gain
+            self.near_straight_bend_gains = gains
         self.body_spring_mask = np.zeros(
             (self.model.spring_pairs.shape[0],),
             dtype=bool,
@@ -1079,28 +1092,28 @@ class DynamicsEngine:
                 theta0_rad=theta0[self.body_bending_rows],
                 kb=self.k_bend * self.body_stiffness_scale,
             )
-        if self.flag_local_bending_rows.size > 0:
+        for rows, scale in (
+            (
+                self.flag_local_bending_rows,
+                self.motor_local_bend_scale if motor_on else 1.0,
+            ),
+            (self.flag_nonlocal_bending_rows, 1.0),
+        ):
+            if not rows.size:
+                continue
             bend_forces += compute_bending_forces(
                 positions_m=pos,
-                triplets=self.model.bending_triplets[self.flag_local_bending_rows],
-                theta0_rad=theta0[self.flag_local_bending_rows],
+                triplets=self.model.bending_triplets[rows],
+                theta0_rad=theta0[rows],
                 kb=self._bend_coefficients(
-                    self.k_bend
-                    * self.flag_bend_stiffness_scale
-                    * (self.motor_local_bend_scale if motor_on else 1.0),
-                    self.flag_local_bending_rows,
+                    self.k_bend * self.flag_bend_stiffness_scale * scale,
+                    rows,
                     dt_s,
                 ),
-            )
-        if self.flag_nonlocal_bending_rows.size > 0:
-            bend_forces += compute_bending_forces(
-                positions_m=pos,
-                triplets=self.model.bending_triplets[self.flag_nonlocal_bending_rows],
-                theta0_rad=theta0[self.flag_nonlocal_bending_rows],
-                kb=self._bend_coefficients(
-                    self.k_bend * self.flag_bend_stiffness_scale,
-                    self.flag_nonlocal_bending_rows,
-                    dt_s,
+                near_straight_gains=(
+                    self.near_straight_bend_gains[rows]
+                    if self.near_straight_bend_gains is not None
+                    else None
                 ),
             )
         torsion_forces = np.zeros_like(pos)

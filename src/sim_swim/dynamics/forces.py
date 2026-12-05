@@ -152,6 +152,8 @@ def compute_bending_forces(
     triplets: np.ndarray,
     theta0_rad: np.ndarray,
     kb: float | np.ndarray,
+    *,
+    near_straight_gains: np.ndarray | None = None,
 ) -> np.ndarray:
     """bending（三つ組）力を計算する。"""
 
@@ -174,7 +176,54 @@ def compute_bending_forces(
         forces[int(i)] += f_i
         forces[int(j)] += f_j
         forces[int(k)] += f_k
+    if near_straight_gains is not None:
+        if near_straight_gains.shape != (len(triplets),):
+            raise ValueError("Near-straight gains must match the bending triplets")
+        rows = np.flatnonzero(near_straight_gains > 0.0)
+        if len(rows):
+            selected = triplets[rows]
+            extra = _near_straight_bending_forces(
+                positions_m[selected],
+                theta0_rad[rows],
+                np.broadcast_to(coefficients, (len(triplets),))[rows]
+                * near_straight_gains[rows],
+            )
+            np.add.at(forces, selected, extra)
     return forces
+
+
+def _near_straight_bending_forces(
+    points: np.ndarray, rest_rad: np.ndarray, stiffness: np.ndarray
+) -> np.ndarray:
+    """Restore curvature using a cubic energy above the activation angle."""
+    first, middle, last = points.transpose(1, 0, 2)
+    left, right = first - middle, last - middle
+    left_length = np.linalg.norm(left, axis=1)
+    right_length = np.linalg.norm(right, axis=1)
+    if np.any(np.minimum(left_length, right_length) <= 1e-15):
+        raise RuntimeError("Undefined bond in near-straight filament bend")
+    u = left / left_length[:, None]
+    v = right / right_length[:, None]
+    normal = np.cross(u, v)
+    sine = np.linalg.norm(normal, axis=1)
+    angle = np.arctan2(sine, np.einsum("ij,ij->i", u, v))
+    knee = rest_rad + 0.60 * (np.pi - rest_rad)
+    active = angle > knee
+    if not np.any(active):
+        return np.zeros_like(points)
+    if np.any(sine[active] < 1e-10):
+        raise RuntimeError("Undefined plane in near-straight filament bend")
+    scale = np.zeros_like(angle)
+    scale[active] = (
+        stiffness[active]
+        * ((angle[active] - knee[active]) / (np.pi - knee[active])) ** 2
+    )
+    unit_normal = np.divide(
+        normal, sine[:, None], out=np.zeros_like(normal), where=sine[:, None] > 0
+    )
+    a = scale[:, None] * np.cross(unit_normal, u) / left_length[:, None]
+    c = -scale[:, None] * np.cross(unit_normal, v) / right_length[:, None]
+    return np.stack((a, -a - c, c), axis=1)
 
 
 def _dihedral_angle(

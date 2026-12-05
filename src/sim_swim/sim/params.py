@@ -511,6 +511,14 @@ class BendPotentialParams:
     root_triplet_stiffness_switch_s: float | None = None
     flag_triplet_stiffness_scales: tuple[float, ...] | None = None
     stiffness_schedule: tuple[BendStiffnessChange, ...] = ()
+    near_straight_bend_gain: float = 0.0
+
+    def __post_init__(self) -> None:
+        gain = self.near_straight_bend_gain
+        if not math.isfinite(gain) or gain < 0:
+            raise ValueError(
+                "potentials.bend.near_straight_bend_gain must be finite and nonnegative"
+            )
 
 
 @dataclass(frozen=True)
@@ -1253,6 +1261,10 @@ class SimulationConfig:
             dynamics["root_bend_tangent_reference"] = (
                 "kb*sin(normal_rest_angle)^2; fixed root natural angles"
             )
+        if self.potentials.bend.near_straight_bend_gain > 0.0:
+            dynamics["near_straight_bend_gain"] = (
+                self.potentials.bend.near_straight_bend_gain
+            )
         if self.potentials.bend.root_stiffness_scale != 1.0:
             dynamics["root_bend_stiffness_scale"] = (
                 self.potentials.bend.root_stiffness_scale
@@ -1664,6 +1676,11 @@ class SimulationConfig:
             "potentials.bend.root_response",
             self.potentials.bend.root_response,
             "cosine",
+        )
+        add(
+            "potentials.bend.near_straight_bend_gain",
+            self.potentials.bend.near_straight_bend_gain,
+            0.0,
         )
         add(
             "potentials.bend.root_stiffness_scale",
@@ -2376,6 +2393,7 @@ class SimulationConfig:
             ),
             flag_triplet_stiffness_scales=flag_triplet_scales(bend_raw.get(flag_key)),
             stiffness_schedule=tuple(stiffness_schedule),
+            near_straight_bend_gain=float(bend_raw.get("near_straight_bend_gain", 0.0)),
         )
         if bend.root_response not in {"cosine", "normalized_tangent"}:
             raise ValueError(

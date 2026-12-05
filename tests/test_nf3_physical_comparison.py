@@ -433,6 +433,30 @@ def test_near_contact_selection_is_independent_of_contact_telemetry():
         candidates[0].with_overrides(overrides)
 
 
+def test_near_straight_bend_selects_filament_torsion_planes():
+    _, _, candidates = configs()
+    base = candidates[2]
+    new = base.with_overrides(
+        {"potentials": {"bend": {"near_straight_bend_gain": 0.15}}}
+    )
+    default_engine = DynamicsEngine(ModelBuilder(base).build(), base)
+    engine = DynamicsEngine(ModelBuilder(new).build(), new)
+    gains = engine.near_straight_bend_gains
+    assert default_engine.near_straight_bend_gains is None
+    assert gains is not None and np.any(gains == 0.15)
+    assert np.all(gains[engine.body_bending_rows] == 0.0)
+    quads = engine.model.torsion_quads[engine.flag_torsion_rows]
+    for row in np.flatnonzero(gains):
+        triplet = engine.model.bending_triplets[row]
+        assert np.any(np.all(triplet == quads[:, :3], axis=1)) or np.any(
+            np.all(triplet == quads[:, 1:], axis=1)
+        )
+    with pytest.raises(ValueError, match="near_straight_bend_gain"):
+        base.with_overrides(
+            {"potentials": {"bend": {"near_straight_bend_gain": -0.15}}}
+        )
+
+
 def test_root_translation_preserves_shape_phase_hook_and_symmetry():
     _, _, cfgs = configs()
     b = ModelBuilder(cfgs[0]).build()
