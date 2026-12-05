@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約63の根元中央の曲げ補強を542 msに早める3位相の短期比較設定を追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "保存姿勢からの局所試験は0°が620 ms、±5°が580 msまで。初期姿勢から860 msまでの計算と、緩和後の束の複数周期は未検証。"
+  ],
+  "tests_reviewed": [
+    "Phase 2並列実行、sweep、cs10資格確認の対象テスト84件が合格した。",
+    "固定4 µsの局所対照で予約63の0°の548 ms停止を再現した。局所候補の0°・±5°は共通QCを通過し、追跡べん毛間に交差や対象2本の遠位逆回転はなかった。",
+    "dry-runでcs10_qualifiedの3ワーカー、個別の出力先と、各条件4 µs・215,000ステップを確認した。解決済みの設定の差は542 msの曲げ係数だけだった。",
+    "候補設定と証跡の差分を確認した。計算コードの変更がないため、全回帰はこの変更では実行していない。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [],
+  "user_review_points": [],
+  "adr_required": false,
+  "adr_reason": "既存の時刻別曲げ剛性の設定による候補比較で、適用する力や積分の方式を変更していない。",
+  "commit_type": "complete",
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約63の−5°・+5°の共通QC、離隔、緩和後の同じ2本の回転を照合する。",
+    "各860 msの候補比較を短期評価し、2秒並列に進める条件を確定する。"
+  ]
+}
