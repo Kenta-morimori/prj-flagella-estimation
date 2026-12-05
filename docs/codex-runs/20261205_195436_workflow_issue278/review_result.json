@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "summary": "#278: 既定をgpt-6.2-sol / mediumへ変更し、今回の比較省略・軽量起動確認・#277への実績引継ぎを記録した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "移行後の実task品質・所要時間・token/cache/creditは未取得。#277で確認し不足は次回へ持ち越す。",
+    "独立checkoutの自動config読込は未検証。起動は同値のCLI明示指定で確認。"
+  ],
+  "tests_reviewed": [
+    {
+      "command": "既存 .venv/bin/python による tomllib parse / origin/main比較",
+      "result": "PASS: model=gpt-6.2-sol、effort=medium、その他の設定はmainと同一"
+    },
+    {
+      "command": "現行client catalog確認とread-only startup（startup_check.json参照）",
+      "result": "PASS: model/medium選択可能、実効ヘッダー一致、exit 0、STARTUP_OK、モデルfallback通知なし"
+    },
+    {
+      "command": "既存 .venv/bin/python -m pytest -q tests/test_codex_completion_reporting_policy.py tests/test_cs10_parallel_policy.py",
+      "result": "PASS: 6 passed in 0.22s"
+    },
+    {
+      "command": "既存 .venv/bin/python tools/codex/check_issue_script_lifecycle.py --base origin/main",
+      "result": "PASS"
+    },
+    {
+      "command": "既存 .venv/bin/ruff check .; 既存 .venv/bin/ruff format --check .",
+      "result": "PASS: all checks passed; 237 files already formatted"
+    },
+    {
+      "command": "active model参照検索; git diff --check; JSON parse; local self-review",
+      "result": "PASS: 旧model参照は履歴のみ。通常比較規則と#268判断を保持、差分はconfig・月次手順・実行証拠に限定。"
+    }
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [],
+  "user_review_points": [],
+  "adr_required": false,
+  "adr_reason": "ユーザー採択済みの既定model更新。通常比較規則と既存ADR 0029の当時の判断を保持し、今回限りの例外を月次手順と#277へ記録するため、新規ADRは不要。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": null,
+  "next_actions": []
+}
