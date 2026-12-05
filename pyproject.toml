@@ -40,6 +40,7 @@ dev = [
 extend-select = ["I"]
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]
 markers = [
     "light: fast deterministic tests safe for pre-commit",
     "slow: long-running tests not suitable for pre-commit",
