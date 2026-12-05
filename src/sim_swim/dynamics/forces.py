@@ -624,6 +624,15 @@ def _possible_contact_indices(positions, springs, pairs, cutoff, observer):
     return np.flatnonzero(~(gap > cutoff + padding))
 
 
+@dataclass(frozen=True)
+class NearContactRepulsion:
+    """Additional short-range force for selected segment pairs."""
+
+    pair_mask: np.ndarray
+    radius_m: float
+    scale_over_base: float
+
+
 def compute_segment_repulsion_forces(
     positions_m: np.ndarray,
     spring_pairs: np.ndarray,
@@ -633,6 +642,7 @@ def compute_segment_repulsion_forces(
     a_length: float,
     force_curve: str = "exponential_cutoff",
     contact_diagnostics=None,
+    near_contact: NearContactRepulsion | None = None,
 ) -> np.ndarray:
     """spring-spring 反発力を近似計算する。"""
 
@@ -671,6 +681,19 @@ def compute_segment_repulsion_forces(
             mag *= -math.expm1(-(cutoff_eff - dist) / a_eff) / (
                 -math.expm1(-cutoff_eff / a_eff)
             )
+        if (
+            near_contact is not None
+            and near_contact.pair_mask[pair_index]
+            and dist < near_contact.radius_m
+        ):
+            if dist <= 1e-15:
+                raise RuntimeError(
+                    "Cannot resolve the normal of a near-contact segment pair "
+                    f"({seg_a}, {seg_b})"
+                )
+            # The force and its first derivative vanish at the activation radius.
+            ratio = (near_contact.radius_m - dist) / dist
+            mag += (a_ss / a_eff) * near_contact.scale_over_base * ratio**2
         f = mag * dir_vec
 
         forces[int(i)] += (1.0 - s) * f

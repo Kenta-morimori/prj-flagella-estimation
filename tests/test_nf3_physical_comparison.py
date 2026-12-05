@@ -16,6 +16,7 @@ from sim_swim.analysis.multi_run_campaign import (
 from sim_swim.analysis.parallel_job import load_parallel_job, resolve_execution
 from sim_swim.dynamics.engine import DynamicsEngine
 from sim_swim.dynamics.forces import (
+    NearContactRepulsion,
     _principal_axis_or_none,
     compute_root_torque_segment_couples_forces,
     compute_segment_repulsion_forces,
@@ -331,7 +332,7 @@ def test_degenerate_local_root_fails_instead_of_changing_torque_or_support():
         )
 
 
-def repulsion(distance, curve):
+def repulsion(distance, curve, near_contact=None):
     p = (
         np.array([[-0.3, 0, 0], [0.3, 0, 0], [0, distance, -0.3], [0, distance, 0.3]])
         * 1e-6
@@ -344,6 +345,7 @@ def repulsion(distance, curve):
         0.2e-6,
         0.2e-6,
         force_curve=curve,
+        near_contact=near_contact,
     )
     return p, f
 
@@ -378,6 +380,57 @@ def test_cutoff_continuity_near_contact_scale_and_legacy_default():
     )
     np.testing.assert_array_equal(f, legacy)
     assert f[2:, 1].sum() == pytest.approx(0.125e-12 * np.exp(-0.5))
+
+
+def test_near_contact_repulsion_preserves_force_and_torque_balance():
+    chosen = NearContactRepulsion(np.array([True]), 10e-9, 0.25)
+    omitted = NearContactRepulsion(np.array([False]), 10e-9, 0.25)
+    p, base = repulsion(0.005, "continuous_cutoff")
+    _, boosted = repulsion(0.005, "continuous_cutoff", chosen)
+    _, excluded = repulsion(0.005, "continuous_cutoff", omitted)
+    np.testing.assert_array_equal(excluded, base)
+    extra = boosted - base
+    assert extra[2:, 1].sum() == pytest.approx(
+        0.25 * 2.5e-20 / 0.2e-6, rel=1e-12, abs=0.0
+    )
+    np.testing.assert_allclose(extra.sum(0), 0, atol=1e-27)
+    np.testing.assert_allclose(np.cross(p, extra).sum(0), 0, atol=1e-32)
+    for distance in (0.01, 0.02):
+        _, plain = repulsion(distance, "continuous_cutoff")
+        _, near = repulsion(distance, "continuous_cutoff", chosen)
+        np.testing.assert_array_equal(plain, near)
+    with pytest.raises(RuntimeError, match="Cannot resolve the normal"):
+        repulsion(0.0, "continuous_cutoff", chosen)
+
+
+def test_near_contact_selection_is_independent_of_contact_telemetry():
+    _, _, candidates = configs()
+    baseline = candidates[2]
+    assert (
+        baseline.potentials.spring_spring_repulsion.force_curve == "continuous_cutoff"
+    )
+    overrides = {
+        "potentials": {
+            "spring_spring_repulsion": {
+                "near_contact_radius_over_b": 0.01,
+                "near_contact_force_scale": 0.25,
+            }
+        },
+        "output": {"segment_contact_diagnostics": False},
+    }
+    cfg = baseline.with_overrides(overrides)
+    engine = DynamicsEngine(ModelBuilder(cfg).build(), cfg)
+    assert engine.segment_contact_tracker is None
+    near_contact = engine.near_contact_repulsion
+    assert near_contact is not None
+    assert near_contact.radius_m == pytest.approx(1e-8)
+    pairs = engine.model.spring_pairs[engine.segment_pair_indices_for_repulsion]
+    owners = engine.model.bead_flag_ids[pairs].max(axis=2)
+    expected = (owners >= 0).all(axis=1) & (owners[:, 0] != owners[:, 1])
+    assert expected.any()
+    np.testing.assert_array_equal(near_contact.pair_mask, expected)
+    with pytest.raises(ValueError, match="continuous inter-flagellum repulsion"):
+        candidates[0].with_overrides(overrides)
 
 
 def test_root_translation_preserves_shape_phase_hook_and_symmetry():

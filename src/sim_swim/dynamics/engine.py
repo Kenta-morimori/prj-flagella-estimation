@@ -12,6 +12,7 @@ from sim_swim.dynamics.balance_diagnostics import BALANCE_COLUMNS, component_bal
 from sim_swim.dynamics.brownian import sample_brownian_displacement
 from sim_swim.dynamics.forces import (
     MotorForceDiagnostics,
+    NearContactRepulsion,
     _attach_body_support,
     compute_attach_first_body_axis_angle_forces,
     compute_attach_frame_basal_bearing_forces,
@@ -30,7 +31,10 @@ from sim_swim.dynamics.forces import (
 from sim_swim.dynamics.frame_potential import attachment_frame_energy_forces
 from sim_swim.dynamics.hydro_rpy import compute_rpy_mobility
 from sim_swim.dynamics.phase_drive import PhaseWorkDrive
-from sim_swim.dynamics.segment_contact_diagnostics import SegmentContactTracker
+from sim_swim.dynamics.segment_contact_diagnostics import (
+    SegmentContactTracker,
+    segment_contact_groups,
+)
 from sim_swim.dynamics.time_integration import (
     torsion_exponential_step,
     verify_frozen_dihedral_increment,
@@ -304,6 +308,20 @@ class DynamicsEngine:
         )
         self.body_spring_mask[self.body_spring_rows] = True
         self.segment_repulsion_pair_counts = self._select_segment_repulsion_pairs()
+        repulsion = cfg.potentials.spring_spring_repulsion
+        self.near_contact_repulsion = None
+        if repulsion.near_contact_radius_over_b > 0.0:
+            groups = segment_contact_groups(
+                model.spring_pairs,
+                self.segment_pair_indices_for_repulsion,
+                model.bead_is_body,
+                model.bead_flag_ids,
+            )
+            self.near_contact_repulsion = NearContactRepulsion(
+                pair_mask=groups == 1,
+                radius_m=repulsion.near_contact_radius_over_b * b_m,
+                scale_over_base=repulsion.near_contact_force_scale,
+            )
         self.segment_contact_tracker = (
             SegmentContactTracker(
                 model.spring_pairs,
@@ -1218,6 +1236,7 @@ class DynamicsEngine:
             a_length=self.repulsion_a_m,
             force_curve=self.cfg.potentials.spring_spring_repulsion.force_curve,
             contact_diagnostics=contact_step,
+            near_contact=self.near_contact_repulsion,
         )
 
         motor_forces = np.zeros_like(pos)

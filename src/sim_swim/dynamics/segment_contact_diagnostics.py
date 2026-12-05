@@ -30,6 +30,15 @@ CONTACT_POST_STEP_COLUMNS = {"segment_contact_recorded_steps"} | {
 }
 
 
+def segment_contact_groups(springs, pairs, bead_is_body, bead_flag_ids):
+    """Map each segment pair to body–flagellum, inter- or intra-flagellum."""
+    body = np.all(bead_is_body[springs], axis=1)
+    owner = np.max(bead_flag_ids[springs], axis=1)
+    body_flagellum = body[pairs[:, 0]] ^ body[pairs[:, 1]]
+    inter_flagellum = (~body_flagellum) & (owner[pairs[:, 0]] != owner[pairs[:, 1]])
+    return np.where(body_flagellum, 0, np.where(inter_flagellum, 1, 2))
+
+
 class SegmentContactStep:
     def __init__(self, groups: np.ndarray, bead_count: int):
         self.groups = groups
@@ -65,11 +74,9 @@ class SegmentContactStep:
 
 class SegmentContactTracker:
     def __init__(self, springs, pairs, bead_is_body, bead_flag_ids):
-        body = np.all(bead_is_body[springs], axis=1)
-        owner = np.max(bead_flag_ids[springs], axis=1)
-        bf = body[pairs[:, 0]] ^ body[pairs[:, 1]]
-        inter = (~bf) & (owner[pairs[:, 0]] != owner[pairs[:, 1]])
-        self.groups = np.where(bf, 0, np.where(inter, 1, 2))
+        self.groups = segment_contact_groups(
+            springs, pairs, bead_is_body, bead_flag_ids
+        )
         self.bead_count = len(bead_is_body)
         self.first = np.full(3, -1.0)
         self.first_segments = np.full((3, 2), -1.0)

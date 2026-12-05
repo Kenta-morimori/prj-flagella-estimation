@@ -536,6 +536,31 @@ class SpringSpringRepulsionParams:
     body_flagella_enabled: bool = True
     flagella_flagella_enabled: bool = True
     force_curve: str = "exponential_cutoff"
+    near_contact_radius_over_b: float = 0.0
+    near_contact_force_scale: float = 0.0
+
+    def __post_init__(self) -> None:
+        radius = self.near_contact_radius_over_b
+        scale = self.near_contact_force_scale
+        if not all(math.isfinite(value) and value >= 0.0 for value in (radius, scale)):
+            raise ValueError(
+                "Near-contact radius and force scale must be finite and nonnegative"
+            )
+        if (radius == 0.0) != (scale == 0.0):
+            raise ValueError(
+                "Near-contact radius and force scale must be enabled together"
+            )
+        if radius > 0.0 and not (
+            self.force_curve == "continuous_cutoff"
+            and self.flagella_flagella_enabled
+            and 0.0 < radius < self.cutoff_over_b
+            and math.isfinite(self.A_ss_over_T)
+            and self.A_ss_over_T > 0.0
+        ):
+            raise ValueError(
+                "Near-contact repulsion requires continuous inter-flagellum repulsion "
+                "and an activation radius inside the cutoff"
+            )
 
 
 @dataclass(frozen=True)
@@ -1146,6 +1171,12 @@ class SimulationConfig:
             dynamics["repulsion_force_curve"] = (
                 self.potentials.spring_spring_repulsion.force_curve
             )
+        repulsion = self.potentials.spring_spring_repulsion
+        if repulsion.near_contact_radius_over_b:
+            dynamics["inter_flagellum_near_contact"] = {
+                "radius_m": repulsion.near_contact_radius_over_b * self.b_m,
+                "scale_over_base_contact_force": repulsion.near_contact_force_scale,
+            }
         if self.potentials.torsion.root_response != "positional":
             dynamics["root_torsion_response"] = self.potentials.torsion.root_response
         if self.potentials.torsion.force_method != "finite_difference":
@@ -2460,6 +2491,12 @@ class SimulationConfig:
             body_flagella_enabled=body_flagella_enabled,
             flagella_flagella_enabled=flagella_flagella_enabled,
             force_curve=str(rep_raw.get("force_curve", "exponential_cutoff")),
+            near_contact_radius_over_b=float(
+                rep_raw.get("near_contact_radius_over_b", 0.0)
+            ),
+            near_contact_force_scale=float(
+                rep_raw.get("near_contact_force_scale", 0.0)
+            ),
         )
         if repulsion.force_curve not in {"exponential_cutoff", "continuous_cutoff"}:
             raise ValueError("Unsupported spring_spring_repulsion.force_curve")
