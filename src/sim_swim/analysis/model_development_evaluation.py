@@ -31,6 +31,7 @@ from sim_swim.sim.debug_summary import (
     NONBODY_FLAG_TORSION_ERR_MAX_DEG_LIMIT,
     NONBODY_HOOK_REL_ERR_MAX_LIMIT,
 )
+from sim_swim.sim.params import SimulationConfig
 
 SCREEN_METRICS: tuple[tuple[str, str], ...] = (
     ("hook_angle_err_max_deg", "max hook angle error [deg]"),
@@ -899,7 +900,18 @@ def build_evaluation(
         output_dir=output_dir, run_dirs=run_dirs, config=config, evaluation_rows=rows
     )
     outputs["replay_input"] = replay_input
+    # Slot maps and t=0 attachment plots currently support hex bodies only.
+    # Mixed-body comparisons still receive common QC plots and fixed-camera replays.
+    hex_attachment_campaign = False
     if rows and rows[0].get("attachment_pattern"):
+        base = SimulationConfig.from_dict(load_yaml(Path(str(config["base_config"]))))
+        # collect_rows already verifies these overrides against source records;
+        # legacy manifests need not contain an additional geometry block.
+        hex_attachment_campaign = all(
+            base.with_overrides(record["config_overrides"]).body.prism.n_prism == 6
+            for record in _expected_conditions(config).values()
+        )
+    if hex_attachment_campaign:
         from sim_swim.analysis.attachment_slot_map import render_attachment_slot_map
         from sim_swim.analysis.initial_geometry_plot import render_initial_geometry
 
