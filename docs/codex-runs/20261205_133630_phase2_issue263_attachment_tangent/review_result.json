@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "既存のエネルギー勾配つき付着フレームの弱い接線復元を、固定4 µs、各860 msの3位相で比較する設定を追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "短い局所再生には保存途中で係数を切り替えた直後の速度変動がある。初期状態からの再現性と複数周期の束維持は判定していない。"
+  ],
+  "tests_reviewed": [
+    "並列ジョブ、Phase 2 campaign、cs10資格確認の75件が合格した。",
+    "固定4 µsの9局所再生で共通QCとべん毛間の線分離隔確認に合格した。補強1.075の3窓では後方重なりが最低0.712 µmで、対象2本の遠位部に逆回転はなかった。",
+    "Macのdry-runで初期離隔、3ワーカーと個別の出力先を確認した。予約63からの解決済み物理設定の差は接線復元の倍率だけで、初期姿勢での追加力は計算誤差の範囲だった。",
+    "入力設定と記録の差分を確認した。変更は候補設定と証跡に限るため、全回帰は実行していない。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [],
+  "user_review_points": [],
+  "adr_required": false,
+  "adr_reason": "ADR 0007にある既存の接線モードを、既存のエネルギー勾配による反力と組み合わせて比較する候補設定。既定値、力の実装や採択の判断は変更しない。",
+  "commit_type": "complete",
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約62・63の終端を確認し、束の持続をさらに比較する必要があれば、弱い補強の3位相を同じcs10短期ジョブで検証する。",
+    "共通QC、全3本の接触、同じ2本の後方重なりと回転を照合して2秒検証への移行を判断する。"
+  ]
+}
