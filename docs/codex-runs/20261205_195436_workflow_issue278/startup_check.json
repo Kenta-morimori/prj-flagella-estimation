@@ -1,0 +1,50 @@
+{
+  "checked_at_jst": "2026-12-05 19:54 JST",
+  "client": {
+    "app": "ChatGPT desktop (Codex)",
+    "app_version": "26.1111.71704",
+    "cli_path": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+    "cli_version": "0.169.1",
+    "path_cli_version": "0.148.0",
+    "path_cli_note": "versionのみ確認。今回の起動検証には使用せず、6.2対応可否は未判定。"
+  },
+  "catalog": {
+    "fetched_at": "2026-12-05T10:52:21.908652Z",
+    "client_version": "0.169.1",
+    "model": "gpt-6.2-sol",
+    "visibility": "list",
+    "medium_selectable": true
+  },
+  "startup": {
+    "requested_model": "gpt-6.2-sol",
+    "requested_effort": "medium",
+    "effective_header_model": "gpt-6.2-sol",
+    "effective_header_effort": "medium",
+    "sandbox": "read-only",
+    "exit_code": 0,
+    "response": "STARTUP_OK",
+    "model_fallback_observed": false,
+    "tool_calls": 0,
+    "command": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex --no-daemon exec --ephemeral --strict-config --ignore-user-config --ignore-rules -m gpt-6.2-sol -c 'model_reasoning_effort=\"medium\"' -s read-only '<ツール・ファイル・ネットワーク操作を禁止しSTARTUP_OKのみ返すprompt>' ",
+    "notes": [
+      "外側sandboxでの最初の試行はmemories DB / app-server初期化権限でexit 1。権限レビュー経由の再試行は成功。モデル非対応エラーではない。",
+      "独立checkoutのproject configは未信頼のため自動読込無効。永続trustを変更せず、parse済みconfigと同じmodel/effortをCLIで明示指定した。自動読込は未検証。",
+      "stderrのcodex_rollout::list falling_backはstate DB検索の警告。モデル切替の通知ではなく、実効ヘッダーは要求model/effortのまま。",
+      "JSON出力と実効ヘッダー確認の2回の短い起動が成功。モデルを比較する実験は実施していない。"
+    ]
+  },
+  "json_startup_usage": {
+    "input_tokens": 19841,
+    "cached_input_tokens": 13696,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7,
+    "reasoning_output_tokens": 0
+  },
+  "post_migration_task_metrics": {
+    "owner_issue": 277,
+    "task_success_rework_user_corrections": "未取得",
+    "unnecessary_confirmation_missing_checks": "未取得",
+    "task_wall_time_tokens_cache_credit": "未取得",
+    "followup": "既存の実taskから取得可能な値だけを#277へ記録し、不足項目は次回月次へ持ち越す。起動時usageから品質・費用・latency改善は推定しない。"
+  }
+}

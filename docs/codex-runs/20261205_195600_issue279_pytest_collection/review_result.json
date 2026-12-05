@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "summary": "Issue #279: pytestの既定探索をtests/に限定。1007 node IDの保持、outputs内ImportErrorの隔離再現、明示target、policy 23件とlight 375件の成功を確認。",
+  "blocking_issues": [],
+  "non_blocking_issues": [],
+  "tests_reviewed": [
+    "root collection: before/after 1007 identical node IDs, all under tests/",
+    "temporary fixture: baseline ImportError exit 2; configured root, explicit tests/, explicit outputs test each 1 passed",
+    "targeted hook/completion/execution/parallel/lifecycle/roadmap policy: 23 passed",
+    "light suite without PYTEST_ADDOPTS: 375 passed, 632 deselected",
+    "ruff format --check . and ruff check .: PASS",
+    "issue script lifecycle check --base HEAD: PASS",
+    "git diff --check: PASS",
+    "full pytest omitted: workflow-only collection setting; all node IDs compared and targeted/light checks passed",
+    "review_result schema absent (documented future path); JSON syntax and documented fields/enums reviewed"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [],
+  "user_review_points": [],
+  "adr_required": false,
+  "adr_reason": "既存light/full方針を維持するpytest既定探索の限定設定であり、新しい設計判断を伴わない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": null,
+  "next_actions": []
+}
