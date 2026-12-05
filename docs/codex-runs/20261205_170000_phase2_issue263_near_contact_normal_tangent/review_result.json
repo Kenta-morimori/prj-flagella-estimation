@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "近接反発の法線方向の剛性を固定刻みの積分に加える選択肢と、固定4 µsの3位相比較設定を追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "改善を確認したのは保存姿勢からの6 ms。異なる反発設定での初期状態からの再現、0.86秒での非交差、複数周期の束の持続はこれから確認する。"
+  ],
+  "tests_reviewed": [
+    "全回帰テスト1,312件とサブテスト15件が合格。",
+    "近接反発、積分、設定、接触関連の対象テスト186件が合格。",
+    "元の保存軌道と一致する固定4 µsの対照で交差4件を再現し、変更ありは1,500ステップすべての追跡べん毛間離隔を確認。近接反発の法線剛性は有限差分とも照合した。",
+    "cs10_qualifiedのdry-runで3ワーカー、3出力先、固定4 µsの215,000ステップ、予約63からの解決済み設定差を確認した。",
+    "変更したPythonファイルのRuffチェック・整形確認と差分の空白チェックに合格。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [],
+  "user_review_points": [],
+  "adr_required": true,
+  "adr_reason": "力の法線方向の微分を既存の積分に加える方式と適用条件をADR 0033に記録した。",
+  "commit_type": "complete",
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約63の終端と接触・回転・部分束を照合する。",
+    "同じ2本が束を保って複数周期回る候補を選び、初期位相摂動を含めた長期検証への移行を判断する。"
+  ]
+}

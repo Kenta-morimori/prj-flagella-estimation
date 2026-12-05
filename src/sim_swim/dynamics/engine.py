@@ -1240,6 +1240,9 @@ class DynamicsEngine:
             if self.segment_contact_tracker is not None
             else None
         )
+        near_contact_tangents: list[np.ndarray] | None = (
+            [] if self.cfg.time.near_contact_tangent else None
+        )
         repulsion_forces = compute_segment_repulsion_forces(
             positions_m=pos,
             spring_pairs=self.model.spring_pairs,
@@ -1250,6 +1253,7 @@ class DynamicsEngine:
             force_curve=self.cfg.potentials.spring_spring_repulsion.force_curve,
             contact_diagnostics=contact_step,
             near_contact=self.near_contact_repulsion,
+            near_contact_tangents=near_contact_tangents,
         )
 
         motor_forces = np.zeros_like(pos)
@@ -1403,6 +1407,13 @@ class DynamicsEngine:
                 self.spring_s,
                 tangent_threshold,
                 clamp_eps=_SPRING_CLAMP_EPS,
+            )
+        if near_contact_tangents:
+            spring_tangents = tangent_options.get("spring_tangent_basis")
+            tangent_options["spring_tangent_basis"] = np.vstack(
+                near_contact_tangents
+                if spring_tangents is None
+                else [spring_tangents, *near_contact_tangents]
             )
         if self.cfg.time.uses_contact_integration:
             if self.cfg.time.integration_method == "torsion_event_contact":

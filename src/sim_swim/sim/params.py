@@ -648,6 +648,7 @@ class TimeParams:
     scale_policy: str = TIME_SCALE_POLICY_PROFILE_DEFAULT
     integration_method: str = "euler"
     spring_tangent_activation_fraction: float | None = None
+    near_contact_tangent: bool = False
 
     def __post_init__(self) -> None:
         if self.integration_method not in (
@@ -668,6 +669,15 @@ class TimeParams:
             raise ValueError(
                 "time.integration.spring_tangent_activation_fraction must be in "
                 "[0, 1) and requires torsion_event_contact or torsion_exponential"
+            )
+        if not isinstance(self.near_contact_tangent, bool):
+            raise ValueError("time.integration.near_contact_tangent must be a boolean")
+        if (
+            self.near_contact_tangent
+            and self.integration_method != "torsion_exponential"
+        ):
+            raise ValueError(
+                "time.integration.near_contact_tangent requires torsion_exponential"
             )
 
     @property
@@ -838,6 +848,9 @@ def _parse_time_params(raw: dict[str, Any]) -> TimeParams:
         "spring_tangent_activation_fraction",
         time_raw.get("spring_tangent_activation_fraction"),
     )
+    near_contact_tangent = (integration_raw or {}).get(
+        "near_contact_tangent", time_raw.get("near_contact_tangent", False)
+    )
 
     legacy_dt_star_present = time_raw.get("dt_star") not in (None, "")
     if legacy_dt_star_present:
@@ -927,6 +940,7 @@ def _parse_time_params(raw: dict[str, Any]) -> TimeParams:
             if spring_tangent_activation_fraction is None
             else float(spring_tangent_activation_fraction)
         ),
+        near_contact_tangent=near_contact_tangent,
     )
 
 
@@ -983,6 +997,7 @@ class SimulationConfig:
             scale_policy=self.time.scale_policy,
             integration_method=self.time.integration_method,
             spring_tangent_activation_fraction=self.time.spring_tangent_activation_fraction,
+            near_contact_tangent=self.time.near_contact_tangent,
         )
         object.__setattr__(self, "time", resolved_time)
         if self.time.integration_method != "euler" and self.brownian.enabled:
@@ -995,6 +1010,14 @@ class SimulationConfig:
         ):
             raise ValueError(
                 "Spring tangent integration requires fene_fraenkel springs"
+            )
+        if (
+            self.time.near_contact_tangent
+            and self.potentials.spring_spring_repulsion.near_contact_radius_over_b
+            == 0.0
+        ):
+            raise ValueError(
+                "Near-contact tangent integration requires near-contact repulsion"
             )
         if (
             self.time.uses_contact_integration
@@ -1516,6 +1539,9 @@ class SimulationConfig:
                 }
                 if self.time.spring_tangent_activation_fraction is not None
                 else {}
+            ),
+            **(
+                {"near_contact_tangent": True} if self.time.near_contact_tangent else {}
             ),
             "total_steps": int(self.total_steps),
             "final_state_t_s": float(self.final_state_t_s),

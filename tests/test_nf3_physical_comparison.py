@@ -332,7 +332,7 @@ def test_degenerate_local_root_fails_instead_of_changing_torque_or_support():
         )
 
 
-def repulsion(distance, curve, near_contact=None):
+def repulsion(distance, curve, near_contact=None, near_contact_tangents=None):
     p = (
         np.array([[-0.3, 0, 0], [0.3, 0, 0], [0, distance, -0.3], [0, distance, 0.3]])
         * 1e-6
@@ -346,6 +346,7 @@ def repulsion(distance, curve, near_contact=None):
         0.2e-6,
         force_curve=curve,
         near_contact=near_contact,
+        near_contact_tangents=near_contact_tangents,
     )
     return p, f
 
@@ -401,6 +402,60 @@ def test_near_contact_repulsion_preserves_force_and_torque_balance():
         np.testing.assert_array_equal(plain, near)
     with pytest.raises(RuntimeError, match="Cannot resolve the normal"):
         repulsion(0.0, "continuous_cutoff", chosen)
+
+
+def test_near_contact_normal_tangent_matches_force_derivative():
+    chosen = NearContactRepulsion(np.array([True]), 10e-9, 0.25)
+    rows = []
+    _, before = repulsion(0.005, "continuous_cutoff", chosen)
+    p, observed = repulsion(0.005, "continuous_cutoff", chosen, rows)
+    np.testing.assert_array_equal(observed, before)
+    assert len(rows) == 1
+    gradient_factor = rows[0]
+    epsilon = 1e-12
+
+    def extra_force(distance):
+        _, near = repulsion(distance, "continuous_cutoff", chosen)
+        _, base = repulsion(distance, "continuous_cutoff")
+        return near - base
+
+    finite_difference = (
+        extra_force(0.005 + epsilon * 1e6) - extra_force(0.005 - epsilon * 1e6)
+    ) / (2 * epsilon)
+    opening = np.zeros_like(p)
+    opening[2:, 1] = 1.0
+    response = -gradient_factor * (gradient_factor @ opening.ravel())
+    np.testing.assert_allclose(response.reshape(p.shape), finite_difference, rtol=1e-6)
+    inactive_rows = []
+    repulsion(0.01, "continuous_cutoff", chosen, inactive_rows)
+    assert not inactive_rows
+
+
+def test_near_contact_normal_tangent_is_opt_in_and_reaches_time_manifest():
+    _, _, candidates = configs()
+    baseline = candidates[2].with_overrides(
+        {"time": {"integration": {"method": "torsion_exponential"}}}
+    )
+    option = {"time": {"integration": {"near_contact_tangent": True}}}
+    assert not baseline.time.near_contact_tangent
+    assert "near_contact_tangent" not in baseline.time_manifest()
+    with pytest.raises(ValueError, match="requires near-contact repulsion"):
+        baseline.with_overrides(option)
+    candidate = baseline.with_overrides(
+        {
+            **option,
+            "potentials": {
+                "spring_spring_repulsion": {
+                    "near_contact_radius_over_b": 0.01,
+                    "near_contact_force_scale": 0.25,
+                }
+            },
+        }
+    )
+    assert candidate.dt_s == baseline.dt_s
+    assert candidate.with_overrides({}).time_manifest()["near_contact_tangent"] is True
+    with pytest.raises(ValueError, match="requires torsion_exponential"):
+        candidate.with_overrides({"time": {"integration": {"method": "euler"}}})
 
 
 def test_near_contact_selection_is_independent_of_contact_telemetry():

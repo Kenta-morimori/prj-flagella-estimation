@@ -692,6 +692,7 @@ def compute_segment_repulsion_forces(
     force_curve: str = "exponential_cutoff",
     contact_diagnostics=None,
     near_contact: NearContactRepulsion | None = None,
+    near_contact_tangents: list[np.ndarray] | None = None,
 ) -> np.ndarray:
     """spring-spring 反発力を近似計算する。"""
 
@@ -742,7 +743,17 @@ def compute_segment_repulsion_forces(
                 )
             # The force and its first derivative vanish at the activation radius.
             ratio = (near_contact.radius_m - dist) / dist
-            mag += (a_ss / a_eff) * near_contact.scale_over_base * ratio**2
+            amplitude = (a_ss / a_eff) * near_contact.scale_over_base
+            mag += amplitude * ratio**2
+            if near_contact_tangents is not None:
+                # Include only the positive normal curvature of the added potential.
+                stiffness = 2.0 * amplitude * ratio * near_contact.radius_m / dist**2
+                gradient = np.zeros_like(positions_m)
+                weights = np.array([1.0 - s, s, t - 1.0, -t])
+                np.add.at(
+                    gradient, [i, j, k, ell], weights[:, None] * ((pa - pb) / dist)
+                )
+                near_contact_tangents.append(np.sqrt(stiffness) * gradient.ravel())
         f = mag * dir_vec
 
         forces[int(i)] += (1.0 - s) * f
