@@ -603,6 +603,7 @@ class OutputParams:
     archive_interval_s: float = 0.001
     checkpoint_interval_steps: int = 2500
     rotation_diagnostics: bool = False
+    force_window_diagnostics: bool = False
 
 
 @dataclass(frozen=True)
@@ -1958,14 +1959,16 @@ class SimulationConfig:
         )
 
         output_raw = raw.get("output", {}) or {}
-        if not isinstance(output_raw.get("rotation_diagnostics", False), bool):
-            raise ValueError("output.rotation_diagnostics must be boolean")
+        for name in ("rotation_diagnostics", "force_window_diagnostics"):
+            if not isinstance(output_raw.get(name, False), bool):
+                raise ValueError(f"output.{name} must be boolean")
         output = OutputParams(
             base_dir=str(_get(output_raw, "base_dir", "outputs")),
             timestamp_subdir=bool(_get(output_raw, "timestamp_subdir", True)),
             policy=str(_get(output_raw, "policy", "debug")),
             archive_interval_s=float(_get(output_raw, "archive_interval_s", 0.001)),
             rotation_diagnostics=output_raw.get("rotation_diagnostics", False),
+            force_window_diagnostics=output_raw.get("force_window_diagnostics", False),
             checkpoint_interval_steps=int(
                 _get(output_raw, "checkpoint_interval_steps", 2500)
             ),

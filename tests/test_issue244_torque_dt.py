@@ -152,6 +152,23 @@ def test_common_evaluation_reuses_runs_and_ignores_hook_angle_only(
     assert manifest["status_counts"] == {"pass": 60, "fail": 0}
 
 
+def test_common_evaluation_accepts_only_the_explicit_batch(tmp_path: Path) -> None:
+    fine, _ = _write_runs(tmp_path)
+    manifest = json.loads((fine / "run_manifest.json").read_text())
+    ids = tuple(row["condition_id"] for row in manifest["conditions"])
+    args = dict(
+        config_path=CONFIG,
+        run_dirs=[fine],
+        output_dir=tmp_path / "evaluation",
+        dry_run=True,
+    )
+    assert build_evaluation(**args, condition_ids=ids) == {"validated": CONFIG}
+    with pytest.raises(ValueError, match="Unexpected condition"):
+        build_evaluation(**args, condition_ids=ids[:-1])
+    with pytest.raises(ValueError, match="Unknown selected condition IDs"):
+        build_evaluation(**args, condition_ids=("not-a-condition",))
+
+
 def test_common_evaluation_rejects_remaining_hook_length_failure(
     tmp_path: Path,
 ) -> None:

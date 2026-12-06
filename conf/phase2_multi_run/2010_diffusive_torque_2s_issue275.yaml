@@ -1,0 +1,122 @@
+kind: generic_multi_run
+metadata:
+  role: sweep
+  canonical: false
+  source_issue: https://github.com/Kenta-morimori/prj-flagella-estimation/issues/275
+  description: 'Issue #275 fixed-reference torque ladder, 2s, two body geometries.'
+  model_id: 2010_diffusive_nonhex_hex_torque_ladder_issue275
+  model_notes:
+  - 'The #275 1x pair at commit 826198a is the saved comparison baseline.'
+  - The paired mechanical control keeps reference torque, interactions, geometry initialization
+    and integrator fixed at each step size.
+  - Short step-size checks are numerical diagnostics; only the 2 s runs compare rotation
+    and partial bundles.
+development_evaluation:
+  version: 1
+  profile_id: 2010_hex_project
+  stage: long_duration
+  expected_condition_count: 8
+  axes:
+  - attachment_pattern
+  qc:
+    exclude_diagnostics_from_gate:
+    - hook_angle_err_max_deg
+    required_gates:
+    - finite
+    - shape_body
+    - hook_length
+    - flag
+    - motor
+    max_motor_force_balance_residual_ratio: 1.0e-08
+    max_motor_torque_balance_residual_ratio: 0.02
+  accepted_source_campaigns:
+  - conf/phase2_multi_run/2010_diffusive_torque_2s_issue275.yaml
+  replay:
+    group_by:
+    - n_flagella
+    - attachment_pattern
+    camera_3d: fixed
+    view_range_mode: campaign-envelope
+    show_flagella_axes: true
+  long_duration:
+    status: requires_short_screen_review
+    duration_s: 2.0
+    reference_tau: 50
+    expected_steps: 500000
+    feature_evaluation: separate_issue
+base_config: conf/sim_swim_2010_hex.yaml
+base_overrides:
+  time.duration:
+    value: 50.0
+    unit: tau
+  time.scale_policy: reference_torque
+  time.integration.dt_star: 0.0001
+  motor.torque_Nm: 2.5e-20
+  motor.reference_torque_Nm: 2.5e-20
+  motor.force_distribution: root_torque_segment_couples
+  motor.torque_distribution_profile: diffusive
+  motor.enable_switching: false
+  brownian.enabled: false
+  potentials.spring_spring_repulsion.body_flagella_enabled: false
+  potentials.spring_spring_repulsion.flagella_flagella_enabled: true
+  flagella.initial_phase_mode: seeded
+  flagella.initial_helix_axis_from_rear_deg: 0
+  seed.attach_seed: 0
+  seed.phase_seed: 0
+  output.policy: compact
+  output.archive_interval_s: 0.0001
+  output.rotation_diagnostics: true
+  output_sampling.out_all_steps_3d: false
+  render.follow_camera_3d: false
+  motor.allow_reference_torque_mismatch: true
+  output.force_window_diagnostics: true
+sweep:
+  axes:
+    attachment_pattern:
+      keys:
+        n_flagella: flagella.n_flagella
+        motor_torque: motor.torque_Nm
+        n_prism: body.prism.n_prism
+        placement_mode: flagella.placement_mode
+        attachment_slots: flagella.attachment_slots
+      short_name: comparison
+      values:
+      - {n_flagella: 3, motor_torque: 5.0e-20, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: []}
+      - {n_flagella: 3, motor_torque: 5.0e-20, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4]}
+      - {n_flagella: 3, motor_torque: 1.0e-19, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: []}
+      - {n_flagella: 3, motor_torque: 1.0e-19, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4]}
+      - {n_flagella: 3, motor_torque: 2.0e-19, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: []}
+      - {n_flagella: 3, motor_torque: 2.0e-19, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4]}
+      - {n_flagella: 3, motor_torque: 3.0e-19, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: []}
+      - {n_flagella: 3, motor_torque: 3.0e-19, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4]}
+      labels:
+      - nonhex 2x
+      - hex 2x
+      - nonhex 4x
+      - hex 4x
+      - nonhex 8x
+      - hex 8x
+      - nonhex 12x
+      - hex 12x
+      ids:
+      - nonhex_t02x
+      - hex_t02x
+      - nonhex_t04x
+      - hex_t04x
+      - nonhex_t08x
+      - hex_t08x
+      - nonhex_t12x
+      - hex_t12x
+output:
+  base_dir: outputs
+  timestamp_subdir: true
+  save_state_archive: true
+  progress_interval: 1000

@@ -1,0 +1,73 @@
+{
+  "source_issue": 275,
+  "baseline_commit": "826198a9b7bae2636c7efbf2703a478f5cb01a20",
+  "scope": "Mac local preflight; cs10 execution not started",
+  "jobs": [
+    {
+      "job": "conf/phase2_parallel/issue275_diffusive_torque/job.yaml",
+      "worker_policy": "cs10_qualified",
+      "workers": 8,
+      "conditions": [
+        "nonhex_t02x_dt4us",
+        "hex_t02x_dt4us",
+        "nonhex_t04x_dt4us",
+        "hex_t04x_dt4us",
+        "nonhex_t08x_dt4us",
+        "hex_t08x_dt4us",
+        "nonhex_t12x_dt4us",
+        "hex_t12x_dt4us"
+      ],
+      "isolated_outputs": true
+    },
+    {
+      "job": "conf/phase2_parallel/issue275_diffusive_torque/long_duration_job.yaml",
+      "worker_policy": "cs10_qualified",
+      "workers": 4,
+      "conditions": [
+        "nonhex_t04x",
+        "hex_t04x",
+        "nonhex_t12x",
+        "hex_t12x"
+      ],
+      "isolated_outputs": true
+    },
+    {
+      "job": "conf/phase2_parallel/issue275_diffusive_torque/long_duration_remaining_job.yaml",
+      "worker_policy": "cs10_qualified",
+      "workers": 4,
+      "conditions": [
+        "nonhex_t02x",
+        "hex_t02x",
+        "nonhex_t08x",
+        "hex_t08x"
+      ],
+      "isolated_outputs": true
+    },
+    {
+      "job": "conf/phase2_parallel/issue275_diffusive_torque/step_check_job.yaml",
+      "worker_policy": "cs10_qualified",
+      "workers": 8,
+      "conditions": [
+        "nonhex_t02x_dt2us",
+        "hex_t02x_dt2us",
+        "nonhex_t04x_dt2us",
+        "hex_t04x_dt2us",
+        "nonhex_t08x_dt2us",
+        "hex_t08x_dt2us",
+        "nonhex_t12x_dt2us",
+        "hex_t12x_dt2us"
+      ],
+      "isolated_outputs": true
+    }
+  ],
+  "input_sha256": {
+    "conf/phase2_parallel/issue275_diffusive_torque/job.yaml": "8645fbd57491b3672dc8e25c353f2756ad2ce39630f636afe0a2d56f828a84d6",
+    "conf/phase2_multi_run/2010_diffusive_torque_40ms_issue275.yaml": "3b5eab69d47ffed7b20b8db6ce5d15badd95b943ba9718b22e5bdaa521712a57",
+    "conf/sim_swim_2010_hex.yaml": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+    "conf/phase2_parallel/issue275_diffusive_torque/long_duration_job.yaml": "73e0604e5684ffbfda3cf0754efcb1d568395b75e6ab36ce51f1378f21a6a681",
+    "conf/phase2_multi_run/2010_diffusive_torque_2s_issue275.yaml": "b884086cd39cc139dc7df50b90ad102331274db306aef190eeaefdbae9fc9d43",
+    "conf/phase2_parallel/issue275_diffusive_torque/long_duration_remaining_job.yaml": "33f989837c93a61a7d83473d72f2bc44fd2677f2e6c32e3c36e7ff76f893fded",
+    "conf/phase2_parallel/issue275_diffusive_torque/step_check_job.yaml": "da4ddaaeddee6304cbe86e8837c0439006d131a52f2e3f842f983d8583653d8c"
+  },
+  "local_dry_run_dir": "outputs/2026-12-06/133213/issue275_torque_preflight"
+}

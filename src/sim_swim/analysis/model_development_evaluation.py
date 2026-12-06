@@ -846,9 +846,27 @@ def build_evaluation(
     output_dir: Path,
     render_replay: bool = False,
     dry_run: bool = False,
+    condition_ids: tuple[str, ...] = (),
 ) -> dict[str, Path]:
     config = load_yaml(config_path)
     contract = _development_contract(config)
+    if condition_ids:
+        expected = _expected_conditions(config)
+        if len(expected) != int(contract["expected_condition_count"]):
+            raise ValueError(
+                "development_evaluation.expected_condition_count does not match sweep"
+            )
+        if len(condition_ids) != len(set(condition_ids)):
+            raise ValueError("Duplicate selected condition IDs")
+        unknown = set(condition_ids) - expected.keys()
+        if unknown:
+            raise ValueError(
+                "Unknown selected condition IDs: " + ", ".join(sorted(unknown))
+            )
+        config["sweep"]["include_condition_ids"] = list(condition_ids)
+        config["development_evaluation"]["expected_condition_count"] = len(
+            condition_ids
+        )
     stage = str(contract["stage"])
     rows, provenance = collect_rows(config=config, run_dirs=run_dirs)
     if dry_run:
@@ -996,6 +1014,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--render-replay", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--condition-id",
+        action="append",
+        default=[],
+        help="Evaluate an explicit subset; the supplied runs must match it exactly.",
+    )
     args = parser.parse_args(argv)
     outputs = build_evaluation(
         config_path=args.config,
@@ -1003,6 +1027,7 @@ def main(argv: list[str] | None = None) -> None:
         output_dir=args.output_dir,
         render_replay=args.render_replay,
         dry_run=args.dry_run,
+        condition_ids=tuple(args.condition_id),
     )
     for path in outputs.values():
         print(path)
