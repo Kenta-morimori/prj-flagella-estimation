@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "同じ28 msの保存状態から根元曲げ剛性を半分にして再生し、束長と菌体側端の回転量をそろえた差を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "試験は既存の保存姿勢から4 ms。初期姿勢からの比較と周期・位相摂動は未確認。",
+    "この条件の追加予約は、予約54の両刻みでの開きと共通QCを見て判断する。"
+  ],
+  "tests_reviewed": [
+    "元の24 msと28～32 msの資料のSHA-256を照合し、28 msのねじりを復元、32 msの保存済みねじりと完全一致を確認した。",
+    "2 µsの受理2,000ステップの共通QC、101姿勢、仕事収支を照合した。",
+    "同時刻と最遅の鎖の同じ回転量で比較した。位相が戻る数値例と今回の実軌道で、最初の到達区間から補間した。",
+    "JSON構文、対象スクリプトの構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_020200_phase2_issue263_root_bending_replay/evidence.json"
+  ],
+  "user_review_points": [
+    "開きの緩和が確認できた範囲と、初期姿勢から検証が残る点を確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "固定の候補を変更せず、保存姿勢から分岐する力の診断を行った。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54で両刻みの開きが確認された場合に、曲げ剛性の比較を初期姿勢からの短期計画へ反映する。"
+  ]
+}

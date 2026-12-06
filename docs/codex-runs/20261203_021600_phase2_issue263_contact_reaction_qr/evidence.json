@@ -1,0 +1,95 @@
+{
+  "source_simulation_commit": "a277db305c692a7f36ecdde8aebcabe2ee2f6431",
+  "reconstructed_pose_archive_sha256": "e2a2e5eab5938c43159d7d18aa1e4e2a8d6b0c700d514ebe68a93fe8dba5fadd",
+  "conditioning_at_singular_witness": {
+    "rows": 233,
+    "constraints": 2,
+    "dimension": 189,
+    "sample": 205,
+    "sigma_min": 7.178779660187086e-07,
+    "sigma_max": 32177.557483129945,
+    "ratio": 2.230989615650839e-11,
+    "minimum_ratio": 1.5391651605812955e-11,
+    "relative_interval_variation": 1.321740123895468e-11,
+    "gram_eigenvalues": [
+      -1.3300729903822447e-08,
+      1035395205.580132
+    ],
+    "chosen_contact_pair_ids": [
+      0,
+      5,
+      6
+    ]
+  },
+  "qr_switch_rule": "Use reduced QR of the transposed weighted normal matrix if the squared smallest-to-largest singular value ratio is at most the dot-product dimension times machine epsilon.",
+  "reactions_still_require_the_existing_rank_and_path_certificate": true,
+  "replay_before": {
+    "2.0": {
+      "accepted_steps": 0,
+      "accepted_us": 0.0,
+      "error": "Singular matrix",
+      "error_type": "LinAlgError",
+      "end_bundle_um": 3.338419974929322,
+      "min_body_flagellum_um": null
+    },
+    "1.0": {
+      "accepted_steps": 32,
+      "accepted_us": 32.0,
+      "error": null,
+      "error_type": null,
+      "end_bundle_um": 3.3384534072719005,
+      "min_body_flagellum_um": 0.19306009273033983
+    },
+    "0.5": {
+      "accepted_steps": 64,
+      "accepted_us": 32.0,
+      "error": null,
+      "error_type": null,
+      "end_bundle_um": 3.338451910220742,
+      "min_body_flagellum_um": 0.19303060631470786
+    },
+    "0.25": {
+      "accepted_steps": 128,
+      "accepted_us": 32.0,
+      "error": null,
+      "error_type": null,
+      "end_bundle_um": 3.3384511520310105,
+      "min_body_flagellum_um": 0.19301541757602783
+    }
+  },
+  "replay_after": {
+    "2.0": {
+      "accepted_steps": 0,
+      "accepted_us": 0.0,
+      "error": "Sliding contact reaction subdivision limit",
+      "error_type": "RuntimeError",
+      "end_bundle_um": 3.338419974929322,
+      "min_body_flagellum_um": null
+    },
+    "1.0": {
+      "accepted_steps": 32,
+      "accepted_us": 32.0,
+      "error": null,
+      "error_type": null,
+      "end_bundle_um": 3.3384534072719005,
+      "min_body_flagellum_um": 0.19306009273033983
+    },
+    "0.5": {
+      "accepted_steps": 64,
+      "accepted_us": 32.0,
+      "error": null,
+      "error_type": null,
+      "end_bundle_um": 3.338451910220742,
+      "min_body_flagellum_um": 0.19303060631470786
+    },
+    "0.25": {
+      "accepted_steps": 128,
+      "accepted_us": 32.0,
+      "error": null,
+      "error_type": null,
+      "end_bundle_um": 3.3384511520310105,
+      "min_body_flagellum_um": 0.19301541757602783
+    }
+  },
+  "runtime_scope": "32 microseconds after a single reconstructed local checkpoint. Neither a fresh campaign nor a long stability result."
+}

@@ -1,0 +1,251 @@
+{
+  "trial": {
+    "checkpoint_us": 28000,
+    "end_us": 32000,
+    "dt_us": 2,
+    "base_root_scale": 0.1,
+    "tested_root_scale": 0.05,
+    "scope": "Single parameter intervention at the same saved position and motor state. Control is the archived continuation.",
+    "work_residual_ratio": 0.000279802732909809,
+    "body_flagellum_gap_min_um": 0.18646670496350068,
+    "common_qc": "pass",
+    "error": null,
+    "wall_s": 35.69210841698805,
+    "restart_state_checked_at_32ms_against_archived_twist": true
+  },
+  "archived_input_files": {
+    "source_archives": {
+      "outputs/2026-12-03/001551/issue263_reservation53/native_arm_weighted_three_24ms_dt2_diagnostic/states.npz": "c27ec66b920de3faed97aa988723f61bae7501689764ffeeb27f9c07072b0389",
+      "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_24_to_32ms/states.npz": "7ca27bc16dc4432900312f79eb522f952816a51005fc50c350bb3965c85c08af"
+    },
+    "output_sha256": {
+      "run_summary.json": "b467b745313ca98f7408b47a5a5f0559b70e70e2db9e52a137bfc099e520813d",
+      "states.npz": "aede72a57814219278e36409e01c8bb4071ffe625f995f80215f03c0dd59d1ad",
+      "probe.json": "95d50d63f98b9fd5fc5e9a0901ef4449a28e619a1e0c55e6971752f83421c3b7",
+      "rotation_diagnostics.csv": "0d4306ec7fdf3f23f9def5ec38f0e064f4889536fec72a5a26294e5e0bfbf5de"
+    }
+  },
+  "comparisons_at_equal_time": [
+    {
+      "time_us": 28000,
+      "baseline": {
+        "geometry": [
+          2.657283889262695,
+          1.3618950321084273,
+          4.016841533963283,
+          1.2518970325022318,
+          2.4033485749348933
+        ],
+        "turns": [
+          0.19364095088862837,
+          0.21708724359552534,
+          0.17378608107449978
+        ],
+        "required_width_um": 0.2850433441305585
+      },
+      "soft_root": {
+        "time_us": 28000,
+        "geometry": [
+          2.657283889262695,
+          1.3618950321084273,
+          4.016841533963283,
+          1.2518970325022318,
+          2.4033485749348933
+        ],
+        "width_required_um": 0.2850433441305585,
+        "rear_reach_um": 3.323386267413053,
+        "angles_pass": true,
+        "turns": [
+          0.19364095088862837,
+          0.21708724359552534,
+          0.17378608107449978
+        ]
+      }
+    },
+    {
+      "time_us": 29000,
+      "baseline": {
+        "geometry": [
+          2.6174620254028684,
+          1.3977403451197095,
+          4.012789800407931,
+          1.305433024028633,
+          2.4602079085368938
+        ],
+        "turns": [
+          0.20162460932877957,
+          0.22454348687165052,
+          0.1803321015973158
+        ],
+        "required_width_um": 0.2853968033557139
+      },
+      "soft_root": {
+        "time_us": 29000,
+        "geometry": [
+          2.629199233021422,
+          1.3866982787692994,
+          4.013494035277398,
+          1.290140696545033,
+          2.450078030248699
+        ],
+        "width_required_um": 0.28529075636123974,
+        "rear_reach_um": 3.324883101498112,
+        "angles_pass": true,
+        "turns": [
+          0.20150993251181792,
+          0.22468190507448763,
+          0.18042576063014135
+        ]
+      }
+    },
+    {
+      "time_us": 30000,
+      "baseline": {
+        "geometry": [
+          2.584788551625556,
+          1.4301874037726907,
+          4.012636434571325,
+          1.3445625767801894,
+          2.4379370214780653
+        ],
+        "turns": [
+          0.20877140003329672,
+          0.23303686838574886,
+          0.18529178559749765
+        ],
+        "required_width_um": 0.2856989185604974
+      },
+      "soft_root": {
+        "time_us": 30000,
+        "geometry": [
+          2.605273531834151,
+          1.4088369361354214,
+          4.011730858898558,
+          1.32051984737333,
+          2.449051490748768
+        ],
+        "width_required_um": 0.2855077817186755,
+        "rear_reach_um": 3.325994807687788,
+        "angles_pass": true,
+        "turns": [
+          0.2090506563527852,
+          0.2328150004527252,
+          0.18590084674525126
+        ]
+      }
+    },
+    {
+      "time_us": 31000,
+      "baseline": {
+        "geometry": [
+          2.5528645844976956,
+          1.464381823209327,
+          4.01494731527876,
+          1.3878187039586738,
+          2.4318445854158597
+        ],
+        "turns": [
+          0.2151487882465299,
+          0.24162742565037976,
+          0.19177455904774293
+        ],
+        "required_width_um": 0.2860057823216643
+      },
+      "soft_root": {
+        "time_us": 31000,
+        "geometry": [
+          2.5831932652815666,
+          1.4309779900509005,
+          4.01186689833979,
+          1.3435774794592377,
+          2.4202904610142424
+        ],
+        "width_required_um": 0.2857132168631164,
+        "rear_reach_um": 3.326219709744527,
+        "angles_pass": true,
+        "turns": [
+          0.21590509600281907,
+          0.2414949584101487,
+          0.19135208983793034
+        ]
+      }
+    },
+    {
+      "time_us": 32000,
+      "baseline": {
+        "geometry": [
+          2.5201656844351223,
+          1.495095851590686,
+          4.012906555074552,
+          1.4449189238892433,
+          2.4771484200419542
+        ],
+        "turns": [
+          0.22280142818286325,
+          0.24909677495708668,
+          0.19851812097304433
+        ],
+        "required_width_um": 0.2863337982275082
+      },
+      "soft_root": {
+        "time_us": 32000,
+        "geometry": [
+          2.5612002736628585,
+          1.4550665398813731,
+          4.013992738758928,
+          1.3740230689115913,
+          2.4146355556380685
+        ],
+        "width_required_um": 0.28592366936810354,
+        "rear_reach_um": 3.3262002973932643,
+        "angles_pass": true,
+        "turns": [
+          0.22258513566748875,
+          0.24991914117064581,
+          0.19785701444448062
+        ]
+      }
+    }
+  ],
+  "differences_at_same_final_time_nm": [
+    41.03458922773618,
+    -40.0293117093129,
+    1.0861836843760742
+  ],
+  "minor_opening_metric_order": [
+    "length",
+    "body-side end",
+    "distal end"
+  ],
+  "last_shared_slowest_turn": 0.19818662319342847,
+  "at_shared_slowest_turn": {
+    "baseline": [
+      2.520872372319354,
+      1.4931517791881053,
+      4.011658215820641
+    ],
+    "soft_root": [
+      2.5606816182387333,
+      1.4547651783666977,
+      4.013105261093553
+    ]
+  },
+  "difference_at_shared_slowest_turn_nm": [
+    39.80924591937951,
+    -38.38660082140755,
+    1.447045272912284
+  ],
+  "maximum_length_difference_at_equal_turn_nm": 39.80924591937951,
+  "largest_retrace_turns": [
+    0.0005276942541126706,
+    0.0005255505259232629
+  ],
+  "baseline_work_residual_ratio": 0.0002529777266345936,
+  "compared_saved_poses": 101,
+  "local_source_git_commit": "410667d819dd9c2d08df1a50ce917afad7104bc5",
+  "control_probe_sha256": "286e92dc952461525f60c62b7a378fb06f13ff8da10a7c827a4ea077365b541b",
+  "same_turn_method": "First passage from raw linear time segments of the slowest material turn. Brief retreats remain in the observations.",
+  "soft_width_margin_at_end_um": 0.0006193306318964531,
+  "control_width_margin_at_end_um": 0.00020920177249178495,
+  "available_saved_min_complete_turns_each": 0
+}

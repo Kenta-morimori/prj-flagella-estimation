@@ -1,0 +1,580 @@
+{
+  "initial_comparison": {
+    "common_saved_window_end_us": 6320,
+    "number_of_qualified_poses_by_step": {
+      "coarse": 159,
+      "fine": 159
+    },
+    "max_bundle_length_difference_nm_same_time": 0.3983114792673881,
+    "max_bundle_length_difference_nm_same_turn": 1.202216293286984,
+    "one_us_initial_run": {
+      "checkpoint_us": 0,
+      "end_us": 6346,
+      "dt_us": 1,
+      "base_root_scale": 0.1,
+      "tested_root_scale": 0.05,
+      "scope": "Single parameter intervention from the same unperturbed initial state.",
+      "work_residual_ratio": 0.00017999558917283323,
+      "body_flagellum_gap_min_um": 0.1631636114112931,
+      "common_qc": "pass",
+      "error": "Unresolved sequence of contact events",
+      "wall_s": 427.5612185409991,
+      "restart_state_checked_at_32ms_against_archived_twist": false,
+      "source_commit": "bfe707b5511490955c89e9fafa637e34e4feef5f",
+      "partition_calls": []
+    },
+    "one_us_initial_manifest": {
+      "source_archives": {
+        "outputs/2026-12-03/001551/issue263_reservation53/native_arm_weighted_three_24ms_dt2_diagnostic/states.npz": "c27ec66b920de3faed97aa988723f61bae7501689764ffeeb27f9c07072b0389",
+        "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_24_to_32ms/states.npz": "7ca27bc16dc4432900312f79eb522f952816a51005fc50c350bb3965c85c08af"
+      },
+      "output_sha256": {
+        "run_summary.json": "6877c7ecb038f9a35968cb740382ac09b4a08156e4f57a54a787d25e4e630948",
+        "states.npz": "b7ad2bd07be03a96f6b76a0e0cefb665eef4b99e00b5550d0d22e133977e80b6",
+        "probe.json": "546bb4678e3f3770ba296c07b9b4ad2b64f4e7d7b06fa1a03f2212d88751ddab",
+        "rotation_diagnostics.csv": "59b5b880cdeefe03b613a4592568fad8b8fd002b86c331fd6620b059a0315bac"
+      }
+    }
+  },
+  "exact_failure_replay": {
+    "accepted_before_failure_us": 6346,
+    "stop": "Unresolved sequence of contact events",
+    "exact_checkpoint_sha256": "9dbaa86b1bdb91b61bf752e8d702108f07d0197033ac75b25a9671a6277365a6",
+    "source_initial_archive_sha256": "b7ad2bd07be03a96f6b76a0e0cefb665eef4b99e00b5550d0d22e133977e80b6",
+    "reconstructed_last_saved_pose_equal": true,
+    "reconstructed_motor_state_equal": true,
+    "original_arc_count": 4,
+    "original_repeated_arc_starts": 0,
+    "original_arcs": [
+      {
+        "start": 0.0,
+        "end": 0.020636458293996785,
+        "max_step": 0.25,
+        "modes": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            1,
+            31,
+            32
+          ],
+          [
+            3,
+            4,
+            53,
+            54
+          ],
+          [
+            4,
+            5,
+            53,
+            54
+          ],
+          [
+            5,
+            0,
+            31,
+            32
+          ],
+          [
+            9,
+            10,
+            52,
+            53
+          ],
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            4,
+            10,
+            52,
+            53
+          ],
+          [
+            4,
+            10,
+            53,
+            54
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ],
+          [
+            3,
+            10,
+            52,
+            53
+          ],
+          [
+            3,
+            10,
+            53,
+            54
+          ],
+          [
+            4,
+            9,
+            53,
+            54
+          ],
+          [
+            4,
+            11,
+            53,
+            54
+          ],
+          [
+            0,
+            11,
+            31,
+            32
+          ],
+          [
+            10,
+            15,
+            52,
+            53
+          ]
+        ],
+        "event": [
+          0,
+          0
+        ]
+      },
+      {
+        "start": 0.020636458293996785,
+        "end": 0.9122625906926634,
+        "max_step": 0.25,
+        "modes": [
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            1,
+            31,
+            32
+          ],
+          [
+            3,
+            4,
+            53,
+            54
+          ],
+          [
+            4,
+            5,
+            53,
+            54
+          ],
+          [
+            5,
+            0,
+            31,
+            32
+          ],
+          [
+            9,
+            10,
+            52,
+            53
+          ],
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            4,
+            10,
+            52,
+            53
+          ],
+          [
+            4,
+            10,
+            53,
+            54
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ],
+          [
+            3,
+            10,
+            52,
+            53
+          ],
+          [
+            3,
+            10,
+            53,
+            54
+          ],
+          [
+            4,
+            9,
+            53,
+            54
+          ],
+          [
+            4,
+            11,
+            53,
+            54
+          ],
+          [
+            0,
+            11,
+            31,
+            32
+          ],
+          [
+            10,
+            15,
+            52,
+            53
+          ]
+        ],
+        "event": [
+          0,
+          1
+        ]
+      },
+      {
+        "start": 0.9122625906926634,
+        "end": 0.9122625906926634,
+        "max_step": 0.25,
+        "modes": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            1,
+            31,
+            32
+          ],
+          [
+            3,
+            4,
+            53,
+            54
+          ],
+          [
+            4,
+            5,
+            53,
+            54
+          ],
+          [
+            5,
+            0,
+            31,
+            32
+          ],
+          [
+            9,
+            10,
+            52,
+            53
+          ],
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            4,
+            10,
+            52,
+            53
+          ],
+          [
+            4,
+            10,
+            53,
+            54
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ],
+          [
+            3,
+            10,
+            52,
+            53
+          ],
+          [
+            3,
+            10,
+            53,
+            54
+          ],
+          [
+            4,
+            9,
+            53,
+            54
+          ],
+          [
+            4,
+            11,
+            53,
+            54
+          ],
+          [
+            0,
+            11,
+            31,
+            32
+          ],
+          [
+            10,
+            15,
+            52,
+            53
+          ]
+        ],
+        "event": [
+          0,
+          0
+        ]
+      },
+      {
+        "start": 0.9122625906926634,
+        "end": 0.9122625906926634,
+        "max_step": 0.25,
+        "modes": [
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            1,
+            31,
+            32
+          ],
+          [
+            3,
+            4,
+            53,
+            54
+          ],
+          [
+            4,
+            5,
+            53,
+            54
+          ],
+          [
+            5,
+            0,
+            31,
+            32
+          ],
+          [
+            9,
+            10,
+            52,
+            53
+          ],
+          [
+            0,
+            6,
+            31,
+            32
+          ],
+          [
+            4,
+            10,
+            52,
+            53
+          ],
+          [
+            4,
+            10,
+            53,
+            54
+          ],
+          [
+            0,
+            7,
+            31,
+            32
+          ],
+          [
+            3,
+            10,
+            52,
+            53
+          ],
+          [
+            3,
+            10,
+            53,
+            54
+          ],
+          [
+            4,
+            9,
+            53,
+            54
+          ],
+          [
+            4,
+            11,
+            53,
+            54
+          ],
+          [
+            0,
+            11,
+            31,
+            32
+          ],
+          [
+            10,
+            15,
+            52,
+            53
+          ]
+        ],
+        "event": [
+          0,
+          1
+        ]
+      }
+    ],
+    "recovery_outcomes": [
+      true
+    ],
+    "recovered_steps": 128,
+    "recovery_error": null,
+    "wall_s": 4.7086506250198
+  },
+  "production_solver_sha256": "5a619db1a78f025d9b83de061d89709b6747a58393098db51eb174eacc985c0f",
+  "production_verified_replay": {
+    "metrics": {
+      "start_us": 6346,
+      "terminal_time_us": 8000,
+      "attempted_steps": 1654,
+      "accepted_steps": 1654,
+      "dt_us": 1,
+      "common_qc": "pass",
+      "error": null,
+      "terminal_relative_turns": [
+        0.011253091627400054,
+        0.011497432504468804,
+        0.011756203811257209
+      ],
+      "work_residual_ratio": 0.00020592869835189476,
+      "partitions": [
+        {
+          "time_us": 6346,
+          "accepted": true
+        }
+      ],
+      "wall_s": 29.235393166018184,
+      "source_checkpoint_sha256": "9dbaa86b1bdb91b61bf752e8d702108f07d0197033ac75b25a9671a6277365a6"
+    },
+    "terminal_sample": {
+      "time_us": 8000,
+      "geometry": [
+        3.337760701635476,
+        0.6888049723343856,
+        4.023869543657835,
+        0.42573879712018325,
+        2.303084049109826
+      ],
+      "width_required_um": 0.2752607791568821,
+      "rear_reach_um": 3.337760701635476,
+      "angles_pass": true
+    },
+    "geometry_qualified_samples": 43,
+    "manifest": {
+      "output_sha256": {
+        "run_summary.json": "3b663e5ba639e27496598c6a4d5f5899389758344cb85839b79922be09161f28",
+        "terminal_state.npz": "692363cb0870ebc508b4af43485e219e8b46071d7153f076ac9148986b361b9a",
+        "states.npz": "f6f0158447783542b2bdc77320cf0ff7b56c5b06d13d187ae1ab5694ec4f5dd5",
+        "probe.json": "dcd362917ddd06d99071dfb6df3bdade5aee92493c428290f336b2a19d39644a",
+        "rotation_diagnostics.csv": "721a192bcebfe639fbb525c3beb2758ddadd60b284cc501084a5b7790dbc0e3e"
+      }
+    }
+  },
+  "scope": "固定1 µsの8 ms再生まで確認。40 msの数値感度および完全回転は評価中。束の幾何と共通QCを用い、符号付き軸変位は診断用。",
+  "local_artifact_directory": "outputs/2026-12-03/011610/issue263_weighted_step_screen/local_opening_root005_fine_40ms"
+}

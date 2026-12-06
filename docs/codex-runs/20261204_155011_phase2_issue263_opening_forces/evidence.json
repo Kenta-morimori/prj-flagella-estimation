@@ -1,0 +1,490 @@
+{
+  "source_issue": 263,
+  "fixed_reservation_revision": "6f56c1cb05ddab1ddc6ec0962f5ed7777cfec2d2",
+  "analysis_revision": "09e0bba4827e85cd7295425b6071432b26257693",
+  "integration_step_s": 4e-06,
+  "replay_window_s": 0.0002,
+  "archive_matched_window_count": 15,
+  "maximum_errors": {
+    "coordinate_m": 3.4580967104604066e-17,
+    "displacement_m": 4.233498662039675e-22,
+    "length_linearized_minus_observed_nm": 0.0006152249971691504,
+    "length_finite_difference_sensitivity_nm": 4.758415883543421e-08
+  },
+  "measurement": "Geometry differential of each frozen integrated force at the accepted state, holding the mobility and implicit torsion operator fixed. These are local responses, not trajectories with any force removed.",
+  "scope": "固定した1ステップの線形応答を50ステップ足した。幅の暫定上限は0.286543 µm。3本の近位根元角はモデルが指定する自然角つきtripletで分類した。",
+  "cases": [
+    {
+      "condition": "nf03_g1_smooth_guard60",
+      "source_archive_sha256": "deeaad5c237939859161d1bc57d37c7a50a10fcd299851a7ccb21fa80e9f9291",
+      "windows": [
+        {
+          "window": "opening_baseline_120ms",
+          "start_s": 0.12,
+          "end_s": 0.1202,
+          "net_bundle_length_change_nm": -2.4394774708582645,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": -0.2412886837444006,
+            "spring": -0.5478994729024578,
+            "bend": -4.0395127760106675,
+            "torsion": 2.224402411798998,
+            "hook": 0.021126268179294527,
+            "repulsion": 0.14327330155605722
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -3.2642273133598465,
+            "remaining_filament": -0.7717493895054162,
+            "body": -0.003536071568888133
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.0912707154077097,
+            "slot_0": -0.05870225339155155,
+            "slot_2": -1.267357271150793,
+            "slot_4": 0.9935001251237807
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": -0.07123769693634374,
+            "distal_width_tip_um": 0.1684724674334559
+          }
+        },
+        {
+          "window": "ten_ms_before_first_loss",
+          "start_s": 0.1884,
+          "end_s": 0.1886,
+          "net_bundle_length_change_nm": 0.1010810726072009,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": 0.5154097090898091,
+            "spring": 0.14714780813829265,
+            "bend": -0.6684491700603701,
+            "torsion": -0.18806474044730237,
+            "hook": 0.003862073905125385,
+            "repulsion": 0.2910399469646663
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -0.39308507808755166,
+            "remaining_filament": -0.2580737701762814,
+            "body": -0.017290321085994265
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.4773791585810372,
+            "slot_0": 0.4845928559316093,
+            "slot_2": -0.8347351977189277,
+            "slot_4": 0.3881728929844286
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": 0.08962870351031382,
+            "distal_width_tip_um": 0.08396096565393973
+          }
+        },
+        {
+          "window": "first_bundle_loss",
+          "start_s": 0.1982,
+          "end_s": 0.1984,
+          "net_bundle_length_change_nm": -1.3817821036585798,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": -1.2052840477894122,
+            "spring": 0.35854156763548417,
+            "bend": -0.6185322304563812,
+            "torsion": -0.1815915437353155,
+            "hook": 0.005997172980443111,
+            "repulsion": 0.25890964683306095
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -0.4196719623372758,
+            "remaining_filament": -0.19598407376975047,
+            "body": -0.0028761933945631313
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.40713869193798047,
+            "slot_0": -0.16575227816950644,
+            "slot_2": -0.15937674833210735,
+            "slot_4": -1.2872937144470242
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": -0.1942070737191437,
+            "distal_width_tip_um": 0.00932178867268929
+          }
+        },
+        {
+          "window": "slot4_departure_leaving_slots_0_2",
+          "start_s": 0.2936,
+          "end_s": 0.2938,
+          "net_bundle_length_change_nm": -2.003781821407813,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": -1.4314119002767356,
+            "spring": 0.7399426161347478,
+            "bend": -0.49745522270328024,
+            "torsion": -0.7713760637351186,
+            "hook": 0.0,
+            "repulsion": -0.04339201395975323
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -0.7162854335440727,
+            "remaining_filament": 0.31707411034531674,
+            "body": -0.09824389748391837
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.25244978758554026,
+            "slot_0": -1.7221494412300586,
+            "slot_2": -0.5409045442661409,
+            "slot_4": 0.579192297744946
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": -0.013393340072775928,
+            "distal_width_tip_um": 0.1909864497624536
+          }
+        },
+        {
+          "window": "after_departure_340ms",
+          "start_s": 0.34,
+          "end_s": 0.3402,
+          "net_bundle_length_change_nm": -2.74931837431458,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": -2.5009631242634,
+            "spring": 0.6136195983441617,
+            "bend": 0.05295308069808158,
+            "torsion": -0.9771000179181755,
+            "hook": 0.0,
+            "repulsion": 0.062372252518372306
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -0.4948926152881228,
+            "remaining_filament": 0.5877403377985146,
+            "body": -0.03989464308906676
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.220280419893637,
+            "slot_0": -2.57868724378163,
+            "slot_2": -0.5819438624099504,
+            "slot_4": 0.43938756171257864
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": 0.4916683237765618,
+            "distal_width_tip_um": 0.5230965818055489
+          }
+        }
+      ]
+    },
+    {
+      "condition": "nf03_g1_smooth_guard80",
+      "source_archive_sha256": "d0916ff1d03779f7dd54c94a90d95e6d3007fa44ed6df5b99201acd62879227b",
+      "windows": [
+        {
+          "window": "opening_baseline_120ms",
+          "start_s": 0.12,
+          "end_s": 0.1202,
+          "net_bundle_length_change_nm": -2.3073666087807254,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": 0.15826402119945016,
+            "spring": -0.6591856267501583,
+            "bend": -4.164104819270875,
+            "torsion": 2.2050219334435184,
+            "hook": 0.014992774621802596,
+            "repulsion": 0.13732726087400948
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -3.4034939006000187,
+            "remaining_filament": -0.759745621325969,
+            "body": -0.0008652976557499414
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.0777092917125799,
+            "slot_0": 1.359643931242438,
+            "slot_2": -1.806893828515399,
+            "slot_4": 0.527804626115902
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": -0.09950850024598168,
+            "distal_width_tip_um": 0.12668899312218151
+          }
+        },
+        {
+          "window": "ten_ms_before_first_loss",
+          "start_s": 0.1722,
+          "end_s": 0.1724,
+          "net_bundle_length_change_nm": -0.12410798382544996,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": 0.006368371741061196,
+            "spring": -0.250424365066948,
+            "bend": -0.651404416762702,
+            "torsion": 0.5771907230611717,
+            "hook": -0.0012453397868483762,
+            "repulsion": 0.1952300369589821
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -0.6433327732979777,
+            "remaining_filament": 0.029984109861658226,
+            "body": -0.03805575397031191
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.3297198397422818,
+            "slot_0": 0.01552195851850513,
+            "slot_2": 0.29258515954477815,
+            "slot_4": -0.631458586553002
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": 0.10476465799214019,
+            "distal_width_tip_um": 0.08760244006378315
+          }
+        },
+        {
+          "window": "first_bundle_loss",
+          "start_s": 0.182,
+          "end_s": 0.1822,
+          "net_bundle_length_change_nm": -2.329932327276296,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": -1.662956466863541,
+            "spring": 0.4295820957622709,
+            "bend": -1.0578625009749487,
+            "torsion": -0.5385437059413078,
+            "hook": 0.011055367643564296,
+            "repulsion": 0.488848714552681
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -1.4209042828339236,
+            "remaining_filament": 0.5396211716135468,
+            "body": -0.17657938982118537
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.7040923659662468,
+            "slot_0": -1.2633401326400673,
+            "slot_2": -0.289802652608806,
+            "slot_4": -0.8139060485579108
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": 0.22700984133738888,
+            "distal_width_tip_um": 0.09114164736140351
+          }
+        },
+        {
+          "window": "slot4_departure_leaving_slots_0_2",
+          "start_s": 0.2918,
+          "end_s": 0.292,
+          "net_bundle_length_change_nm": 0.040372604058092065,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": 0.20097680548669672,
+            "spring": 0.7881888716587682,
+            "bend": -0.2243782574629094,
+            "torsion": -0.7140037975972291,
+            "hook": 0.003168459938862611,
+            "repulsion": -0.013508799856509768
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -0.3724550558636963,
+            "remaining_filament": 0.24967029883526948,
+            "body": -0.10159349939087292
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.25510696679553746,
+            "slot_0": 0.0906852609450226,
+            "slot_2": -0.22174895026871866,
+            "slot_4": 0.07693352905846496
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": -0.23840230447413902,
+            "distal_width_tip_um": -0.16193037670120258
+          }
+        },
+        {
+          "window": "after_departure_340ms",
+          "start_s": 0.34,
+          "end_s": 0.3402,
+          "net_bundle_length_change_nm": -0.20869925770394815,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": -0.040398690281939764,
+            "spring": 0.5188098421204934,
+            "bend": 0.2237487977008179,
+            "torsion": -0.9982893193982711,
+            "hook": 0.0031824912483102707,
+            "repulsion": 0.08447825124990871
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -0.35559999246315144,
+            "remaining_filament": 0.5703524588285269,
+            "body": 0.008996332445665445
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.21784714409056605,
+            "slot_0": 0.41436523412485826,
+            "slot_2": -0.26490130401457535,
+            "slot_4": -0.4077097643162553
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": 0.3869892085009985,
+            "distal_width_tip_um": 0.25725496663409064
+          }
+        }
+      ]
+    },
+    {
+      "condition": "nf03_g1_smooth_guard60_contact160",
+      "source_archive_sha256": "7f21d8580dcf91eecc1da24a9a03a0370fb79570f6529840764e7cefa634afa4",
+      "windows": [
+        {
+          "window": "opening_baseline_120ms",
+          "start_s": 0.12,
+          "end_s": 0.1202,
+          "net_bundle_length_change_nm": -3.168709121011304,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": -0.9599852661246189,
+            "spring": -0.4671804569866822,
+            "bend": -4.179941227033801,
+            "torsion": 2.206645155955478,
+            "hook": 0.0046525700181376806,
+            "repulsion": 0.22648487776333326
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -3.40261500815231,
+            "remaining_filament": -0.7688223507607006,
+            "body": -0.008503868320630659
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.17501733806657427,
+            "slot_0": -1.7630495117826328,
+            "slot_2": 1.586721266244595,
+            "slot_4": -0.9586743596523561
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": 0.011675513479136868,
+            "distal_width_tip_um": 0.22878979112495035
+          }
+        },
+        {
+          "window": "ten_ms_before_first_loss",
+          "start_s": 0.168,
+          "end_s": 0.1682,
+          "net_bundle_length_change_nm": -0.7074110044498205,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": -0.5344846367938416,
+            "spring": -0.2594756620011296,
+            "bend": -1.2228440080308545,
+            "torsion": 1.022921938687027,
+            "hook": -0.0016929388779729493,
+            "repulsion": 0.2879681638034981
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -1.1513874700996851,
+            "remaining_filament": -0.051491353270094464,
+            "body": -0.019965184594461505
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.3191678249470087,
+            "slot_0": -0.6108303844953866,
+            "slot_2": 0.2784451421877776,
+            "slot_4": -0.5212672211873937
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": 0.025054152228143334,
+            "distal_width_tip_um": 0.16089699247995304
+          }
+        },
+        {
+          "window": "first_bundle_loss",
+          "start_s": 0.1778,
+          "end_s": 0.178,
+          "net_bundle_length_change_nm": -0.8801750822877707,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": 1.1466637136026137,
+            "spring": -0.1832381796740279,
+            "bend": -1.7067156833583397,
+            "torsion": -0.6953937952358658,
+            "hook": 0.02383379487103099,
+            "repulsion": 0.5346959659924266
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -2.3763582853941756,
+            "remaining_filament": 0.7041179233446826,
+            "body": -0.0344753215753002
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.7358951574776285,
+            "slot_0": 0.6121201324704728,
+            "slot_2": -0.5702504927818097,
+            "slot_4": 0.368898918456928
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": 0.033656784037605636,
+            "distal_width_tip_um": 0.1318025315779625
+          }
+        },
+        {
+          "window": "slot4_departure_leaving_slots_0_2",
+          "start_s": 0.282,
+          "end_s": 0.2822,
+          "net_bundle_length_change_nm": -1.6665319615889462,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": -1.5376449414072901,
+            "spring": 0.756767146548043,
+            "bend": -0.41097414390511844,
+            "torsion": -0.5451951637813757,
+            "hook": 0.0,
+            "repulsion": 0.07060198401465101
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -0.3150819782193892,
+            "remaining_filament": 0.03885377887202779,
+            "body": -0.13474594666718076
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.2594440135283982,
+            "slot_0": -2.1156533881017126,
+            "slot_2": -0.6976982724338221,
+            "slot_4": 1.0162627054666196
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": 0.008742928597094135,
+            "distal_width_tip_um": 0.2945005237730558
+          }
+        },
+        {
+          "window": "after_departure_340ms",
+          "start_s": 0.34,
+          "end_s": 0.3402,
+          "net_bundle_length_change_nm": -2.514692981920197,
+          "force_contributions_to_bundle_length_nm": {
+            "motor": -2.2854571204655727,
+            "spring": 0.5892955542208256,
+            "bend": -0.11091833149734498,
+            "torsion": -0.7557086331932972,
+            "hook": 0.0,
+            "repulsion": 0.04824762768196322
+          },
+          "bend_triplet_contributions_to_bundle_length_nm": {
+            "root": -0.4380605398091042,
+            "remaining_filament": 0.4286752054105669,
+            "body": -0.1015329976872259
+          },
+          "motor_bead_contributions_to_bundle_length_nm": {
+            "body": 0.21587986396287562,
+            "slot_0": -2.140034599407148,
+            "slot_2": -0.6118267098842445,
+            "slot_4": 0.25052432451877493
+          },
+          "width_change_nm": {
+            "distal_width_proximal_um": 0.6576125710928693,
+            "distal_width_tip_um": 0.4462538509285574
+          }
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/q57_bundle_opening_force_budget.json",
+      "sha256": "74e7069075754251760756dd1658ca7043f2823d78941774e2803d88466c1ee2"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/q57_bundle_opening_force_budget.png",
+      "sha256": "e84d886ea76bb99e14ab1e9dd718a6e4d582bc681a55efcc5d8a36489c342e60"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/measure_q57_bundle_opening_force.py",
+      "sha256": "c0d59afbaa0e501044944470973da2e66187f0eba02f0bf2e6c875ee753e84af"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/plot_q57_bundle_opening_force_budget.py",
+      "sha256": "4c1086a8f075e72e1ac5783f3a5cb57a1f6404300a29a4974bcca4a3e9febb94"
+    }
+  ],
+  "selection_implication": "120 msの束短縮は根元曲げに一貫して反応し、離脱直前はslot 4のモーター自体が3条件全てで束長増加方向だった。早期の根元変形と離脱付近の駆動・ねじりを時間窓で分けて比較する。この局所分解から物性値の変更効果や長時間の採択は決めない。"
+}

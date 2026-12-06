@@ -1,0 +1,41 @@
+{
+  "path": "conf/phase2_initial/2010_hex_nf3_g1_proximal_pivot_phase_perturbations.json",
+  "sha256": "e39d40453ad53a21b7b76e8beade769e5d1d53efcd32f9293b601105589cd5bd",
+  "scope": "entrypoint smoke at fixed 2 microseconds, 240 microseconds total",
+  "fixed_reference_geometry": true,
+  "results": {
+    "baseline": {
+      "common_qc": "pass",
+      "steps": 120,
+      "signed_turns": [
+        0.002921461742138781,
+        0.00307111951376432,
+        0.0026403424789823264
+      ],
+      "clearance": "PASS"
+    },
+    "slot2_minus5": {
+      "common_qc": "pass",
+      "steps": 120,
+      "signed_turns": [
+        0.0029263281255882713,
+        0.0031465743828763483,
+        0.0026443392310951165
+      ],
+      "clearance": "PASS"
+    },
+    "slot2_plus5": {
+      "common_qc": "pass",
+      "steps": 120,
+      "signed_turns": [
+        0.0029171928752677106,
+        0.0029979330950030475,
+        0.0026365918058504755
+      ],
+      "clearance": "PASS"
+    }
+  },
+  "reference_input": "conf/phase2_initial/2010_hex_nf3_g1_proximal_pivot.json",
+  "reference_input_sha256": "cd38db16749b199cdde94a00fb931cce0bc33e5223e1c7802d07668a9be161eb",
+  "targeted_test_pass_count": 49
+}

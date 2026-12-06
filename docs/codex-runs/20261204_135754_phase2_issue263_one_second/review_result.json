@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約57の約1秒の3条件を、固定版と保存軌道を照合して評価した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["0.8–1.0秒に3条件とも束の回復を観測せず、緩和判定に必要な各2周が未成立。"],
+  "tests_reviewed": ["固定commit・設定SHA-256、条件ごと4保存ファイルと共通manifestのSHA-256、全3条件の共通QC、鎖別の材料回転、固定視点3D、0.8–1.0秒の束の成立時間と鎖間距離を照合。"],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_135754_phase2_issue263_one_second/evidence.json"],
+  "user_review_points": ["slot 4の回転の遅れ、菌体側の持続的な開き、観測窓の限界。"],
+  "adr_required": false,
+  "adr_reason": "進行中の同一予約の保存点診断。",
+  "commit_type": "complete",
+  "commit_hash": "6f56c1cb05ddab1ddc6ec0962f5ed7777cfec2d2",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["2秒の終端または停止点を回収し、共通QC、3本の緩和後の回転、束の成立時間と固定視点3Dを評価する。"]
+}

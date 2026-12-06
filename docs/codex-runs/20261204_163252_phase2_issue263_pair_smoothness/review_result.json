@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "2本の部分束の定義を反映し、保存姿勢の長さ感度と回転の刻み感度を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "部分束の閾値は比較値。1.2秒の保存結果と短い局所再生から最終候補は選定できない。"
+  ],
+  "tests_reviewed": [
+    "4軌道で0.5・1.25・2.5 µmと軸角の感度を比較。4 µsの3再生の端点一致、2・1 µsを含む9窓の角速度と根元の周期を照合した。",
+    "32窓の作用点比較の共通QC、終端座標のハッシュとトルク残差を検証した。",
+    "80 nmの3つの2 ms固定4 µs窓で、同じ2本の遠位位相と保存終端座標を照合した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_163252_phase2_issue263_pair_smoothness/evidence.json"
+  ],
+  "user_review_points": [
+    "80 nmの幅条件で残った2本と軸角感度。346.8 msの回転の往復。"
+  ],
+  "adr_required": false,
+  "adr_reason": "開発目標と診断を更新し、モデル設定と数値計算の既定を維持した。",
+  "commit_type": "complete",
+  "commit_hash": "07f1ffcc5cf38c84761fd040e05cd5d6a9f7a67d",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約57終端のペア・幾何・材料回転・固定視点3Dを照合する。",
+    "基準の4 µsで見られる往復の周期と、力の更新に対する感度を追う。"
+  ]
+}

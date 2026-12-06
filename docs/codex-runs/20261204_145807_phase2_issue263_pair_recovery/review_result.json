@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約57の保存軌道で、最も長く残った2本の組と3本の束の回復を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["予約57の診断は約1.2秒まで。根元曲げ剛性0.075の比較は420 msで観測が終わる。"],
+  "tests_reviewed": ["保存軌道のSHA-256、3本と各2本の幅・連続長・軸角、連続保存姿勢で支持された区間、各鎖の旋回位相。", "完走と途中停止が混在する既存検証の両アーカイブから同じ診断が作られることを確認。"],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_145807_phase2_issue263_pair_recovery/evidence.json"],
+  "user_review_points": ["slot 4が先に離れ、残りの組も基準を外れるまでの時間。"],
+  "adr_required": false,
+  "adr_reason": "保存軌道の診断を追加し、既存の暫定合否条件を適用した。",
+  "commit_type": "complete",
+  "commit_hash": "6f56c1cb05ddab1ddc6ec0962f5ed7777cfec2d2",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["2秒の終端で、3本の束の回復、緩和後の完全回転と共通QCを確認し、残りの2本の診断を併記する。"]
+}

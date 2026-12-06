@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "60 nm補正の−5°で開いた区間について、同時刻の4条件で束の端点・角度と断面の鎖間距離を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "菌体側の開きとslot 2–4の距離増加は緩和前の保存結果。再発性と束の定常性は予約56で評価する。"
+  ],
+  "tests_reviewed": [
+    "4条件の保存軌道のSHA-256を既存記録に照合し、固定4 µsと条件ごとの3,001姿勢を確認。",
+    "4条件の各姿勢で既存の束条件と、共通区間に必要な幅からの判定を照合。",
+    "比較した断面でRMS幅の二乗を3組の鎖間距離から再構成し、幾何計算に一致することを確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261203_115843_phase2_issue263_minus5_opening_geometry/evidence.json"],
+  "user_review_points": ["−5°での菌体側の幅・鎖間距離、2秒で照合する開きの特徴。"],
+  "adr_required": false,
+  "adr_reason": "保存軌道を既存の暫定基準で再集計する比較記録。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約56の保存軌道で、菌体側端と各鎖間距離を緩和後の完全周期に重ねて確認する。"]
+}

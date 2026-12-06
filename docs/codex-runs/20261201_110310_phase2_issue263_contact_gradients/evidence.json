@@ -1,0 +1,198 @@
+{
+  "source_issue": 263,
+  "reference_commit": "4634d2849abb7ff88203a0f0e2f9e9a2065c8282",
+  "reservation51_commit": "004a529f9e45296968fbe0a771a540ebff21096d",
+  "future_stages_only": true,
+  "compared_source_sha256": {
+    "previous": {
+      "src/sim_swim/dynamics/contact_event_bounds.py": "af680638621b49ad00d81abcf037b8eb5bec87f8a6349ddf712cb8688abf08c2",
+      "src/sim_swim/dynamics/contact_events.py": "1adbee7e67043f24a49016731ef05b2aac5d11d83f0c34930863eda0e5062e7d"
+    },
+    "proposed": {
+      "src/sim_swim/dynamics/contact_event_bounds.py": "e9170b5308a607f1b09f2554e0658fbbe9cb0e8e2a70bf3e044b332217891354",
+      "src/sim_swim/dynamics/contact_events.py": "2d0fb56000ff66964557e773689138e52c0b29f4739875f9a13ce221f383a930"
+    }
+  },
+  "calibration": {
+    "phase_deg": -5,
+    "start_ms": 21.468,
+    "end_ms": 22.272,
+    "dt_us": 4,
+    "steps": 201,
+    "profiled_scalar_closest_calls": 405898
+  },
+  "hosts": {
+    "mac": {
+      "reference_runs_s": [
+        20.958574955060612,
+        20.917500037467107
+      ],
+      "changed_runs_s": [
+        19.119218289852142,
+        18.993657210143283
+      ],
+      "reference_median_s": 20.93803749626386,
+      "changed_median_s": 19.056437749997713,
+      "fraction_saved": 0.0898651435981952,
+      "all_202_poses_and_201_work_and_loss_values_byte_equal_to_reservation51": true,
+      "comparisons": {
+        "cases": {
+          "random": 1280,
+          "near_parallel": 1280,
+          "parallel": 1280,
+          "point_first": 1280,
+          "point_second": 1280,
+          "both_points": 1280,
+          "collinear": 1280,
+          "shared": 1280,
+          "endpoint": 1280,
+          "interior": 1280
+        },
+        "unresolved": {
+          "collinear": 695,
+          "shared": 1086
+        },
+        "total": 12800,
+        "certificate_comparisons": 12800,
+        "resolved": 11019,
+        "seed": 2631103
+      },
+      "first_batch_size_faster": 5
+    },
+    "cs10": {
+      "reference_runs_s": [
+        50.037398032378405,
+        50.40792075544596
+      ],
+      "changed_runs_s": [
+        44.919035739731044,
+        45.36810013325885
+      ],
+      "reference_median_s": 50.22265939391218,
+      "changed_median_s": 45.14356793649495,
+      "fraction_saved": 0.10113147170444159,
+      "all_202_poses_and_201_work_and_loss_values_byte_equal_to_reservation51": true,
+      "comparisons": {
+        "cases": {
+          "random": 1280,
+          "near_parallel": 1280,
+          "parallel": 1280,
+          "point_first": 1280,
+          "point_second": 1280,
+          "both_points": 1280,
+          "collinear": 1280,
+          "shared": 1280,
+          "endpoint": 1280,
+          "interior": 1280
+        },
+        "unresolved": {
+          "shared": 1090,
+          "collinear": 684
+        },
+        "total": 12800,
+        "certificate_comparisons": 12800,
+        "resolved": 11026,
+        "seed": 2631103
+      },
+      "first_batch_size_faster": 5
+    }
+  },
+  "transfer": {
+    "exact_file_count": 14,
+    "source_before_after_local_identical": true,
+    "sha256": {
+      "reference/manifest.json": "7a7f20a7623fc456e9eb71ea635d8fae977f2f325d7b4d7eb0b4c02265cd940a",
+      "reference/state_archive.npz": "6acc60802a244cf889604409e69f72103f44521ebb57b1e4a2cff72f616855b8",
+      "reference/run_summary.json": "a3737b5f1ef4c5a6a57cc12d338c612d2abbf7445b712a0c8b6689a3718483e3",
+      "reference_two/manifest.json": "4d81c2a41c787e9e203c5a6657f537a5ac2399ea303773685c46369a494a5cf5",
+      "reference_two/state_archive.npz": "e9c219275b102c1325ed6d91f95aeaeae42cab7609aa56b49448eddf66d6ec49",
+      "reference_two/run_summary.json": "821263a94c0e9ac0f18225b080881b3e4eba9d3fadf28dab84d7cd3258e96f1b",
+      "qualified/first/manifest.json": "589f1a21ed0439063ee10446b94735f67f3c7b0c4589d9acbacc6ff6c35b6196",
+      "qualified/first/state_archive.npz": "5f2800eb944b31915d964427b16633b3ef3aac29ec9c042b868c1fa4645dc8ef",
+      "qualified/first/run_summary.json": "facfb84f64ed2a2629040f50ca34a29c0eec932325d26ea834cda427242a15de",
+      "qualified/second/manifest.json": "e9dc293275f0d65f5075affc0b18de6972bfed1b9405192424205e6c9aeab9b6",
+      "qualified/second/state_archive.npz": "8ae9d165d7a63b6b65b608e8ed97c6ba7fea6a805172aa8cfd563c3a6092aeed",
+      "qualified/second/run_summary.json": "7dbf8243204d5073c37be8711cf8533f1ea05336a5f992c04fa405ea4f19d007",
+      "qualified/rows_cs10.json": "fa2bec00fbac9c485162a34322fd815580e57b79bbe0522c55a7448df9f51529",
+      "final/threshold_cs10.json": "a1ac6a1fc0b34a81d331e4e3f72f1d58a646754b47dece0c22b2603f3f9b2765"
+    }
+  },
+  "mac_systematic_sample": {
+    "first_ms": 0,
+    "step_us": 4,
+    "probe_length_us": 32,
+    "probe_start_spacing_us": 512,
+    "terminal_exclusive_ms": 22.528,
+    "by_phase": {
+      "0": {
+        "probes": 44,
+        "steps": 352,
+        "initial_s": 15.882698032597546,
+        "updated_s": 15.833333004207816
+      },
+      "-5": {
+        "probes": 44,
+        "steps": 352,
+        "initial_s": 17.030003163497895,
+        "updated_s": 16.953944492619485
+      },
+      "5": {
+        "probes": 44,
+        "steps": 352,
+        "initial_s": 18.895425460126717,
+        "updated_s": 18.899859955825377
+      }
+    },
+    "overall_fraction_saved": 0.002335332531367418,
+    "all_internal_pose_work_and_loss_hashes_match": true
+  },
+  "mac_selected_256us_probes": {
+    "0": {
+      "probes": 3,
+      "steps": 192,
+      "initial_s": 7.80899541900726,
+      "updated_s": 8.64499095280189
+    },
+    "-5": {
+      "probes": 3,
+      "steps": 192,
+      "initial_s": 11.609121460758615,
+      "updated_s": 11.669480172218755
+    },
+    "5": {
+      "probes": 3,
+      "steps": 192,
+      "initial_s": 9.572847667266615,
+      "updated_s": 9.970217428461183
+    }
+  },
+  "mac_32us_saved_endpoint_validation": 21,
+  "independent_enclosure_check": {
+    "validated": 418,
+    "unresolved": 182,
+    "pinned_count": 559,
+    "samples": 10450,
+    "max_measured_over_enclosure": 0.499939384370918,
+    "seed": 2630817
+  },
+  "conditional_projection": {
+    "one_s_hours": 15.596865649701128,
+    "three_and_half_s_hours": 54.589029773953946,
+    "assumptions": "Queue timing comes from the 70 ms checkpoint. Short 48–51 are unchanged. Only future 1 s and 3.5 s stages use the measured difficult-interval rate. All gates must pass. Transfers, QC, retries and queue pauses are excluded.",
+    "timelines": {
+      "fastest_recent": {
+        "through_nominal_3p5s": "2026-12-08T19:59+09:00",
+        "through_signed_phase_pair": "2026-12-11T02:35+09:00"
+      },
+      "mean_recent": {
+        "through_nominal_3p5s": "2026-12-09T11:41+09:00",
+        "through_signed_phase_pair": "2026-12-11T18:17+09:00"
+      },
+      "slowest_recent": {
+        "through_nominal_3p5s": "2026-12-10T06:56+09:00",
+        "through_signed_phase_pair": "2026-12-12T13:31+09:00"
+      }
+    }
+  },
+  "raw_directory": "outputs/2026-12-01/110310/issue263_contact_profile"
+}

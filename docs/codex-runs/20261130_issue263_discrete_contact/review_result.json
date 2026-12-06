@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "summary": "Local implementation and short-screen readiness for Issue 263. The fixed-step discrete contact update keeps the original shifted cutoff potential. The scientific selection remains open.",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "The numerical reference at a cutoff uses a sliding subgradient interpretation.",
+    "The short-run work threshold is prospective. Whole-trajectory work, bundle persistence, propulsion, complete periods and robustness are pending."
+  ],
+  "tests_reviewed": [
+    "76 targeted tests passed, covering the contact kernel, simulator and failed-step retry, rotation/work diagnostics, contact telemetry, shared development heatmaps and parallel campaign.",
+    "Ruff formatting and lint and git diff --check passed.",
+    "Mac parallel dry-run: 2 qualified workers, one BLAS thread per worker, 2 different output directories, both geometry preflights PASS.",
+    "64 production steps completed from 8 archived states. The largest absolute frozen-energy residual was 2.95% of the sum of absolute internal-step motor work.",
+    "At 0.2 and 0.8 s the independent event/sliding reference gave 0.91% and 1.32% relative endpoint errors over 32 microseconds. At 1 microsecond the errors fell to 0.26% and 0.39%.",
+    "Review smoke for two arms with identical dt and torque: separate QC heatmap cells, separate source IDs, 3D/2D fixed-camera replay and ffprobe.",
+    "Full suite started separately. Its outcome and subsequent cs10 reservation/QC are recorded on PR 264 and Issue 263."
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/phase2/phase2_263_fixed_step_update.md", "outputs/2026-11-30/205818/issue263_discrete_contact_screen/manifest.json"],
+  "user_review_points": ["Operator delegated diagnostic stage review. Approval of a canonical model remains a later user decision."],
+  "adr_required": false,
+  "adr_reason": "The candidate is opt-in. No canonical model or acceptance rule has been adopted. ADR 0029 remains proposed.",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["Use the immutable short-stage commit for the cs10 dry-run and comparison.", "Evaluate the predeclared time windows and common QC before extending the simulation."],
+  "scientific_acceptance": false
+}

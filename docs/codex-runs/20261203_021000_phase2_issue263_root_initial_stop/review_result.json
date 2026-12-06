@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "曲げ剛性0.05の初期姿勢からの停止を確認し、停止直前の刻みを比較した。材料回転の初回到達時の補間を共通化した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "0.05の2 µs条件は8.138 msで途中停止。細かい刻みでの確認は停止近傍32 µsに限る。",
+    "保存座標から復元した2 µsの停止は接触反力の特異行列であり、元の例外は接触反力の細分化上限。"
+  ],
+  "tests_reviewed": [
+    "設定全体の差が根元の曲げ剛性だけであり、初期位置、自然角、ばね自然長、離隔を照合した。",
+    "4,069受理ステップの共通QC、最終受理と最終姿勢保存の時刻、204保存姿勢の束幾何を照合した。",
+    "保存ねじりと再計算した停止直前のねじりの一致、2 µsと1、0.5、0.25 µsの32 µs停止近傍を照合した。",
+    "位相が戻る場合の補間を対象テスト37件で検証し、予約42・44・46の周期境界と前回の剛性比較を再計算した。",
+    "Ruff check、Ruff format、JSON構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_021000_phase2_issue263_root_initial_stop/evidence.json"
+  ],
+  "user_review_points": [
+    "0.05の2 µs候補の停止と、細分検証の範囲を確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "単発局所診断と既存の位相補間の共通化。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54の基準0.10で2 µsと1 µsを比較してから、0.05を追加する条件を判断する。"
+  ]
+}

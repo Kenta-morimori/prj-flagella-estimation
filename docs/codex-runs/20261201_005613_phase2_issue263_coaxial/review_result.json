@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "同じ付着点・自然形状でslot 2だけに±5°を与える3条件の0.12秒短期試験を準備した。",
+  "scientific_acceptance": false,
+  "stage_decision": "eligible_for_short_screen",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "8.192 msの自由運動では全周期を観測していない。指定した経路を動的に選ぶかは未判定。"
+  ],
+  "tests_reviewed": [
+    "pytest -q: 1200 passed and 15 subtests passed.",
+    "固定自然形状を用いる独立構成と標準builderの全257保存姿勢を照合。基準条件の2 µs刻みで変位を再計算。",
+    "共通QCの3条件識別、cs10_qualified、3出力分離、初期離隔全PASSをローカルdry-runで確認。",
+    "初期摂動の連続区間・指定周期の幾何下限、全鎖駆動仕事の下限、および指定経路の菌体軸変位を検算。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/codex-runs/20261201_005613_phase2_issue263_coaxial/local_evidence.json"
+  ],
+  "user_review_points": [
+    "自由運動で緩和後の周期平均前進と摂動再現を確認してから選定する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存のpending候補の初期条件比較。採択は未決定。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "固定commitでcs10 dry-runと新規予約を行い、0.12秒のQCと再生結果から1秒試験への進行を判断する。"
+  ]
+}

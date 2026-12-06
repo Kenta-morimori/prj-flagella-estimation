@@ -1,0 +1,96 @@
+{
+  "source_archive_reservation": 42,
+  "absolute_times_s": [
+    0,
+    0.65,
+    0.825,
+    1.0,
+    3.5
+  ],
+  "body_phase_source": "rigid fit of labelled body beads in successive saved poses projected onto previous forward axis",
+  "reference_timeseries_sha256": "f1deeaedadb1cb9d71a326301027395b3148dac7f9acfa08d3c8a25218b168c3",
+  "common_qc": "9b5235cc1549f4856dcfdfa844b5bb02afda227f259d8d3a9a9d9693f3ed9805",
+  "primary_analyzer_sha256": "7e71d68fcdc5e77a4c257bb79d24bd28a86a9fc4af3af4f160c23c7f41c76136",
+  "body_analyzer_sha256": "82c712b41204169a354e601842f7ddf8c9347a4cbceb04493722b53422280026",
+  "cases": [
+    {
+      "condition": "nf03__slots024__R_clearance_control",
+      "poses": 3501,
+      "state_archive_sha256": "387ae20963c4f5a25dd79e006d486d9cc9de7c58a21a1a4b339b31bfc24026d7",
+      "phase_error_max_rad": 1.9095836023552692e-14,
+      "common_start_s": 1.3637138701566243,
+      "whole_net_turns": 0.48185119324637066,
+      "post_net_turns": 0.09130486145753997,
+      "post_complete_turns": 0,
+      "max_fit_residual_nm": 6.722778811747724,
+      "max_saved_rotation_rad": 0.008446762885507416,
+      "max_2ms_vs_1ms_phase_diff_turns": 1.2193148439740653e-05,
+      "net_turns_at_1s": 0.28055032261841856,
+      "signed_rate_065_0825_turns_s": -0.10222370039886718,
+      "signed_rate_0825_100_turns_s": 0.12258993561497908,
+      "signed_rate_065_100_turns_s": 0.010183117608055951,
+      "projected_3p5s_at_1s_window_rate": 0.3060081166385584
+    },
+    {
+      "condition": "nf03__slots024__D_clearance_vector",
+      "poses": 3501,
+      "state_archive_sha256": "445842f748091aff75dbc39cb7515b8f46790d5c8d676127632d0ec2c60b8cff",
+      "phase_error_max_rad": 8.43769498715119e-15,
+      "common_start_s": 1.202668544561018,
+      "whole_net_turns": 0.5100678721649377,
+      "post_net_turns": 0.14662867132537122,
+      "post_complete_turns": 0,
+      "max_fit_residual_nm": 4.50024567338582,
+      "max_saved_rotation_rad": 0.009630185109205169,
+      "max_2ms_vs_1ms_phase_diff_turns": 2.007994154412877e-06,
+      "net_turns_at_1s": 0.2365591953517933,
+      "signed_rate_065_0825_turns_s": -0.1801547058176748,
+      "signed_rate_0825_100_turns_s": -0.1040818296870976,
+      "signed_rate_065_100_turns_s": -0.1421182677523862,
+      "projected_3p5s_at_1s_window_rate": -0.11873647402917217
+    },
+    {
+      "condition": "nf03__slots024__DJ_combined",
+      "poses": 3501,
+      "state_archive_sha256": "23651feb3deb6aa87bb872dfaa70e6803ea110a9411cf203def8b32f777845d7",
+      "phase_error_max_rad": 1.865174681370263e-14,
+      "common_start_s": 0.6436296886400825,
+      "whole_net_turns": 0.90218597211028,
+      "post_net_turns": 0.5149916990912444,
+      "post_complete_turns": 0,
+      "max_fit_residual_nm": 4.325706198246286,
+      "max_saved_rotation_rad": 0.009375917669147128,
+      "max_2ms_vs_1ms_phase_diff_turns": 5.3464299505844415e-06,
+      "net_turns_at_1s": 0.4615928971190547,
+      "signed_rate_065_0825_turns_s": 0.2873551537279002,
+      "signed_rate_0825_100_turns_s": 0.12795486659178623,
+      "signed_rate_065_100_turns_s": 0.20765501015984322,
+      "projected_3p5s_at_1s_window_rate": 0.9807304225186627
+    }
+  ],
+  "output_directory": "outputs/2026-12-01/044951/issue263_body_cycles",
+  "audit_sha256": "ea3ea9fb42af3f1bab8d9626a46c562c136d35cca481ea80ff6a56f11a2db452",
+  "g1_coaxial_8192us": [
+    {
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "phase_deg": 0,
+      "body_material_deg": 3.8442706089518732,
+      "samples": 257,
+      "source_sha256": "d45d06bd35f28f83c2649b7a3a2a59fb16ddde45910e6dcdfd07c5cf23fc348e"
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "phase_deg": -5,
+      "body_material_deg": 3.839936548324073,
+      "samples": 257,
+      "source_sha256": "ab0b90e70744d54676f3e2aa46cd302c7b42899c7738a59c89009d4e13290131"
+    },
+    {
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "phase_deg": 5,
+      "body_material_deg": 3.8478433931604434,
+      "samples": 257,
+      "source_sha256": "2eb930ef5e1ccfa133fc6e059c1f31a04f3360ed38d1cbe123b1160ed43fbad1"
+    }
+  ]
+}

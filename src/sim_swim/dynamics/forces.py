@@ -7,6 +7,13 @@ from dataclasses import dataclass
 
 import numpy as np
 
+ROOT_MOTOR_SUPPORT_COUNTS = {
+    "root_three": 3,
+    "root_five": 5,
+    "root_six": 6,
+    "root_seven": 7,
+}
+
 
 @dataclass(frozen=True)
 class MotorForceDiagnostics:
@@ -144,23 +151,79 @@ def compute_bending_forces(
     positions_m: np.ndarray,
     triplets: np.ndarray,
     theta0_rad: np.ndarray,
-    kb: float,
+    kb: float | np.ndarray,
+    *,
+    near_straight_gains: np.ndarray | None = None,
 ) -> np.ndarray:
     """bending（三つ組）力を計算する。"""
 
     forces = np.zeros_like(positions_m)
+    coefficients = np.asarray(kb, dtype=float)
+    if coefficients.ndim > 1 or (
+        coefficients.ndim == 1 and coefficients.shape != (len(triplets),)
+    ):
+        raise ValueError(
+            "Bend stiffness must be a scalar or one coefficient per triplet"
+        )
     for t_idx, (i, j, k) in enumerate(triplets):
         f_i, f_j, f_k = _bending_for_triplet(
             positions_m[int(i)],
             positions_m[int(j)],
             positions_m[int(k)],
-            kb=kb,
+            kb=float(coefficients if coefficients.ndim == 0 else coefficients[t_idx]),
             theta0_rad=float(theta0_rad[t_idx]),
         )
         forces[int(i)] += f_i
         forces[int(j)] += f_j
         forces[int(k)] += f_k
+    if near_straight_gains is not None:
+        if near_straight_gains.shape != (len(triplets),):
+            raise ValueError("Near-straight gains must match the bending triplets")
+        rows = np.flatnonzero(near_straight_gains > 0.0)
+        if len(rows):
+            selected = triplets[rows]
+            extra = _near_straight_bending_forces(
+                positions_m[selected],
+                theta0_rad[rows],
+                np.broadcast_to(coefficients, (len(triplets),))[rows]
+                * near_straight_gains[rows],
+            )
+            np.add.at(forces, selected, extra)
     return forces
+
+
+def _near_straight_bending_forces(
+    points: np.ndarray, rest_rad: np.ndarray, stiffness: np.ndarray
+) -> np.ndarray:
+    """Restore curvature using a cubic energy above the activation angle."""
+    first, middle, last = points.transpose(1, 0, 2)
+    left, right = first - middle, last - middle
+    left_length = np.linalg.norm(left, axis=1)
+    right_length = np.linalg.norm(right, axis=1)
+    if np.any(np.minimum(left_length, right_length) <= 1e-15):
+        raise RuntimeError("Undefined bond in near-straight filament bend")
+    u = left / left_length[:, None]
+    v = right / right_length[:, None]
+    normal = np.cross(u, v)
+    sine = np.linalg.norm(normal, axis=1)
+    angle = np.arctan2(sine, np.einsum("ij,ij->i", u, v))
+    knee = rest_rad + 0.60 * (np.pi - rest_rad)
+    active = angle > knee
+    if not np.any(active):
+        return np.zeros_like(points)
+    if np.any(sine[active] < 1e-10):
+        raise RuntimeError("Undefined plane in near-straight filament bend")
+    scale = np.zeros_like(angle)
+    scale[active] = (
+        stiffness[active]
+        * ((angle[active] - knee[active]) / (np.pi - knee[active])) ** 2
+    )
+    unit_normal = np.divide(
+        normal, sine[:, None], out=np.zeros_like(normal), where=sine[:, None] > 0
+    )
+    a = scale[:, None] * np.cross(unit_normal, u) / left_length[:, None]
+    c = -scale[:, None] * np.cross(unit_normal, v) / right_length[:, None]
+    return np.stack((a, -a - c, c), axis=1)
 
 
 def _dihedral_angle(
@@ -237,7 +300,17 @@ def compute_torsion_forces_analytic(
     forces = np.zeros_like(positions_m)
     if len(quads) == 0 or kt == 0:
         return forces
-    points = positions_m[quads]
+    phi, gradient = dihedral_angles_and_gradients(positions_m[quads])
+    dphi = (phi - phi0_rad + np.pi) % (2 * np.pi) - np.pi
+    if np.any(np.abs(np.abs(dphi) - np.pi) < 1e-12):
+        raise RuntimeError("torsion wrapped-energy cusp")
+    local = -kt * dphi[:, None, None] * gradient
+    np.add.at(forces, quads.ravel(), local.reshape(-1, 3))
+    return forces
+
+
+def dihedral_angles_and_gradients(points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Return the signed angle and its Cartesian gradient for each quadruple."""
     b0 = points[:, 0] - points[:, 1]
     b1 = points[:, 2] - points[:, 1]
     b2 = points[:, 3] - points[:, 2]
@@ -255,9 +328,6 @@ def compute_torsion_forces_analytic(
         raise RuntimeError("degenerate torsion plane")
     x = np.sum(v * w, axis=1)
     y = np.sum(np.cross(n, v) * w, axis=1)
-    dphi = (np.arctan2(y, x) - phi0_rad + np.pi) % (2 * np.pi) - np.pi
-    if np.any(np.abs(np.abs(dphi) - np.pi) < 1e-12):
-        raise RuntimeError("torsion wrapped-energy cusp")
     denom = x * x + y * y
     gx = (-y / denom)[:, None]
     gy = (x / denom)[:, None]
@@ -271,9 +341,7 @@ def compute_torsion_forces_analytic(
     an -= u[:, None] * av + avn * b0 + z[:, None] * aw + awn * b2
     ab1 = (an - np.sum(an * n, axis=1)[:, None] * n) / length[:, None]
     gradient = np.stack([ab0, -ab0 - ab1, ab1 - ab2, ab2], axis=1)
-    local = -kt * dphi[:, None, None] * gradient
-    np.add.at(forces, quads.ravel(), local.reshape(-1, 3))
-    return forces
+    return np.arctan2(y, x), gradient
 
 
 def compute_hook_forces(
@@ -468,77 +536,150 @@ def _closest_points_on_segments(
     p2: np.ndarray,
     q2: np.ndarray,
 ) -> tuple[np.ndarray, np.ndarray, float, float, float]:
-    u = q1 - p1
-    v = q2 - p2
-    w = p1 - p2
+    """Closest points of closed segments, independently of the length unit.
+
+    Normalize lengths before solving the interior stationary point. If that
+    point is outside the parameter box, minimize on its four edges. Cross
+    products avoid cancellation in ``a*c-b*b`` for nearly parallel segments;
+    no dimensionful parallel or zero-length tolerance is used.
+    """
+    u_m = q1 - p1
+    v_m = q2 - p2
+    scale = max(float(np.linalg.norm(u_m)), float(np.linalg.norm(v_m)))
+    if scale == 0.0:
+        return p1.copy(), p2.copy(), 0.0, 0.0, float(np.linalg.norm(p1 - p2))
+    u, v, w = u_m / scale, v_m / scale, (p1 - p2) / scale
     a = float(np.dot(u, u))
     b = float(np.dot(u, v))
     c = float(np.dot(v, v))
     d = float(np.dot(u, w))
     e = float(np.dot(v, w))
-    denom = a * c - b * b
+    # Scalar triple products avoid repeated tiny np.cross allocations in the
+    # all-segment-pairs loop, while retaining the near-parallel cross formula.
+    ux, uy, uz = u
+    vx, vy, vz = v
+    wx, wy, wz = w
+    cx, cy, cz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+    denom = float(cx * cx + cy * cy + cz * cz)
+    if denom > 0.0:
+        s = float(
+            (
+                (vy * wz - vz * wy) * cx
+                + (vz * wx - vx * wz) * cy
+                + (vx * wy - vy * wx) * cz
+            )
+            / denom
+        )
+        t = float(
+            (
+                (uy * wz - uz * wy) * cx
+                + (uz * wx - ux * wz) * cy
+                + (ux * wy - uy * wx) * cz
+            )
+            / denom
+        )
+        if 0.0 <= s <= 1.0 and 0.0 <= t <= 1.0:
+            distance = float(np.linalg.norm(w + s * u - t * v) * scale)
+            return p1 + s * u_m, p2 + t * v_m, s, t, distance
 
-    if denom <= 1e-20:
-        # Segments are parallel or nearly parallel.
-        # Fall back to checking the minimal distance among endpoint-to-segment pairs.
-        #
-        # Candidate 1: p1 to segment [p2, q2]
-        c_len2 = max(c, 1e-20)
-        t1 = float(np.dot(p1 - p2, v) / c_len2)
-        t1 = float(np.clip(t1, 0.0, 1.0))
-        pa1 = p1
-        pb1 = p2 + t1 * v
-        d1 = float(np.dot(pa1 - pb1, pa1 - pb1))
+    candidates: list[tuple[float, float]] = []
+    if c > 0.0:
+        candidates.extend(
+            [
+                (0.0, min(max(e / c, 0.0), 1.0)),
+                (1.0, min(max((e + b) / c, 0.0), 1.0)),
+            ]
+        )
+    if a > 0.0:
+        candidates.extend(
+            [
+                (min(max(-d / a, 0.0), 1.0), 0.0),
+                (min(max((b - d) / a, 0.0), 1.0), 1.0),
+            ]
+        )
+    parameters = np.asarray(candidates)
+    delta = w + parameters[:, :1] * u - parameters[:, 1:] * v
+    distances_squared = np.sum(delta * delta, axis=1)
+    best = int(np.argmin(distances_squared))
+    s, t = candidates[best]
+    distance = float(np.sqrt(distances_squared[best]) * scale)
+    return p1 + s * u_m, p2 + t * v_m, s, t, distance
 
-        # Candidate 2: q1 to segment [p2, q2]
-        t2 = float(np.dot(q1 - p2, v) / c_len2)
-        t2 = float(np.clip(t2, 0.0, 1.0))
-        pa2 = q1
-        pb2 = p2 + t2 * v
-        d2 = float(np.dot(pa2 - pb2, pa2 - pb2))
 
-        # Candidate 3: p2 to segment [p1, q1]
-        a_len2 = max(a, 1e-20)
-        s3 = float(np.dot(p2 - p1, u) / a_len2)
-        s3 = float(np.clip(s3, 0.0, 1.0))
-        pa3 = p1 + s3 * u
-        pb3 = p2
-        d3 = float(np.dot(pa3 - pb3, pa3 - pb3))
+def _segment_distance_bounds(points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Conservative lower and upper distances for batches of finite segment pairs."""
+    # Work at unit scale so projections also work for very short or long segments.
+    # The guard covers rounding in the feasible points, the unit normal and its projections.
+    dtype = points.dtype if np.issubdtype(points.dtype, np.floating) else np.float64
+    points = np.asarray(points, dtype=np.float64)
+    scale = np.max(np.abs(points), axis=(1, 2))
+    normalized = points / np.where(scale > 0.0, scale, 1.0)[:, None, None]
+    a0, a1, b0, b1 = normalized.transpose(1, 0, 2)
+    u, v, w = a1 - a0, b1 - b0, a0 - b0
 
-        # Candidate 4: q2 to segment [p1, q1]
-        s4 = float(np.dot(q2 - p1, u) / a_len2)
-        s4 = float(np.clip(s4, 0.0, 1.0))
-        pa4 = p1 + s4 * u
-        pb4 = q2
-        d4 = float(np.dot(pa4 - pb4, pa4 - pb4))
+    def project(offset, direction, squared_length):
+        numerator = np.vecdot(offset, direction)
+        t = np.divide(
+            numerator,
+            squared_length,
+            out=np.zeros_like(numerator),
+            where=squared_length > 0,
+        )
+        return np.clip(t, 0.0, 1.0)[:, None]
 
-        # Select the best candidate
-        dists = [d1, d2, d3, d4]
-        idx_min = int(np.argmin(dists))
-        if idx_min == 0:
-            s = 0.0
-            t = t1
-            pa, pb = pa1, pb1
-        elif idx_min == 1:
-            s = 1.0
-            t = t2
-            pa, pb = pa2, pb2
-        elif idx_min == 2:
-            s = s3
-            t = 0.0
-            pa, pb = pa3, pb3
-        else:
-            s = s4
-            t = 1.0
-            pa, pb = pa4, pb4
-    else:
-        s = np.clip((b * e - c * d) / denom, 0.0, 1.0)
-        t = np.clip((a * e - b * d) / denom, 0.0, 1.0)
-        pa = p1 + s * u
-        pb = p2 + t * v
-    dvec = pa - pb
-    dist = _safe_norm(dvec)
-    return pa, pb, s, t, dist
+    uu = np.vecdot(u, u)
+    vv = np.vecdot(v, v)
+    s = project(0.5 * v - w, u, uu)
+    t = project(w + s * u, v, vv)
+    s = project(t * v - w, u, uu)
+    separation = w + s * u - t * v
+    # Any two feasible points bound the minimum from above. Any unit direction
+    # separating the endpoint projection intervals bounds it from below, even
+    # when the alternating projections have not found the closest points.
+    upper = np.linalg.norm(separation, axis=1)
+    normal = np.divide(
+        separation,
+        upper[:, None],
+        out=np.zeros_like(separation),
+        where=upper[:, None] > 0,
+    )
+    center_gap = np.vecdot(w + 0.5 * (u - v), normal)
+    reach_a = np.abs(np.vecdot(u, normal))
+    reach_b = np.abs(np.vecdot(v, normal))
+    lower = center_gap - 0.5 * (reach_a + reach_b)
+    padding = 128 * np.finfo(dtype).eps
+    return (lower - padding) * scale, (upper + padding) * scale
+
+
+def _possible_contact_indices(positions, springs, pairs, cutoff, observer):
+    """Keep every potential contact and every potential closest-pair witness."""
+    if observer is not None:
+        if not hasattr(observer, "distance_search_radii"):
+            # Arbitrary observers may consume the individual distances of all pairs.
+            return range(len(pairs))
+        ends = springs[pairs].reshape(-1, 4)
+        lower, upper = _segment_distance_bounds(positions[ends])
+        radius = np.maximum(cutoff, observer.distance_search_radii(upper))
+        return np.flatnonzero(~(lower > radius))
+    starts = positions[springs[:, 0]]
+    ends = positions[springs[:, 1]]
+    lower = np.minimum(starts, ends)
+    upper = np.maximum(starts, ends)
+    a, b = pairs.T
+    gap = np.maximum(lower[a] - upper[b], lower[b] - upper[a]).max(axis=1)
+    scale = float(np.max(np.abs(positions)))
+    dtype = positions.dtype if np.issubdtype(positions.dtype, np.inexact) else float
+    padding = 64 * np.finfo(dtype).eps * scale
+    return np.flatnonzero(~(gap > cutoff + padding))
+
+
+@dataclass(frozen=True)
+class NearContactRepulsion:
+    """Additional short-range force for selected segment pairs."""
+
+    pair_mask: np.ndarray
+    radius_m: float
+    scale_over_base: float
 
 
 def compute_segment_repulsion_forces(
@@ -548,17 +689,28 @@ def compute_segment_repulsion_forces(
     a_ss: float,
     cutoff: float,
     a_length: float,
+    force_curve: str = "exponential_cutoff",
+    contact_diagnostics=None,
+    near_contact: NearContactRepulsion | None = None,
+    near_contact_tangents: list[np.ndarray] | None = None,
 ) -> np.ndarray:
     """spring-spring 反発力を近似計算する。"""
 
     forces = np.zeros_like(positions_m)
+    if force_curve not in {"exponential_cutoff", "continuous_cutoff"}:
+        raise ValueError("Unknown segment repulsion force curve")
+    if force_curve == "continuous_cutoff" and (cutoff <= 0 or a_length <= 0):
+        raise ValueError("Continuous repulsion requires positive cutoff and decay")
     if segment_pair_indices.size == 0:
         return forces
 
     cutoff_eff = max(cutoff, 0.0)
     a_eff = max(a_length, 1e-12)
 
-    for seg_a, seg_b in segment_pair_indices:
+    for pair_index in _possible_contact_indices(
+        positions_m, spring_pairs, segment_pair_indices, cutoff_eff, contact_diagnostics
+    ):
+        seg_a, seg_b = segment_pair_indices[pair_index]
         i, j = spring_pairs[int(seg_a)]
         k, ell = spring_pairs[int(seg_b)]
 
@@ -568,19 +720,73 @@ def compute_segment_repulsion_forces(
         q2 = positions_m[int(ell)]
 
         pa, pb, s, t, dist = _closest_points_on_segments(p1, q1, p2, q2)
+        if contact_diagnostics is not None:
+            contact_diagnostics.distance(pair_index, seg_a, seg_b, s, t, dist)
         if dist >= cutoff_eff:
             continue
 
         dir_vec = (pa - pb) / _safe_norm(pa - pb)
         mag = (a_ss / a_eff) * math.exp(-dist / a_eff)
+        if force_curve == "continuous_cutoff":
+            mag *= -math.expm1(-(cutoff_eff - dist) / a_eff) / (
+                -math.expm1(-cutoff_eff / a_eff)
+            )
+        if (
+            near_contact is not None
+            and near_contact.pair_mask[pair_index]
+            and dist < near_contact.radius_m
+        ):
+            if dist <= 1e-15:
+                raise RuntimeError(
+                    "Cannot resolve the normal of a near-contact segment pair "
+                    f"({seg_a}, {seg_b})"
+                )
+            # The force and its first derivative vanish at the activation radius.
+            ratio = (near_contact.radius_m - dist) / dist
+            amplitude = (a_ss / a_eff) * near_contact.scale_over_base
+            mag += amplitude * ratio**2
+            if near_contact_tangents is not None:
+                # Include only the positive normal curvature of the added potential.
+                stiffness = 2.0 * amplitude * ratio * near_contact.radius_m / dist**2
+                gradient = np.zeros_like(positions_m)
+                weights = np.array([1.0 - s, s, t - 1.0, -t])
+                np.add.at(
+                    gradient, [i, j, k, ell], weights[:, None] * ((pa - pb) / dist)
+                )
+                near_contact_tangents.append(np.sqrt(stiffness) * gradient.ravel())
         f = mag * dir_vec
 
         forces[int(i)] += (1.0 - s) * f
         forces[int(j)] += s * f
         forces[int(k)] -= (1.0 - t) * f
         forces[int(ell)] -= t * f
+        if contact_diagnostics is not None:
+            contact_diagnostics.applied_force(
+                pair_index, (int(i), int(j), int(k), int(ell)), s, t, f
+            )
 
     return forces
+
+
+def continuous_segment_repulsion_potential(
+    distance: float, amplitude: float, decay_length: float, cutoff: float
+) -> float:
+    """Shifted potential with F(0+) preserved and both U/F zero at cutoff."""
+    if decay_length <= 0 or cutoff <= 0 or distance < 0:
+        raise ValueError(
+            "Repulsion potential requires nonnegative distance and positive lengths"
+        )
+    if distance >= cutoff:
+        return 0.0
+    x = (cutoff - distance) / decay_length
+    # This form avoids exp(+x) overflow for a large cutoff / decay ratio.
+    numerator = (
+        math.exp(-cutoff / decay_length) * (math.expm1(x) - x)
+        if x < 1.0
+        else math.exp(-distance / decay_length)
+        - (1.0 + x) * math.exp(-cutoff / decay_length)
+    )
+    return amplitude * numerator / (-math.expm1(-cutoff / decay_length))
 
 
 def compute_motor_forces(
@@ -946,6 +1152,98 @@ def compute_hook_coupled_body_reaction_forces(
     )
 
 
+def compute_effective_vector_torque_forces(
+    *,
+    positions_m: np.ndarray,
+    flagella_indices: list[np.ndarray],
+    flagella_attach_body_indices: np.ndarray,
+    body_ring_edges: np.ndarray,
+    body_vertical_edges: np.ndarray,
+    torque_per_flag: np.ndarray,
+) -> tuple[np.ndarray, MotorForceDiagnostics]:
+    """Pure output torque on each filament, with a local opposite body torque.
+
+    Starting from zero removes the force/torque-null component of a preexisting
+    drive. The minimum-norm wrench is dual to labelled rigid-fit angular
+    velocity; it performs no Euclidean work on the rigid-fit residual velocity.
+    This is an effective filament drive, not an elastic twist transport model.
+    """
+    forces = np.zeros_like(positions_m)
+    support_counts = []
+    flag_torques, body_torques, flag_norms, body_norms = [], [], [], []
+    errors, transverse, force_norms, projections = [], [], [], []
+    if len(flagella_attach_body_indices) != len(flagella_indices):
+        raise RuntimeError("Effective vector torque requires every attachment")
+    for f_id, ids in enumerate(flagella_indices):
+        tau = float(torque_per_flag[f_id])
+        if tau == 0.0:
+            continue
+        pts = positions_m[ids]
+        axis = _principal_axis_or_none(pts)
+        if axis is None or len(ids) < 3:
+            raise RuntimeError("Effective vector torque: degenerate filament")
+        if float(axis @ (pts[-1] - pts[0])) < 0:
+            axis = -axis
+        target = tau * axis
+        origin = pts.mean(axis=0)
+        ff, fail, applied, fn = _zero_net_force_vector_torque_drive(
+            positions_m=positions_m,
+            indices=ids,
+            origin=origin,
+            target_torque_Nm=target,
+        )
+        support = _attach_body_support(
+            attach_index=int(flagella_attach_body_indices[f_id]),
+            body_ring_edges=body_ring_edges,
+            body_vertical_edges=body_vertical_edges,
+        )
+        if len(support) < 3 or fail:
+            raise RuntimeError("Effective vector torque: degenerate drive/support")
+        fb, fail, reacted, bn = _zero_net_force_vector_torque_drive(
+            positions_m=positions_m,
+            indices=support,
+            origin=origin,
+            target_torque_Nm=-target,
+        )
+        if fail:
+            raise RuntimeError("Effective vector torque: degenerate body support")
+        forces += ff + fb
+        errors.append(float(np.linalg.norm(applied - target) / abs(tau)))
+        projections.append(float(abs(applied @ axis - tau) / abs(tau)))
+        transverse.append(
+            float(np.linalg.norm(applied - (applied @ axis) * axis) / abs(tau))
+        )
+        force_norms.append(float(np.linalg.norm(ff[ids])))
+        support_counts.append(len(support))
+        flag_torques.append(float(np.linalg.norm(applied)))
+        body_torques.append(float(np.linalg.norm(reacted)))
+        flag_norms.append(fn)
+        body_norms.append(bn)
+
+    def mean(values):
+        return float(np.mean(values)) if values else float("nan")
+
+    return forces, MotorForceDiagnostics(
+        Ta_norm_mean=mean(flag_torques),
+        Tb_norm_mean=mean(body_torques),
+        Fa_norm_mean=mean(flag_norms),
+        Fb_norm_mean=mean(body_norms),
+        reaction_support_bead_counts=tuple(support_counts),
+        reaction_fallback_used=False,
+        drive_metrics=(
+            ("motor_drive_contract_version", 1.0),
+            ("motor_drive_target_vector_error_ratio_max", max(errors, default=0.0)),
+            (
+                "motor_drive_output_projection_error_ratio_max",
+                max(projections, default=0.0),
+            ),
+            ("motor_drive_axial_error_ratio_max", max(errors, default=0.0)),
+            ("motor_drive_transverse_ratio_max", max(transverse, default=0.0)),
+            ("motor_drive_force_norm_max_N", max(force_norms, default=0.0)),
+        ),
+    )
+
+
 def compute_root_torque_axis_projection_forces(
     positions_m: np.ndarray,
     flagella_indices: list[np.ndarray],
@@ -1048,12 +1346,52 @@ def compute_root_torque_segment_couples_forces(
     body_ring_edges: np.ndarray | None = None,
     body_vertical_edges: np.ndarray | None = None,
     segment_torque_correction: str = "none",
+    segment_torque_distribution: str = "fixed_weights",
+    segment_force_placement: str = "distributed",
+    segment_torque_lever_guard_m: float = 0.0,
+    root_three_distributed_fraction: float = 0.0,
+    root_three_proximal_five_fraction: float = 0.0,
 ) -> tuple[np.ndarray, MotorForceDiagnostics]:
     """root torque を segment ごとの local force couple として分配する。"""
 
     forces = np.zeros_like(positions_m)
+    guard_m = segment_torque_lever_guard_m
+    if not math.isfinite(guard_m) or guard_m < 0.0:
+        raise ValueError("Segment torque lever guard must be finite and nonnegative")
+    if guard_m and segment_torque_distribution != "fixed_weights":
+        raise ValueError("Segment torque lever guard requires fixed weights")
+    if (
+        segment_force_placement != "distributed"
+        and segment_force_placement not in ROOT_MOTOR_SUPPORT_COUNTS
+    ):
+        raise ValueError("Unknown segment force placement")
+    distributed_fraction = root_three_distributed_fraction
+    if not 0.0 <= distributed_fraction <= 1.0 or (
+        distributed_fraction and segment_force_placement != "root_three"
+    ):
+        raise ValueError("Distributed fraction must be in [0, 1] and use root_three")
+    five_fraction = root_three_proximal_five_fraction
+    if not 0.0 <= five_fraction <= 1.0 or (
+        five_fraction
+        and (segment_force_placement != "root_three" or distributed_fraction)
+    ):
+        raise ValueError(
+            "Proximal five fraction must be in [0, 1] and use root_three "
+            "without distributed blending"
+        )
+    root_support_count = ROOT_MOTOR_SUPPORT_COUNTS.get(segment_force_placement)
+    if five_fraction == 1.0:
+        root_support_count = 5
+    localize = root_support_count is not None and distributed_fraction < 1.0
+    if root_support_count is not None and (
+        not full_vector_body_reaction or segment_torque_correction != "none"
+    ):
+        raise ValueError(
+            "Root localization requires uncorrected segment couples and full reaction"
+        )
     if len(flagella_indices) == 0:
         return forces, MotorForceDiagnostics()
+    required_flag_beads = max(5, root_support_count or 0)
 
     degenerate_count = 0
     valid_count = 0
@@ -1084,8 +1422,8 @@ def compute_root_torque_segment_couples_forces(
             continue
 
         flag_idx = flag_idx_raw.astype(int, copy=False)
-        if flag_idx.size < 5 or body_idx.size < 3:
-            if segment_torque_correction != "none":
+        if flag_idx.size < required_flag_beads or body_idx.size < 3:
+            if segment_torque_correction != "none" or localize:
                 raise RuntimeError("Segment torque correction: insufficient beads")
             degenerate_count += 1
             continue
@@ -1094,7 +1432,7 @@ def compute_root_torque_segment_couples_forces(
         origin = flag_pts[0]
         axis = _principal_axis_or_none(flag_pts)
         if axis is None or not np.isfinite(origin).all():
-            if segment_torque_correction != "none":
+            if segment_torque_correction != "none" or localize:
                 raise RuntimeError("Segment torque correction: degenerate axis")
             degenerate_count += 1
             continue
@@ -1113,11 +1451,50 @@ def compute_root_torque_segment_couples_forces(
             seg_w = np.ones((seg_count,), dtype=float)
         seg_w = seg_w / max(float(np.sum(seg_w)), 1e-12)
 
+        if guard_m:
+            lever = flag_pts[:-1] - flag_pts[1:]
+            perpendicular = lever - (lever @ axis)[:, None] * axis
+            lever2 = np.einsum("ij,ij->i", perpendicular, perpendicular)
+            usable = lever2 > 1e-30
+            # A common factor cancels in the normalization. Factoring it out
+            # for large guard lengths keeps their squares from overflowing.
+            denominator = (
+                1.0 + lever2 / guard_m / guard_m
+                if guard_m > 1.0
+                else lever2 + guard_m**2
+            )
+            weighted = np.divide(
+                seg_w * lever2, denominator, out=np.zeros_like(seg_w), where=usable
+            )
+            total = float(weighted.sum())
+            if total <= 0.0:
+                raise RuntimeError(
+                    f"Guarded segment torque has no usable arm for flagellum {f_id}"
+                )
+            seg_w = weighted / total
+
+        if segment_torque_distribution == "arm_weighted_minimum_norm":
+            arm_perp2_by_segment = np.empty(seg_count, dtype=float)
+            for seg_id in range(seg_count):
+                arm = flag_pts[seg_id] - flag_pts[seg_id + 1]
+                arm_perp = arm - float(np.dot(arm, axis)) * axis
+                arm_perp2_by_segment[seg_id] = float(np.dot(arm_perp, arm_perp))
+            weighted_arm2 = float(np.dot(seg_w, arm_perp2_by_segment))
+            if weighted_arm2 <= 1e-30:
+                raise RuntimeError(
+                    f"Arm-weighted segment torque has no usable arm for flagellum {f_id}"
+                )
+            effective_seg_w = seg_w * arm_perp2_by_segment / weighted_arm2
+        elif segment_torque_distribution == "fixed_weights":
+            effective_seg_w = seg_w
+        else:
+            raise ValueError("Unknown segment torque distribution")
+
         flag_forces = np.zeros_like(positions_m)
         flag_force_norms: list[float] = []
         local_degenerate = 0
         for seg_id in range(seg_count):
-            target_tau = tau * float(seg_w[seg_id])
+            target_tau = tau * float(effective_seg_w[seg_id])
             if abs(target_tau) <= 0.0:
                 continue
 
@@ -1143,7 +1520,7 @@ def compute_root_torque_segment_couples_forces(
             flag_force_norms.append(float(np.linalg.norm(force)))
 
         if local_degenerate >= seg_count:
-            if segment_torque_correction != "none":
+            if segment_torque_correction != "none" or localize:
                 raise RuntimeError("Segment torque correction: degenerate segments")
             degenerate_count += local_degenerate
             continue
@@ -1174,6 +1551,54 @@ def compute_root_torque_segment_couples_forces(
             flag_force_norms = list(np.linalg.norm(flag_forces[flag_idx], axis=1))
         elif segment_torque_correction != "none":
             raise ValueError("Unknown segment torque correction")
+        if localize:
+            root_indices = flag_idx[:root_support_count]
+            localized, failed, localized_torque, _ = (
+                _zero_net_force_vector_torque_drive(
+                    positions_m=positions_m,
+                    indices=root_indices,
+                    origin=origin,
+                    target_torque_Nm=applied_flag_torque,
+                )
+            )
+            if failed:
+                raise RuntimeError(
+                    f"Root motor localization failed for flagellum {f_id}"
+                )
+            if 0.0 < five_fraction < 1.0:
+                root_indices = flag_idx[:5]
+                broader, failed, broader_torque, _ = (
+                    _zero_net_force_vector_torque_drive(
+                        positions_m=positions_m,
+                        indices=root_indices,
+                        origin=origin,
+                        target_torque_Nm=applied_flag_torque,
+                    )
+                )
+                if failed:
+                    raise RuntimeError(
+                        f"Proximal five motor localization failed for flagellum {f_id}"
+                    )
+                localized = (1.0 - five_fraction) * localized + five_fraction * broader
+                localized_torque = (
+                    1.0 - five_fraction
+                ) * localized_torque + five_fraction * broader_torque
+            drive_metrics["motor_root_localization_torque_error_ratio_max"] = max(
+                drive_metrics.get(
+                    "motor_root_localization_torque_error_ratio_max", 0.0
+                ),
+                float(np.linalg.norm(localized_torque - applied_flag_torque))
+                / abs(tau),
+            )
+            # Both placements apply the same full torque and share its body reaction.
+            if distributed_fraction:
+                flag_forces = (
+                    1.0 - distributed_fraction
+                ) * localized + distributed_fraction * flag_forces
+                flag_force_norms = list(np.linalg.norm(flag_forces[flag_idx], axis=1))
+            else:
+                flag_forces = localized
+                flag_force_norms = list(np.linalg.norm(localized[root_indices], axis=1))
         for name, value in {
             "motor_drive_raw_transverse_ratio_max": np.linalg.norm(
                 raw_torque - np.dot(raw_torque, axis) * axis

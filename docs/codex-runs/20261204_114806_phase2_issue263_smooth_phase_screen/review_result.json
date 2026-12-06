@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "短期の位相摂動2条件と、予約57の120 msチェックポイントを照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["2秒の持続回転・束維持と、反発則変更後の近接距離の長時間評価が進行中。"],
+  "tests_reviewed": [
+    "初期離隔、独立2ワーカー、固定4 µs。±5°の共通QC、3D、束長、仕事収支を0°と比較。",
+    "予約57の固定コミットと転送ファイルのSHA-256。120 msまでの共通QC、各601姿勢の幾何条件とMacとの座標照合。",
+    "0–120 msを200 µs間隔でそろえ、旧接触則と連続カットオフの最小距離を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_114806_phase2_issue263_smooth_phase_screen/evidence.json"],
+  "user_review_points": ["位相をずらした初期束の再現性と、連続カットオフで変化した菌体とべん毛の最小距離。"],
+  "adr_required": false,
+  "adr_reason": "既存の候補設定への初期位相の追試と保存軌道の照合を記録した。",
+  "commit_type": "complete",
+  "commit_hash": "2c1029f",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約57で旧停止時刻を越えた後、緩和後の回転と束の成立時間を確認する。"]
+}

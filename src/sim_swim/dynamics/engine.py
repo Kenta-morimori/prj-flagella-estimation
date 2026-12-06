@@ -12,10 +12,13 @@ from sim_swim.dynamics.balance_diagnostics import BALANCE_COLUMNS, component_bal
 from sim_swim.dynamics.brownian import sample_brownian_displacement
 from sim_swim.dynamics.forces import (
     MotorForceDiagnostics,
+    NearContactRepulsion,
+    _attach_body_support,
     compute_attach_first_body_axis_angle_forces,
     compute_attach_frame_basal_bearing_forces,
     compute_attach_frame_target_forces,
     compute_bending_forces,
+    compute_effective_vector_torque_forces,
     compute_hook_coupled_body_reaction_forces,
     compute_hook_forces,
     compute_motor_forces,
@@ -27,13 +30,26 @@ from sim_swim.dynamics.forces import (
 )
 from sim_swim.dynamics.frame_potential import attachment_frame_energy_forces
 from sim_swim.dynamics.hydro_rpy import compute_rpy_mobility
+from sim_swim.dynamics.phase_drive import PhaseWorkDrive
+from sim_swim.dynamics.segment_contact_diagnostics import (
+    SegmentContactTracker,
+    segment_contact_groups,
+)
+from sim_swim.dynamics.time_integration import (
+    torsion_exponential_step,
+    verify_frozen_dihedral_increment,
+    weighted_spring_tangents,
+)
 from sim_swim.model.types import PolymorphState, SimModel
 from sim_swim.sim.hook_frame import (
+    hook_attach_frame,
     hook_attach_layer_indices,
     hook_frame_local_vectors,
     hook_frame_target_vectors,
 )
 from sim_swim.sim.params import SimulationConfig
+
+_SPRING_CLAMP_EPS = 1e-3
 
 
 def _triplet_angle_rad(r_i: np.ndarray, r_j: np.ndarray, r_k: np.ndarray) -> float:
@@ -111,6 +127,8 @@ class StepDiagnostics:
     local_twist_abs_max_deg: float
     local_twist_tip_activity_ratio: float
     force_balance_diagnostics: dict[str, float] = field(default_factory=dict)
+    frozen_torsion_dissipation_J: float | None = None
+    frozen_discrete_contact_dissipation_J: float | None = None
 
 
 class DynamicsEngine:
@@ -134,6 +152,31 @@ class DynamicsEngine:
         self.spring_formulation = cfg.potentials.spring.formulation
         self.b_m = b_m
         self.k_bend = cfg.potentials.bend.kb_over_T * torque
+        bend = cfg.potentials.bend
+        root_scales = bend.root_triplet_stiffness_scales
+        flag_scales = bend.flag_triplet_stiffness_scales
+        self.root_bend_factors = self._make_bend_factors(root_scales, flag_scales)
+        if (
+            self.root_bend_factors is None
+            and bend.root_triplet_stiffness_scales_after is not None
+        ):
+            self.root_bend_factors = np.ones(len(model.bending_triplets))
+        self.root_bend_factors_after = (
+            self._make_bend_factors(
+                bend.root_triplet_stiffness_scales_after, flag_scales
+            )
+            if bend.root_triplet_stiffness_scales_after is not None
+            else None
+        )
+        self.bend_factor_schedule: list[tuple[float, np.ndarray | None]] = []
+        for change in bend.stiffness_schedule:
+            if change.root_triplet_stiffness_scales is not None:
+                root_scales = change.root_triplet_stiffness_scales
+            if change.flag_triplet_stiffness_scales is not None:
+                flag_scales = change.flag_triplet_stiffness_scales
+            self.bend_factor_schedule.append(
+                (change.time_s, self._make_bend_factors(root_scales, flag_scales))
+            )
         self.k_torsion = cfg.potentials.torsion.kt_over_T * torque
         self.torsion_fd_eps_m = max(cfg.potentials.torsion.fd_eps_over_b * b_m, 1e-12)
         self.k_hook = cfg.hook.kb_over_T * torque
@@ -259,12 +302,49 @@ class DynamicsEngine:
                 self.flag_local_torsion_rows,
                 assume_unique=False,
             )
+        self.near_straight_bend_gains = None
+        if bend.near_straight_bend_gain > 0.0:
+            filament_quads = model.torsion_quads[self.flag_torsion_rows]
+            torsion_planes = {
+                tuple(triplet)
+                for quad in filament_quads
+                for triplet in (quad[:3], quad[1:])
+            }
+            gains = np.zeros(len(model.bending_triplets))
+            for row in self.flag_bending_rows:
+                if tuple(model.bending_triplets[row]) in torsion_planes:
+                    gains[row] = bend.near_straight_bend_gain
+            self.near_straight_bend_gains = gains
         self.body_spring_mask = np.zeros(
             (self.model.spring_pairs.shape[0],),
             dtype=bool,
         )
         self.body_spring_mask[self.body_spring_rows] = True
         self.segment_repulsion_pair_counts = self._select_segment_repulsion_pairs()
+        repulsion = cfg.potentials.spring_spring_repulsion
+        self.near_contact_repulsion = None
+        if repulsion.near_contact_radius_over_b > 0.0:
+            groups = segment_contact_groups(
+                model.spring_pairs,
+                self.segment_pair_indices_for_repulsion,
+                model.bead_is_body,
+                model.bead_flag_ids,
+            )
+            self.near_contact_repulsion = NearContactRepulsion(
+                pair_mask=groups == 1,
+                radius_m=repulsion.near_contact_radius_over_b * b_m,
+                scale_over_base=repulsion.near_contact_force_scale,
+            )
+        self.segment_contact_tracker = (
+            SegmentContactTracker(
+                model.spring_pairs,
+                self.segment_pair_indices_for_repulsion,
+                model.bead_is_body,
+                model.bead_flag_ids,
+            )
+            if cfg.output.segment_contact_diagnostics
+            else None
+        )
         self.body_indices = self.model.body_indices.astype(int, copy=False)
         self.bead_is_body = self.model.bead_is_body.astype(bool, copy=False)
         self.motor_local_hook_scale = float(cfg.motor.local_hook_scale)
@@ -289,9 +369,60 @@ class DynamicsEngine:
         )
         self.motor_local_bend_scale = float(cfg.motor.local_bend_scale)
         self.motor_local_torsion_scale = float(cfg.motor.local_torsion_scale)
+        if cfg.time.integration_method != "euler":
+            stiffness = np.zeros(len(model.torsion_quads), dtype=float)
+            stiffness[self.flag_torsion_rows] = (
+                self.k_torsion * self.flag_torsion_stiffness_scale
+            )
+            if not cfg.is_motor_off_torque:
+                stiffness[self.flag_local_torsion_rows] *= (
+                    self.motor_local_torsion_scale
+                )
+            if np.any(~np.isfinite(stiffness)) or np.any(stiffness < 0):
+                raise ValueError(
+                    "torsion_exponential requires finite nonnegative torsion stiffness"
+                )
+            active = stiffness > 0
+            self.integration_torsion_quads = model.torsion_quads[active]
+            self.integration_torsion_stiffness = stiffness[active]
         self.hook_attach_first_rest_lengths_m = self._hook_attach_first_rest_lengths_m()
         self.hook_first_second_rest_lengths_m = self._hook_first_second_rest_lengths_m()
         self.hook_attach_layer_indices = hook_attach_layer_indices(self.model)
+        self.phase_drive = None
+        if cfg.motor.force_distribution == "relative_phase_work":
+            supports, axes = [], []
+            body_axis = self._body_axis_unit(self.model.positions_m)
+            for attach in self.model.flagella_attach_body_indices:
+                supports.append(
+                    _attach_body_support(
+                        attach_index=int(attach),
+                        body_ring_edges=self.model.body_ring_edges,
+                        body_vertical_edges=self.model.body_vertical_edges,
+                    )
+                )
+                layer_index = next(
+                    (
+                        j
+                        for j, layer in enumerate(self.model.body_layer_indices)
+                        if int(attach) in layer
+                    ),
+                    -1,
+                )
+                if layer_index < 0:
+                    raise ValueError(
+                        "Phase drive requires a labelled body attachment layer"
+                    )
+                frame = hook_attach_frame(
+                    self.model.positions_m,
+                    self.model,
+                    int(attach),
+                    layer_index,
+                    body_axis,
+                )
+                axes.append(frame[:, 1])
+            self.phase_drive = PhaseWorkDrive(
+                self.model.positions_m, self.model.flagella_indices, supports, axes
+            )
         (
             self.hook_attach_first_frame_local_m,
             self.hook_first_second_frame_local_m,
@@ -315,6 +446,76 @@ class DynamicsEngine:
 
     def _hook_attach_first_rest_lengths_m(self) -> np.ndarray:
         return self._hook_pair_rest_lengths_m(pair="attach_first")
+
+    def _make_bend_factors(
+        self,
+        root_scales: tuple[float, ...] | None,
+        flag_scales: tuple[float, ...] | None,
+    ) -> np.ndarray | None:
+        bend = self.cfg.potentials.bend
+        model = self.model
+        normalized = bend.root_response == "normalized_tangent"
+        root_calibrated = (
+            normalized or bend.root_stiffness_scale != 1.0 or root_scales is not None
+        )
+        if not root_calibrated and flag_scales is None:
+            return None
+        factors = np.ones(len(model.bending_triplets))
+        if root_calibrated:
+            if not model.root_bending_rest_rad:
+                raise ValueError(
+                    "Root bend calibration needs fixed natural root angles"
+                )
+            for row, target in model.root_bending_rest_rad.items():
+                factors[row] = bend.root_stiffness_scale
+                if root_scales is not None:
+                    flag = int(model.bending_flag_ids[row])
+                    first = model.bending_triplets[row, 0]
+                    start = np.flatnonzero(model.flagella_indices[flag] == first).item()
+                    factors[row] = root_scales[start]
+                if normalized:
+                    denominator = math.sin(target) ** 2
+                    if denominator <= 1e-8:
+                        raise ValueError(
+                            "Normalized root bend has a degenerate natural angle"
+                        )
+                    normal = math.radians(bend.theta0_deg["normal"])
+                    factors[row] *= math.sin(normal) ** 2 / denominator
+        if flag_scales is not None:
+            for chain in model.flagella_indices:
+                if len(flag_scales) > len(chain) - 2:
+                    raise ValueError(
+                        "Flag bend stiffness scales exceed the number of filament triplets"
+                    )
+                for start, factor in enumerate(flag_scales):
+                    if factor != 1.0:
+                        triplet = chain[start : start + 3]
+                        rows = np.flatnonzero(
+                            np.all(model.bending_triplets == triplet, axis=1)
+                        )
+                        if len(rows) != 1:
+                            raise ValueError(
+                                "Flag bend stiffness scale needs a unique triplet"
+                            )
+                        factors[rows] *= factor
+        return factors
+
+    def _bend_coefficients(self, base: float, rows: np.ndarray, dt_s: float):
+        factors = self.root_bend_factors
+        switch_s = self.cfg.potentials.bend.root_triplet_stiffness_switch_s
+        if (
+            self.root_bend_factors_after is not None
+            and switch_s is not None
+            and self._time_switch_reached(switch_s, dt_s)
+        ):
+            factors = self.root_bend_factors_after
+        for time_s, scheduled_factors in reversed(self.bend_factor_schedule):
+            if self._time_switch_reached(time_s, dt_s):
+                factors = scheduled_factors
+                break
+        if factors is None:
+            return base
+        return base * factors[rows]
 
     def _hook_first_second_rest_lengths_m(self) -> np.ndarray:
         return self._hook_pair_rest_lengths_m(pair="first_second")
@@ -361,51 +562,17 @@ class DynamicsEngine:
         contains at least one flagellar bead, including a hook segment.
         """
 
-        candidates = self.model.segment_pair_indices
-        enabled = bool(
-            self.cfg.potentials.spring_spring_repulsion.body_flagella_enabled
-        )
-        flagella_enabled = bool(
-            self.cfg.potentials.spring_spring_repulsion.flagella_flagella_enabled
-        )
-        if candidates.size == 0:
-            self.segment_pair_indices_for_repulsion = candidates
-            return {
-                "body_flagella_enabled": enabled,
-                "flagella_flagella_enabled": flagella_enabled,
-                "all_non_neighbor": 0,
-                "body_body_excluded": 0,
-                "body_flagella_candidate": 0,
-                "flagella_flagella_candidate": 0,
-                "body_flagella_active": 0,
-                "flagella_flagella_active": 0,
-                "active_total": 0,
-            }
+        from sim_swim.model.segment_contacts import select_repulsion_segment_pairs
 
-        first_body = self.body_spring_mask[candidates[:, 0]]
-        second_body = self.body_spring_mask[candidates[:, 1]]
-        body_body = first_body & second_body
-        body_flagella = first_body ^ second_body
-        flagella_flagella = ~first_body & ~second_body
-        active = ~body_body
-        if not enabled:
-            active &= ~body_flagella
-        if not flagella_enabled:
-            active &= ~flagella_flagella
-        self.segment_pair_indices_for_repulsion = candidates[active]
-        return {
-            "body_flagella_enabled": enabled,
-            "flagella_flagella_enabled": flagella_enabled,
-            "all_non_neighbor": int(candidates.shape[0]),
-            "body_body_excluded": int(np.count_nonzero(body_body)),
-            "body_flagella_candidate": int(np.count_nonzero(body_flagella)),
-            "flagella_flagella_candidate": int(np.count_nonzero(flagella_flagella)),
-            "body_flagella_active": int(np.count_nonzero(active & body_flagella)),
-            "flagella_flagella_active": int(
-                np.count_nonzero(active & flagella_flagella)
-            ),
-            "active_total": int(np.count_nonzero(active)),
-        }
+        self.segment_pair_indices_for_repulsion, counts = (
+            select_repulsion_segment_pairs(
+                self.model.segment_pair_indices,
+                self.body_spring_mask,
+                self.cfg.potentials.spring_spring_repulsion.body_flagella_enabled,
+                self.cfg.potentials.spring_spring_repulsion.flagella_flagella_enabled,
+            )
+        )
+        return counts
 
     def _initial_reference_angles_rad(self) -> tuple[np.ndarray, np.ndarray]:
         theta0 = np.zeros((self.model.bending_triplets.shape[0],), dtype=float)
@@ -472,6 +639,10 @@ class DynamicsEngine:
             )
             phi0[i] = _wrap_angle(math.radians(float(torsion_map[key])))
 
+        for row, target in self.model.root_bending_rest_rad.items():
+            theta0[row] = target
+        for row, target in self.model.root_torsion_rest_rad.items():
+            phi0[row] = target
         return theta0, phi0
 
     def _update_run_tumble_state(self) -> None:
@@ -562,6 +733,22 @@ class DynamicsEngine:
         x = float(np.clip(t_s / duration_s, 0.0, 1.0))
         # Smoothstep ramp: monotonic, with zero slope at start and end.
         return float(x * x * (3.0 - 2.0 * x))
+
+    def _time_switch_reached(self, switch_s: float, dt_s: float) -> bool:
+        # The accepted clock is accumulated in tau units; tolerate roundoff at the switch.
+        tolerance_s = min(switch_s * 5e-12, dt_s * 1e-3)
+        return self.t_star * self.cfg.tau_s >= switch_s - tolerance_s
+
+    def _motor_segment_force_placement(self, dt_s: float) -> str:
+        motor = self.cfg.motor
+        for change in reversed(motor.segment_force_placement_schedule):
+            if self._time_switch_reached(change.time_s, dt_s):
+                return change.placement
+        switch_s = motor.segment_force_placement_switch_s
+        if switch_s is not None and motor.segment_force_placement_after is not None:
+            if self._time_switch_reached(switch_s, dt_s):
+                return motor.segment_force_placement_after
+        return motor.segment_force_placement
 
     def _body_equiv_load_forces(self, positions_m: np.ndarray) -> np.ndarray:
         out = np.zeros_like(positions_m)
@@ -798,6 +985,48 @@ class DynamicsEngine:
             dt_star: 無次元時間刻み（dt/tau）。
         """
 
+        if (
+            not self.cfg.time.uses_contact_integration
+            and self.cfg.time.integration_method != "torsion_exponential"
+        ):
+            return self._step(dt_star)
+
+        # A frozen step can fail after updating motor state. Preserve the
+        # accepted state for checkpointing and retries.
+        arrays = [
+            self.model.flag_states,
+            self.model.torque_signs,
+            *self.local_twist_orientations,
+        ]
+        tracker = self.segment_contact_tracker
+        if tracker is not None:
+            arrays.extend((tracker.first, tracker.first_segments, tracker.duration))
+            tracker_steps = tracker.steps
+        saved_arrays = [array.copy() for array in arrays]
+        position, time = self.model.positions_m, self.t_star
+        twist_diag = self.local_twist_latest_diag
+        support = self.motor_reaction_support_bead_counts_observed.copy()
+        fallback = self.motor_reaction_fallback_used
+        phase = self.phase_drive
+        if phase is not None:
+            phase_work, phase_start = phase.work_total_J, phase._before_phases
+        try:
+            return self._step(dt_star)
+        except Exception:
+            self.model.positions_m, self.t_star = position, time
+            self.local_twist_latest_diag = twist_diag
+            self.motor_reaction_fallback_used = fallback
+            self.motor_reaction_support_bead_counts_observed.clear()
+            self.motor_reaction_support_bead_counts_observed.update(support)
+            for array, saved in zip(arrays, saved_arrays, strict=True):
+                np.copyto(array, saved)
+            if tracker is not None:
+                tracker.steps = tracker_steps
+            if phase is not None:
+                phase.work_total_J, phase._before_phases = phase_work, phase_start
+            raise
+
+    def _step(self, dt_star: float) -> StepDiagnostics:
         dt_star_eff = max(float(dt_star), 0.0)
         dt_s = dt_star_eff * self.cfg.tau_s
         self._update_run_tumble_state()
@@ -807,79 +1036,53 @@ class DynamicsEngine:
         pos_before = self.model.positions_m.copy()
         pos = pos_before
         motor_on = not self.cfg.is_motor_off_torque
-        spring_forces = np.zeros_like(pos)
-        if self.body_spring_rows.size > 0:
-            spring_forces += compute_spring_forces(
-                positions_m=pos,
-                spring_pairs=self.model.spring_pairs[self.body_spring_rows],
-                spring_rest_lengths_m=self.model.spring_rest_lengths_m[
-                    self.body_spring_rows
-                ],
-                h_const=self.spring_h * self.body_stiffness_scale,
-                s=self.spring_s,
-                b_m=self.b_m,
-                formulation=self.spring_formulation,
-                clamp_eps=1e-3,
-            )
-        if self.hook_spring_rows.size > 0:
-            hook_spring_scale = self.motor_local_spring_scale
-            hook_spring_scale *= self.motor_local_attach_first_spring_scale
-            spring_forces += compute_spring_forces(
-                positions_m=pos,
-                spring_pairs=self.model.spring_pairs[self.hook_spring_rows],
-                spring_rest_lengths_m=self.model.spring_rest_lengths_m[
-                    self.hook_spring_rows
-                ],
-                h_const=self.spring_h * (hook_spring_scale if motor_on else 1.0),
-                s=self.spring_s,
-                b_m=self.b_m,
-                formulation=self.spring_formulation,
-                clamp_eps=1e-3,
-            )
-        if self.flag_local_spring_rows.size > 0:
-            first_second_spring_scale = self.motor_local_spring_scale
-            first_second_spring_scale *= self.motor_local_first_second_spring_scale
-            spring_forces += compute_spring_forces(
-                positions_m=pos,
-                spring_pairs=self.model.spring_pairs[self.flag_local_spring_rows],
-                spring_rest_lengths_m=self.model.spring_rest_lengths_m[
-                    self.flag_local_spring_rows
-                ],
-                h_const=self.spring_h
+        tangent_threshold = self.cfg.time.spring_tangent_activation_fraction
+        spring_scales = (
+            np.zeros(len(self.model.spring_pairs))
+            if tangent_threshold is not None
+            else None
+        )
+        hook_scale = (
+            self.motor_local_spring_scale * self.motor_local_attach_first_spring_scale
+        )
+        local_scale = (
+            self.motor_local_spring_scale * self.motor_local_first_second_spring_scale
+        )
+        spring_groups = (
+            (self.body_spring_rows, self.spring_h * self.body_stiffness_scale),
+            (self.hook_spring_rows, self.spring_h * (hook_scale if motor_on else 1.0)),
+            (
+                self.flag_local_spring_rows,
+                self.spring_h
                 * self.flag_spring_stiffness_scale
-                * (first_second_spring_scale if motor_on else 1.0),
-                s=self.spring_s,
-                b_m=self.b_m,
-                formulation=self.spring_formulation,
-                clamp_eps=1e-3,
-            )
-        if self.flag_proximal_spring_rows.size > 0:
-            spring_forces += compute_spring_forces(
-                positions_m=pos,
-                spring_pairs=self.model.spring_pairs[self.flag_proximal_spring_rows],
-                spring_rest_lengths_m=self.model.spring_rest_lengths_m[
-                    self.flag_proximal_spring_rows
-                ],
-                h_const=self.spring_h
+                * (local_scale if motor_on else 1.0),
+            ),
+            (
+                self.flag_proximal_spring_rows,
+                self.spring_h
                 * self.flag_spring_stiffness_scale
                 * self.proximal_flag_spring_stiffness_scale,
-                s=self.spring_s,
-                b_m=self.b_m,
-                formulation=self.spring_formulation,
-                clamp_eps=1e-3,
-            )
-        if self.flag_nonlocal_spring_rows.size > 0:
+            ),
+            (
+                self.flag_nonlocal_spring_rows,
+                self.spring_h * self.flag_spring_stiffness_scale,
+            ),
+        )
+        spring_forces = np.zeros_like(pos)
+        for rows, force_scale in spring_groups:
+            if not rows.size:
+                continue
+            if spring_scales is not None:
+                spring_scales[rows] = force_scale
             spring_forces += compute_spring_forces(
                 positions_m=pos,
-                spring_pairs=self.model.spring_pairs[self.flag_nonlocal_spring_rows],
-                spring_rest_lengths_m=self.model.spring_rest_lengths_m[
-                    self.flag_nonlocal_spring_rows
-                ],
-                h_const=self.spring_h * self.flag_spring_stiffness_scale,
+                spring_pairs=self.model.spring_pairs[rows],
+                spring_rest_lengths_m=self.model.spring_rest_lengths_m[rows],
+                h_const=force_scale,
                 s=self.spring_s,
                 b_m=self.b_m,
                 formulation=self.spring_formulation,
-                clamp_eps=1e-3,
+                clamp_eps=_SPRING_CLAMP_EPS,
             )
         bend_forces = np.zeros_like(pos)
         if self.body_bending_rows.size > 0:
@@ -889,21 +1092,29 @@ class DynamicsEngine:
                 theta0_rad=theta0[self.body_bending_rows],
                 kb=self.k_bend * self.body_stiffness_scale,
             )
-        if self.flag_local_bending_rows.size > 0:
+        for rows, scale in (
+            (
+                self.flag_local_bending_rows,
+                self.motor_local_bend_scale if motor_on else 1.0,
+            ),
+            (self.flag_nonlocal_bending_rows, 1.0),
+        ):
+            if not rows.size:
+                continue
             bend_forces += compute_bending_forces(
                 positions_m=pos,
-                triplets=self.model.bending_triplets[self.flag_local_bending_rows],
-                theta0_rad=theta0[self.flag_local_bending_rows],
-                kb=self.k_bend
-                * self.flag_bend_stiffness_scale
-                * (self.motor_local_bend_scale if motor_on else 1.0),
-            )
-        if self.flag_nonlocal_bending_rows.size > 0:
-            bend_forces += compute_bending_forces(
-                positions_m=pos,
-                triplets=self.model.bending_triplets[self.flag_nonlocal_bending_rows],
-                theta0_rad=theta0[self.flag_nonlocal_bending_rows],
-                kb=self.k_bend * self.flag_bend_stiffness_scale,
+                triplets=self.model.bending_triplets[rows],
+                theta0_rad=theta0[rows],
+                kb=self._bend_coefficients(
+                    self.k_bend * self.flag_bend_stiffness_scale * scale,
+                    rows,
+                    dt_s,
+                ),
+                near_straight_gains=(
+                    self.near_straight_bend_gains[rows]
+                    if self.near_straight_bend_gains is not None
+                    else None
+                ),
             )
         torsion_forces = np.zeros_like(pos)
         if self.flag_local_torsion_rows.size > 0:
@@ -1024,6 +1235,14 @@ class DynamicsEngine:
                             k_tangent=self.k_hook * frame_tangent_extra_scale,
                         )
 
+        contact_step = (
+            self.segment_contact_tracker.new_step()
+            if self.segment_contact_tracker is not None
+            else None
+        )
+        near_contact_tangents: list[np.ndarray] | None = (
+            [] if self.cfg.time.near_contact_tangent else None
+        )
         repulsion_forces = compute_segment_repulsion_forces(
             positions_m=pos,
             spring_pairs=self.model.spring_pairs,
@@ -1031,6 +1250,10 @@ class DynamicsEngine:
             a_ss=self.repulsion_A,
             cutoff=self.repulsion_cutoff_m,
             a_length=self.repulsion_a_m,
+            force_curve=self.cfg.potentials.spring_spring_repulsion.force_curve,
+            contact_diagnostics=contact_step,
+            near_contact=self.near_contact_repulsion,
+            near_contact_tangents=near_contact_tangents,
         )
 
         motor_forces = np.zeros_like(pos)
@@ -1060,6 +1283,17 @@ class DynamicsEngine:
                     body_vertical_edges=self.model.body_vertical_edges,
                     torque_per_flag=torque_per_flag,
                 )
+            elif distribution == "effective_vector_torque":
+                motor_forces, motor_diag = compute_effective_vector_torque_forces(
+                    positions_m=pos,
+                    flagella_indices=self.model.flagella_indices,
+                    flagella_attach_body_indices=self.model.flagella_attach_body_indices,
+                    body_ring_edges=self.model.body_ring_edges,
+                    body_vertical_edges=self.model.body_vertical_edges,
+                    torque_per_flag=torque_per_flag,
+                )
+            elif distribution == "relative_phase_work":
+                motor_forces, motor_diag = self.phase_drive.forces(pos, torque_per_flag)
             elif distribution == "root_torque_axis_projection":
                 _segment_weights, bead_weights = self._advance_local_twist_state(
                     torque_per_flag=torque_per_flag,
@@ -1088,6 +1322,17 @@ class DynamicsEngine:
                     ),
                     body_reaction_support=self.cfg.motor.body_reaction_support,
                     segment_torque_correction=self.cfg.motor.segment_torque_correction,
+                    segment_torque_distribution=(
+                        self.cfg.motor.segment_torque_distribution
+                    ),
+                    segment_torque_lever_guard_m=self.cfg.motor.segment_torque_lever_guard_m,
+                    segment_force_placement=self._motor_segment_force_placement(dt_s),
+                    root_three_distributed_fraction=(
+                        self.cfg.motor.root_three_distributed_fraction
+                    ),
+                    root_three_proximal_five_fraction=(
+                        self.cfg.motor.root_three_proximal_five_fraction
+                    ),
                     flagella_attach_body_indices=(
                         self.model.flagella_attach_body_indices
                     ),
@@ -1150,7 +1395,72 @@ class DynamicsEngine:
             )
 
         brownian_disp = xi.reshape((-1, 3))
-        pos_after = pos_before + (drift * dt_s + xi).reshape((-1, 3))
+        frozen_dissipation = None
+        contact_dissipation = None
+        tangent_options = {}
+        if spring_scales is not None and tangent_threshold is not None:
+            tangent_options["spring_tangent_basis"] = weighted_spring_tangents(
+                pos_before,
+                self.model.spring_pairs,
+                self.model.spring_rest_lengths_m,
+                spring_scales,
+                self.spring_s,
+                tangent_threshold,
+                clamp_eps=_SPRING_CLAMP_EPS,
+            )
+        if near_contact_tangents:
+            spring_tangents = tangent_options.get("spring_tangent_basis")
+            tangent_options["spring_tangent_basis"] = np.vstack(
+                near_contact_tangents
+                if spring_tangents is None
+                else [spring_tangents, *near_contact_tangents]
+            )
+        if self.cfg.time.uses_contact_integration:
+            if self.cfg.time.integration_method == "torsion_event_contact":
+                from sim_swim.dynamics.contact_events import (
+                    event_contact_step as integrate_contact,
+                )
+            else:
+                from sim_swim.dynamics.contact_integration import (
+                    discrete_contact_step as integrate_contact,
+                )
+
+            delta, contact_dissipation = integrate_contact(
+                pos_before,
+                self.integration_torsion_quads,
+                self.integration_torsion_stiffness,
+                mobility,
+                forces,
+                repulsion_forces,
+                self.model.spring_pairs,
+                self.segment_pair_indices_for_repulsion,
+                self.repulsion_A,
+                max(
+                    self.repulsion_a_m, 1e-12
+                ),  # Same decay floor as the instantaneous force.
+                self.repulsion_cutoff_m,
+                dt_s,
+                **tangent_options,
+            )
+            pos_after = pos_before + delta
+            if dt_s:
+                verify_frozen_dihedral_increment(
+                    pos_before, pos_after, self.integration_torsion_quads
+                )
+        elif self.cfg.time.integration_method == "torsion_exponential":
+            delta, stiffness_work = torsion_exponential_step(
+                pos_before,
+                self.integration_torsion_quads,
+                self.integration_torsion_stiffness,
+                mobility,
+                drift,
+                dt_s,
+                **tangent_options,
+            )
+            frozen_dissipation = float(np.sum(forces * delta)) - stiffness_work
+            pos_after = pos_before + delta
+        else:
+            pos_after = pos_before + (drift * dt_s + xi).reshape((-1, 3))
         self.model.positions_m = pos_after
         self.t_star += dt_star_eff
         body_equiv_norm = np.linalg.norm(body_equiv_forces, axis=1)
@@ -1170,7 +1480,25 @@ class DynamicsEngine:
                 },
             )
         )
+        if contact_step is not None:
+            balance.update(
+                self.segment_contact_tracker.metrics(
+                    contact_step,
+                    evaluation_t_s=self.t_star * self.cfg.tau_s - dt_s,
+                    dt_s=dt_s,
+                )
+            )
         balance.update(dict(motor_diag.drive_metrics))
+        if (
+            self.phase_drive is not None
+            and motor_on
+            and self.model.motor_triplets.size > 0
+        ):
+            balance.update(
+                self.phase_drive.record_displacement(
+                    pos_before, pos_after, torque_per_flag, motor_forces
+                )
+            )
         support = motor_diag.reaction_support_bead_counts
         balance.update(
             {
@@ -1184,6 +1512,8 @@ class DynamicsEngine:
             }
         )
         return StepDiagnostics(
+            frozen_torsion_dissipation_J=frozen_dissipation,
+            frozen_discrete_contact_dissipation_J=contact_dissipation,
             force_balance_diagnostics=balance,
             dt_star=dt_star_eff,
             dt_s=dt_s,

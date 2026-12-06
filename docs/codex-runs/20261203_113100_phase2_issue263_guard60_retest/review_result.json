@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "20 nmの固定4 µs位相摂動、仕事収支差の同一状態での再計算、60 nm補正の+5°短期試験を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "20 nmの−5°では緩和前に束長が2.5 µmを下回り、+5°では最大1 ms仕事収支差12.0%を確認した。",
+    "20 nmのいずれの位相も緩和後の完全回転を観測する長さに達していない。60 nmの3位相の比較と2秒検証は保留。"
+  ],
+  "tests_reviewed": [
+    "20 nmの±5°で各30,000ステップ、共通QC、窓別の束・相対位相・軸変位・固定視点2D/3D。",
+    "+5°の6 msと7 msの保存座標照合、4/2/1 µsの局所再計算、仕事収支と伸び制限を確認。",
+    "60 nmの初期12 ms診断と通常経路の+5°40 msを確認。固定4 µs、共通QC、全1,001保存姿勢、固定視点再生。",
+    "60 nmの各30,000ステップの有効条件と初期離隔、cs10_qualifiedの3ワーカー、条件別の保存先を照合。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261203_113100_phase2_issue263_guard60_retest/evidence.json"],
+  "user_review_points": ["20 nmの位相による開きと仕事収支、60 nm配分での固定4 µs短期結果。"],
+  "adr_required": false,
+  "adr_reason": "既存の力腕補正設定と評価契約を使う比較。標準モデルや出力契約の採択は保留。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["60 nmの固定4 µsの0°・±5°を各120 msで比較し、2秒へ進める条件を選ぶ。"]
+}

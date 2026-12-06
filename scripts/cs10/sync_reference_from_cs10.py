@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import shlex
 import subprocess
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Literal
 
 EXCLUDED_NAMES = {"run.log", "render.log"}
@@ -18,7 +20,26 @@ PARALLEL_CAMPAIGN_ROOT_FILES = (
     "campaign_completion.json",
 )
 PARALLEL_CAMPAIGN_PROVENANCE_FILE = "job_manifest.json"
-SyncLayout = Literal["reference", "parallel-campaign"]
+PARALLEL_JOB_ARTIFACTS = frozenset(
+    {
+        *PARALLEL_CAMPAIGN_ROOT_FILES,
+        "diagnostic_samples.csv",
+        "failure_record.json",
+        "hydro_archive.npz",
+        "initial_geometry_summary.json",
+        "performance.json",
+        "progress.json",
+        "rotation_diagnostics.csv",
+        "rotation_diagnostics_manifest.json",
+        "run_summary.json",
+        "state_archive.npz",
+        "state_archive.partial.npz",
+        "terminal_checkpoint.npz",
+        "trajectory.csv",
+        "trajectory.partial.csv",
+    }
+)
+SyncLayout = Literal["reference", "parallel-campaign", "parallel-job"]
 
 
 def _run(args: list[str], *, dry_run: bool) -> None:
@@ -28,11 +49,60 @@ def _run(args: list[str], *, dry_run: bool) -> None:
 
 
 def _local_hashes(root: Path) -> dict[str, str]:
-    return {
-        str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in sorted(root.rglob("*"))
-        if path.is_file() and path.name not in EXCLUDED_NAMES
-    }
+    hashes = {}
+    for path in sorted(root.rglob("*")):
+        if path.is_file() and path.name not in EXCLUDED_NAMES:
+            with path.open("rb") as stream:
+                hashes[str(path.relative_to(root))] = hashlib.file_digest(
+                    stream, "sha256"
+                ).hexdigest()
+    return hashes
+
+
+def _parallel_job_hashes(host: str, remote_dir: str) -> dict[str, str]:
+    working_dir = f"cd {shlex.quote(remote_dir)}"
+    manifest = subprocess.run(
+        ["ssh", host, f"{working_dir} && cat job_manifest.json"],
+        check=True,
+        text=True,
+        capture_output=True,
+    )
+    if json.loads(manifest.stdout)["status"] not in {"succeeded", "failed"}:
+        raise ValueError("parallel-job sync requires a terminal job")
+    names = " -o ".join(
+        f"-name {shlex.quote(name)}" for name in sorted(PARALLEL_JOB_ARTIFACTS)
+    )
+    command = (
+        f"{working_dir} && sha256sum job_manifest.json && "
+        f"if [ -d children ]; then find children -type f \\( {names} \\) "
+        "-exec sha256sum {} +; fi"
+    )
+    result = subprocess.run(
+        ["ssh", host, command], check=True, text=True, capture_output=True
+    )
+    hashes = {}
+    for line in result.stdout.splitlines():
+        checksum, filename = line.split(maxsplit=1)
+        path = Path(filename)
+        if filename != "job_manifest.json" and (
+            path.is_absolute()
+            or ".." in path.parts
+            or path.parts[0] != "children"
+            or path.name not in PARALLEL_JOB_ARTIFACTS
+        ):
+            raise ValueError(f"Unexpected parallel job artifact: {filename}")
+        hashes[filename] = checksum
+    if (
+        hashes.get("job_manifest.json")
+        != hashlib.sha256(manifest.stdout.encode()).hexdigest()
+    ):
+        raise RuntimeError("cs10 job manifest changed while listing artifacts")
+    for name in list(hashes):
+        if name.replace(".partial.", ".") != name and (
+            name.replace(".partial.", ".") in hashes
+        ):
+            del hashes[name]
+    return hashes
 
 
 def _remote_hashes(
@@ -88,6 +158,35 @@ def sync(
 ) -> Path:
     """Synchronize portable artifacts and verify the copied file set."""
     remote = f"{host}:{remote_dir.rstrip('/')}"
+    if layout == "parallel-job":
+        hashes = _parallel_job_hashes(host, remote_dir)
+        with NamedTemporaryFile(mode="w", encoding="utf-8") as listing:
+            listing.write("".join(f"{name}\n" for name in sorted(hashes)))
+            listing.flush()
+            if not dry_run:
+                local_dir.mkdir(parents=True, exist_ok=False)
+            _run(
+                [
+                    "rsync",
+                    "-a",
+                    f"--files-from={listing.name}",
+                    remote + "/",
+                    str(local_dir) + "/",
+                ],
+                dry_run=dry_run,
+            )
+        if not dry_run:
+            if _local_hashes(local_dir) != hashes:
+                raise RuntimeError("cs10 parallel-job checksum mismatch")
+            receipt = {
+                "remote_host": host,
+                "remote_dir": remote_dir,
+                "file_sha256": hashes,
+            }
+            (local_dir / "transfer.json").write_text(
+                json.dumps(receipt, sort_keys=True, indent=2) + "\n", encoding="utf-8"
+            )
+        return local_dir
     if layout == "parallel-campaign":
         transfers = [
             [
@@ -151,7 +250,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--remote-dir", required=True)
     parser.add_argument("--local-dir", type=Path, required=True)
     parser.add_argument(
-        "--layout", choices=("reference", "parallel-campaign"), default="reference"
+        "--layout",
+        choices=("reference", "parallel-campaign", "parallel-job"),
+        default="reference",
     )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)

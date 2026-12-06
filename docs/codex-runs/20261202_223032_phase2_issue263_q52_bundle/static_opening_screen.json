@@ -1,0 +1,239 @@
+{
+  "fixed_commit": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+  "archive_sha256": "7b30ca14e4891ecf9690961e5a6364efa8cd3c64c642cf96ea10d2a60501f39a",
+  "time_s": 0.12,
+  "scope": "Static translation of archived distal shapes, nominal proximal links, all active segment clearances and four-microsecond fixed-model replays.",
+  "geometry_order": [
+    "posterior_length_um",
+    "proximal_um_from_body",
+    "distal_um_from_body",
+    "maximum_pair_axis_deg",
+    "posterior_axis_deg"
+  ],
+  "baseline_geometry": [
+    1.4152803267208873,
+    2.5128089397802302,
+    3.9142515693013906,
+    18.855741318342897,
+    8.011685268679244
+  ],
+  "baseline_4us_response": {
+    "on_4us": {
+      "change_in_length_nm": -0.014737933093256217
+    },
+    "on_2us": {
+      "change_in_length_nm": -0.014737965521982588
+    },
+    "off_4us": {
+      "change_in_length_nm": -0.00697537445337737
+    },
+    "off_2us": {
+      "change_in_length_nm": -0.006975739110126611
+    }
+  },
+  "single_movable_axis_bounds_um": {
+    "slot2": 2.3442771328823993,
+    "slot4": 2.3338034290239267
+  },
+  "minimum_pair_distance_without_clearance_constraint_um": 0.17076665186016857,
+  "conditions": {
+    "slots2_and4_with_clearance": {
+      "feasible": true,
+      "geometry": [
+        2.50000006592936,
+        1.4260888632963702,
+        3.901645542810701,
+        18.855741318342897,
+        8.011685268679244
+      ],
+      "clearance": {
+        "status": "PASS",
+        "minimum_required_m": 1.9999999999999996E-7,
+        "roundoff_tolerance_m": 8.484946933889447E-20,
+        "groups": {
+          "body_flagella": {
+            "pair_count": 3342,
+            "overlap_count": 0,
+            "min_distance_m": 2.0000009995873788E-7,
+            "witness": {
+              "segment_rows": [
+                5,
+                104
+              ],
+              "bead_indices": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  31,
+                  32
+                ]
+              ]
+            }
+          },
+          "flagella_flagella": {
+            "pair_count": 498,
+            "overlap_count": 0,
+            "min_distance_m": 2.0000100000005735E-7,
+            "witness": {
+              "segment_rows": [
+                111,
+                122
+              ],
+              "bead_indices": [
+                [
+                  38,
+                  39
+                ],
+                [
+                  49,
+                  50
+                ]
+              ]
+            }
+          }
+        },
+        "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+      },
+      "attempts": [
+        {
+          "bond_error_um": 2.4406476839544666E-11,
+          "minimum_clearance_margin_um": -4.126204645728651E-11,
+          "evaluations": 31
+        }
+      ],
+      "largest_proximal_shift_um": 0.08985820579648147,
+      "local_4us_response": {
+        "on_4us": {
+          "change_in_length_nm": -0.5374841102194772
+        },
+        "on_2us": {
+          "change_in_length_nm": -0.5369031064117458
+        },
+        "off_4us": {
+          "change_in_length_nm": -0.5061103701087255
+        },
+        "off_2us": {
+          "change_in_length_nm": -0.5054452745967275
+        }
+      },
+      "distal_translation_um": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0027090657376473526,
+          0.2110280345060434,
+          -0.08641954412311317
+        ],
+        [
+          0.03483147995535338,
+          0.08706333872719287,
+          0.21955249885627806
+        ]
+      ]
+    },
+    "all_with_clearance": {
+      "feasible": true,
+      "geometry": [
+        2.500000063675555,
+        1.4386949032685366,
+        3.914251580551097,
+        18.855741318342897,
+        8.011685268679244
+      ],
+      "clearance": {
+        "status": "PASS",
+        "minimum_required_m": 1.9999999999999996E-7,
+        "roundoff_tolerance_m": 8.506627811094652E-20,
+        "groups": {
+          "body_flagella": {
+            "pair_count": 3342,
+            "overlap_count": 0,
+            "min_distance_m": 2.0000009946397953E-7,
+            "witness": {
+              "segment_rows": [
+                69,
+                114
+              ],
+              "bead_indices": [
+                [
+                  8,
+                  13
+                ],
+                [
+                  41,
+                  42
+                ]
+              ]
+            }
+          },
+          "flagella_flagella": {
+            "pair_count": 498,
+            "overlap_count": 0,
+            "min_distance_m": 2.0769200638964344E-7,
+            "witness": {
+              "segment_rows": [
+                108,
+                130
+              ],
+              "bead_indices": [
+                [
+                  35,
+                  36
+                ],
+                [
+                  57,
+                  58
+                ]
+              ]
+            }
+          }
+        },
+        "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+      },
+      "attempts": [
+        {
+          "bond_error_um": 1.875702371201271E-10,
+          "minimum_clearance_margin_um": -5.360204751280361E-10,
+          "evaluations": 29
+        }
+      ],
+      "largest_proximal_shift_um": 0.11486242496236795,
+      "local_4us_response": {
+        "on_4us": {
+          "change_in_length_nm": -0.273493539152625
+        },
+        "on_2us": {
+          "change_in_length_nm": -0.2732624947356932
+        },
+        "off_4us": {
+          "change_in_length_nm": -0.25194494995384176
+        },
+        "off_2us": {
+          "change_in_length_nm": -0.2517052109656248
+        }
+      },
+      "distal_translation_um": [
+        [
+          -0.015256561016003657,
+          -0.13613807086269628,
+          -0.046508629249159744
+        ],
+        [
+          -0.005806992569417892,
+          0.11191847224684424,
+          -0.10066610637370438
+        ],
+        [
+          0.02106351938537632,
+          0.024219385527004603,
+          0.14717458470653888
+        ]
+      ]
+    }
+  }
+}

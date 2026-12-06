@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "根元の曲げ剛性を変え、再構成した姿勢と未調整の保存姿勢で束維持を比較した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "剛性0.3倍の基準位相は0.100～0.113周で先に長さ基準を外れた。初期軸角と駆動の比較は進行中。"
+  ],
+  "tests_reviewed": [
+    "曲げ9項の力・エネルギー差分を照合し、モーター力の同一性を確認した。",
+    "剛性0.6倍と0.3倍の24 ms保存座標を共通の束解析で再計算し、同じ回転量の姿勢を比較した。",
+    "未調整の30 ms保存点を再生して元の軌道と照合し、同じ姿勢から剛性を変えた2分岐を検証した。",
+    "剛性0.3倍で基準位相と±5°を24 msまで比較し、基準位相の長さ不足を4/2 µs刻みで再現した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261202_232835_phase2_issue263_root_bend_scaling/evidence.json"
+  ],
+  "user_review_points": ["0.3倍の効果が再構成した初期姿勢と未調整の姿勢で異なることを確認する。"],
+  "adr_required": false,
+  "adr_reason": "保存姿勢からの局所診断であり、既定の物理設定、選定基準、実行先を変更していない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["剛性0.3倍で初期の軸角に余裕を持たせた姿勢と、駆動のみ強めた分岐を、束維持と回転量で比較する。"]
+}

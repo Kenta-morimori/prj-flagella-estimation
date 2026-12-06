@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "剛性0.025の240 ms完走状態を照合し、固定4 µsで420 msまで局所延長した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "420 msの最遅鎖は1.569周。緩和後の完全周期の合否は保留。"
+  ],
+  "tests_reviewed": [
+    "保存軌道と重複する3時点の座標、45,500受理ステップ、共通QC、全3本および2本ずつの幾何条件、途中軌道と終端チェックポイントを照合した。",
+    "3剛性で共通の固定視点と時刻の9姿勢を確認した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261204_162211_phase2_issue263_root025_420ms/evidence.json"
+  ],
+  "user_review_points": [
+    "最初の開きの遅延と、0.3728秒以降に基準内の組が残らない違い。"
+  ],
+  "adr_required": false,
+  "adr_reason": "試行中の剛性に対する短期結果で、現行採択条件は変更しない。",
+  "commit_type": "complete",
+  "commit_hash": "3d9c758ac0737fb190a1957354f9f889188e41aa",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約57の2秒終端の束・回転・共通QCを確認する。"
+  ]
+}

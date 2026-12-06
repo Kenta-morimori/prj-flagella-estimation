@@ -1,0 +1,319 @@
+{
+  "previous_commit": "9c4db5e464e756e942a68e3a72e410ebf8375cce",
+  "partition_trial_interval_threshold": 1024,
+  "sample_interval_counts_for_ordinary_fixtures": {
+    "three-coupled-contacts": 18,
+    "one-contact-releases-as-another-enters": 87
+  },
+  "strict_fallback_validation_is_shared": true,
+  "original_verified_step": {
+    "accepted_steps": 1,
+    "requested_steps": 1,
+    "dt_us": 2.0,
+    "error": null,
+    "terminal_bundle_um": 3.338426528539278,
+    "terminal_pose_sha256": "dc22adaa57265c189dc1e338046cc2717dc871650588519e32fe503dff189539",
+    "total_intervals_examined": 119700,
+    "wall_s": 45.47130804200424,
+    "by_face_count": {
+      "3": {
+        "calls": 20,
+        "examined": 119700,
+        "certified": 28227
+      }
+    }
+  },
+  "current_local_replay": {
+    "early_partition_128us": {
+      "summary": {
+        "checkpoint_us": 8138,
+        "archive_sha256": "e2a2e5eab5938c43159d7d18aa1e4e2a8d6b0c700d514ebe68a93fe8dba5fadd",
+        "dt_us": 2,
+        "attempted_steps": 64,
+        "accepted_steps": 64,
+        "terminal_time_us": 8266,
+        "terminal_geometry": [
+          3.337552727588273,
+          0.6898136016389498,
+          4.024719523254596,
+          0.4283028912392609,
+          2.281988221017568
+        ],
+        "error": null,
+        "common_qc_on_accepted_steps": "pass",
+        "wall_s": 4.680176583002321,
+        "relative_work_residual": 0.0005181978690939357,
+        "terminal_state_sha256": "c77a654584634a1eda9e27cca52212082e04b337b03bbb870ebcd8fc9bca73ba",
+        "sampled_geometry": [
+          {
+            "time_us": 8138,
+            "geometry": [
+              3.338419974929322,
+              0.6853558534397207,
+              4.0210313917046285,
+              0.43262077397251625,
+              2.3233978520384313
+            ]
+          },
+          {
+            "time_us": 8140,
+            "geometry": [
+              3.338426528539278,
+              0.6854697497922456,
+              4.0211529345405745,
+              0.4328735564243293,
+              2.3229328576013883
+            ]
+          },
+          {
+            "time_us": 8178,
+            "geometry": [
+              3.338441257526604,
+              0.6878097526708603,
+              4.023542233269485,
+              0.4352515911893139,
+              2.308244598032255
+            ]
+          },
+          {
+            "time_us": 8218,
+            "geometry": [
+              3.338160770986704,
+              0.689944872215066,
+              4.025441904988984,
+              0.43323854288411046,
+              2.289068227853834
+            ]
+          },
+          {
+            "time_us": 8258,
+            "geometry": [
+              3.3376445333843616,
+              0.6900928130049331,
+              4.025091017939226,
+              0.42888777952647616,
+              2.2817509471059663
+            ]
+          },
+          {
+            "time_us": 8266,
+            "geometry": [
+              3.337552727588273,
+              0.6898136016389498,
+              4.024719523254596,
+              0.4283028912392609,
+              2.281988221017568
+            ]
+          }
+        ]
+      },
+      "first_step": {
+        "step": 1,
+        "intervals": 622,
+        "partition": "accepted",
+        "partition_nominal_step_us": 2.0,
+        "wall_s": 3.3078599169966765,
+        "digest": "dc22adaa57265c189dc1e338046cc2717dc871650588519e32fe503dff189539"
+      },
+      "partition_attempts": 1,
+      "total_reaction_intervals": 622,
+      "files": {
+        "prefix.json": "4c7198d09cd1f335f9650ced5451ce00cf203e45d69b4a4b2ba40279e95b928d",
+        "terminal_state.npz": "f193ca131600ca8da819210863c49c2822cc0cdf940546e8a1e777b963889002",
+        "run_summary.json": "b15e950f03b44002ee9e2b7921e0bc4a82a75ff9b716fcf25443c5b97c4de02f",
+        "rotation_diagnostics.csv": "3d23ee4531b9cfcd026fa3c85953f90f5f766ee7eff2e46fb49a49c09dff8e66"
+      }
+    },
+    "early_partition_next_512us": {
+      "summary": {
+        "checkpoint_us": 8266,
+        "archive_sha256": "f193ca131600ca8da819210863c49c2822cc0cdf940546e8a1e777b963889002",
+        "dt_us": 2,
+        "attempted_steps": 256,
+        "accepted_steps": 256,
+        "terminal_time_us": 8778,
+        "terminal_geometry": [
+          3.3364076323612792,
+          0.6908712247765604,
+          4.024651023890501,
+          0.4279879475483867,
+          2.2741837858392318
+        ],
+        "error": null,
+        "common_qc_on_accepted_steps": "pass",
+        "wall_s": 5.358918500016443,
+        "relative_work_residual": 0.0005291820821592514,
+        "terminal_state_sha256": "71c98d46e46900b69845e12c68d286224e8bb2d9bb59de239004dcd9b6afc55f",
+        "sampled_geometry": [
+          {
+            "time_us": 8266,
+            "geometry": [
+              3.337552727588273,
+              0.6898136016389498,
+              4.024719523254596,
+              0.4283028912392609,
+              2.281988221017568
+            ]
+          },
+          {
+            "time_us": 8268,
+            "geometry": [
+              3.3375312731168747,
+              0.6897299765264227,
+              4.024614125920231,
+              0.42818507560907326,
+              2.282132547801716
+            ]
+          },
+          {
+            "time_us": 8306,
+            "geometry": [
+              3.3372978967764846,
+              0.687649707891496,
+              4.022275503805214,
+              0.42872804116891317,
+              2.2929554973660253
+            ]
+          },
+          {
+            "time_us": 8346,
+            "geometry": [
+              3.3374056401882615,
+              0.6866910091231828,
+              4.02137156053573,
+              0.4342151798765713,
+              2.315544300489047
+            ]
+          },
+          {
+            "time_us": 8386,
+            "geometry": [
+              3.337614393746414,
+              0.6863155476081316,
+              4.021188013394034,
+              0.43784102429365385,
+              2.322615851267458
+            ]
+          },
+          {
+            "time_us": 8426,
+            "geometry": [
+              3.337617364769907,
+              0.6862609248305468,
+              4.021160367476086,
+              0.4411546502696738,
+              2.312423728510314
+            ]
+          },
+          {
+            "time_us": 8466,
+            "geometry": [
+              3.337237443888087,
+              0.68707112961711,
+              4.02162337437657,
+              0.4438172848169449,
+              2.2985901001304154
+            ]
+          },
+          {
+            "time_us": 8506,
+            "geometry": [
+              3.336686052980181,
+              0.6885474895569977,
+              4.022530175019354,
+              0.44395165619150784,
+              2.306544906982124
+            ]
+          },
+          {
+            "time_us": 8546,
+            "geometry": [
+              3.3364134506453835,
+              0.6893931908414928,
+              4.023048561830408,
+              0.44251941712893456,
+              2.3298668853833533
+            ]
+          },
+          {
+            "time_us": 8586,
+            "geometry": [
+              3.3365736763798526,
+              0.6877751494742324,
+              4.021566801842417,
+              0.4396427745547075,
+              2.339903624733632
+            ]
+          },
+          {
+            "time_us": 8626,
+            "geometry": [
+              3.336830734168595,
+              0.6854554474853584,
+              4.019512126351534,
+              0.43847917145052306,
+              2.336459563481088
+            ]
+          },
+          {
+            "time_us": 8666,
+            "geometry": [
+              3.3369213731684235,
+              0.6848938421482265,
+              4.01908275425965,
+              0.43979869882332073,
+              2.3188430284797628
+            ]
+          },
+          {
+            "time_us": 8706,
+            "geometry": [
+              3.3368588947881586,
+              0.6878393330088333,
+              4.0220089064954205,
+              0.4408314089830132,
+              2.300484464622161
+            ]
+          },
+          {
+            "time_us": 8746,
+            "geometry": [
+              3.3365548886071883,
+              0.6910006221761579,
+              4.024901603288937,
+              0.434739449694878,
+              2.2853896163846756
+            ]
+          },
+          {
+            "time_us": 8778,
+            "geometry": [
+              3.3364076323612792,
+              0.6908712247765604,
+              4.024651023890501,
+              0.4279879475483867,
+              2.2741837858392318
+            ]
+          }
+        ]
+      },
+      "first_step": {
+        "step": 1,
+        "intervals": 0,
+        "partition": null,
+        "wall_s": 0.013909875007811934,
+        "digest": "764bba0ee7e1683d6ccf1a05df4c8e14452ce344d76c9c1720419adffc76e539"
+      },
+      "partition_attempts": 0,
+      "total_reaction_intervals": 0,
+      "files": {
+        "prefix.json": "bc8f84dd7d7bb67a3f10f0ad4965f23e79db38df271f1a797445492d84a982b3",
+        "terminal_state.npz": "d8ca0e1d22d230fd10c9facae7f377bf9dacac142ec7e7beaf084f982c10e368",
+        "run_summary.json": "97d181940de04e48db48b121f46d44d2152d5e432298a29c873c7b86aa5a552c",
+        "rotation_diagnostics.csv": "b55695369cbd0fd5e5e3dffe07ea4d1781559de921b5d1b80b246e0175440ee7"
+      }
+    }
+  },
+  "physical_scope": "320 local 2 \u00b5s steps starting at the recovered 8.138 ms pose. Mac wall times are for these local runs.",
+  "reservation54_fixed_commit": "48fd4b64c20bc8d4ec76df9042510f2dca567294"
+}

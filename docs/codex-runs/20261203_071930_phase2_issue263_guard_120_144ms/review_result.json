@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "120–144 msの単一条件で遠位側の開きと暫定後方束を確認し、同じ120 ms状態からの駆動方式の局所差を検査した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "144 msで完全回転は保留。初期姿勢からの0.12秒の同刻み2条件と168 msでの遠位側の推移は確認待ち。"
+  ],
+  "tests_reviewed": [
+    "固定1 µsの24,000ステップ、共通QC、0–144 msの3,601姿勢、幅・両端・鎖間距離・仕事収支・材料回転。",
+    "同じ120 ms保存状態とモーター状態からの1.2 msの力腕重み付け、共通QCと幾何比較。",
+    "既存手順の幅感度、40–80 msと80–120 msの観測、SHA-256、JSONと差分チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_071930_phase2_issue263_guard_120_144ms/evidence.json"
+  ],
+  "user_review_points": [
+    "菌体側の幅の回復、遠位側の開き、144 msの束長と材料回転。"
+  ],
+  "adr_required": false,
+  "adr_reason": "保存状態の局所続行と幾何の追加診断で、物理実装の変更はない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "168 msまでの続行を監視し、遠位側の幅と2.5 µmの連続束長の推移を確認する。",
+    "0.12秒の同じ初期姿勢・1 µsでの比較を評価し、完全回転へ進む候補を絞る。"
+  ]
+}

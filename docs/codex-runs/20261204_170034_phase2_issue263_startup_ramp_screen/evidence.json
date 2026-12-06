@@ -1,0 +1,375 @@
+{
+  "source_issue": 263,
+  "run_revision": "4a88bee8e9941b313f77381fd76e750c91c0a736",
+  "fixed_dt_s": 4e-06,
+  "environment": "Mac",
+  "nominal_motor_torque_Nm": 6.87740229227711e-20,
+  "requested_duration_s": 0.12,
+  "cases": [
+    {
+      "condition": "nf03_g1_guard60_bend025_root_five_ramp040",
+      "status": "succeeded",
+      "cutoff_s": 0.12,
+      "torque_ramp_s": 0.04,
+      "common_qc": "pass",
+      "three_chain_turns": [
+        0.5803080065864354,
+        0.5657295858705773,
+        0.7776919171178956
+      ],
+      "shape_stop": null,
+      "pair_width_only_1p25_um_by_slot": {
+        "0-2": {
+          "longest_same_pair_episode": {
+            "start_s": 0.0,
+            "end_s": 0.12000000000007624,
+            "duration_s": 0.12000000000007624,
+            "median_length_um": 1.6734073631611976,
+            "median_rear_start_um": 1.8373447643115153,
+            "whole_net_turns": {
+              "0": 0.5803080065864354,
+              "2": 0.5657295858705773
+            },
+            "saved_pose_distal_net_turns": {
+              "0": 0.4811169892572679,
+              "2": 0.5569537781721856
+            }
+          },
+          "after_pair_2_turn_relaxation": null,
+          "windows": [
+            {
+              "start_s": 0,
+              "end_s": 0.12,
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            }
+          ]
+        },
+        "0-4": {
+          "longest_same_pair_episode": {
+            "start_s": 0.0,
+            "end_s": 0.12000000000007624,
+            "duration_s": 0.12000000000007624,
+            "median_length_um": 2.525996312344367,
+            "median_rear_start_um": 0.868304926096007,
+            "whole_net_turns": {
+              "0": 0.5803080065864354,
+              "4": 0.7776919171178956
+            },
+            "saved_pose_distal_net_turns": {
+              "0": 0.4811169892572679,
+              "4": 0.5270113655641214
+            }
+          },
+          "after_pair_2_turn_relaxation": null,
+          "windows": [
+            {
+              "start_s": 0,
+              "end_s": 0.12,
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            }
+          ]
+        },
+        "2-4": {
+          "longest_same_pair_episode": {
+            "start_s": 0.0,
+            "end_s": 0.12000000000007624,
+            "duration_s": 0.12000000000007624,
+            "median_length_um": 2.1667754426052035,
+            "median_rear_start_um": 1.456180764476798,
+            "whole_net_turns": {
+              "2": 0.5657295858705773,
+              "4": 0.7776919171178956
+            },
+            "saved_pose_distal_net_turns": {
+              "2": 0.5569537781721856,
+              "4": 0.5270113655641214
+            }
+          },
+          "after_pair_2_turn_relaxation": null,
+          "windows": [
+            {
+              "start_s": 0,
+              "end_s": 0.12,
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            }
+          ]
+        }
+      },
+      "slot0_2_stepwise_motion": [
+        {
+          "start_s": 0.012,
+          "end_s": 0.014,
+          "dt_us": 4,
+          "fixed4us_archive_endpoint_difference_m": 8.470329472543003e-22,
+          "near_root_rate_sd_turns_per_s": [
+            0.09097357835000208,
+            0.36724392796951855
+          ],
+          "distal_net_turns": [
+            0.004762223885031035,
+            0.005161515061934602
+          ],
+          "distal_fraction_cancelled": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "start_s": 0.04,
+          "end_s": 0.042,
+          "dt_us": 4,
+          "fixed4us_archive_endpoint_difference_m": 5.135137242729196e-21,
+          "near_root_rate_sd_turns_per_s": [
+            2.2999112185677317,
+            1.08709242826077
+          ],
+          "distal_net_turns": [
+            0.010525330532866492,
+            0.01872964302755051
+          ],
+          "distal_fraction_cancelled": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "start_s": 0.08,
+          "end_s": 0.082,
+          "dt_us": 4,
+          "fixed4us_archive_endpoint_difference_m": 2.989290113062508e-19,
+          "near_root_rate_sd_turns_per_s": [
+            17.238222916074328,
+            0.09035584664528588
+          ],
+          "distal_net_turns": [
+            0.010709993123974366,
+            0.009774725050140206
+          ],
+          "distal_fraction_cancelled": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "start_s": 0.11,
+          "end_s": 0.112,
+          "dt_us": 4,
+          "fixed4us_archive_endpoint_difference_m": 2.94026311815649e-19,
+          "near_root_rate_sd_turns_per_s": [
+            4.7430352813074155,
+            0.0258456821867677
+          ],
+          "distal_net_turns": [
+            0.007199549053899801,
+            0.008243831681403262
+          ],
+          "distal_fraction_cancelled": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "outputs/2026-12-04/165424/issue263_root_five_torque_ramp/runtime/children/001_nf03_g1_guard60_bend025_root_five_ramp040/run/nf03_g1_guard60_bend025_root_five_ramp040/state_archive.npz",
+          "sha256": "2f05994ac4fe48fa058584981d039180f07626eb57bfecfa408fa901280c4fe3"
+        },
+        {
+          "path": "outputs/2026-12-04/165424/issue263_root_five_torque_ramp/verified_evaluation/nf03_g1_guard60_bend025_root_five_ramp040/qc/summary.csv",
+          "sha256": "85fead0cdd790161d6d157042bb35e4397991fff91d772606f8ba909cbe1db7a"
+        },
+        {
+          "path": "outputs/2026-12-04/165424/issue263_root_five_torque_ramp/verified_evaluation/nf03_g1_guard60_bend025_root_five_ramp040/qc/replay/dt1e-04/nf03/grid_swim3d.mp4",
+          "sha256": "fa2b09c5ac72aeb7bed5b033d3bbc3471c7d54e834f85808c9630156560e1e6f"
+        }
+      ]
+    },
+    {
+      "condition": "nf03_g1_guard60_bend025_root_five_ramp080",
+      "status": "failed",
+      "cutoff_s": 0.074,
+      "torque_ramp_s": 0.08,
+      "common_qc": "fail",
+      "three_chain_turns": [
+        0.2559918540302688,
+        0.2965893153389508,
+        0.197348362636161
+      ],
+      "shape_stop": {
+        "gate": "flag",
+        "metric": "flag_bend_err_max_deg",
+        "maximum": 62.019724627376036,
+        "limit": 60.0,
+        "maximum_t_s": 0.0739999999999925,
+        "detected_at_step": 18500,
+        "detected_at_t_s": 0.0739999999999925,
+        "first_failure_s": 0.07315199999999258,
+        "first_failure_step": 18287
+      },
+      "pair_width_only_1p25_um_by_slot": {
+        "0-2": {
+          "longest_same_pair_episode": {
+            "start_s": 0.0,
+            "end_s": 0.0739999999999925,
+            "duration_s": 0.0739999999999925,
+            "median_length_um": 3.34302774928412,
+            "median_rear_start_um": 0.6910128569111489,
+            "whole_net_turns": {
+              "0": 0.2559918540302688,
+              "2": 0.2965893153389508
+            },
+            "saved_pose_distal_net_turns": {
+              "0": 0.16756288885183673,
+              "2": 0.25766965005260994
+            }
+          },
+          "after_pair_2_turn_relaxation": null,
+          "windows": [
+            {
+              "start_s": 0,
+              "end_s": 0.0739999999999925,
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            }
+          ]
+        },
+        "0-4": {
+          "longest_same_pair_episode": {
+            "start_s": 0.0,
+            "end_s": 0.0739999999999925,
+            "duration_s": 0.0739999999999925,
+            "median_length_um": 3.3479036995776914,
+            "median_rear_start_um": 0.6886226933950492,
+            "whole_net_turns": {
+              "0": 0.2559918540302688,
+              "4": 0.197348362636161
+            },
+            "saved_pose_distal_net_turns": {
+              "0": 0.16756288885183673,
+              "4": 0.1667133860205268
+            }
+          },
+          "after_pair_2_turn_relaxation": null,
+          "windows": [
+            {
+              "start_s": 0,
+              "end_s": 0.0739999999999925,
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            }
+          ]
+        },
+        "2-4": {
+          "longest_same_pair_episode": {
+            "start_s": 0.0,
+            "end_s": 0.0739999999999925,
+            "duration_s": 0.0739999999999925,
+            "median_length_um": 3.337297578318441,
+            "median_rear_start_um": 0.6986189121771809,
+            "whole_net_turns": {
+              "2": 0.2965893153389508,
+              "4": 0.197348362636161
+            },
+            "saved_pose_distal_net_turns": {
+              "2": 0.25766965005260994,
+              "4": 0.1667133860205268
+            }
+          },
+          "after_pair_2_turn_relaxation": null,
+          "windows": [
+            {
+              "start_s": 0,
+              "end_s": 0.0739999999999925,
+              "fraction_supported_by_both_poses": 1.0,
+              "fraction_including_transitions": 1.0
+            }
+          ]
+        }
+      },
+      "slot0_2_stepwise_motion": [
+        {
+          "start_s": 0.012,
+          "end_s": 0.014,
+          "dt_us": 4,
+          "fixed4us_archive_endpoint_difference_m": 8.470329472543003e-22,
+          "near_root_rate_sd_turns_per_s": [
+            0.013571949862323544,
+            0.1721420050623927
+          ],
+          "distal_net_turns": [
+            0.0014469258006707883,
+            0.0015281700660574622
+          ],
+          "distal_fraction_cancelled": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "start_s": 0.04,
+          "end_s": 0.042,
+          "dt_us": 4,
+          "fixed4us_archive_endpoint_difference_m": 7.623296525288703e-21,
+          "near_root_rate_sd_turns_per_s": [
+            0.19374858011893692,
+            0.2938824855469985
+          ],
+          "distal_net_turns": [
+            0.005673651303710104,
+            0.008166076978954865
+          ],
+          "distal_fraction_cancelled": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "outputs/2026-12-04/165424/issue263_root_five_torque_ramp/runtime/children/002_nf03_g1_guard60_bend025_root_five_ramp080/run/nf03_g1_guard60_bend025_root_five_ramp080/failure_record.json",
+          "sha256": "35bfbff5ddb062aabe669de05b522a80c3f84341de0af4fc049eae6fb254862c"
+        },
+        {
+          "path": "outputs/2026-12-04/165424/issue263_root_five_torque_ramp/runtime/children/002_nf03_g1_guard60_bend025_root_five_ramp080/run/nf03_g1_guard60_bend025_root_five_ramp080/terminal_checkpoint.npz",
+          "sha256": "0a7ca967a0fd3bedef2636970eda4cd28b879528c73b78458721e7e1ace21905"
+        },
+        {
+          "path": "outputs/2026-12-04/165424/issue263_root_five_torque_ramp/runtime/children/002_nf03_g1_guard60_bend025_root_five_ramp080/run/nf03_g1_guard60_bend025_root_five_ramp080/state_archive.partial.npz",
+          "sha256": "c2455cae887abbddd0e2e7e6fbcd2d10f47b5b3da837ccb39c10c56a3a94a5a7"
+        },
+        {
+          "path": "outputs/2026-12-04/165424/issue263_root_five_torque_ramp/verified_evaluation/nf03_g1_guard60_bend025_root_five_ramp080/replay/grid_swim3d.mp4",
+          "sha256": "0e0e693c6462704276bbab2ed83a2d01b9bc795bebe1a3d94c6bce3ac44176c0"
+        }
+      ]
+    }
+  ],
+  "continuation": {
+    "target_s": 0.32,
+    "path": "outputs/2026-12-04/170127/issue263_root_five_startup40_320ms",
+    "branch_s": 0.118,
+    "overlap_s": [
+      0.1182,
+      0.119,
+      0.12
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "outputs/2026-12-04/165424/issue263_root_five_torque_ramp/runtime/job_manifest.json",
+      "sha256": "5e64c2ac6041101102deee760813e13e0be3ed835bfc1ab1f353db7df7d79939"
+    },
+    {
+      "path": "outputs/2026-12-04/165424/issue263_root_five_torque_ramp/motion_audit/evidence.json",
+      "sha256": "30f4baa948a45998f530ef2b6f85a23d1c8b591f7ec7103adf991893d4f171ab"
+    },
+    {
+      "path": "outputs/2026-12-04/165424/issue263_root_five_torque_ramp/bundle_prefix.json",
+      "sha256": "faa01a48304ee3197f2231c84f96dfc9cb3052004f0a68d86c83ef6016f052ca"
+    }
+  ],
+  "decision": "40 ms立ち上げを短期延長に残す。80 msは曲げQCで停止し追加延長は行わない。"
+}

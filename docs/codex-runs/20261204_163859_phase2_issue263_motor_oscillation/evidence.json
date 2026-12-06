@@ -1,0 +1,715 @@
+{
+  "source_issue": 263,
+  "diagnostic_runtime_revision": "50fddddaf3a06db3bd3b8798af691678ddc298a6",
+  "direct_force_analysis": {
+    "case_count": 4,
+    "note": "Phase-rate response linearized independently for each physical force at each accepted state; projections refer to covariance against demeaned measured rate, not energy or causal removal.",
+    "regions": [
+      {
+        "condition": "nf03_g1_smooth_guard80",
+        "start_s": 0.72,
+        "near_root": {
+          "0": {
+            "projection": {
+              "motor": 0.9991854450066081,
+              "spring": -0.0012837814532098736,
+              "bend": -0.0002245017342676059,
+              "torsion": -0.0014474438168708805,
+              "hook": 0.001230660066356186,
+              "repulsion": 0.0021468886845509463
+            },
+            "rate_rms": 277.84666143464887
+          },
+          "2": {
+            "projection": {
+              "motor": 0.9305540237414749,
+              "spring": 0.1233240725874203,
+              "bend": -0.07096005384152483,
+              "torsion": 0.0018621480936713997,
+              "hook": 0.012583691968796036,
+              "repulsion": 0.0026772194067360335
+            },
+            "rate_rms": 22.928503740877435
+          }
+        }
+      },
+      {
+        "condition": "nf03_g1_smooth_guard80",
+        "start_s": 0.95,
+        "near_root": {
+          "0": {
+            "projection": {
+              "motor": 0.9960896554453122,
+              "spring": 0.004037835526071302,
+              "bend": -0.004736303300022362,
+              "torsion": 0.003475782129173329,
+              "hook": 0.000901425492010574,
+              "repulsion": -3.921952278156909e-05
+            },
+            "rate_rms": 293.7708589704255
+          },
+          "2": {
+            "projection": {
+              "motor": 1.0548392076913093,
+              "spring": -0.047778835518083894,
+              "bend": 0.011374152189584066,
+              "torsion": -0.0034590775349938457,
+              "hook": -0.005744309523986106,
+              "repulsion": -0.00931758505163812
+            },
+            "rate_rms": 81.776418731948
+          }
+        }
+      },
+      {
+        "condition": "nf03_g1_smooth_guard80",
+        "start_s": 1.1,
+        "near_root": {
+          "0": {
+            "projection": {
+              "motor": 1.0243399584463213,
+              "spring": -0.0009410124549130165,
+              "bend": -0.008994896686204908,
+              "torsion": -0.0068054933951427615,
+              "hook": -0.0009337022949056972,
+              "repulsion": -0.006765269468871247
+            },
+            "rate_rms": 343.4534830318747
+          },
+          "2": {
+            "projection": {
+              "motor": 0.9655507030195171,
+              "spring": 0.0038845049179120836,
+              "bend": 0.011849219322446132,
+              "torsion": 0.02268435668406963,
+              "hook": -0.006673509747519564,
+              "repulsion": 0.002648922558301504
+            },
+            "rate_rms": 32.68796096236
+          }
+        }
+      },
+      {
+        "condition": "nf03_g1_smooth_guard60_root_bend025",
+        "start_s": 0.3468,
+        "near_root": {
+          "0": {
+            "projection": {
+              "motor": 1.0073464720234975,
+              "spring": -0.002574249035056254,
+              "bend": -0.0012963298052605955,
+              "torsion": 1.774680500863948e-05,
+              "hook": -0.0008579400630892702,
+              "repulsion": -0.002804673641675833
+            },
+            "rate_rms": 211.68793862999638
+          },
+          "2": {
+            "projection": {
+              "motor": 0.992408567684427,
+              "spring": 0.0016927567690211659,
+              "bend": -0.0001031860766695837,
+              "torsion": 6.614090503421363e-05,
+              "hook": -2.0378323230960312e-05,
+              "repulsion": 0.005414960397163539
+            },
+            "rate_rms": 186.81421942928378
+          }
+        }
+      }
+    ]
+  },
+  "motor_conditioning": {
+    "scope": "Fixed recorded poses; recomputed force distribution around fixed reference pose and motor target to isolate their contributions; projections sum to 1.",
+    "cases": [
+      {
+        "condition": "nf03_g1_smooth_guard80",
+        "start_s": 0.95,
+        "results": {
+          "0": {
+            "vary_target_only_projection": 0.0018500790685193813,
+            "vary_support_geometry_only_projection": 1.0043299608041891,
+            "geometry_and_target_interaction_projection": -0.006180039872708642,
+            "min_root_triangle_s2_over_s1": 0.04619513120313006,
+            "max_root_triangle_s2_over_s1": 0.05563142621890037,
+            "root_force_amplitude_rms_N": 5.25059498032017e-13,
+            "vector_torque_std_normalized_to_nominal": 0.16527502800902635
+          },
+          "2": {
+            "vary_target_only_projection": 0.842614676702158,
+            "vary_support_geometry_only_projection": 0.15950399643104074,
+            "geometry_and_target_interaction_projection": -0.002118673133198757,
+            "min_root_triangle_s2_over_s1": 0.3268840067255831,
+            "max_root_triangle_s2_over_s1": 0.33320479426003236,
+            "root_force_amplitude_rms_N": 4.979957193644025e-16,
+            "vector_torque_std_normalized_to_nominal": 0.006745589995200616
+          },
+          "4": {
+            "vary_target_only_projection": 0.0011601922371346424,
+            "vary_support_geometry_only_projection": 1.0021514169765948,
+            "geometry_and_target_interaction_projection": -0.003311609213729431,
+            "min_root_triangle_s2_over_s1": 0.03338085483611976,
+            "max_root_triangle_s2_over_s1": 0.04252271091655742,
+            "root_force_amplitude_rms_N": 4.10750189662015e-13,
+            "vector_torque_std_normalized_to_nominal": 0.0024163202123004108
+          }
+        }
+      },
+      {
+        "condition": "nf03_g1_smooth_guard60_root_bend025",
+        "start_s": 0.3468,
+        "results": {
+          "0": {
+            "vary_target_only_projection": 0.002531310326926634,
+            "vary_support_geometry_only_projection": 0.99682511417657,
+            "geometry_and_target_interaction_projection": 0.0006435754965033622,
+            "min_root_triangle_s2_over_s1": 0.04548939681915305,
+            "max_root_triangle_s2_over_s1": 0.05448332267718889,
+            "root_force_amplitude_rms_N": 5.144661754952057e-13,
+            "vector_torque_std_normalized_to_nominal": 0.44193417607775576
+          },
+          "2": {
+            "vary_target_only_projection": 0.0013329920251115596,
+            "vary_support_geometry_only_projection": 1.0062722616106368,
+            "geometry_and_target_interaction_projection": -0.007605253635748342,
+            "min_root_triangle_s2_over_s1": 0.035574954151926866,
+            "max_root_triangle_s2_over_s1": 0.04393284292723179,
+            "root_force_amplitude_rms_N": 4.2420238489138225e-13,
+            "vector_torque_std_normalized_to_nominal": 0.006063950022588672
+          },
+          "4": {
+            "vary_target_only_projection": -0.004474565401369723,
+            "vary_support_geometry_only_projection": 0.9928821591837179,
+            "geometry_and_target_interaction_projection": 0.0115924062176519,
+            "min_root_triangle_s2_over_s1": 0.026665224758756937,
+            "max_root_triangle_s2_over_s1": 0.03563913333256142,
+            "root_force_amplitude_rms_N": 3.293687155014941e-13,
+            "vector_torque_std_normalized_to_nominal": 0.0062008276435470645
+          }
+        }
+      }
+    ]
+  },
+  "motor_support_screen": {
+    "matched_windows_all_qc_pass": 30,
+    "conditions": [
+      {
+        "condition": "nf03_g1_smooth_guard80",
+        "stages": {
+          "early": {
+            "reference": {
+              "near_root_rate_rms_turns_per_s": [
+                275.88617532986797,
+                209.7640672756489
+              ],
+              "distal_net_turns": [
+                0.006368678875949153,
+                0.00650199044134729
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 3.334872356962893
+            },
+            "proximal_five_25pct": {
+              "near_root_rate_rms_turns_per_s": [
+                226.26079720092463,
+                166.56496104138296
+              ],
+              "distal_net_turns": [
+                0.009059098763395598,
+                0.010220844168043508
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 3.329657233122779
+            },
+            "proximal_five_50pct": {
+              "near_root_rate_rms_turns_per_s": [
+                154.18220275905858,
+                105.09155680782375
+              ],
+              "distal_net_turns": [
+                0.011296205175417216,
+                0.013520774729046975
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 3.33031703301466
+            },
+            "proximal_five": {
+              "near_root_rate_rms_turns_per_s": [
+                21.059304491268648,
+                20.924667238847736
+              ],
+              "distal_net_turns": [
+                0.009592294873552492,
+                0.01935176961965777
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 3.318637357711081
+            },
+            "all_spring_tangent": {
+              "near_root_rate_rms_turns_per_s": [
+                275.84532124455234,
+                209.66467759496726
+              ],
+              "distal_net_turns": [
+                0.006360975433047577,
+                0.00649566023825713
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 3.334881729288464
+            }
+          },
+          "retained_pair1": {
+            "reference": {
+              "near_root_rate_rms_turns_per_s": [
+                277.8466614346488,
+                22.92850374087744
+              ],
+              "distal_net_turns": [
+                0.0001772313653123888,
+                0.0010892908347000217
+              ],
+              "distal_fraction_cancelled": [
+                0.9346448251198041,
+                0.7409583795249761
+              ],
+              "pair_length_um": 2.7266396435903304
+            },
+            "proximal_five_25pct": {
+              "near_root_rate_rms_turns_per_s": [
+                228.9697310521017,
+                18.265699014111338
+              ],
+              "distal_net_turns": [
+                0.0027506923919902925,
+                0.0019123766583105466
+              ],
+              "distal_fraction_cancelled": [
+                0.08244926408852682,
+                0.45251823348912024
+              ],
+              "pair_length_um": 2.7249728241146287
+            },
+            "proximal_five_50pct": {
+              "near_root_rate_rms_turns_per_s": [
+                175.61521102709187,
+                13.555133169793331
+              ],
+              "distal_net_turns": [
+                0.005074224895514847,
+                0.0027625202429340263
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.12470438143421458
+              ],
+              "pair_length_um": 2.7230340784330402
+            },
+            "proximal_five": {
+              "near_root_rate_rms_turns_per_s": [
+                10.542923551313146,
+                1.6890052871088115
+              ],
+              "distal_net_turns": [
+                0.009539039520553558,
+                0.004429165034164454
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 2.7231825536557976
+            },
+            "all_spring_tangent": {
+              "near_root_rate_rms_turns_per_s": [
+                277.84426677221234,
+                22.873570591759588
+              ],
+              "distal_net_turns": [
+                0.00018318709383426267,
+                0.0010843667980048183
+              ],
+              "distal_fraction_cancelled": [
+                0.9324652152190631,
+                0.7416057891186079
+              ],
+              "pair_length_um": 2.726657011194336
+            }
+          },
+          "retained_pair2": {
+            "reference": {
+              "near_root_rate_rms_turns_per_s": [
+                293.77085897042554,
+                81.77641873194798
+              ],
+              "distal_net_turns": [
+                0.00022619532968042066,
+                0.0022650033892128037
+              ],
+              "distal_fraction_cancelled": [
+                0.9543957313547865,
+                0.739362575435961
+              ],
+              "pair_length_um": 2.4548175705869
+            },
+            "proximal_five_25pct": {
+              "near_root_rate_rms_turns_per_s": [
+                243.42232895957537,
+                67.30654752109525
+              ],
+              "distal_net_turns": [
+                0.002826985609716981,
+                0.0030964763147345213
+              ],
+              "distal_fraction_cancelled": [
+                0.34631964566319207,
+                0.5965964978708611
+              ],
+              "pair_length_um": 2.4482285353888096
+            },
+            "proximal_five_50pct": {
+              "near_root_rate_rms_turns_per_s": [
+                177.52314702736754,
+                48.75369711794171
+              ],
+              "distal_net_turns": [
+                0.005715529417692948,
+                0.00451533123883394
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.3376405405991446
+              ],
+              "pair_length_um": 2.4521051657724096
+            },
+            "proximal_five": {
+              "near_root_rate_rms_turns_per_s": [
+                5.251432853980483,
+                1.5430895935024025
+              ],
+              "distal_net_turns": [
+                0.010716940946942286,
+                0.006212216148524944
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 2.4504046798701946
+            },
+            "all_spring_tangent": {
+              "near_root_rate_rms_turns_per_s": [
+                293.6880310540049,
+                81.68416065054599
+              ],
+              "distal_net_turns": [
+                0.00021524010509225896,
+                0.002270661399839024
+              ],
+              "distal_fraction_cancelled": [
+                0.9566065582810462,
+                0.7386564913339082
+              ],
+              "pair_length_um": 2.454819434200201
+            }
+          }
+        }
+      },
+      {
+        "condition": "nf03_g1_smooth_guard60_root_bend025",
+        "stages": {
+          "early": {
+            "reference": {
+              "near_root_rate_rms_turns_per_s": [
+                287.3363741089059,
+                204.886233710677
+              ],
+              "distal_net_turns": [
+                0.006395660597522309,
+                0.006362618505214717
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 3.34150813054743
+            },
+            "proximal_five_25pct": {
+              "near_root_rate_rms_turns_per_s": [
+                230.14151742765586,
+                147.7916001446265
+              ],
+              "distal_net_turns": [
+                0.008679826137885038,
+                0.009722103390589688
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 3.3391683465589894
+            },
+            "proximal_five_50pct": {
+              "near_root_rate_rms_turns_per_s": [
+                157.99277614517715,
+                81.6641589951869
+              ],
+              "distal_net_turns": [
+                0.009967354517872593,
+                0.012208234718979624
+              ],
+              "distal_fraction_cancelled": [
+                0.0008144605602220523,
+                0.0
+              ],
+              "pair_length_um": 3.3397644439225966
+            },
+            "proximal_five": {
+              "near_root_rate_rms_turns_per_s": [
+                7.569509344953992,
+                5.690318650249384
+              ],
+              "distal_net_turns": [
+                0.015198027064755894,
+                0.018807388796176057
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 3.354615407238493
+            },
+            "all_spring_tangent": {
+              "near_root_rate_rms_turns_per_s": [
+                287.33248139409415,
+                204.93337733100586
+              ],
+              "distal_net_turns": [
+                0.006392432865996821,
+                0.006360053890210724
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 3.3415058892379017
+            }
+          },
+          "before_opening": {
+            "reference": {
+              "near_root_rate_rms_turns_per_s": [
+                281.25378585750485,
+                369.6598246342874
+              ],
+              "distal_net_turns": [
+                0.004024431215116996,
+                0.004197982918856499
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.03299327157005494
+              ],
+              "pair_length_um": 3.3638547942310253
+            },
+            "proximal_five_25pct": {
+              "near_root_rate_rms_turns_per_s": [
+                228.96344649421079,
+                288.36983277111784
+              ],
+              "distal_net_turns": [
+                0.0068415195195174455,
+                0.005503620885392836
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0006170186312920434
+              ],
+              "pair_length_um": 3.3693833121199854
+            },
+            "proximal_five_50pct": {
+              "near_root_rate_rms_turns_per_s": [
+                151.03531157416282,
+                184.84613250773333
+              ],
+              "distal_net_turns": [
+                0.009631688195460713,
+                0.006402094083830391
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 3.378287491047832
+            },
+            "proximal_five": {
+              "near_root_rate_rms_turns_per_s": [
+                6.885568291989104,
+                14.99992988370056
+              ],
+              "distal_net_turns": [
+                0.0162794314790842,
+                0.009859065010269681
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 3.3906781753663036
+            },
+            "all_spring_tangent": {
+              "near_root_rate_rms_turns_per_s": [
+                281.21374775657665,
+                369.04980086990423
+              ],
+              "distal_net_turns": [
+                0.004027738286907646,
+                0.004200905249235407
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.03257587479880786
+              ],
+              "pair_length_um": 3.363852311478621
+            }
+          },
+          "departure": {
+            "reference": {
+              "near_root_rate_rms_turns_per_s": [
+                211.68793862999638,
+                186.81421942928384
+              ],
+              "distal_net_turns": [
+                0.002157504017174885,
+                0.0023904729483128096
+              ],
+              "distal_fraction_cancelled": [
+                0.2910965618988032,
+                0.7320769364457727
+              ],
+              "pair_length_um": 2.9285230638030755
+            },
+            "proximal_five_25pct": {
+              "near_root_rate_rms_turns_per_s": [
+                172.1290148889928,
+                155.0418747375516
+              ],
+              "distal_net_turns": [
+                0.0016344043113460283,
+                0.00229902437528117
+              ],
+              "distal_fraction_cancelled": [
+                0.29021837266269745,
+                0.6759725938512171
+              ],
+              "pair_length_um": 2.938035341341044
+            },
+            "proximal_five_50pct": {
+              "near_root_rate_rms_turns_per_s": [
+                120.31710506217661,
+                122.645865361923
+              ],
+              "distal_net_turns": [
+                0.0014586193088937007,
+                0.003326055967025199
+              ],
+              "distal_fraction_cancelled": [
+                0.40647404321937786,
+                0.440430149731704
+              ],
+              "pair_length_um": 2.9531828272371126
+            },
+            "proximal_five": {
+              "near_root_rate_rms_turns_per_s": [
+                1.9963505765361786,
+                2.3186011437736034
+              ],
+              "distal_net_turns": [
+                0.003986817224885876,
+                0.0069850192717605735
+              ],
+              "distal_fraction_cancelled": [
+                0.0,
+                0.0
+              ],
+              "pair_length_um": 2.974671031517041
+            },
+            "all_spring_tangent": {
+              "near_root_rate_rms_turns_per_s": [
+                211.43873396589635,
+                186.6342956269095
+              ],
+              "distal_net_turns": [
+                0.0021616679682910983,
+                0.0023861654888051144
+              ],
+              "distal_fraction_cancelled": [
+                0.2940215857468146,
+                0.7325553447648109
+              ],
+              "pair_length_um": 2.928430515539849
+            }
+          }
+        }
+      }
+    ]
+  },
+  "native_short_screen": {
+    "job": "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_root_support_blend_bend025_012s_job.yaml",
+    "dry_run": "PASS",
+    "conditions": [
+      "nf03_g1_guard60_bend025_proximal_five_half",
+      "nf03_g1_guard60_bend025_proximal_five_full"
+    ],
+    "fixed_dt_s": 4e-06,
+    "duration_s": 0.12,
+    "comparison": "剛性0.025の既存根元3点と、5点への半分配分・全配分を同じ駆動で比較する。"
+  },
+  "artifacts": [
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/pair_oscillation_force_diagnosis/evidence.json",
+      "sha256": "673b2076ff42806482c7e24c28ff3e18fca0634b8442f8db7f88238da6b7405a"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/pair_oscillation_force_diagnosis/motor_conditioning.json",
+      "sha256": "d0272ebd6e733d5397398ffdc72f859ca3449ec8096ba08fdeb936212d6ffd24"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/pair_oscillation_motor_support_screen/evidence.json",
+      "sha256": "9d3db0514e9c0594f2e1ef4ced61536f74b278b103e73f683a1b884a61148b02"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/isolate_pair_oscillation_forces.py",
+      "sha256": "a937ba82dfc93e943d7b7b0743abaabe98404f73ee2ab19db44f88f03b5bcf9a"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/diagnose_motor_root_conditioning.py",
+      "sha256": "65c1518b2b95cdd0386f0ba113f3cf94209cf7c2ac3342a69728f55034143fe7"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/screen_pair_oscillation_motor_support.py",
+      "sha256": "4948a0297a011ca58bd9c794dc9ecf78a902fa7d9b92566fba24e53441ff4688"
+    },
+    {
+      "path": "outputs/2026-12-04/111512/issue263_reservation56_repair/root_support_blend_bend025_012s_dry_run.json",
+      "sha256": "2accc1dad3747dc2db2c20904704efd75350bdd0ae0b21564e1bcb596da271c0"
+    },
+    {
+      "path": "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_root_support_blend_bend025_012s_job.yaml",
+      "sha256": "a0a2e6cacf759aa1c97b56fbac99f01bec15a2377967e351724d6be746d4af2d"
+    }
+  ]
+}

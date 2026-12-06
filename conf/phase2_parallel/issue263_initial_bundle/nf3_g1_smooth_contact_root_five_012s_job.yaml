@@ -1,0 +1,17 @@
+schema_version: 1
+job_id: issue263_nf3_g1_smooth_contact_root_five_012s
+configs:
+- path: conf/phase2_multi_run/2010_hex_nf3_g1_smooth_contact_012s_issue263.yaml
+  overrides:
+  - 'sweep.axes.contact_candidate.values=[{guard_m: 6.0e-8, amplitude_over_T: 1.0}]'
+  - sweep.axes.contact_candidate.ids=[nf03_g1_smooth_guard60_root_five]
+  - 'sweep.axes.contact_candidate.labels=[60 nm / 1.0× / root five]'
+  - motor.segment_force_placement=root_five
+  - development_evaluation.expected_condition_count=1
+  - metadata.description=同じ公称トルクと菌体反力でべん毛の力の支持点だけを根元5点へ広げ、固定4 µsで120 msまで比較する。
+conditions:
+- nf03_g1_smooth_guard60_root_five
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "実測回転速度で調整した根元3点の40 ms再生を確認し、共通初期姿勢から比較する正式0.12秒の2条件を用意した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "40 msでは完全回転未観測。根元3点では菌体側端が後退し、菌体・べん毛の線分間距離は最小0.1644 µmだった。正式短期で持続性、接触、仕事収支を確認する。"
+  ],
+  "tests_reviewed": [
+    "根元曲げ項、既定の曲げ応答、設定値を確認する対象テスト112件。",
+    "並列job、sweep profile、cs10 qualification、Phase 2 qualificationの対象テスト83件。",
+    "公式Simulatorの1 ms軌道を局所計算と同一ステップ数で照合し、2条件の座標と根元ねじり状態、共通QC、設定manifestを確認した。",
+    "cs10のqualified worker設定でdry-runを実行し、条件別の出力と初期離隔を確認した。",
+    "保存座標と駆動を照合し、40 msまでの束長と材料回転、接触種別および仕事収支を再計算した。",
+    "git diff --check、Ruff check、Ruff format --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261203_001300_phase2_issue263_motor_placement_screen/evidence.json"
+  ],
+  "user_review_points": ["回転量をそろえた束長と、菌体側の接近を確認する。"],
+  "adr_required": false,
+  "adr_reason": "既存の駆動と設定可能な固定根元曲げをpendingの短期比較に使用し、Phase境界、canonical設定、共通QC、出力契約は変更しない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["cs10で0.12秒を並列検証し、窓別に束・回転・接触・仕事収支を確認する。"]
+}

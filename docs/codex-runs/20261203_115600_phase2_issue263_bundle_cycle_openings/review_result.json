@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "共通束解析に、緩和後の観測窓と完全回転ごとの成立時間および最長の開きを追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "予約56は待機中。候補の緩和後の束維持は2秒の保存軌道で判定する。"
+  ],
+  "tests_reviewed": [
+    "束と回転の対象テスト24件。保存間隔の違い、周期境界での切り分け、未解像周期の除外を確認。",
+    "旧3.5秒計算の31完全回転と非hexの2010対照の27完全回転を保存軌道から再解析。",
+    "非hexの2010対照の既存出力全項目と、60 nm補正の3位相120 msの判定を従来版に照合。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261203_115600_phase2_issue263_bundle_cycle_openings/evidence.json"],
+  "user_review_points": ["開きの継続時間の上下限と、周期不足を保留する判定。"],
+  "adr_required": false,
+  "adr_reason": "既存の束成立条件を周期ごとの診断にも適用する。モデル採択は別途判断する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約56の保存軌道が得られたら、3位相の緩和後の成立時間と周期ごとの開きを比較する。"]
+}

@@ -1,0 +1,324 @@
+{
+  "source_issue": 263,
+  "fixed_source": "fc6f4816e22466a8a3bf52c12bf91cf23c358b5b",
+  "absolute_start_us": 22272,
+  "absolute_end_us": 22528,
+  "scope": "Matched 256 us continuation versus immediate motor shutoff of the same loaded pose. No attribution of cycle-averaged propulsion.",
+  "results": [
+    {
+      "phase_deg": 0,
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "dt_us": 4,
+      "source_sha256": "96053b230e245747e827406911d78fc3d44dfadb943c5fe0c1e17d9ffe553497",
+      "branches": {
+        "on": {
+          "forward_nm": 0.005594608920712141,
+          "forward_saved_frame_nm": 0.005594608838126388,
+          "spin_deg": [
+            0.41206758542029276,
+            0.41436372619719125,
+            0.38615890913922524
+          ],
+          "delta_pca_width_nm": 0.4427586204000522,
+          "delta_screw_width_nm": 0.44508507097446026,
+          "end_pca_width_um": 0.28943032720892364,
+          "end_screw_width_um": 0.2909771919304124,
+          "first_pca_width_over_us": 22272,
+          "delta_U_J": 4.2046082839936246e-24,
+          "input_J": 5.275607699577612e-22,
+          "dissipation_J": 5.233565297853101e-22,
+          "energy_residual_ratio": 6.977614020444028e-07
+        },
+        "off": {
+          "forward_nm": 0.005533651510766845,
+          "forward_saved_frame_nm": 0.005533651738050115,
+          "spin_deg": [
+            -0.026444209349885332,
+            -0.023335525450793856,
+            -0.025367815379463504
+          ],
+          "delta_pca_width_nm": 0.049168366984819745,
+          "delta_screw_width_nm": 0.1095535724879304,
+          "end_pca_width_um": 0.2890367369555084,
+          "end_screw_width_um": 0.29064166043192585,
+          "first_pca_width_over_us": 22272,
+          "delta_U_J": -3.4205644686123163e-22,
+          "input_J": 0.0,
+          "dissipation_J": 3.424231876106864e-22,
+          "energy_residual_ratio": 0.0010721644126870213
+        }
+      },
+      "forward_on_minus_off_pm": 0.060957409945295964
+    },
+    {
+      "phase_deg": 0,
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "dt_us": 2,
+      "source_sha256": "96053b230e245747e827406911d78fc3d44dfadb943c5fe0c1e17d9ffe553497",
+      "branches": {
+        "on": {
+          "forward_nm": 0.005593707493390492,
+          "forward_saved_frame_nm": 0.005593707409785317,
+          "spin_deg": [
+            0.41206679503597904,
+            0.41436328848982096,
+            0.3861584216821866
+          ],
+          "delta_pca_width_nm": 0.44276556993971816,
+          "delta_screw_width_nm": 0.4450915558115165,
+          "end_pca_width_um": 0.2894303341584633,
+          "end_screw_width_um": 0.29097719841524944,
+          "first_pca_width_over_us": 22272,
+          "delta_U_J": 4.204381515391883e-24,
+          "input_J": 5.27559905959679e-22,
+          "dissipation_J": 5.233557084052606e-22,
+          "energy_residual_ratio": 3.487015814405237e-07
+        },
+        "off": {
+          "forward_nm": 0.005535679694742346,
+          "forward_saved_frame_nm": 0.005535679923727801,
+          "spin_deg": [
+            -0.026438294564921236,
+            -0.023328569856382084,
+            -0.025361820391139
+          ],
+          "delta_pca_width_nm": 0.04913956198648872,
+          "delta_screw_width_nm": 0.10952714772688443,
+          "end_pca_width_um": 0.2890367081505101,
+          "end_screw_width_um": 0.2906416340071648,
+          "first_pca_width_over_us": 22272,
+          "delta_U_J": -3.4190377638417125e-22,
+          "input_J": 0.0,
+          "dissipation_J": 3.4208689974525387e-22,
+          "energy_residual_ratio": 0.0005355991180303882
+        }
+      },
+      "forward_on_minus_off_pm": 0.058027798648146306
+    },
+    {
+      "phase_deg": 0,
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "dt_us": 1,
+      "source_sha256": "96053b230e245747e827406911d78fc3d44dfadb943c5fe0c1e17d9ffe553497",
+      "branches": {
+        "on": {
+          "forward_nm": 0.0055932500119032676,
+          "forward_saved_frame_nm": 0.005593249927879365,
+          "spin_deg": [
+            0.41206640048838944,
+            0.41436306946654056,
+            0.3861581779019462
+          ],
+          "delta_pca_width_nm": 0.4427690431157427,
+          "delta_screw_width_nm": 0.44509479742105285,
+          "end_pca_width_um": 0.28943033763163933,
+          "end_screw_width_um": 0.290977201656859,
+          "first_pca_width_over_us": 22272,
+          "delta_U_J": 4.204266622392349e-24,
+          "input_J": 5.275594747084563e-22,
+          "dissipation_J": 5.233553000443374e-22,
+          "energy_residual_ratio": 1.7430882743684616e-07
+        },
+        "off": {
+          "forward_nm": 0.005536692966845054,
+          "forward_saved_frame_nm": 0.0055366931961236725,
+          "spin_deg": [
+            -0.026435339949490398,
+            -0.023325097229474796,
+            -0.0253588260347343
+          ],
+          "delta_pca_width_nm": 0.0491252002555731,
+          "delta_screw_width_nm": 0.1095139346756202,
+          "end_pca_width_um": 0.28903669378877916,
+          "end_screw_width_um": 0.29064162079411354,
+          "first_pca_width_over_us": 22272,
+          "delta_U_J": -3.418275347927284e-22,
+          "input_J": 0.0,
+          "dissipation_J": 3.4191903485689137e-22,
+          "energy_residual_ratio": 0.00026767903357588003
+        }
+      },
+      "forward_on_minus_off_pm": 0.05655704505821372
+    },
+    {
+      "phase_deg": -5,
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "dt_us": 4,
+      "source_sha256": "3f500d4e70ca35c70f06bd407a8c0664d3a86554e789de0750ea1349562b1c95",
+      "branches": {
+        "on": {
+          "forward_nm": 0.009031058381751937,
+          "forward_saved_frame_nm": 0.00903105830442707,
+          "spin_deg": [
+            0.41199104554304067,
+            0.41562831918159654,
+            0.3871158655974838
+          ],
+          "delta_pca_width_nm": 0.4231156254976831,
+          "delta_screw_width_nm": 0.4316711084342284,
+          "end_pca_width_um": 0.286893739501967,
+          "end_screw_width_um": 0.2902976750630061,
+          "first_pca_width_over_us": 22336,
+          "delta_U_J": 4.176116075272023e-24,
+          "input_J": 5.286295268032644e-22,
+          "dissipation_J": 5.244537039079954e-22,
+          "energy_residual_ratio": 5.546039108738322e-07
+        },
+        "off": {
+          "forward_nm": 0.007432557133745354,
+          "forward_saved_frame_nm": 0.0074325573546002,
+          "spin_deg": [
+            -0.026408803478934175,
+            -0.023138492701963203,
+            -0.025081009810171077
+          ],
+          "delta_pca_width_nm": 0.04352976876087489,
+          "delta_screw_width_nm": 0.10615338020908416,
+          "end_pca_width_um": 0.2865141536452302,
+          "end_screw_width_um": 0.28997215733478093,
+          "first_pca_width_over_us": null,
+          "delta_U_J": -3.41668772738323e-22,
+          "input_J": 0.0,
+          "dissipation_J": 3.420358264037541e-22,
+          "energy_residual_ratio": 0.0010742967889319744
+        }
+      },
+      "forward_on_minus_off_pm": 1.5985012480065828
+    },
+    {
+      "phase_deg": -5,
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "dt_us": 2,
+      "source_sha256": "3f500d4e70ca35c70f06bd407a8c0664d3a86554e789de0750ea1349562b1c95",
+      "branches": {
+        "on": {
+          "forward_nm": 0.009030209601777065,
+          "forward_saved_frame_nm": 0.009030209523567482,
+          "spin_deg": [
+            0.41199026666379157,
+            0.4156279126064228,
+            0.3871154060108839
+          ],
+          "delta_pca_width_nm": 0.423122606395987,
+          "delta_screw_width_nm": 0.43167746074773694,
+          "end_pca_width_um": 0.2868937464828653,
+          "end_screw_width_um": 0.2902976814153196,
+          "first_pca_width_over_us": 22336,
+          "delta_U_J": 4.1759462044852084e-24,
+          "input_J": 5.2862867655095465e-22,
+          "dissipation_J": 5.244528768477064e-22,
+          "energy_residual_ratio": 2.771344868129926e-07
+        },
+        "off": {
+          "forward_nm": 0.007433358115627801,
+          "forward_saved_frame_nm": 0.0074333583380450565,
+          "spin_deg": [
+            -0.026402848938036183,
+            -0.023131499098555774,
+            -0.025074987709467086
+          ],
+          "delta_pca_width_nm": 0.04350171095135469,
+          "delta_screw_width_nm": 0.10612806470694514,
+          "end_pca_width_um": 0.2865141255874207,
+          "end_screw_width_um": 0.2899721320192788,
+          "first_pca_width_over_us": null,
+          "delta_U_J": -3.415160771560831e-22,
+          "input_J": 0.0,
+          "dissipation_J": 3.4169935607963784e-22,
+          "energy_residual_ratio": 0.0005366626516707077
+        }
+      },
+      "forward_on_minus_off_pm": 1.596851486149264
+    },
+    {
+      "phase_deg": 5,
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "dt_us": 4,
+      "source_sha256": "ae458ad30610320151a447f54b9a7a40d55e7506f1a128542cff7c6a86e93a47",
+      "branches": {
+        "on": {
+          "forward_nm": 0.0021461241114214998,
+          "forward_saved_frame_nm": 0.002146124018472144,
+          "spin_deg": [
+            0.411528100136585,
+            0.41227891855297094,
+            0.38446707584637785
+          ],
+          "delta_pca_width_nm": 0.4601208703415849,
+          "delta_screw_width_nm": 0.458198617421246,
+          "end_pca_width_um": 0.2920774549674353,
+          "end_screw_width_um": 0.2917254724665547,
+          "first_pca_width_over_us": 22272,
+          "delta_U_J": 4.340555726491849e-24,
+          "input_J": 5.256034407616603e-22,
+          "dissipation_J": 5.212633264711775e-22,
+          "energy_residual_ratio": 8.398651431058223e-07
+        },
+        "off": {
+          "forward_nm": 0.0035491959721439333,
+          "forward_saved_frame_nm": 0.003549196203701184,
+          "spin_deg": [
+            -0.026932991487711486,
+            -0.024135720653180478,
+            -0.026190319191938125
+          ],
+          "delta_pca_width_nm": 0.055017305810312056,
+          "delta_screw_width_nm": 0.11263654753734809,
+          "end_pca_width_um": 0.29167235140290404,
+          "end_screw_width_um": 0.2913799103966708,
+          "first_pca_width_over_us": 22272,
+          "delta_U_J": -3.4296858282391127e-22,
+          "input_J": 0.0,
+          "dissipation_J": 3.4333538004293414e-22,
+          "energy_residual_ratio": 0.0010694776063823687
+        }
+      },
+      "forward_on_minus_off_pm": -1.4030718607224335
+    },
+    {
+      "phase_deg": 5,
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "dt_us": 2,
+      "source_sha256": "ae458ad30610320151a447f54b9a7a40d55e7506f1a128542cff7c6a86e93a47",
+      "branches": {
+        "on": {
+          "forward_nm": 0.0021452313514696885,
+          "forward_saved_frame_nm": 0.002145231257849911,
+          "spin_deg": [
+            0.41152729986935577,
+            0.41227845761085863,
+            0.3844665662549704
+          ],
+          "delta_pca_width_nm": 0.460127806911903,
+          "delta_screw_width_nm": 0.4582051844110868,
+          "end_pca_width_um": 0.29207746190400563,
+          "end_screw_width_um": 0.29172547903354457,
+          "first_pca_width_over_us": 22272,
+          "delta_U_J": 4.340257446945934e-24,
+          "input_J": 5.256025690230659e-22,
+          "dissipation_J": 5.212625321919546e-22,
+          "energy_residual_ratio": 4.197388819368332e-07
+        },
+        "off": {
+          "forward_nm": 0.0035524736296558435,
+          "forward_saved_frame_nm": 0.0035524738631128516,
+          "spin_deg": [
+            -0.026927024801395364,
+            -0.024128664628706293,
+            -0.026184255701315346
+          ],
+          "delta_pca_width_nm": 0.05498807816928242,
+          "delta_screw_width_nm": 0.1126104935472716,
+          "end_pca_width_um": 0.291672322175263,
+          "end_screw_width_um": 0.29137988434268075,
+          "first_pca_width_over_us": 22272,
+          "delta_U_J": -3.4281579683437787e-22,
+          "input_J": 0.0,
+          "dissipation_J": 3.4299894904112066e-22,
+          "energy_residual_ratio": 0.0005342583639203823
+        }
+      },
+      "forward_on_minus_off_pm": -1.407242278186155
+    }
+  ]
+}

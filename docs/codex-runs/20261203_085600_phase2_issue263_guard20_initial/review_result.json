@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "20 nmを初期姿勢から32 msまで検証し、0°と±5°の固定1 µs・0.12秒の並列実行計画を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "32 msで最遅鎖は0.173周。正式な0.12秒の摂動比較と緩和後の周期、1秒への移行は保留。"
+  ],
+  "tests_reviewed": [
+    "同じ初期座標とモーター状態からの20 nmの32,000ステップ、共通QCと全801保存姿勢。",
+    "10 nmとの各8 ms区間の束、幅、離隔、軸変位、回転、チェックサムの比較。",
+    "0°・±5°の初期モデル、120,000ステップ×3と別々の出力先、cs10_qualifiedで3ワーカーのdry-run。",
+    "並列ジョブ・スイープ・cs10 qualification・Phase 2 qualificationの対象84テスト、JSON、SHA-256と差分チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_085600_phase2_issue263_guard20_initial/evidence.json"
+  ],
+  "user_review_points": [
+    "32 msの幅余裕、最小束長、0°と±5°の初期姿勢・実行条件。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存のモデルと出力契約を使ったパラメータの比較と実行設定である。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "20 nmの初期姿勢からの軌道を64 msまで続行する。",
+    "0°・±5°の固定1 µsの0.12秒比較を固定版で行い、緩和後の周期・摂動検証の候補を絞る。"
+  ]
+}

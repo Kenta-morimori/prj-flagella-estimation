@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約52の完走1条件と途中停止1条件を照合し、予約51と同じ後方束・回転指標で検証した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "0.12秒の保存軌道では緩和後の完全周期を観測できなかった。",
+    "ねじりありの区間は109 msまでの保存姿勢から評価し、109.704 msの数値停止記録と区別した。"
+  ],
+  "tests_reviewed": [
+    "固定commit、完走と途中停止の保存物を転送前後のSHA-256で照合。",
+    "完走条件が共通QC合格。固定視点3D・2D各41フレームの開始・60 ms・120 msを視認。",
+    "完走条件の全体と各40 msの仕事収支を保存座標、散逸、入力から再計算。",
+    "ねじりありの109.708 msへの停止を固定版で再現し、4～0.25 µsを照合。",
+    "駆動の有無と4/2 µs刻みの12姿勢および鎖別の境界寄与を検算した。",
+    "120 msから静的に再構成した2姿勢の近位リンク長、全実行時離隔、4/2 µs刻みの分岐を独立に照合した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/phase2/figures/issue263_posterior_bundle_overlap.png"
+  ],
+  "user_review_points": ["後方の連続長、菌体側端の移動、周期不足、次の静的検算の根拠を確認する。"],
+  "adr_required": false,
+  "adr_reason": "既存の固定版と保存軌道の比較で、物理モデル、時間積分、選定基準を変更していない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["付着点、リンク長、離隔を保ち、幅に余裕のある姿勢で近位部の弾性緩和と短時間応答を比較する。"]
+}

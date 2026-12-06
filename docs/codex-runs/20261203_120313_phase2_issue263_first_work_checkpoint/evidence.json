@@ -1,0 +1,474 @@
+{
+  "source_issue": 263,
+  "scope": "Read-only replay of four completed trajectories under reservation 56's saved sampling and heartbeat.",
+  "reservation_id": 56,
+  "reservation_fixed_commit": "d2e39bfd697f3f83ca0a6a93d35f3823ef734ed0",
+  "reservation_job_sha256": "a60bab33335ad90bdb748b5c6489cefd9a73348a51be65964995bf6cb1009705",
+  "dt_us": 4,
+  "archive_sample_us": 200,
+  "heartbeat_us": 10000,
+  "calculation_window_us": 1000,
+  "cases": {
+    "60nm_zero": {
+      "positive_trajectory": true,
+      "source_snapshot_sha256": {
+        "archive": "9a4a0779bc9e98e17f6ece868a1f92c16fb7190b4d655f24208eea36ed50863a",
+        "rotation": "57735dd3de5371e463f9b33a1606655f8bd7bc93a3635ad68c28885a68066187"
+      },
+      "simulated_cadence_200us_sha256": {
+        "archive": "f7025ef68c0af201b8c9820258057d00f5e5b61b5a43274833e467335fe180b3",
+        "rotation": "1ac00107f5e298d3576c3b61fe45bdc664bd8990a6f11bcb9fab48191fa7cbda"
+      },
+      "comparable_1ms_windows": 120,
+      "max_1ms_error": 2.220446049250313e-16,
+      "maximum_work_defect_1ms": {
+        "start_us": 6000,
+        "end_us": 7000,
+        "work_defect_ratio": 0.0013697200833104085,
+        "gross_work_J": 3.69328632715982e-18,
+        "status": "measured"
+      },
+      "maximum_work_defect_10ms": {
+        "start_us": 0,
+        "end_us": 10000,
+        "work_defect_ratio": 0.001010182155793138,
+        "gross_work_J": 1.7323040417200573e-17,
+        "status": "measured"
+      },
+      "diagnosed_1ms_windows": {
+        "7000": {
+          "start_us": 6000,
+          "end_us": 7000,
+          "work_defect_ratio": 0.0013697200833104085,
+          "gross_work_J": 3.69328632715982e-18,
+          "status": "measured"
+        },
+        "96000": {
+          "start_us": 95000,
+          "end_us": 96000,
+          "work_defect_ratio": 0.00047679254285059024,
+          "gross_work_J": 3.3041803270026764e-18,
+          "status": "measured"
+        },
+        "113000": {
+          "start_us": 112000,
+          "end_us": 113000,
+          "work_defect_ratio": 0.0004864271061575028,
+          "gross_work_J": 3.126789581188075e-18,
+          "status": "measured"
+        }
+      },
+      "asynchronous_checkpoint": {
+        "valid_through_us": 10000,
+        "comparable_window_count": 10,
+        "window_count": 10,
+        "rotation_tail_bytes_discarded": 17,
+        "largest_absolute_window": {
+          "start_us": 6000,
+          "end_us": 7000,
+          "work_defect_ratio": 0.0013697200833104085,
+          "gross_work_J": 3.69328632715982e-18,
+          "status": "measured"
+        },
+        "test_missing_endpoint_window_ends_us": [
+          6000,
+          7000
+        ]
+      },
+      "initial_passive_energy_J": 1.3647201215686177e-47,
+      "cumulative_loss_lower_bound": {
+        "status": "threshold_not_proven",
+        "sample_count": 601,
+        "eligible_sample_count": 600,
+        "initial_potential_upper_J": 1e-30,
+        "minimum_abs_work_J": 1e-31,
+        "maximum_defect_ratio": 0.1,
+        "diagnostics_sha256": "1ac00107f5e298d3576c3b61fe45bdc664bd8990a6f11bcb9fab48191fa7cbda",
+        "first_breach": null,
+        "latest_sample": {
+          "t_s": 0.12000000000007624,
+          "signed_motor_work_J": 3.8979180291370577e-16,
+          "absolute_motor_work_J": 3.8979180291370577e-16,
+          "dissipation_J": 3.8995394394619073e-16,
+          "defect_ratio_lower_bound": 0.0004159682971062171
+        }
+      },
+      "verified_source_relative_paths": {
+        "archive": "guard60_spring_tangent_phase_mac120/children/001_nf03_g1_guard60_slot2_zero/run/nf03_g1_guard60_slot2_zero/state_archive.npz",
+        "rotation": "guard60_spring_tangent_phase_mac120/children/001_nf03_g1_guard60_slot2_zero/run/nf03_g1_guard60_slot2_zero/rotation_diagnostics.csv"
+      }
+    },
+    "60nm_minus5": {
+      "positive_trajectory": true,
+      "source_snapshot_sha256": {
+        "archive": "23ecbc88dff515f99907a47e68d2ac1516c61af3a89e4421fc06a200d501e28d",
+        "rotation": "d36c3d7262854bed03ab544ebf4e7fa549299b2c06c989981b122a97a409a33c"
+      },
+      "simulated_cadence_200us_sha256": {
+        "archive": "2c583e4326840d01f1cedc8d8ae8e340a7ba1bb983bcc6203ed375fa52dbd75d",
+        "rotation": "056bbcf0af1a8c0cb9c36b446a9bd1d4008a2cb9daaa9cd1030bb797422aa831"
+      },
+      "comparable_1ms_windows": 120,
+      "max_1ms_error": 2.2144829373016428e-16,
+      "maximum_work_defect_1ms": {
+        "start_us": 6000,
+        "end_us": 7000,
+        "work_defect_ratio": 0.0013752006267754885,
+        "gross_work_J": 3.747754205327945e-18,
+        "status": "measured"
+      },
+      "maximum_work_defect_10ms": {
+        "start_us": 0,
+        "end_us": 10000,
+        "work_defect_ratio": 0.0010104152783789546,
+        "gross_work_J": 1.755283252584072e-17,
+        "status": "measured"
+      },
+      "diagnosed_1ms_windows": {
+        "7000": {
+          "start_us": 6000,
+          "end_us": 7000,
+          "work_defect_ratio": 0.0013752006267754885,
+          "gross_work_J": 3.747754205327945e-18,
+          "status": "measured"
+        },
+        "96000": {
+          "start_us": 95000,
+          "end_us": 96000,
+          "work_defect_ratio": 0.0004934526522542386,
+          "gross_work_J": 3.3001019976310465e-18,
+          "status": "measured"
+        },
+        "113000": {
+          "start_us": 112000,
+          "end_us": 113000,
+          "work_defect_ratio": 0.0004908164567198575,
+          "gross_work_J": 3.116090734011262e-18,
+          "status": "measured"
+        }
+      },
+      "asynchronous_checkpoint": {
+        "valid_through_us": 10000,
+        "comparable_window_count": 10,
+        "window_count": 10,
+        "rotation_tail_bytes_discarded": 17,
+        "largest_absolute_window": {
+          "start_us": 6000,
+          "end_us": 7000,
+          "work_defect_ratio": 0.0013752006267754885,
+          "gross_work_J": 3.747754205327945e-18,
+          "status": "measured"
+        },
+        "test_missing_endpoint_window_ends_us": [
+          6000,
+          7000
+        ]
+      },
+      "initial_passive_energy_J": 8.204118906888579e-24,
+      "cumulative_loss_lower_bound": {
+        "status": "threshold_not_proven",
+        "sample_count": 601,
+        "eligible_sample_count": 600,
+        "initial_potential_upper_J": 1e-23,
+        "minimum_abs_work_J": 1e-31,
+        "maximum_defect_ratio": 0.1,
+        "diagnostics_sha256": "056bbcf0af1a8c0cb9c36b446a9bd1d4008a2cb9daaa9cd1030bb797422aa831",
+        "first_breach": null,
+        "latest_sample": {
+          "t_s": 0.12000000000007624,
+          "signed_motor_work_J": 3.8977652708832074e-16,
+          "absolute_motor_work_J": 3.8977652708832074e-16,
+          "dissipation_J": 3.8993957002001923e-16,
+          "defect_ratio_lower_bound": 0.000418272831656563
+        }
+      },
+      "verified_source_relative_paths": {
+        "archive": "guard60_spring_tangent_phase_mac120/children/002_nf03_g1_guard60_slot2_minus5/run/nf03_g1_guard60_slot2_minus5/state_archive.npz",
+        "rotation": "guard60_spring_tangent_phase_mac120/children/002_nf03_g1_guard60_slot2_minus5/run/nf03_g1_guard60_slot2_minus5/rotation_diagnostics.csv"
+      }
+    },
+    "60nm_plus5": {
+      "positive_trajectory": true,
+      "source_snapshot_sha256": {
+        "archive": "48c4fa85d8225314c50d53159dbd81cd59d514c424e9071cb4ac4e4baecf9f00",
+        "rotation": "3868e55ee08cb29dfb3960d36937f977f05dde9a74780ba4dcd0497a9f226e45"
+      },
+      "simulated_cadence_200us_sha256": {
+        "archive": "1fb37ec1be73b16e2bad0e853d7c30ca7286b0220d3b596521f083c30fcc1bce",
+        "rotation": "2ea877db2755a6cd09c3306f0b66f1e47ac4cda44ee960faea1f15afa71c722e"
+      },
+      "comparable_1ms_windows": 120,
+      "max_1ms_error": 4.509196835367213e-16,
+      "maximum_work_defect_1ms": {
+        "start_us": 6000,
+        "end_us": 7000,
+        "work_defect_ratio": 0.0014400920105668703,
+        "gross_work_J": 3.6278078959928874e-18,
+        "status": "measured"
+      },
+      "maximum_work_defect_10ms": {
+        "start_us": 0,
+        "end_us": 10000,
+        "work_defect_ratio": 0.0010210030863265563,
+        "gross_work_J": 1.694311545634971e-17,
+        "status": "measured"
+      },
+      "diagnosed_1ms_windows": {
+        "7000": {
+          "start_us": 6000,
+          "end_us": 7000,
+          "work_defect_ratio": 0.0014400920105668703,
+          "gross_work_J": 3.6278078959928874e-18,
+          "status": "measured"
+        },
+        "96000": {
+          "start_us": 95000,
+          "end_us": 96000,
+          "work_defect_ratio": 0.0004727728707906627,
+          "gross_work_J": 3.3072972592636548e-18,
+          "status": "measured"
+        },
+        "113000": {
+          "start_us": 112000,
+          "end_us": 113000,
+          "work_defect_ratio": 0.0004918094457079074,
+          "gross_work_J": 3.134205672525562e-18,
+          "status": "measured"
+        }
+      },
+      "asynchronous_checkpoint": {
+        "valid_through_us": 10000,
+        "comparable_window_count": 10,
+        "window_count": 10,
+        "rotation_tail_bytes_discarded": 17,
+        "largest_absolute_window": {
+          "start_us": 6000,
+          "end_us": 7000,
+          "work_defect_ratio": 0.0014400920105668703,
+          "gross_work_J": 3.6278078959928874e-18,
+          "status": "measured"
+        },
+        "test_missing_endpoint_window_ends_us": [
+          6000,
+          7000
+        ]
+      },
+      "initial_passive_energy_J": 7.665693136435181e-24,
+      "cumulative_loss_lower_bound": {
+        "status": "threshold_not_proven",
+        "sample_count": 601,
+        "eligible_sample_count": 600,
+        "initial_potential_upper_J": 1e-23,
+        "minimum_abs_work_J": 1e-31,
+        "maximum_defect_ratio": 0.1,
+        "diagnostics_sha256": "2ea877db2755a6cd09c3306f0b66f1e47ac4cda44ee960faea1f15afa71c722e",
+        "first_breach": null,
+        "latest_sample": {
+          "t_s": 0.12000000000007624,
+          "signed_motor_work_J": 3.898577383652647e-16,
+          "absolute_motor_work_J": 3.898577383652647e-16,
+          "dissipation_J": 3.900195945961616e-16,
+          "defect_ratio_lower_bound": 0.0004151417683166723
+        }
+      },
+      "verified_source_relative_paths": {
+        "archive": "guard60_spring_tangent_phase_mac120/children/003_nf03_g1_guard60_slot2_plus5/run/nf03_g1_guard60_slot2_plus5/state_archive.npz",
+        "rotation": "guard60_spring_tangent_phase_mac120/children/003_nf03_g1_guard60_slot2_plus5/run/nf03_g1_guard60_slot2_plus5/rotation_diagnostics.csv"
+      }
+    },
+    "20nm_plus5": {
+      "positive_trajectory": false,
+      "source_snapshot_sha256": {
+        "archive": "2458d8b51405cba24077b31628470f2cffca08cd76e90e31a2bfcd47bc6b3b40",
+        "rotation": "94f306dc934814fd1c7c8385726a6794d0be34b33d50f1b8aac3b7d29cf90727"
+      },
+      "simulated_cadence_200us_sha256": {
+        "archive": "fc07a553e491d4e21ae1102ceb81de4e2dd0b8b4e70474f320408844bca830da",
+        "rotation": "1f7f0ff5c3553933c9cee0f7e1501f382ae23d3dbd32b504864cccb19c258742"
+      },
+      "comparable_1ms_windows": 120,
+      "max_1ms_error": 2.2215302514227986e-16,
+      "maximum_work_defect_1ms": {
+        "start_us": 6000,
+        "end_us": 7000,
+        "work_defect_ratio": 0.11994431803349899,
+        "gross_work_J": 6.750211707567772e-18,
+        "status": "measured"
+      },
+      "maximum_work_defect_10ms": {
+        "start_us": 0,
+        "end_us": 10000,
+        "work_defect_ratio": 0.03982237945092208,
+        "gross_work_J": 2.0670765881514957e-17,
+        "status": "measured"
+      },
+      "diagnosed_1ms_windows": {
+        "7000": {
+          "start_us": 6000,
+          "end_us": 7000,
+          "work_defect_ratio": 0.11994431803349899,
+          "gross_work_J": 6.750211707567772e-18,
+          "status": "measured"
+        },
+        "96000": {
+          "start_us": 95000,
+          "end_us": 96000,
+          "work_defect_ratio": 0.0005982864390556667,
+          "gross_work_J": 3.568531412317001e-18,
+          "status": "measured"
+        },
+        "113000": {
+          "start_us": 112000,
+          "end_us": 113000,
+          "work_defect_ratio": 0.0005905735108595437,
+          "gross_work_J": 3.454009490071145e-18,
+          "status": "measured"
+        }
+      },
+      "asynchronous_checkpoint": {
+        "valid_through_us": 10000,
+        "comparable_window_count": 10,
+        "window_count": 10,
+        "rotation_tail_bytes_discarded": 17,
+        "largest_absolute_window": {
+          "start_us": 6000,
+          "end_us": 7000,
+          "work_defect_ratio": 0.11994431803349899,
+          "gross_work_J": 6.750211707567772e-18,
+          "status": "measured"
+        },
+        "test_missing_endpoint_window_ends_us": [
+          6000,
+          7000
+        ]
+      },
+      "initial_passive_energy_J": 7.665693136435181e-24,
+      "cumulative_loss_lower_bound": {
+        "status": "threshold_not_proven",
+        "sample_count": 601,
+        "eligible_sample_count": 600,
+        "initial_potential_upper_J": 1e-23,
+        "minimum_abs_work_J": 1e-31,
+        "maximum_defect_ratio": 0.1,
+        "diagnostics_sha256": "1f7f0ff5c3553933c9cee0f7e1501f382ae23d3dbd32b504864cccb19c258742",
+        "first_breach": null,
+        "latest_sample": {
+          "t_s": 0.12000000000007624,
+          "signed_motor_work_J": 4.2344577929008226e-16,
+          "absolute_motor_work_J": 4.2344577929008226e-16,
+          "dissipation_J": 4.244661581147286e-16,
+          "defect_ratio_lower_bound": 0.0024096799981263945
+        }
+      },
+      "verified_source_relative_paths": {
+        "archive": "guard20_spring_tangent_phase_mac120_fixed/campaign/conditions/nf03_g1_guard20_slot2_plus5/state_archive.npz",
+        "rotation": "guard20_spring_tangent_phase_mac120_fixed/campaign/conditions/nf03_g1_guard20_slot2_plus5/rotation_diagnostics.csv"
+      }
+    }
+  },
+  "first_checkpoint_fixture": {
+    "commit": "6b1561ca20168e8958c4b6afc9b74fbc48dd856e",
+    "condition": "nf03_g1_guard60_slot2_plus5",
+    "source_sha256": {
+      "state_archive.partial.npz": "ee69feadddbb99b8bc08e052d556dc177615f54fe45727143eb3cbfa0efc3cc1",
+      "rotation_diagnostics.csv": "ceecd48a625d48b41c091a945a06aa7b4173173f5c6f3ad3273443d51d3cd6ba",
+      "progress.json": "9fd24a9068786cf2a17f9aa2e2428c67b8085267630e2df596eebfb82a811082",
+      "job_manifest.json": "13d1d40170bba6c89b6ae6c01527238ff8c9e2dcdc34e4a4603ff6fe6a677003"
+    },
+    "valid_through_us": 10000,
+    "comparable_window_count": 10,
+    "window_count": 10,
+    "missing_windows": [],
+    "largest_absolute_window": {
+      "start_us": 6000,
+      "end_us": 7000,
+      "work_defect_ratio": 0.0014400920105668703,
+      "gross_work_J": 3.6278078959928874e-18,
+      "status": "measured"
+    },
+    "rotation_tail_bytes_discarded": 17,
+    "sha256": {
+      "archive": "ee69feadddbb99b8bc08e052d556dc177615f54fe45727143eb3cbfa0efc3cc1",
+      "rotation": "ceecd48a625d48b41c091a945a06aa7b4173173f5c6f3ad3273443d51d3cd6ba"
+    },
+    "windows": [
+      {
+        "start_us": 0,
+        "end_us": 1000,
+        "work_defect_ratio": 0.0003301388885564783,
+        "gross_work_J": 2.6207705309249615e-19,
+        "status": "measured"
+      },
+      {
+        "start_us": 1000,
+        "end_us": 2000,
+        "work_defect_ratio": 0.0003666872218939226,
+        "gross_work_J": 1.2615287740687802e-19,
+        "status": "measured"
+      },
+      {
+        "start_us": 2000,
+        "end_us": 3000,
+        "work_defect_ratio": 0.0004191320951040963,
+        "gross_work_J": 1.0677803604286239e-19,
+        "status": "measured"
+      },
+      {
+        "start_us": 3000,
+        "end_us": 4000,
+        "work_defect_ratio": 0.0008623310769253612,
+        "gross_work_J": 4.1991821329963837e-19,
+        "status": "measured"
+      },
+      {
+        "start_us": 4000,
+        "end_us": 5000,
+        "work_defect_ratio": 0.0006653673990775321,
+        "gross_work_J": 8.33844444785202e-19,
+        "status": "measured"
+      },
+      {
+        "start_us": 5000,
+        "end_us": 6000,
+        "work_defect_ratio": 0.0011560225422618264,
+        "gross_work_J": 1.3328256347898547e-18,
+        "status": "measured"
+      },
+      {
+        "start_us": 6000,
+        "end_us": 7000,
+        "work_defect_ratio": 0.0014400920105668703,
+        "gross_work_J": 3.6278078959928874e-18,
+        "status": "measured"
+      },
+      {
+        "start_us": 7000,
+        "end_us": 8000,
+        "work_defect_ratio": 0.0010276842586007735,
+        "gross_work_J": 2.9640550620149503e-18,
+        "status": "measured"
+      },
+      {
+        "start_us": 8000,
+        "end_us": 9000,
+        "work_defect_ratio": 0.000905477103158136,
+        "gross_work_J": 3.514785308478213e-18,
+        "status": "measured"
+      },
+      {
+        "start_us": 9000,
+        "end_us": 10000,
+        "work_defect_ratio": 0.000855074176153841,
+        "gross_work_J": 3.754870930446729e-18,
+        "status": "measured"
+      }
+    ]
+  },
+  "incorrect_digest_rejected": true,
+  "incorrect_commit_rejected": true,
+  "local_artifact_sha256": {
+    "outputs/2026-12-03/120313/issue263_work_checkpoint_rehearsal/check_checkpoint_work.py": "dd80b882b9113b1112ce42e131789ef15e7c64a84f9ca9fd9ad007eaf10155ac",
+    "outputs/2026-12-03/120313/issue263_work_checkpoint_rehearsal/read_verified_checkpoint.py": "90e53fcb0345643f5eb055270aa660d166de0d718059b4b2b38be1251bfbdccb",
+    "outputs/2026-12-03/120313/issue263_work_checkpoint_rehearsal/verified_first_checkpoint.json": "f47c76473758ebc0c8042312f82166ef881c73f970dfed85e8b55f67e633e013"
+  }
+}

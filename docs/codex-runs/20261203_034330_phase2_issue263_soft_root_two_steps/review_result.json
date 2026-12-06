@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "剛性0.05を共通の初期姿勢から1 µsと2 µsで40 msまで比較し、菌体側で短くなる傾向を両刻みで確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "最遅鎖が約0.25周のため、完全回転と90%の基準判定は保留。",
+    "初期位相±5°と後続区間での回復は未検証。"
+  ],
+  "tests_reviewed": [
+    "両刻みの共通QC、40 µs間隔の1,001姿勢、仕事収支、manifestのSHA-256。",
+    "途中再開の座標と位相の一致、26 µsの保存間隔外の位相を再生しモーター状態と最大座標差を照合した。",
+    "束長、両端の位置、上限超過時刻、窓別の鎖間距離・相対位相・符号付き変位、JSON構文。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_034330_phase2_issue263_soft_root_two_steps/evidence.json"
+  ],
+  "user_review_points": [
+    "両刻みの束長と菌体側端の推移、および完全回転を保留したこと。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存候補の時間刻みの検証記録。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "旧候補の束長が最短となった62 msをまたぐ保存区間で、剛性0.05の回復の有無を調べる。"
+  ]
+}

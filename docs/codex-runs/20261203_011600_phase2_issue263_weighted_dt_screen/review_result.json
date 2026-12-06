@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "固定重みが横トルクを増幅した箇所を照合し、力腕で重み付けする根元3点の24 ms結果から40 msの刻み比較を用意した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "24 msの形状は601保存点で暫定基準内。周期は未観測で、同じ回転量での束長は予約53より短い。"
+  ],
+  "tests_reviewed": [
+    "予約53の保存点から横トルクの最大近傍を再現し、線分・力腕・横トルクを特定した。",
+    "同じ95 msの保存点から力腕を重み付けして4、2、1 µsで1 ms再計算し、仕事収支を照合した。",
+    "2 µs・24 msの正式実装の入口試験で共通QC、保存軌道のSHA、601保存点、材料回転、仕事収支を確認した。",
+    "2 µsと1 µsの40 msについてMac dry-runで2 workers、条件別出力、初期離隔、20,000・40,000ステップを確認した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261203_011600_phase2_issue263_weighted_dt_screen/evidence.json"
+  ],
+  "user_review_points": ["仕事収支の改善と、同じ回転量での束長を確認する。"],
+  "adr_required": false,
+  "adr_reason": "pendingの時間刻み比較。canonicalの物理設定・出力契約と共通QCは維持する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["cs10で2 µsと1 µsの40 msを比較し、次の0.12秒の実行を判断する。"]
+}

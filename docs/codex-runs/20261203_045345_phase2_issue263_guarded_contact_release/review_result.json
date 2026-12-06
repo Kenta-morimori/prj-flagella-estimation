@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "分散の刻み感度、10 nm補正の旧軌道再生、接触解除停止の復旧を検証した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "補正方式を初期姿勢から1 µsで連続完走した比較は残る。",
+    "接触解除を修正した実測1ステップに207.9秒かかった。",
+    "完全回転と緩和後の維持は未確認。"
+  ],
+  "tests_reviewed": [
+    "tests/test_contact_events.py 14件。接触の解除と時刻反復で、分割が成立・不成立の両方を検査した。",
+    "分散20 s⁻¹の6,000ステップ、共通QC、保存姿勢からの2/1 µsでの仕事収支と束長。",
+    "10 nm補正の95–96・112–113 msの再生と初期7.860 msでの停止。",
+    "7.860 msの正確な状態から作動する既存分割と、通常の修正版での変位・散逸の一致。6–7 msの1 µs再生。",
+    "保存ファイルのSHA-256、Ruff、JSON構文とgit diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_045345_phase2_issue263_guarded_contact_release/evidence.json"
+  ],
+  "user_review_points": [
+    "仕事収支を改善しても分散の束が短いこと、10 nm補正と接触復旧の有効範囲。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の検証付き分割の適用を接触解除の距離検査に広げる。研究試作の補正は局所再生。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "10 nm補正を1 µsで初期姿勢から再生し、束幾何、仕事収支、遅いステップを記録する。"
+  ]
+}

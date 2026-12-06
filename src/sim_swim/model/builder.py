@@ -370,6 +370,257 @@ def _rotate_initial_flagella_for_perpendicular_neutral_hooks(
         points[:] = alternatives[pick]
 
 
+def _place_initial_rear_bundle(
+    body_um: np.ndarray,
+    flagella_um: list[np.ndarray],
+    attach_ids: np.ndarray,
+    body_axis: np.ndarray,
+    hook_length_um: float,
+    bead_diameter_um: float,
+    phase_offsets_deg: tuple[float, ...],
+    hook_kb_Nm: float,
+    hook_threshold_deg: float,
+    segment_topology=None,
+) -> dict | None:
+    """Move rigid filaments toward the rear axis without changing their shape.
+
+    A small, fixed hook-direction grid makes the selected initial state
+    reproducible.  ``phase_offsets_deg`` rotates a whole filament rigidly
+    about the rear body axis with its first bead fixed; it does not change
+    motor phase or intrinsic helical phase. Hook force is ranked before bundle
+    width; geometry that overlaps another non-bonded bead is never accepted.
+    """
+    from sim_swim.dynamics.forces import compute_hook_forces
+
+    if len(phase_offsets_deg) != len(flagella_um):
+        raise ValueError("initial_phase_offsets_deg length must equal n_flagella")
+    if not np.isfinite(phase_offsets_deg).all():
+        raise ValueError("initial_phase_offsets_deg must be finite")
+    rear = -body_axis / float(np.linalg.norm(body_axis))
+    center = np.mean(body_um, axis=0)
+    body_axial = (body_um - center) @ body_axis
+    body_transverse = (body_um - center) - np.outer(body_axial, body_axis)
+    body_outer_radius = float(np.max(np.linalg.norm(body_transverse, axis=1)))
+    originals = [points.copy() for points in flagella_um]
+    for points, offset in zip(originals, phase_offsets_deg):
+        if offset:
+            points[:] = (
+                points[0]
+                + (points - points[0])
+                @ _rotation_about_axis(rear, math.radians(offset)).T
+            )
+
+    best: tuple[tuple[float, float, float], list[np.ndarray]] | None = None
+
+    def transverse_width(chains: list[np.ndarray]) -> float:
+        return float(
+            np.mean(
+                [
+                    np.linalg.norm(
+                        (points - center)
+                        - np.outer((points - center) @ body_axis, body_axis),
+                        axis=1,
+                    ).mean()
+                    for points in chains
+                ]
+            )
+        )
+
+    baseline_width = transverse_width(originals)
+    angles = (
+        tuple(reversed(range(0, 91, 5)))
+        if segment_topology is not None
+        else (60.0, 70.0, 80.0, 90.0)
+    )
+    for angle_deg in angles:
+        angle = math.radians(angle_deg)
+        trial = []
+        for points, attach_idx in zip(originals, attach_ids):
+            attach = body_um[int(attach_idx)]
+            radial = attach - center
+            radial -= np.dot(radial, body_axis) * body_axis
+            radial /= np.linalg.norm(radial)
+            target = attach + hook_length_um * (
+                math.cos(angle) * radial + math.sin(angle) * rear
+            )
+            if float(np.dot(target - attach, radial)) < -1e-9:
+                raise ValueError("Initial bundle hook points into the body")
+            trial.append(points + target - points[0])
+        clearance = math.inf
+        for points, attach_idx in zip(trial, attach_ids):
+            other_body = np.delete(body_um, int(attach_idx), axis=0)
+            clearance = min(
+                clearance,
+                float(
+                    np.min(
+                        np.linalg.norm(
+                            points[:, None, :] - other_body[None, :, :], axis=-1
+                        )
+                    )
+                ),
+            )
+            axial = (points - center) @ body_axis
+            inside_body_length = (axial >= body_axial.min()) & (
+                axial <= body_axial.max()
+            )
+            transverse = (points - center) - np.outer(axial, body_axis)
+            if np.any(
+                np.linalg.norm(transverse[inside_body_length], axis=1)
+                < body_outer_radius - 1e-9
+            ):
+                clearance = -math.inf
+        for i, j in combinations(range(len(trial)), 2):
+            clearance = min(
+                clearance,
+                float(
+                    np.min(
+                        np.linalg.norm(
+                            trial[i][:, None, :] - trial[j][None, :, :], axis=-1
+                        )
+                    )
+                ),
+            )
+        if clearance < bead_diameter_um - 1e-9:
+            continue
+        width = transverse_width(trial)
+        if width >= baseline_width - 1e-9:
+            continue
+        positions = np.concatenate([body_um, *trial]) * UM_TO_M
+        if segment_topology is not None:
+            from sim_swim.model.segment_contacts import initial_body_cylinder_clearance
+
+            bound = initial_body_cylinder_clearance(body_um, trial, body_axis)
+            if bound is not None and bound < bead_diameter_um:
+                continue
+        start = len(body_um)
+        triplets = []
+        for attach_idx, points in zip(attach_ids, trial):
+            triplets.append((int(attach_idx), start, start + 1))
+            start += len(points)
+        force = float(
+            np.linalg.norm(
+                compute_hook_forces(
+                    positions,
+                    np.asarray(triplets, dtype=int),
+                    hook_kb_Nm,
+                    hook_threshold_deg,
+                )
+            )
+        )
+        score = (force, width, angle_deg)
+        if best is not None and score >= best[0]:
+            continue
+        if segment_topology is not None:
+            from sim_swim.model.segment_contacts import segment_clearance_metrics
+
+            springs, pairs, body_mask = segment_topology
+            contact = segment_clearance_metrics(
+                positions, springs, pairs, body_mask, bead_diameter_um * UM_TO_M
+            )
+            if contact["status"] != "PASS":
+                continue
+        best = (score, trial)
+    if best is None:
+        raise ValueError("No non-overlapping, narrower rear bundle placement found")
+    for points, selected in zip(flagella_um, best[1]):
+        points[:] = selected
+
+    if segment_topology is not None:
+        return {
+            "method": "compact_clearance_rear_v1",
+            "hook_from_outward_deg": best[0][2],
+            "candidate_angles_from_outward_deg": list(angles),
+            "natural_geometry_changed": False,
+            "placement_only": "rigid translation of each existing filament",
+            "initial_body_cylinder_clearance_lower_bound_um": initial_body_cylinder_clearance(
+                body_um, flagella_um, body_axis
+            ),
+        }
+    return None
+
+
+def _relocate_compact_roots(
+    body_um,
+    chains_um,
+    attach_ids,
+    body_axis,
+    hook_length_um,
+    angle_deg,
+    hook_threshold_deg,
+):
+    """Translate rigid helices; define each hook in the rear/tangent plane.
+
+    The signed angle is measured from the rear axis toward axis x outward.
+    No rotation, equilibrium change or extra restoring force is introduced.
+    Reject inward links, compressive hook bending and reduced bead clearance.
+    """
+    axis = body_axis / np.linalg.norm(body_axis)
+    center = body_um.mean(axis=0)
+    psi = math.radians(angle_deg)
+    originals = [points.copy() for points in chains_um]
+    proposed = []
+    records = []
+    for points, attach in zip(originals, attach_ids):
+        radial = body_um[int(attach)] - center
+        radial -= (radial @ axis) * axis
+        if np.linalg.norm(radial) <= 1e-12:
+            raise ValueError("Root relocation requires an off-axis attachment")
+        radial /= np.linalg.norm(radial)
+        tangent = np.cross(axis, radial)
+        hook = hook_length_um * (-math.cos(psi) * axis + math.sin(psi) * tangent)
+        bond = points[1] - points[0]
+        bend_angle = math.degrees(
+            math.acos(
+                float(
+                    np.clip(
+                        -hook @ bond / (hook_length_um * np.linalg.norm(bond)),
+                        -1.0,
+                        1.0,
+                    )
+                )
+            )
+        )
+        if bend_angle < hook_threshold_deg - 1e-9:
+            raise ValueError(
+                "Root relocation would introduce initial hook bending stress"
+            )
+        shift = body_um[int(attach)] + hook - points[0]
+        changed = points + shift
+        proposed.append(changed)
+
+        def axis_offset(chain):
+            midpoint = chain.mean(axis=0)
+            direction = np.linalg.svd(chain - midpoint)[2][0]
+            arm = body_um[int(attach)] - midpoint
+            return float(np.linalg.norm(arm - (arm @ direction) * direction))
+
+        records.append(
+            {
+                "translation_um": shift.tolist(),
+                "attachment_motor_axis_distance_before_um": axis_offset(points),
+                "attachment_motor_axis_distance_after_um": axis_offset(changed),
+            }
+        )
+
+    def clearance(chains):
+        all_points = np.concatenate([body_um, *chains])
+        distances = np.linalg.norm(all_points[:, None] - all_points[None], axis=-1)
+        np.fill_diagonal(distances, np.inf)
+        return float(distances.min())
+
+    if clearance(proposed) < clearance(originals) - 1e-9:
+        raise ValueError("Root relocation reduces the original bead clearance")
+    for points, selected in zip(chains_um, proposed):
+        points[:] = selected
+    return {
+        "method": "compact_rigid_root_translation",
+        "root_tangent_angle_deg": angle_deg,
+        "filaments": records,
+        "minimum_bead_distance_um": clearance(proposed),
+        "body_segment_nonpenetration_guaranteed": False,
+    }
+
+
 class ModelBuilder:
     """設定から bead-spring モデルを構築する。"""
 
@@ -981,7 +1232,10 @@ class ModelBuilder:
             for j in range(idx.shape[0] - 2):
                 bending_triplets.append((int(idx[j]), int(idx[j + 1]), int(idx[j + 2])))
                 bending_flag_ids.append(f_id)
-            for j in range(idx.shape[0] - 3):
+            first_torsion = (
+                3 if cfg.potentials.torsion.root_response == "omit_positional" else 0
+            )
+            for j in range(first_torsion, idx.shape[0] - 3):
                 torsion_quads.append(
                     (int(idx[j]), int(idx[j + 1]), int(idx[j + 2]), int(idx[j + 3]))
                 )
@@ -1010,6 +1264,131 @@ class ModelBuilder:
                 hook_length_um,
                 2.0 * cfg.bead_radius_m / UM_TO_M,
             )
+        bundle_mode = cfg.flagella.initial_bundle_mode
+        initial_geometry_metadata = {}
+        reference_positions_um = None
+        root_reference_chains_um = None
+        offsets = cfg.flagella.initial_phase_offsets_deg
+        if offsets is not None and (
+            len(offsets) != n_flagella or not np.isfinite(offsets).all()
+        ):
+            raise ValueError(
+                "initial_phase_offsets_deg must contain one finite value per flagellum"
+            )
+        if (
+            bundle_mode == "axis_transition_rear"
+            and cfg.flagella.initial_bundle_state_path is None
+        ):
+            if cfg.flagella.initial_bundle_state_sha256 is not None:
+                raise ValueError(
+                    "initial_bundle_state_sha256 requires initial_bundle_state_path"
+                )
+            from sim_swim.model.root_transition import place_axis_transition
+
+            initial_geometry_metadata = place_axis_transition(
+                body_um,
+                points_all[1:],
+                np.asarray(attach_ids),
+                body_axis,
+                hook_length_um,
+                cfg.scale.b_um,
+                offsets or (0.0,) * n_flagella,
+                2.0 * cfg.bead_radius_m / UM_TO_M,
+            )
+        elif bundle_mode in {"phase_aligned_rear", "axis_transition_rear"}:
+            from sim_swim.model.initial_bundle import load_initial_bundle
+
+            if (
+                cfg.flagella.initial_hook_force_neutral
+                or cfg.flagella.initial_hook_body_axis_perpendicular
+            ):
+                raise ValueError(f"{bundle_mode} requires hook preprocessing disabled")
+            if bundle_mode == "phase_aligned_rear" and any(offsets or ()):
+                raise ValueError(
+                    f"{bundle_mode} state already defines its physical phase"
+                )
+            reference_positions_um = np.concatenate(points_all, axis=0)
+            selected, initial_geometry_metadata, root_reference_chains_um = (
+                load_initial_bundle(
+                    cfg,
+                    body_um,
+                    points_all[1:],
+                    np.asarray(attach_ids),
+                    np.asarray([pair for pair in spring_pairs if max(pair) < n_body]),
+                )
+            )
+            if bundle_mode == "axis_transition_rear":
+                initial_geometry_metadata.update(
+                    method="file_axis_transition_rear_v1",
+                    natural_geometry_changed=True,
+                    root_torsion_response=cfg.potentials.torsion.root_response,
+                )
+            for points, target in zip(points_all[1:], selected):
+                points[:] = target
+            if any(offsets or ()):
+                initial_phases = np.deg2rad(
+                    initial_geometry_metadata["filament_phases_deg"]
+                )
+            else:
+                initial_phases = np.full(
+                    n_flagella,
+                    math.radians(initial_geometry_metadata["common_phase_deg"]),
+                )
+        elif (
+            cfg.flagella.initial_bundle_state_path is not None
+            or cfg.flagella.initial_bundle_state_sha256 is not None
+        ):
+            raise ValueError(
+                "initial_bundle_state_path requires phase_aligned_rear or axis_transition_rear"
+            )
+        elif bundle_mode in {"compact_rear", "compact_clearance_rear"}:
+            if not cfg.flagella.initial_hook_body_axis_perpendicular:
+                raise ValueError(
+                    "compact_rear requires initial_hook_body_axis_perpendicular=true"
+                )
+            segment_topology = None
+            if bundle_mode == "compact_clearance_rear":
+                from sim_swim.model.segment_contacts import (
+                    select_repulsion_segment_pairs,
+                )
+
+                springs = np.asarray(spring_pairs, dtype=int)
+                body_mask = np.all(springs < n_body, axis=1)
+                pairs, _ = select_repulsion_segment_pairs(
+                    _segment_pairs_without_neighbors(springs),
+                    body_mask,
+                    # Use a common initial geometry for all interaction controls.
+                    body_flagella_enabled=True,
+                    flagella_flagella_enabled=True,
+                )
+                segment_topology = (springs, pairs, body_mask)
+            placement_metadata = _place_initial_rear_bundle(
+                body_um,
+                points_all[1:],
+                attach_ids,
+                body_axis,
+                hook_length_um,
+                2.0 * cfg.bead_radius_m / UM_TO_M,
+                offsets or (0.0,) * n_flagella,
+                cfg.hook.kb_over_T * abs(cfg.motor.torque_Nm),
+                cfg.hook.threshold_deg,
+                segment_topology,
+            )
+            initial_geometry_metadata.update(placement_metadata or {})
+        elif bundle_mode != "none" or any(offsets or ()):
+            raise ValueError(
+                "nonzero phase offsets require initial_bundle_mode=compact_rear"
+            )
+        if cfg.flagella.initial_root_tangent_angle_deg != 0.0:
+            initial_geometry_metadata = _relocate_compact_roots(
+                body_um,
+                points_all[1:],
+                attach_ids,
+                body_axis,
+                hook_length_um,
+                cfg.flagella.initial_root_tangent_angle_deg,
+                cfg.hook.threshold_deg,
+            )
         positions_um = np.concatenate(points_all, axis=0)
         positions_m = positions_um * UM_TO_M
 
@@ -1018,8 +1397,16 @@ class ModelBuilder:
             spring_rest_arr = np.zeros((0,), dtype=float)
         else:
             spring_rest_arr = np.linalg.norm(
-                positions_m[spring_pairs_arr[:, 1]]
-                - positions_m[spring_pairs_arr[:, 0]],
+                (
+                    positions_m
+                    if reference_positions_um is None
+                    else reference_positions_um * UM_TO_M
+                )[spring_pairs_arr[:, 1]]
+                - (
+                    positions_m
+                    if reference_positions_um is None
+                    else reference_positions_um * UM_TO_M
+                )[spring_pairs_arr[:, 0]],
                 axis=1,
             )
         bending_triplets_arr = _ensure_arr3(bending_triplets)
@@ -1027,6 +1414,41 @@ class ModelBuilder:
         torsion_quads_arr = _ensure_arr4(torsion_quads)
         torsion_flag_ids_arr = np.asarray(torsion_flag_ids, dtype=int)
         hook_triplets_arr = _ensure_arr3(hook_triplets)
+
+        root_bending_rest_rad = {}
+        root_torsion_rest_rad = {}
+        if bundle_mode == "axis_transition_rear":
+            from sim_swim.dynamics.forces import _dihedral_angle
+
+            root_positions_m = positions_m
+            if root_reference_chains_um is not None:
+                root_positions_m = (
+                    np.concatenate((body_um, *root_reference_chains_um)) * UM_TO_M
+                )
+            for row, (triplet, f_id) in enumerate(
+                zip(bending_triplets_arr, bending_flag_ids_arr)
+            ):
+                if f_id >= 0 and triplet[0] < flagella_indices[f_id][3]:
+                    a, b, c = root_positions_m[triplet]
+                    u, v = a - b, c - b
+                    root_bending_rest_rad[row] = float(
+                        np.arccos(
+                            np.clip(
+                                u @ v / np.linalg.norm(u) / np.linalg.norm(v),
+                                -1,
+                                1,
+                            )
+                        )
+                    )
+            for row, (quad, f_id) in enumerate(
+                zip(torsion_quads_arr, torsion_flag_ids_arr)
+            ):
+                if f_id >= 0 and quad[0] < flagella_indices[f_id][3]:
+                    root_torsion_rest_rad[row] = float(
+                        _dihedral_angle(*root_positions_m[quad])
+                    )
+            initial_geometry_metadata["root_bending_rest_rad"] = root_bending_rest_rad
+            initial_geometry_metadata["root_torsion_rest_rad"] = root_torsion_rest_rad
 
         segment_pair_indices = _segment_pairs_without_neighbors(spring_pairs_arr)
 
@@ -1071,4 +1493,7 @@ class ModelBuilder:
             torque_signs=np.ones((n_flagella,), dtype=float),
             bead_is_body=bead_is_body,
             bead_flag_ids=bead_flag_ids,
+            initial_geometry_metadata=initial_geometry_metadata,
+            root_bending_rest_rad=root_bending_rest_rad,
+            root_torsion_rest_rad=root_torsion_rest_rad,
         )

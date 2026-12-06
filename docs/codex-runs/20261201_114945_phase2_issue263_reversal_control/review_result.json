@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "最初の40 msで生じる後退をモーター停止と駆動継続で比較した。3つの開始姿勢で駆動を止めた方が後方に移動した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "同軸G1の基準位相から各256 µsを分岐させた局所応答。緩和後の周期平均推進と他位相は未評価。"
+  ],
+  "tests_reviewed": [
+    "元のアーカイブと入力3ファイルを公開済みSHA-256と照合し、4 µs駆動継続の3分岐・全27保存姿勢が一致。保存点と内部刻みでの軸変位積算の最大差は2.6×10⁻¹⁰ nm。",
+    "3姿勢×2駆動条件×3刻みの18本が完走した。モーター停止の入力仕事はゼロ、各保存点で受動エネルギーが減少。全162保存姿勢で共通計測の最大幅が菌体側にあることを確認。",
+    "32 µs間隔の開始姿勢で、その後256 µsの正・負応答を両端で実測。停止と駆動での差は3.42～3.52 ms。",
+    "文書と実行記録のみのためfull pytestを省略。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/codex-runs/20261201_114945_phase2_issue263_reversal_control/evidence.json"
+  ],
+  "user_review_points": [
+    "35.104 msの後退はモーター停止でも生じ、停止時の後退の方が大きい。駆動は菌体側の束幅増加も大きくした。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存計算の同一保存姿勢から駆動・停止の局所応答を比較した。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "3位相の正式0.12秒で幅の回復・回転・各窓の変位・仕事収支を評価し、長時間化を判断する。"
+  ]
+}

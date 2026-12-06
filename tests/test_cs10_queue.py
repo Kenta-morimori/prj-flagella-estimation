@@ -46,6 +46,35 @@ def test_store_orders_by_priority_then_fifo_and_persists_pause(tmp_path: Path) -
         reopened.close()
 
 
+def test_dispatch_once_only_runs_the_expected_head(monkeypatch, tmp_path: Path) -> None:
+    queue = _load_queue("cs10_queue_restricted_dispatch")
+    monkeypatch.setattr(queue, "validate_notification_setup", lambda: None)
+    launched = []
+    monkeypatch.setattr(
+        queue,
+        "run_reservation",
+        lambda store, reservation: launched.append(reservation.id),
+    )
+    store = queue.QueueStore(tmp_path)
+    try:
+        pending = store.add(
+            branch="old", commit_sha="a" * 40, config="conf/old.yaml", priority=0
+        )
+        approved = store.add(
+            branch="new", commit_sha="b" * 40, config="conf/new.yaml", priority=1
+        )
+        with pytest.raises(RuntimeError, match="no longer first"):
+            queue.dispatch(
+                store, once=True, poll_seconds=0, only_reservation=pending.id
+            )
+        assert launched == []
+        queue.dispatch(store, once=True, poll_seconds=0, only_reservation=approved.id)
+        assert launched == [approved.id]
+        assert store.get(pending.id).state == "queued"
+    finally:
+        store.close()
+
+
 def test_validate_config_requires_checked_in_relative_yaml(
     monkeypatch, tmp_path: Path
 ) -> None:
@@ -141,6 +170,45 @@ def test_manifest_success_allows_completed_nongeneric_parallel_job(
     assert queue._manifest_succeeded({"output_root": str(root)}) == (
         True,
         "job manifest completed",
+    )
+
+
+def test_manifest_failure_explains_the_failed_condition_and_checkpoint(
+    tmp_path: Path,
+) -> None:
+    queue = _load_queue("cs10_queue_condition_failure")
+    condition = tmp_path / "child" / "branch_a"
+    condition.mkdir(parents=True)
+    (condition / "failure_record.json").write_text(
+        json.dumps(
+            {
+                "error": "Frozen contact work differs from dissipation",
+                "checkpoint": {"last_accepted_step": 5, "attempted_step": 6},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "job_manifest.json").write_text(
+        json.dumps(
+            {
+                "status": "failed",
+                "failed_configs": [1],
+                "configs": [
+                    {
+                        "status": "failed",
+                        "condition_id": "branch_a",
+                        "output_dir": str(condition.parent),
+                    },
+                    {"status": "succeeded", "condition_id": "branch_b"},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert queue._manifest_succeeded({"output_root": str(tmp_path)}) == (
+        False,
+        "branch_a: Frozen contact work differs from dissipation "
+        "(accepted step 5, attempted step 6)",
     )
 
 

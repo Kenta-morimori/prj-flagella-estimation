@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "元配置の自然形状を固定したまま、保存した第2鎖の初期位相摂動を通常の初期化で利用できるようにした。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "起動確認は各240 µs。複数周期にわたる束維持の判定は、候補と時間刻みを確定してから行う。"
+  ],
+  "tests_reviewed": [
+    "同軸配置の従来の位相オフセットと、非同軸配置での既存設定の拒否を確認した。",
+    "固定入力の2摂動で、他鎖の位置、最初のhookビーズ、ばねの自然長、根元の自然角を照合した。",
+    "指定位相に対応しない座標を加えた入力が拒否されることを確認した。",
+    "標準の初期化と共通QCで、基準・第2鎖±5°の初期離隔と120ステップを確認した。",
+    "対象テスト49件、Ruff check、Ruff format、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "conf/phase2_initial/2010_hex_nf3_g1_proximal_pivot_phase_perturbations.json",
+    "docs/codex-runs/20261203_013000_phase2_issue263_archived_phase_input/evidence.json"
+  ],
+  "user_review_points": ["摂動条件が自然形状を共通に保つことと、起動の検証範囲を確認する。"],
+  "adr_required": false,
+  "adr_reason": "保留候補の初期座標の選択を追加する。モデルの自然形状、運動方程式、出力契約は維持する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約54の刻み比較の結果から、0.12秒と位相摂動の正式な比較条件を決める。"]
+}

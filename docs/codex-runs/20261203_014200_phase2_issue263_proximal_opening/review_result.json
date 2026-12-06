@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "共通区間の両端で鎖対の軸間距離を報告し、保存姿勢で菌体側の開きに寄与する根元曲げを確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "保存姿勢での力の分解は局所評価。定常的な開きや離脱は予約54以降の軌道で確認する。"
+  ],
+  "tests_reviewed": [
+    "対象テスト36件、Ruff check、Ruff format、git diff --check。",
+    "6保存姿勢で、3組の軸間距離から再構成した幅が既存のRMS幅と一致した。全曲げ力と内訳、全力と各成分、2つの差分幅を照合した。",
+    "予約53のQC通過済みアーカイブから時系列と2窓の軸間距離中央値を出力し、束長、成立時間、旧束幅、符号付き変位の既存値を照合した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_014200_phase2_issue263_proximal_opening/evidence.json"
+  ],
+  "user_review_points": [
+    "幅で切り詰める前の共通区間の両端の距離を、幅を満たす束区間の位置と併記する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の後処理に姿勢を比較する診断列を追加する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54で菌体側が開き続けるとき、同時刻と同じ最遅鎖回転量で3組の距離と端点を比較する。"
+  ]
+}

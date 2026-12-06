@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "元のG1で駆動と根元ねじりを独立に変えた。局所の駆動・停止対照と同一解法の22.528 ms比較を記録し、0.12秒の並列2条件を設定した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "局所の観測は1定常周期に届かない。ねじりありは基準位相で終盤に後退し、束幅も上限を超えた。"
+  ],
+  "tests_reviewed": [
+    "4つの関連テストファイルの82件が通過。共通の実装コードは変更していないためローカルの全pytestは省略した。",
+    "3既存条件の32 µs座標とSHAを照合。固定予約ソースで1 ms標本を復元し、18の再生区間全てで32 µs終点が完全一致。",
+    "新条件は同一初期座標の±2°、0°、停止対照3条件を8.192 msまで確認。0°は2 µsでも変位の符号と3本の回転を確認。",
+    "2種類の接触解法で0–8.192 msの基準位相257姿勢がねじりあり・なしともに完全一致。22.528 msまでの705姿勢で束幅と後方位置を確認。",
+    "並列dry-runと初期線分離隔が2条件とも通過。正式設定で両条件の6区間ずつを32 µs再生し、全終点が保存姿勢と完全一致。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/phase2/figures/issue263_original_g1_root_torsion.png",
+    "docs/codex-runs/20261201_131825_phase2_issue263_pivot_contrasts/evidence.json"
+  ],
+  "user_review_points": [
+    "根元ねじりを残した条件の初期前進と、20.096 msからの束幅超過を同時に読む。最終採択は正式な長時間・周期検証後に判断する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の物理要素と接触解法を用いる開発候補で、canonical model、共通評価基準、出力契約は変更しない。",
+  "commit_type": "analysis",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "新規予約の正式0.12秒について固定カメラの再生と共通QC・仕事を確認し、各40 msの束幅・回転・前進から1秒へ進めるか判定する。"
+  ]
+}

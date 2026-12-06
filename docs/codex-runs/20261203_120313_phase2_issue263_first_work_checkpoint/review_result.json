@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約56と同じ200 µs保存間隔で、既存の4軌道の1 ms仕事収支と最初の10 ms保存の診断を確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "予約56は待機中。実測速度と各位相の最初の10 msは開始後に確認する。"
+  ],
+  "tests_reviewed": [
+    "4条件の保存軌道と回転記録のSHA-256を既存の照合記録と比較。",
+    "40 µsと200 µsの保存間隔で各120個の1 ms窓を照合し、旧+5°の局所的な仕事収支差を再現。",
+    "進捗20 ms、回転記録16 ms、軌道10 msの模擬取得で、10 msまでの診断と途中行の除外を確認。",
+    "欠けた保存窓端、回転記録のSHA-256不一致、ジョブコミット不一致を検出。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261203_120313_phase2_issue263_first_work_checkpoint/evidence.json"],
+  "user_review_points": ["1 ms窓の異常検出と最初の10 msチェックの範囲。"],
+  "adr_required": false,
+  "adr_reason": "保存済み軌道の照合と既存診断の実行計画を記録する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約56の最初の10 ms保存を確認し、共通QC、1 msの仕事収支、接触の推移を照合する。"]
+}

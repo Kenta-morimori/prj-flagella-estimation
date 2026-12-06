@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約50の3位相を同じ時間窓で比較し、−5°のステップ内接触をMacとcs10で再現。2解法と刻み依存性を照合した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "予約50の−5°は4 µs刻みで局所再生が停止。0.12秒・周期・初期摂動での運動評価は未完。"
+  ],
+  "tests_reviewed": [
+    "初期姿勢から±5°各257保存姿勢を照合。3位相の同一窓で幅、回転、前進、仕事収支を比較。",
+    "実装の距離検査・高精度距離・同一座標のcs10試験を照合。元の解法の9刻みと中点更新4刻みを比較。",
+    "固定断面と動く断面の幅を独立に照合。文書・記録のみの変更につき全pytestの再実行は省略。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/codex-runs/20261201_065741_phase2_issue263_phase_contact_replay/evidence.json",
+    "docs/codex-runs/20261201_065741_phase2_issue263_phase_contact_replay/minus5_21468.csv"
+  ],
+  "user_review_points": [
+    "初期位相による比較の時間窓と、−5°の数値停止を理由にした昇格保留。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存固定コミットの再生と診断。実験用中点更新は保存姿勢での比較に限る。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "ステップ途中の反力と仕事を扱う数値更新を固定開始姿勢と独立基準で検討し、3位相で短期検証する。"
+  ]
+}

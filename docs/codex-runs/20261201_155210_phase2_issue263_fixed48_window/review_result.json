@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約48固定版の3条件の停止を初期姿勢からの局所計算で特定し、停止直前の同じ座標からの1ステップで両機の棄却を再現した。ステップ内接触解法による元配置の2駆動×根元ねじり2水準の40 ms比較を完了した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "本番予約48は未実行。cs10での再現は与えた座標から1ステップ。自動停止後のresumeは別の明示承認を要する。"
+  ],
+  "tests_reviewed": [
+    "接触・束幾何の対象テスト22件とgit diff --checkが通過。",
+    "固定版の3条件で8.192 msまで各257姿勢が一致。停止付近の各9保存点を再現し、旧版は4 µsの棄却と座標保持を再現。",
+    "Mac・cs10独立の1ステップで、3条件の正常側は両解法で受理、棄却側は固定版が棄却、ステップ内接触解法は受理。CSV化した189点は元の座標とビット一致。",
+    "同じステップ内接触解法・同じ63初期点の4条件を比較。M2条件の10,000ステップが完走し、固定版の停止までに共通する568／626保存点が一致。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261201_155210_phase2_issue263_fixed48_window/evidence.json",
+    "docs/codex-runs/20261201_155210_phase2_issue263_fixed48_window/contact_poses.csv"
+  ],
+  "user_review_points": [
+    "予約48の実行を終えた後、停止理由・条件ID・固定コミットを照合する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存のモデルと積分法を用いた局所検証・記録。",
+  "commit_type": "analysis",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約48は正式実行結果と同期証跡で判断する。予約51・52の0.12秒を優先し、元配置Mの1秒への昇格は保留する。"
+  ]
+}

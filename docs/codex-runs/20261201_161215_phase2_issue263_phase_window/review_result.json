@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約51の±5°の局所計算を最初の40 msまで延長し、0°と同時刻で比較した。全条件で累積変位は前方だが、最後の4 msは−5°だけが前進し、束幅はいずれも上限内に戻らなかった。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "局所40 msは1回転未満。残る80 ms、正式な共通QC・固定カメラ再生、緩和後の周期評価は予約51以降で実施する。"
+  ],
+  "tests_reviewed": [
+    "束幾何・ステップ内接触の対象17テストとgit diff --checkが通過。",
+    "予約51の固定版・入力SHAを確認し、±5°の各9重複姿勢で全ビーズがビット一致。基準位相は固定版を使った既存検算のSHAを照合した。",
+    "3条件×1,251保存姿勢で束幾何と軸変位を再構成。32 µs保存位置からの積算と4 µsの内部積分との最大差は0.0000001 nm未満。終端の各鎖角の差は0.000001度未満。",
+    "3位相の最終256 µsを各4/2/1 µs刻みで再計算し、前進・後退の符号が一致。+5°・0°の変位最大の保存時刻も各刻みで一致した。",
+    "研究記録の数表・リンク・図のSHAと実際の表示を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/phase2/figures/issue263_coaxial_phase_first_window.png",
+    "docs/codex-runs/20261201_161215_phase2_issue263_phase_window/evidence.json"
+  ],
+  "user_review_points": [
+    "3条件の最終4 msの符号と、全条件で続く束幅超過。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存予約の初期位相条件に対する局所検証。",
+  "commit_type": "analysis",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約51の0.12秒が完走後、3条件の後半2窓を共通QC・仕事収支・固定カメラ再生と照合し、1秒に進めるか判断する。"
+  ]
+}

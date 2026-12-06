@@ -1,0 +1,412 @@
+{
+  "source_issue": 263,
+  "condition": "nf03__slots024__D_coaxial_zero",
+  "source": "c78d1bedb5f07009fd97023c9279a49a2307bf78",
+  "integration": "torsion_event_contact",
+  "dt_us": 4,
+  "setting": {
+    "condition": "nf03__slots024__D_coaxial_zero",
+    "reservation_commit": "004a529f9e45296968fbe0a771a540ebff21096d",
+    "files": {
+      "conf/phase2_multi_run/2010_hex_nf3_g1_coaxial_event_contact_012s_issue263.yaml": "485dda7f3d9694b4f8b3075a94bfc92ce580787a29bddf9034f81bbe6d11215b",
+      "conf/sim_swim_2010_hex.yaml": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+      "conf/phase2_initial/2010_hex_nf3_g1_coaxial_slot2.json": "a3b33d28fad898edfd64611cb50ec0babe9f53ed0bf78f44c0e43a495db7f721"
+    }
+  },
+  "restart": {
+    "source": "c78d1bedb5f07009fd97023c9279a49a2307bf78",
+    "condition": "nf03__slots024__D_coaxial_zero",
+    "start_us": 22496,
+    "planned_end_us": 40000,
+    "last_us": 40000,
+    "accepted_steps": 4376,
+    "failure": null,
+    "elapsed_s": 196.20774166600313,
+    "overlap_us": 32,
+    "snapshot_us": 32
+  },
+  "archive_overlap_exact": true,
+  "common_geometry_all_saved_frames": 1251,
+  "public_input_archive_sha256": "96053b230e245747e827406911d78fc3d44dfadb943c5fe0c1e17d9ffe553497",
+  "local_output": "outputs/2026-12-01/113220/issue263_first_window",
+  "artifacts": {
+    "outputs/2026-12-01/084055/issue263_matched_geometry/coaxial.npz": "96053b230e245747e827406911d78fc3d44dfadb943c5fe0c1e17d9ffe553497",
+    "outputs/2026-12-01/084055/issue263_matched_geometry/coaxial.json": "ad83126bd6619408f4a111a48d783af7ed1ba6369ebc1b1fe71aa32b80e355a8",
+    "outputs/2026-12-01/084055/issue263_matched_geometry/evidence.json": "6a439f355ecfe3fe0e5d0a1bae7702aac046ca38b74a87cd2ff6f5d9f4061383",
+    "outputs/2026-12-01/113220/issue263_first_window/replay.py": "5cd4a644eced93bd46ce015bf6fbda7a4e3456e133c0e3f5f2defa19958f3b4a",
+    "outputs/2026-12-01/032220/issue263_g1_axis_sensitivity/axis_check.py": "2d6ba581911da96b9f07efa13bd99b17463567c026653b15300aa95f5c899261",
+    "outputs/2026-12-01/015646/issue263_g1_work_audit/audit.py": "78dc4bfbed3eeaa9b3b744e7632e2a2feb694600a0d3c253fedb9b0c5cd7dd9a",
+    "outputs/2026-12-01/113220/issue263_first_window/run_summary.json": "3030df6bbb1dddb32e9b49619c321ae1f41cb97fb4cefecbab2bc9d3b45b6ba6",
+    "outputs/2026-12-01/113220/issue263_first_window/archive.npz": "472a2e8c2b6f02427336cdff35d0a0cc72f975513fd47432076fa862355f35a0",
+    "outputs/2026-12-01/113220/issue263_first_window/frames.json": "efc2619c0ad5c72ad1d784be2c0a1dd3eb2c8e3e05d4297cde406341f239ad90"
+  },
+  "pca_width": {
+    "first_above_us": 20832,
+    "entries_us": [
+      20832
+    ],
+    "recoveries_us": [],
+    "max_width_um": 0.3267335116677807,
+    "max_width_at_us": 40000
+  },
+  "screw_width": {
+    "first_above_us": 19904,
+    "entries_us": [
+      19904
+    ],
+    "recoveries_us": [],
+    "max_width_um": 0.3275743493439645,
+    "max_width_at_us": 40000
+  },
+  "intervals": [
+    {
+      "start_us": 0,
+      "end_us": 40000,
+      "samples": 1251,
+      "pca_within": 651,
+      "max_pair_deg": 7.610216586324291,
+      "max_rear_deg": 4.661537245903016,
+      "all_beads_beyond_rear": true,
+      "min_rear_offset_um": 0.6786305663294203,
+      "net_forward_nm": 0.9446046883452789,
+      "min_forward_32us_nm": -0.0005140613867118468,
+      "spin_change_deg": [
+        64.48894734545675,
+        65.58818329105422,
+        61.02998173414096
+      ],
+      "min_spin_32us_deg": 0.04784758670853506,
+      "peak_width_um": 0.3267335116677807,
+      "terminal_width_um": 0.3267335116677807
+    },
+    {
+      "start_us": 22528,
+      "end_us": 40000,
+      "samples": 547,
+      "pca_within": 0,
+      "max_pair_deg": 7.610216586324291,
+      "max_rear_deg": 4.661537245903016,
+      "all_beads_beyond_rear": true,
+      "min_rear_offset_um": 0.6786305663294203,
+      "net_forward_nm": 0.12595354905745693,
+      "min_forward_32us_nm": -0.00030647744473832894,
+      "spin_change_deg": [
+        28.171190256679097,
+        27.455075303537576,
+        26.198149047229663
+      ],
+      "min_spin_32us_deg": 0.04784758670853506,
+      "peak_width_um": 0.3267335116677807,
+      "terminal_width_um": 0.3267335116677807
+    }
+  ],
+  "samples": [
+    {
+      "t_us": 0,
+      "pca": [
+        0.26493759868071537,
+        0.0,
+        2.086238228513514
+      ],
+      "screw": [
+        0.2649868533268148,
+        0.0,
+        0.0
+      ],
+      "forward_nm": 0.0,
+      "spin_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "work_J": 0.0,
+      "loss_J": 0.0,
+      "defect_J": 0.0,
+      "distal_width_proximal_um": 0.2649375986807153,
+      "distal_width_tip_um": 0.2649375986807153,
+      "distal_rear_offset_min_um": 0.6887380510084904,
+      "distal_beyond_rear_fraction": 1.0,
+      "distal_within_limits": true
+    },
+    {
+      "t_us": 20480,
+      "pca": [
+        0.28598669432930973,
+        4.006597090981853,
+        2.9459763566800934
+      ],
+      "screw": [
+        0.28750133840357694,
+        3.9881702046486662,
+        2.4935147857600293
+      ],
+      "forward_nm": 0.7719189623413537,
+      "spin_deg": [
+        33.0221097063699,
+        34.80788176729115,
+        31.73940351872531
+      ],
+      "work_J": 4.7160780981314606e-20,
+      "loss_J": 4.496323869520866e-20,
+      "defect_J": 1.5481530800536819e-24,
+      "distal_width_proximal_um": 0.28598669432930973,
+      "distal_width_tip_um": 0.25976944846878613,
+      "distal_rear_offset_min_um": 0.682820929522917,
+      "distal_beyond_rear_fraction": 1.0,
+      "distal_within_limits": true
+    },
+    {
+      "t_us": 22528,
+      "pca": [
+        0.28943032720892364,
+        4.402595858742901,
+        3.118363034406842
+      ],
+      "screw": [
+        0.2909771919304124,
+        4.379560728176323,
+        2.7565675202897935
+      ],
+      "forward_nm": 0.818651139287822,
+      "spin_deg": [
+        36.317757088777654,
+        38.133107987516645,
+        34.8318326869113
+      ],
+      "work_J": 5.138846722906511e-20,
+      "loss_J": 4.915569025978564e-20,
+      "defect_J": 1.5511580689981416e-24,
+      "distal_width_proximal_um": 0.28943032720892364,
+      "distal_width_tip_um": 0.25933977182729934,
+      "distal_rear_offset_min_um": 0.6822941082967483,
+      "distal_beyond_rear_fraction": 1.0,
+      "distal_within_limits": false
+    },
+    {
+      "t_us": 28000,
+      "pca": [
+        0.2997014291753636,
+        5.442158189949975,
+        3.599782189622052
+      ],
+      "screw": [
+        0.3011875889246979,
+        5.400025218904421,
+        3.438944817361503
+      ],
+      "forward_nm": 0.9182298707352137,
+      "spin_deg": [
+        45.13182863198281,
+        46.903212858726704,
+        43.063942873665326
+      ],
+      "work_J": 6.261109002103582e-20,
+      "loss_J": 6.029786344120228e-20,
+      "defect_J": 1.5588326548121246e-24,
+      "distal_width_proximal_um": 0.2997014291753636,
+      "distal_width_tip_um": 0.2581679493840017,
+      "distal_rear_offset_min_um": 0.6809495215130109,
+      "distal_beyond_rear_fraction": 1.0,
+      "distal_within_limits": false
+    },
+    {
+      "t_us": 32000,
+      "pca": [
+        0.30810420507784364,
+        6.1831270013561825,
+        3.9581729806558092
+      ],
+      "screw": [
+        0.30943246422605086,
+        6.11945241955308,
+        3.917378793607649
+      ],
+      "forward_nm": 0.9599487866865509,
+      "spin_deg": [
+        51.580402640592126,
+        53.211905346583244,
+        49.061338702467715
+      ],
+      "work_J": 7.075814060445796e-20,
+      "loss_J": 6.839234785974374e-20,
+      "defect_J": 1.5643797571296965e-24,
+      "distal_width_proximal_um": 0.30810420507784364,
+      "distal_width_tip_um": 0.2572613188413793,
+      "distal_rear_offset_min_um": 0.6800812985646525,
+      "distal_beyond_rear_fraction": 1.0,
+      "distal_within_limits": false
+    },
+    {
+      "t_us": 36000,
+      "pca": [
+        0.3171503267309034,
+        6.906239852029272,
+        4.313627602280921
+      ],
+      "screw": [
+        0.31825450537935585,
+        6.814443390214708,
+        4.377195721010485
+      ],
+      "forward_nm": 0.9693934783486635,
+      "spin_deg": [
+        58.032543702259275,
+        59.43857114312301,
+        55.04822333821329
+      ],
+      "work_J": 7.886516490233291e-20,
+      "loss_J": 7.644769438996287e-20,
+      "defect_J": 1.5698957272350888e-24,
+      "distal_width_proximal_um": 0.3171503267309034,
+      "distal_width_tip_um": 0.25629955850864644,
+      "distal_rear_offset_min_um": 0.6793146689815917,
+      "distal_beyond_rear_fraction": 1.0,
+      "distal_within_limits": false
+    },
+    {
+      "t_us": 40000,
+      "pca": [
+        0.3267335116677807,
+        7.610216586324291,
+        4.661537245903016
+      ],
+      "screw": [
+        0.3275743493439645,
+        7.48411531273742,
+        4.817687281462522
+      ],
+      "forward_nm": 0.9446046883452789,
+      "spin_deg": [
+        64.48894734545675,
+        65.58818329105422,
+        61.02998173414096
+      ],
+      "work_J": 8.693824422996025e-20,
+      "loss_J": 8.446724887928263e-20,
+      "defect_J": 1.5752756155361753e-24,
+      "distal_width_proximal_um": 0.3267335116677807,
+      "distal_width_tip_um": 0.2552821353933915,
+      "distal_rear_offset_min_um": 0.6786305663294203,
+      "distal_beyond_rear_fraction": 1.0,
+      "distal_within_limits": false
+    }
+  ],
+  "extension_abs_defect_over_net_work": 6.784162538467245e-07,
+  "total_abs_defect_over_net_work": 1.811947813633567e-05,
+  "scientific_acceptance": false,
+  "signed_axial_displacement": {
+    "minimum_nm": -0.0022396591226000965,
+    "maximum_nm": 0.9702429361434771,
+    "peak_at_us": 35104,
+    "first_negative_32us_end_us": 32,
+    "increment_sign_changes_at_us": [
+      320,
+      35136
+    ],
+    "first_negative_total_us": 32,
+    "saved_versus_internal_max_nm": 5.654576584745996e-09
+  },
+  "reservation_source_replay": {
+    "source": "004a529f9e45296968fbe0a771a540ebff21096d",
+    "config": {
+      "conf/phase2_multi_run/2010_hex_nf3_g1_coaxial_event_contact_012s_issue263.yaml": "485dda7f3d9694b4f8b3075a94bfc92ce580787a29bddf9034f81bbe6d11215b",
+      "conf/sim_swim_2010_hex.yaml": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+      "conf/phase2_initial/2010_hex_nf3_g1_coaxial_slot2.json": "a3b33d28fad898edfd64611cb50ec0babe9f53ed0bf78f44c0e43a495db7f721"
+    },
+    "first_us": 22528,
+    "last_us": 40000,
+    "elapsed_s": 200.10457845800556,
+    "failure": null,
+    "accepted_steps": 4368,
+    "archive_sha256": "642ae6a9a002bdbad81bcdedd34321abc4ed1e0341c957ae00359764b6dd29d2",
+    "script_sha256": "866cc8e7b41061773523423fe328ca9b33d43e783b529932d4408d77d50634f3",
+    "exact_32us_poses": 547,
+    "exact_32us_cumulative_work_and_loss": 547
+  },
+  "refinement": {
+    "input_sha256": "472a2e8c2b6f02427336cdff35d0a0cc72f975513fd47432076fa862355f35a0",
+    "cases": [
+      {
+        "start_us": 34912,
+        "end_us": 35328,
+        "h_us": 4,
+        "peak_forward_sample_us": 35104,
+        "peak_relative_nm": 4.3677839694382876e-05,
+        "terminal_relative_nm": -5.825682357286223e-06,
+        "terminal_width_um": 0.31559015743745356,
+        "work_J": 8.420527520799574e-22,
+        "loss_J": 8.366601509962211e-22
+      },
+      {
+        "start_us": 34912,
+        "end_us": 35328,
+        "h_us": 2,
+        "peak_forward_sample_us": 35104,
+        "peak_relative_nm": 4.299168067218043e-05,
+        "terminal_relative_nm": -7.43989267080833e-06,
+        "terminal_width_um": 0.3155901659719377,
+        "work_J": 8.420521273671361e-22,
+        "loss_J": 8.366595200374102e-22
+      },
+      {
+        "start_us": 34912,
+        "end_us": 35328,
+        "h_us": 1,
+        "peak_forward_sample_us": 35104,
+        "peak_relative_nm": 4.2644920883443394e-05,
+        "terminal_relative_nm": -8.252541031664473e-06,
+        "terminal_width_um": 0.31559017023799074,
+        "work_J": 8.4205181551802465e-22,
+        "loss_J": 8.366592056110922e-22
+      },
+      {
+        "start_us": 39744,
+        "end_us": 40000,
+        "h_us": 4,
+        "peak_forward_sample_us": 39744,
+        "peak_relative_nm": 0.0,
+        "terminal_relative_nm": -0.0024358625826759357,
+        "terminal_width_um": 0.3267335116677807,
+        "work_J": 5.157818335076047e-22,
+        "loss_J": 5.1225912958901385e-22
+      },
+      {
+        "start_us": 39744,
+        "end_us": 40000,
+        "h_us": 2,
+        "peak_forward_sample_us": 39744,
+        "peak_relative_nm": 0.0,
+        "terminal_relative_nm": -0.002436615899720406,
+        "terminal_width_um": 0.32673351595325806,
+        "work_J": 5.157815588541901e-22,
+        "loss_J": 5.122588995715672e-22
+      },
+      {
+        "start_us": 39744,
+        "end_us": 40000,
+        "h_us": 1,
+        "peak_forward_sample_us": 39744,
+        "peak_relative_nm": 0.0,
+        "terminal_relative_nm": -0.0024369932913010546,
+        "terminal_width_um": 0.32673351809483786,
+        "work_J": 5.157814218526382e-22,
+        "loss_J": 5.122587848096704e-22
+      }
+    ]
+  },
+  "artifact_sha256": {
+    "archive.npz": "472a2e8c2b6f02427336cdff35d0a0cc72f975513fd47432076fa862355f35a0",
+    "frames.json": "efc2619c0ad5c72ad1d784be2c0a1dd3eb2c8e3e05d4297cde406341f239ad90",
+    "run_summary.json": "3030df6bbb1dddb32e9b49619c321ae1f41cb97fb4cefecbab2bc9d3b45b6ba6",
+    "replay.py": "5cd4a644eced93bd46ce015bf6fbda7a4e3456e133c0e3f5f2defa19958f3b4a",
+    "reserved.py": "866cc8e7b41061773523423fe328ca9b33d43e783b529932d4408d77d50634f3",
+    "reserved_summary.json": "2ffe3cc48f21fa9f3f89800ceab08ca624a754e2f00e9f06909304c00019f1a6",
+    "reserved.npz": "642ae6a9a002bdbad81bcdedd34321abc4ed1e0341c957ae00359764b6dd29d2",
+    "refine.py": "ae3a8ac251d3e619abe09e9fa59f20b457740bf57d310739e1f2006ec9d5ba1c",
+    "refinement.json": "be6a82eae69d4f711cb1f3967a2cd6e03ee8348f193b34c4bec2ac6f08923bf6",
+    "assess.py": "7351db8434699709795346485bdbaae59e7e2acdd7da996f794b43f49515efad",
+    "evidence.json": "a86b97620274f80ea58834279724bba80601cab9ea4863b74754580fc2854f42",
+    "manifest.json": "2f7c15614f0d9a6a8a07cd3dceaa593dce73956980e56e972de907c9390c0234",
+    "package.py": "1665959bb4baf928951febbc81481cf2ecf55ee4e74b8c8eff2bab08490207eb"
+  }
+}

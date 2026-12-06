@@ -1,0 +1,180 @@
+{
+  "source_issue": 263,
+  "selection_goal": "同じ2本以上のべん毛が菌体後方で部分的な束を維持し、滑らかに回転すること。軸方向移動量は診断用。全3本の共通QCと交差確認を行う。",
+  "matched_local_q62_plus5": {
+    "window_s": [
+      0.802,
+      0.808
+    ],
+    "dt_s": 4e-06,
+    "initial_state_max_difference_m": 0.0,
+    "control_replay_max_difference_from_saved_m": 0.0,
+    "base_checkpoint_sha256": "c581325150793a79dcaeb4af60dfb5507815ae3ed0a5b75eed0e9cd9d4239e1c",
+    "source_native_archive_sha256": "093435ca6ad18d5e271bee8009a094f9c9739f337034aadfbcea338daedf704c",
+    "near_contact_radius_over_b": 0.03,
+    "near_contact_force_scale": 0.1111111111111111,
+    "cases": [
+      {
+        "variant": "continuous_force_recorded",
+        "accepted_steps": 1500,
+        "common_qc_pass": true,
+        "tracked_crossings_count": 4,
+        "tracked_path_separation_certified": false,
+        "minimum_sampled_near_path_gap_nm": 0.23876992022606505,
+        "minimum_slots_2_4_posterior_overlap_um": 3.012207152144798,
+        "distal_reverse_steps_slots_2_4": [
+          1,
+          0
+        ],
+        "archive": {
+          "path": "outputs/2026-12-05/140820/issue263_tangent_extension/matched_q61_q62/q62_plus5_contact_solver_law_controls/production_normal_tangent_replay/continuous_force_recorded/states.npz",
+          "sha256": "fa3edaffffd127a744c2d75c215bda26d009d16819ed1f6250674e2e06d3f681"
+        }
+      },
+      {
+        "variant": "enabled_normal_tangent",
+        "accepted_steps": 1500,
+        "common_qc_pass": true,
+        "tracked_crossings_count": 0,
+        "tracked_path_separation_certified": true,
+        "minimum_sampled_near_path_gap_nm": 3.077404741089195,
+        "minimum_slots_2_4_posterior_overlap_um": 2.974189871915484,
+        "distal_reverse_steps_slots_2_4": [
+          0,
+          0
+        ],
+        "archive": {
+          "path": "outputs/2026-12-05/140820/issue263_tangent_extension/matched_q61_q62/q62_plus5_contact_solver_law_controls/production_normal_tangent_replay/enabled_normal_tangent/states.npz",
+          "sha256": "9b77685d64cb28b00261531dec114c23d490da5e282700f7250d6f49015d33d9"
+        }
+      }
+    ],
+    "full_comparison": {
+      "path": "outputs/2026-12-05/140820/issue263_tangent_extension/matched_q61_q62/q62_plus5_contact_solver_law_controls/production_normal_tangent_replay/production_4us_normal_tangent_comparison.json",
+      "sha256": "0cce9c6e66770281a9ed05e8443e53cfbc516ac62c67ec066d191dfd0f4b50b2"
+    },
+    "cadence_diagnostic": {
+      "path": "outputs/2026-12-05/140820/issue263_tangent_extension/matched_q61_q62/q62_plus5_contact_solver_law_controls/cadence_diagnostic/cadence_sensitivity_804ms.json",
+      "sha256": "cea30b5dd7276fb1ead355b5b19af77175176df8498986a0d75931d7fce88bad"
+    }
+  },
+  "active_q63_snapshot": {
+    "reservation": 63,
+    "fixed_commit": "018d041bbea00f607032188ea6835bd772a561ce",
+    "native_replay_windows_s": [
+      [
+        0.408,
+        0.41
+      ],
+      [
+        0.41,
+        0.412
+      ],
+      [
+        0.428,
+        0.43
+      ]
+    ],
+    "reverse_steps_in_those_windows": 0,
+    "cases": [
+      {
+        "condition": "nf03_g1_near_straight_bend_phase0",
+        "common_qc_failures": [],
+        "geometry_span_s": [
+          0.41,
+          0.44
+        ],
+        "slots_2_4_fraction_supported_at_1p25_um": 1.0,
+        "certified_tracked_path_gap_lower_bound_nm": 59.17675174782098,
+        "certified_through_s": 0.4409999999995057
+      },
+      {
+        "condition": "nf03_g1_near_straight_bend_phase_minus5",
+        "common_qc_failures": [],
+        "geometry_span_s": [
+          0.41,
+          0.44
+        ],
+        "slots_2_4_fraction_supported_at_1p25_um": 1.0,
+        "certified_tracked_path_gap_lower_bound_nm": 37.2219355831948,
+        "certified_through_s": 0.4439999999994987
+      },
+      {
+        "condition": "nf03_g1_near_straight_bend_phase_plus5",
+        "common_qc_failures": [],
+        "geometry_span_s": [
+          0.41,
+          0.44
+        ],
+        "slots_2_4_fraction_supported_at_1p25_um": 1.0,
+        "certified_tracked_path_gap_lower_bound_nm": 71.58060859266772,
+        "certified_through_s": 0.445999999999494
+      }
+    ],
+    "geometry": {
+      "path": "outputs/2026-12-05/122709/issue263_torsion_plane_conditioning/first440ms/comparison_against_q62.json",
+      "sha256": "efdc1f0251da1ce8bb19f3621e6d44be9f482b022450e8fa5344ceac2ba3c97d"
+    },
+    "native_rotation": {
+      "path": "outputs/2026-12-05/122709/issue263_torsion_plane_conditioning/first440ms/native_pair_rotation_440ms.json",
+      "sha256": "4db80d6a4389609699a0e84e21f730b9b696ee6aeee140cb70f249d4bb1610f5"
+    },
+    "separation": {
+      "path": "outputs/2026-12-05/122709/issue263_torsion_plane_conditioning/first440ms/verified_online_clearance_bounds.json",
+      "sha256": "e6b478761f7431f12dc3e60433af88a626d30fc0b32bf0d9fc42d3d83554db39"
+    }
+  },
+  "candidate_parallel_dry_run": {
+    "job_config": "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_near_contact_tangent_086s_job.yaml",
+    "execution": {
+      "max_workers": 3,
+      "worker_policy": "cs10_qualified",
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "thread_environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
+    },
+    "cases": [
+      {
+        "phase": "phase0",
+        "status": "matched",
+        "dt_s": 4e-06,
+        "steps": 215000,
+        "duration_s": 0.86,
+        "only_resolved_change": "time.near_contact_tangent",
+        "output": "outputs/2026-12-05/170012/parallel/issue263_initial_bundle__7a7204929ea3/children/001_nf03_g1_near_contact_tangent_phase0/run"
+      },
+      {
+        "phase": "minus5",
+        "status": "matched",
+        "dt_s": 4e-06,
+        "steps": 215000,
+        "duration_s": 0.86,
+        "only_resolved_change": "time.near_contact_tangent",
+        "output": "outputs/2026-12-05/170012/parallel/issue263_initial_bundle__7a7204929ea3/children/002_nf03_g1_near_contact_tangent_phase_minus5/run"
+      },
+      {
+        "phase": "plus5",
+        "status": "matched",
+        "dt_s": 4e-06,
+        "steps": 215000,
+        "duration_s": 0.86,
+        "only_resolved_change": "time.near_contact_tangent",
+        "output": "outputs/2026-12-05/170012/parallel/issue263_initial_bundle__7a7204929ea3/children/003_nf03_g1_near_contact_tangent_phase_plus5/run"
+      }
+    ],
+    "near_contact_radius_over_b": 0.01,
+    "near_contact_force_scale": 0.25,
+    "resolved_comparison": {
+      "path": "outputs/2026-12-05/140820/issue263_tangent_extension/matched_q61_q62/q62_plus5_contact_solver_law_controls/production_normal_tangent_replay/resolved_plan_audit.json",
+      "sha256": "68e85f1d2d21ed8450204ec1714c13a0ec16c85a268c98a5899b34a376f9cfec"
+    },
+    "dispatched": false
+  }
+}

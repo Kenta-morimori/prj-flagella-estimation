@@ -1,0 +1,127 @@
+{
+  "issue": 263,
+  "scope": "Archived 3.5 s controls. Three pairs of last six complete post-relaxation turns for each flag on its own clock. No selection or QC gate.",
+  "reservation": 42,
+  "fixed_simulation_commit": "59890c05460ba3032d50813afaa488ed3440f271",
+  "verified_portable_count": 37,
+  "portable_index_sha256": "fdc7a3f63a68d4e9b5fab51b21c9a3bb3547969465a07f5da6e14da2b4782f9c",
+  "input_qc": {
+    "nf03__slots024__DJ_combined": "pass",
+    "nf03__slots024__D_clearance_vector": "pass",
+    "nf03__slots024__J_transition": "fail",
+    "nf03__slots024__R_clearance_control": "pass"
+  },
+  "per_flag_completed_turns": {
+    "nf03__slots024__R_clearance_control": [
+      2,
+      3,
+      2
+    ],
+    "nf03__slots024__D_clearance_vector": [
+      2,
+      2,
+      2
+    ],
+    "nf03__slots024__DJ_combined": [
+      5,
+      6,
+      7
+    ]
+  },
+  "body_completed_cycles": {
+    "nf03__slots024__R_clearance_control": 0,
+    "nf03__slots024__D_clearance_vector": 0,
+    "nf03__slots024__DJ_combined": 0
+  },
+  "records": [
+    {
+      "condition": "nf03__slots024__DJ_combined",
+      "flag": 1,
+      "attachment_slot": 2,
+      "post_relaxation_turns": 6,
+      "last_six_period_cv": 0.058085602516509426,
+      "blocks": [
+        {
+          "start_s": 0.6436296886400825,
+          "end_s": 1.528849999036078,
+          "period_s": 0.44261015519799773,
+          "forward_um": 0.03420765211817488,
+          "width_um": 1.1826868780586948
+        },
+        {
+          "start_s": 1.528849999036078,
+          "end_s": 2.342605004014725,
+          "period_s": 0.4068775024893234,
+          "forward_um": 0.043231951427790134,
+          "width_um": 1.2587354342823873
+        },
+        {
+          "start_s": 2.342605004014725,
+          "end_s": 3.114010182411215,
+          "period_s": 0.38570258919824507,
+          "forward_um": 0.042255097365124436,
+          "width_um": 1.2815366059391151
+        }
+      ],
+      "adjacent_forward_change_relative_to_previous": [
+        0.26380937453525355,
+        -0.022595650448426485
+      ]
+    },
+    {
+      "condition": "nf03__slots024__DJ_combined",
+      "flag": 2,
+      "attachment_slot": 4,
+      "post_relaxation_turns": 7,
+      "last_six_period_cv": 0.05652756793327101,
+      "blocks": [
+        {
+          "start_s": 1.0234242533876685,
+          "end_s": 1.7712219055232514,
+          "period_s": 0.37389882606779146,
+          "forward_um": 0.03540944175300163,
+          "width_um": 1.222594432456845
+        },
+        {
+          "start_s": 1.7712219055232514,
+          "end_s": 2.464600251044553,
+          "period_s": 0.3466891727606508,
+          "forward_um": 0.0279590786196053,
+          "width_um": 1.2716719474144078
+        },
+        {
+          "start_s": 2.464600251044553,
+          "end_s": 3.137976155544615,
+          "period_s": 0.336687952250031,
+          "forward_um": 0.03816709295402533,
+          "width_um": 1.2785599566443906
+        }
+      ],
+      "adjacent_forward_change_relative_to_previous": [
+        -0.21040611668961914,
+        0.3651055341738632
+      ]
+    }
+  ],
+  "independent_max_error_um": [
+    6.938893903907228e-18,
+    4.440892098500626e-16
+  ],
+  "coarsening_1ms_to_2ms_max_shift_um": [
+    1.2857075726568912e-06,
+    3.2269951932839547e-07
+  ],
+  "error_quantity_order": [
+    "mean forward displacement per turn",
+    "time-mean distal width"
+  ],
+  "independent_method": "Previously verified cycle boundaries and archived series, first-moment integration on clipped original saved intervals, forward displacement from endpoint interpolation.",
+  "cli_output_sha256": {
+    "manifest.json": "15cab1f9ba495f6b322090d971d1c6b58b46e72247fd4409189165e3b7699788",
+    "material_turns.json": "54dab2d81b28664f46df820477574187b007337b231de50af87577c546ced0ec"
+  },
+  "analyzer_sha256": "aa0c9298631b534381ce75a4bf9df12ea6b5d2e859d31fe0ae9e9e2ed15fb61a",
+  "verifier_sha256": "7e0e6e918992bb8185289d7bbce784913c0f59f6815e9c83022d200fae6d199e",
+  "local_directory": "outputs/2026-12-01/134140/issue263_cycle_blocks",
+  "scientific_acceptance": false
+}

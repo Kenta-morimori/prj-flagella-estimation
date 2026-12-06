@@ -1,0 +1,239 @@
+{
+  "source_issue": 263,
+  "run_directory": "outputs/2026-12-01/063053/issue263_g1_width_refinement",
+  "source_parent": "a8bc762808b0382b7b7b88e8cb605cc45ccc49b2",
+  "solver_source_sha256": "398a1cee154566eedb2eeb6f0fd1a368480b4738b29fce605f312a635259ec15",
+  "fixture_sha256": "3c2d447fd9c42e5e544ab56cb72c805fbd7906954cc32c5622fa9851245432ad",
+  "baseline_from_initial_pose": {
+    "source": "43bb6cd6bce15e68b05b57af495029c343b60bd8",
+    "start_us": 0,
+    "elapsed_wall_s": 333.44924179196823,
+    "trajectory_comparisons": 126,
+    "first_discrepancy": [],
+    "max_discrepancy_m": 0,
+    "previous_sha256": "0ef18afe73d120424031a093966c9a875383c09506158aa1aa5df268a9a3e84e",
+    "failure": {
+      "at_us": 20156,
+      "reason": "Discrete contact impulse did not converge"
+    }
+  },
+  "baseline_cs10_single_step": {
+    "fixture_sha256": "3c2d447fd9c42e5e544ab56cb72c805fbd7906954cc32c5622fa9851245432ad",
+    "condition": "nf03__slots024__D_coaxial_zero",
+    "source_sha256": "fcfe85de3f3095a16c70707a97b9105d200ad80982e2ea863da338af3abd5046",
+    "machine": "x86_64",
+    "python": "3.11.15",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "status": "rejected",
+    "error": "Discrete contact impulse did not converge",
+    "unchanged_pose": true
+  },
+  "contact_site_beads": [
+    {
+      "body": 0,
+      "flag_segment": [
+        31,
+        32
+      ]
+    },
+    {
+      "body": 2,
+      "flag_segment": [
+        42,
+        43
+      ]
+    }
+  ],
+  "distinct_lines_per_site": [
+    5,
+    5
+  ],
+  "same_residual_acceptance_limit": 2e-07,
+  "local_production_trajectories": [
+    {
+      "dt_us": 4,
+      "start_us_of_continuous_production_trajectory": 0,
+      "matched_pre_failure_frames": 630,
+      "native_rejected_at_us": 20156,
+      "native_dimensionless_residual": 9.58306976048956e-06,
+      "constraint_pairs": 10,
+      "compliance_rank_reltol_1e_8": 2,
+      "first_two_normalized_singular_values": [
+        1.0,
+        0.9523634754040885
+      ],
+      "step_refinement": [
+        {
+          "clock_us": 4,
+          "dt_us": 4,
+          "mode": "lm",
+          "work_J": 8.279263577436086e-24,
+          "drag_J": 8.205384966779797e-24,
+          "displacement_error_relative_to_finest": 4.044221656302707e-05
+        },
+        {
+          "clock_us": 4,
+          "dt_us": 2.0,
+          "mode": "lm",
+          "work_J": 8.279244758593894e-24,
+          "drag_J": 8.205370255481791e-24,
+          "displacement_error_relative_to_finest": 1.5466488555926577e-05
+        },
+        {
+          "clock_us": 4,
+          "dt_us": 1.0,
+          "mode": "lm",
+          "work_J": 8.2792368056074e-24,
+          "drag_J": 8.205363063580818e-24,
+          "displacement_error_relative_to_finest": 5.165062211675502e-06
+        },
+        {
+          "clock_us": 4,
+          "dt_us": 0.5,
+          "mode": "lm",
+          "work_J": 8.279232894564636e-24,
+          "drag_J": 8.205359759345396e-24,
+          "displacement_error_relative_to_finest": 0.0
+        }
+      ],
+      "first_width_crossing_brackets_us": {
+        "width_um": [
+          20800,
+          20832
+        ],
+        "screw_width_um": [
+          19872,
+          19904
+        ]
+      },
+      "first_saved_threshold_exceedance_is_sustained_through_22272us": true,
+      "final": {
+        "t_us": 22272,
+        "width_um": 0.2889875685885236,
+        "tip_width_um": 0.2593934938861434,
+        "screw_width_um": 0.2905321068594379,
+        "pair_deg": 4.353294092106227,
+        "rear_deg": 3.0964843535418827,
+        "rear_min_um": 0.6823599046787343
+      },
+      "production_runtime_s": 276.2959992919932,
+      "matched_start_local_comparison": {
+        "start_us": 20128,
+        "end_us": 22272,
+        "endpoint_error_over_motor_work": 7.166845112172907e-07,
+        "advance_nm": 0.0496707261347154,
+        "flag_spins_deg": [
+          3.449793173504508,
+          3.4847582353404154,
+          3.2385574127461334
+        ],
+        "solver_retries": 5,
+        "steps_with_retry": 3,
+        "worst_accepted_retry_residual": 1.734723475976807e-17
+      }
+    },
+    {
+      "dt_us": 2,
+      "start_us_of_continuous_production_trajectory": 16128,
+      "matched_pre_failure_frames": 126,
+      "native_rejected_at_us": 20154,
+      "native_dimensionless_residual": 4.403650205993259e-06,
+      "constraint_pairs": 10,
+      "compliance_rank_reltol_1e_8": 2,
+      "first_two_normalized_singular_values": [
+        1.0,
+        0.9523659547727028
+      ],
+      "step_refinement": [
+        {
+          "clock_us": 2,
+          "dt_us": 2,
+          "mode": "lm",
+          "work_J": 4.139639673169307e-24,
+          "drag_J": 4.102697679572839e-24,
+          "displacement_error_relative_to_finest": 2.541925324093123e-05
+        },
+        {
+          "clock_us": 2,
+          "dt_us": 1.0,
+          "mode": "lm",
+          "work_J": 4.139634330796107e-24,
+          "drag_J": 4.102694006218866e-24,
+          "displacement_error_relative_to_finest": 7.75375139936319e-06
+        },
+        {
+          "clock_us": 2,
+          "dt_us": 0.5,
+          "mode": "lm",
+          "work_J": 4.1396323865114834e-24,
+          "drag_J": 4.102692317224591e-24,
+          "displacement_error_relative_to_finest": 2.5893728977097886e-06
+        },
+        {
+          "clock_us": 2,
+          "dt_us": 0.25,
+          "mode": "lm",
+          "work_J": 4.139631378268684e-24,
+          "drag_J": 4.102691470090067e-24,
+          "displacement_error_relative_to_finest": 0.0
+        }
+      ],
+      "first_width_crossing_brackets_us": {
+        "width_um": [
+          20800,
+          20832
+        ],
+        "screw_width_um": [
+          19872,
+          19904
+        ]
+      },
+      "first_saved_threshold_exceedance_is_sustained_through_22272us": true,
+      "final": {
+        "t_us": 22272,
+        "width_um": 0.2889877152822429,
+        "tip_width_um": 0.25939333026741423,
+        "screw_width_um": 0.29053223801752964,
+        "pair_deg": 4.353289046107015,
+        "rear_deg": 3.096491849707413,
+        "rear_min_um": 0.6823599072891281
+      },
+      "production_runtime_s": 194.61188562499592,
+      "matched_start_local_comparison": {
+        "start_us": 20128,
+        "end_us": 22272,
+        "endpoint_error_over_motor_work": 3.5814624206361894e-07,
+        "advance_nm": 0.04966002624864321,
+        "flag_spins_deg": [
+          3.449788704571616,
+          3.4847553249570997,
+          3.2385544404516247
+        ],
+        "solver_retries": 7,
+        "steps_with_retry": 4,
+        "worst_accepted_retry_residual": 2.7755575615628914e-17
+      }
+    }
+  ],
+  "short_stage_plan": {
+    "fixed_physics_012s_job_config": "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_coaxial_slot2_012s_job.yaml",
+    "sha256": "d9193ac9104121a76eb6b1d7f227df3d29c02371598265c3266b9a4652f0c97c",
+    "condition_ids": [
+      "nf03__slots024__D_coaxial_zero",
+      "nf03__slots024__D_coaxial_minus5",
+      "nf03__slots024__D_coaxial_plus5"
+    ],
+    "isolated_outputs": 3,
+    "max_workers": 3
+  },
+  "validation_scripts_sha256": {
+    "one_step.py": "af0d987aa7369c5dae772cc5f87392c9742a7377ba70024879f7b440ef682f35",
+    "width_probe.py": "825c5bed3054d1b0a54a7637275eb8fbf40bc3406e1e07aa3feccab17e8cdeed",
+    "verify_fixed.py": "68fc18827187d506dc1a74bc7311502828341ef27194de9bbbb2717ecba15dda",
+    "root_probe.py": "3d6892fe0a0a625b274952e4691deec243a3a87597b541e98b4197959b2dc84f",
+    "resume_solver.py": "e136ec24a9717645c522f865ec4ec706d280036e82aff2312d280512cf4569f7",
+    "production_prefix.py": "b82636379c92a0a5883ba197c03dae871b6f2d95982873c7afd529ec46356daa",
+    "package.py": "416b0eb155e937d37eb2a2211d2e6b07b5c5b6d8228dec6a127ac3ae33c908ef"
+  }
+}

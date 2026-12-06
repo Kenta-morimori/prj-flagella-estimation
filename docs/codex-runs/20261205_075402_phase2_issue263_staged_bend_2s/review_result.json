@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約60の短期評価に合格した0°・−5°・+5°を、同じ物理設定と固定4 µsで各2秒計算する並列設定を追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "2秒の共通QC、同じ2本の後方束の複数周期にわたる持続、初期位相を変えた再現性は長時間の実行結果で評価する。"
+  ],
+  "tests_reviewed": [
+    "Phase 2の並列計画、nf3の物理比較、根元応答の関連テスト85件が合格。",
+    "Macのdry-runで3条件の初期離隔、cs10_qualifiedの3ワーカー、条件別出力先、固定4 µsの500,000ステップを確認した。",
+    "予約60の750 ms設定と照合し、物理パラメータと200 µsの軌道保存間隔が一致した。",
+    "予約60の最終3窓を各位相で固定4 µs再計算し、保存姿勢との差が最大8.60×10⁻¹⁸ m、対象2本の逆回転は観測されなかった。",
+    "git diff --checkに合格。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [],
+  "user_review_points": [],
+  "adr_required": false,
+  "adr_reason": "既存の段階設定を長時間stageへ移す検証設定で、物理モデルや出力契約の変更はない。",
+  "commit_type": "complete",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "固定commitのcs10上で初期離隔と並列計画を照合する。",
+    "各2秒の軌道に共通QC、後方の同一ペアの回転、固定視点3Dを適用する。"
+  ]
+}

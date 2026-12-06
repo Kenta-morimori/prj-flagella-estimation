@@ -1,0 +1,178 @@
+{
+  "archived": [
+    {
+      "reservation": 44,
+      "verified_files": 37,
+      "pass_frames": 4008,
+      "expected_qc": {
+        "nf03__slots024__DJ_control": "pass",
+        "nf03__slots024__K_internal": "pass",
+        "nf03__slots024__MK_combined": "pass",
+        "nf03__slots024__M_phase": "pass"
+      },
+      "late_window": [
+        {
+          "condition": "nf03__slots024__DJ_control",
+          "min_distal_offset_um": 0.363349379988324,
+          "all_distal_beads_beyond_rear_plane": 351,
+          "valid": 351,
+          "joint": 0,
+          "samples": 351
+        },
+        {
+          "condition": "nf03__slots024__M_phase",
+          "min_distal_offset_um": 0.46225494072335027,
+          "all_distal_beads_beyond_rear_plane": 351,
+          "valid": 351,
+          "joint": 0,
+          "samples": 351
+        },
+        {
+          "condition": "nf03__slots024__K_internal",
+          "min_distal_offset_um": 0.37084831397496726,
+          "all_distal_beads_beyond_rear_plane": 351,
+          "valid": 351,
+          "joint": 0,
+          "samples": 351
+        },
+        {
+          "condition": "nf03__slots024__MK_combined",
+          "min_distal_offset_um": 0.46190033377701195,
+          "all_distal_beads_beyond_rear_plane": 351,
+          "valid": 351,
+          "joint": 0,
+          "samples": 351
+        }
+      ],
+      "reference_common_frames": 4004,
+      "comparison_keys": [
+        "distal_axis_spread_max_um",
+        "distal_pair_angle_max_deg",
+        "distal_bundle_rear_angle_deg",
+        "distal_shared_length_um"
+      ],
+      "reference_max_abs_difference": [
+        1.1102230246251565e-15,
+        1.7674750552032492e-13,
+        1.432187701766452e-12,
+        1.7763568394002505e-15
+      ],
+      "matched_material_boundaries": 2
+    },
+    {
+      "reservation": 46,
+      "verified_files": 21,
+      "pass_frames": 2004,
+      "expected_qc": {
+        "nf03__slots024__J_bfoff_control": "pass",
+        "nf03__slots024__J_bfon_control": "pass"
+      },
+      "late_window": [
+        {
+          "condition": "nf03__slots024__J_bfon_control",
+          "min_distal_offset_um": 0.363349379988324,
+          "all_distal_beads_beyond_rear_plane": 351,
+          "valid": 351,
+          "joint": 0,
+          "samples": 351
+        },
+        {
+          "condition": "nf03__slots024__J_bfoff_control",
+          "min_distal_offset_um": 0.35599995370034443,
+          "all_distal_beads_beyond_rear_plane": 351,
+          "valid": 351,
+          "joint": 0,
+          "samples": 351
+        }
+      ],
+      "reference_common_frames": 2002,
+      "comparison_keys": [
+        "distal_axis_spread_max_um",
+        "distal_pair_angle_max_deg",
+        "distal_bundle_rear_angle_deg",
+        "distal_shared_length_um"
+      ],
+      "reference_max_abs_difference": [
+        6.661338147750939e-16,
+        1.7674750552032492e-13,
+        1.866007348638732e-12,
+        1.7763568394002505e-15
+      ],
+      "matched_material_boundaries": 2
+    },
+    {
+      "reservation": 42,
+      "verified_files": 37,
+      "pass_frames": 10503,
+      "expected_qc": {
+        "nf03__slots024__DJ_combined": "pass",
+        "nf03__slots024__D_clearance_vector": "pass",
+        "nf03__slots024__J_transition": "fail",
+        "nf03__slots024__R_clearance_control": "pass"
+      },
+      "late_window": [
+        {
+          "condition": "nf03__slots024__R_clearance_control",
+          "min_distal_offset_um": 0.22024638227127832,
+          "all_distal_beads_beyond_rear_plane": 351,
+          "valid": 351,
+          "joint": 0,
+          "samples": 351
+        },
+        {
+          "condition": "nf03__slots024__D_clearance_vector",
+          "min_distal_offset_um": 0.21596578420685084,
+          "all_distal_beads_beyond_rear_plane": 351,
+          "valid": 351,
+          "joint": 0,
+          "samples": 351
+        },
+        {
+          "condition": "nf03__slots024__DJ_combined",
+          "min_distal_offset_um": 0.363349379988324,
+          "all_distal_beads_beyond_rear_plane": 351,
+          "valid": 351,
+          "joint": 0,
+          "samples": 351
+        }
+      ],
+      "reference_common_frames": 0,
+      "comparison_keys": [
+        "distal_axis_spread_max_um",
+        "distal_pair_angle_max_deg",
+        "distal_bundle_rear_angle_deg",
+        "distal_shared_length_um"
+      ],
+      "reference_max_abs_difference": null,
+      "matched_material_boundaries": 62
+    }
+  ],
+  "local": [
+    {
+      "phase_deg": 0,
+      "frames": 257,
+      "min_distal_rear_offset_um": 0.6860954065301733,
+      "min_fraction_beyond_rear_plane": 1.0,
+      "max_proximal_width_um": 0.27037878538219523,
+      "max_tip_width_um": 0.2649375986807153
+    },
+    {
+      "phase_deg": -5,
+      "frames": 257,
+      "min_distal_rear_offset_um": 0.6859258652755386,
+      "min_fraction_beyond_rear_plane": 1.0,
+      "max_proximal_width_um": 0.26901740506084015,
+      "max_tip_width_um": 0.26729084657891666
+    },
+    {
+      "phase_deg": 5,
+      "frames": 257,
+      "min_distal_rear_offset_um": 0.6863042816659772,
+      "min_fraction_beyond_rear_plane": 1.0,
+      "max_proximal_width_um": 0.27195269499764746,
+      "max_tip_width_um": 0.2626878321321265
+    }
+  ],
+  "source_sha256": "2c2ee628f5c188d27f92620c6a7f516523f97145317a6367f7eaa35a1b345fa0",
+  "output_directory": "outputs/2026-12-01/032700/issue263_distal_bundle"
+}

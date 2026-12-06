@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "初期姿勢から線分分散を32 ms検証し、暫定束長を下回る時刻と次の伝達係数比較を整理した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "分散と20 s⁻¹の組合せは、初期姿勢からの12 msの自由軌道で未検証。",
+    "緩和後の完全回転と位相摂動は未確認。"
+  ],
+  "tests_reviewed": [
+    "固定2 µsで16,000ステップ、共通QC、仕事収支、保存ファイルSHA-256。",
+    "同じ初期座標、時刻・回転量、束長・軸間距離・相対位相、図の目視。",
+    "保存姿勢でのねじり伝達係数の比較と、係数変更後の初期4ステップ。",
+    "JSON構文とgit diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_043416_phase2_issue263_distributed_from_initial/evidence.json"
+  ],
+  "user_review_points": [
+    "初期からの分散で生じた菌体側の開きと、係数の影響が同一姿勢での結果であること。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存設定の局所検証と、次の短期試験に向けた保存姿勢の評価。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "ねじりの伝達係数20 s⁻¹を初期姿勢から12 ms進め、80 s⁻¹と同じ時刻・回転量で比較する。"
+  ]
+}

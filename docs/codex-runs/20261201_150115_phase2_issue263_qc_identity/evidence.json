@@ -1,0 +1,101 @@
+{
+  "issue": 263,
+  "scope": "Common QC source binding before reading trajectories. No additional swimming simulation or promotion.",
+  "previous_source": "a995895ed4b2e22280ee5968baea91380d6647c8",
+  "previous_mismatched_pair": {
+    "run": 43,
+    "qc": 44,
+    "previously_analyzed_conditions": 4,
+    "previous_manifest_sha256": "d42ffd3077adf04cbb52cdc3a7fd07dcf05cb9c4a58f03909650197328bc90ed"
+  },
+  "correct": {
+    "43": {
+      "fixed_simulation_commit": "e32c4ad033411c4bbdfb3fcc6583eab10b93e08e",
+      "campaign": "conf/phase2_multi_run/2010_hex_nf3_mk_1tau_issue263.yaml",
+      "verified_files": 37,
+      "run_manifest_sha256": "96c3f13bbdeeeca0ece50160ea2f25d6903419000f8be3b4e3730f508111d798",
+      "existing_qc_sha256": "5add40467f38d009d10244697d079b8ba28b2254db3289714f57ca456c436258",
+      "new_qc_sha256": "2c3c9c31a4a94ad633df5b3c04f7b9f9c3b80ac7f4b5844e487d7291048321bb",
+      "all_four_statuses": {
+        "nf03__slots024__DJ_control": "pass",
+        "nf03__slots024__K_internal": "pass",
+        "nf03__slots024__MK_combined": "pass",
+        "nf03__slots024__M_phase": "pass"
+      },
+      "matching_analysis_outputs": {
+        "bundle_rotation_timeseries.csv": "ec962e65455851a6e9a38177761cbcde27fb05340498d17b22b68a3c4184894c",
+        "bundle_rotation_windows.csv": "d9743006d60d543cf7b1549f3bfeb64e8224b083af882d4bb3d8903071df3b8e"
+      }
+    },
+    "44": {
+      "fixed_simulation_commit": "e32c4ad033411c4bbdfb3fcc6583eab10b93e08e",
+      "campaign": "conf/phase2_multi_run/2010_hex_nf3_mk_1s_issue263.yaml",
+      "verified_files": 37,
+      "run_manifest_sha256": "a2511f922a96dd0d82dce44ca53e0b7dde294c673476554363c2e7af076b5a93",
+      "existing_qc_sha256": "a8d4386e2dc2b22a2da6ba11d01ac4bf1d6195409bc3f99394c5666dfaa6d4ca",
+      "new_qc_sha256": "03347946061c7f9f93dbc3d2c5283707b75a381a0de57ab7da4f0a015bc10505",
+      "all_four_statuses": {
+        "nf03__slots024__DJ_control": "pass",
+        "nf03__slots024__K_internal": "pass",
+        "nf03__slots024__MK_combined": "pass",
+        "nf03__slots024__M_phase": "pass"
+      },
+      "matching_analysis_outputs": {
+        "bundle_rotation_timeseries.csv": "18453702e0f1bb5de2fc278b7c876ca9cdbeb46ad93df107cf0fdf4c89aa34d8",
+        "bundle_rotation_windows.csv": "8e527895af09e312ff1f3a199ae0c02d64145b10709f62fedab1a28147dc56f7"
+      }
+    }
+  },
+  "rejected_pairs": {
+    "legacy_qc44_run43": "No matching common QC for source conditions: ['nf03__slots024__DJ_control', 'nf03__slots024__K_internal', 'nf03__slots024__MK_combined', 'nf03__slots024__M_phase']",
+    "legacy_qc43_run44": "No matching common QC for source conditions: ['nf03__slots024__DJ_control', 'nf03__slots024__K_internal', 'nf03__slots024__MK_combined', 'nf03__slots024__M_phase']",
+    "fresh_qc44_run43": "No matching common QC for source conditions: ['nf03__slots024__DJ_control', 'nf03__slots024__K_internal', 'nf03__slots024__MK_combined', 'nf03__slots024__M_phase']",
+    "fresh_qc43_run44": "No matching common QC for source conditions: ['nf03__slots024__DJ_control', 'nf03__slots024__K_internal', 'nf03__slots024__MK_combined', 'nf03__slots024__M_phase']",
+    "changed_run_manifest.json": "No matching common QC for source conditions: ['nf03__slots024__DJ_control', 'nf03__slots024__K_internal', 'nf03__slots024__MK_combined', 'nf03__slots024__M_phase']",
+    "changed_run_summary.json": "Common QC source SHA-256 mismatch for nf03__slots024__DJ_control: run_summary.json",
+    "changed_state_archive.npz": "Common QC source SHA-256 mismatch for nf03__slots024__DJ_control: state_archive.npz",
+    "legacy_same_campaign_changed_wall_time": "No matching common QC for source conditions: ['nf03__slots024__DJ_control']"
+  },
+  "relocation_preserved": true,
+  "sha256": {
+    "model_development_evaluation.py": "c731b15d558ff484ee8484a9457065a1c162b091649b434285e56887f11ab5a6",
+    "bundle_rotation.py": "bfd569fcff83cd53aed7254bcef792360a2ba77a0de5152e93d25a9b7bb146cd"
+  },
+  "verification_script_sha256": "d72b5dec75c1ae550b51df5f0d1d03b06800df5e3f5965db931420f4f5c57e44",
+  "local_output": "outputs/2026-12-01/150115/issue263_qc_identity",
+  "wrong_pass_case": {
+    "condition": "nf03__slots024__J_transition",
+    "runs": {
+      "41": {
+        "fixed_commit": "59890c05460ba3032d50813afaa488ed3440f271",
+        "verified_count": 37,
+        "observed_qc": "pass",
+        "failure_category": "",
+        "first_failure_at": "",
+        "qc_sha": "37c2c002f6825d202dafec94730dc13341584eb45d5422947d4ce724fc765ef9",
+        "run_manifest_sha": "c8a6e047c7214ab1e936b00bc10360f55b7c719a06fac3279f4c0e2857739910"
+      },
+      "42": {
+        "fixed_commit": "59890c05460ba3032d50813afaa488ed3440f271",
+        "verified_count": 37,
+        "observed_qc": "fail",
+        "failure_category": "flag",
+        "first_failure_at": "0.18500000000010236",
+        "qc_sha": "9b5235cc1549f4856dcfdfa844b5bb02afda227f259d8d3a9a9d9693f3ed9805",
+        "run_manifest_sha": "948595a293661a54c373467f372b9e3eb2c12e60ef05e026e570dec01833309f"
+      }
+    },
+    "old_source_sha256": "aa0c9298631b534381ce75a4bf9df12ea6b5d2e859d31fe0ae9e9e2ed15fb61a",
+    "previously_analyzed": 4,
+    "current_correct_source_states": {
+      "nf03__slots024__R_clearance_control": "analyzed",
+      "nf03__slots024__D_clearance_vector": "analyzed",
+      "nf03__slots024__J_transition": "excluded: common QC/completion",
+      "nf03__slots024__DJ_combined": "analyzed"
+    },
+    "foreign_qc_rejection": "No matching common QC for source conditions: ['nf03__slots024__DJ_combined', 'nf03__slots024__D_clearance_vector', 'nf03__slots024__J_transition', 'nf03__slots024__R_clearance_control']",
+    "diagnostic_only_wrong_manifest_sha256": "3e9230af5607cec9b649a56c5f3e82fe9ff2b5254b722d8c3eb6da451a7de1ac",
+    "confirmed_correct_manifest_sha256": "37f4c185662c441af37f7788ceaee786f0060389d75dabeb96f9ea1502cee4b8",
+    "verifier_sha256": "fd56dfb0196c60286e5c821eea141e2bd63fef0a0aa5ac8869a446a8c75df0a3"
+  }
+}

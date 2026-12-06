@@ -1,0 +1,26 @@
+{
+  "nf03__slots024__D_coaxial_zero": {
+    "time": 0.04900000000000004,
+    "distal_width_qualified_length_um": 2.024856282130625,
+    "distal_rear_bundle_start_um": 1.986009326267063,
+    "distal_rear_bundle_end_um": 4.001796093948082,
+    "distal_pair_angle_max_deg": 9.111553657393268,
+    "distal_bundle_rear_angle_deg": 5.426103075749431
+  },
+  "nf03__slots024__D_coaxial_minus5": {
+    "time": 0.02900000000000002,
+    "distal_width_qualified_length_um": 2.782508139134181,
+    "distal_rear_bundle_start_um": 1.2414066253315992,
+    "distal_rear_bundle_end_um": 4.017634475810505,
+    "distal_pair_angle_max_deg": 5.626357712434191,
+    "distal_bundle_rear_angle_deg": 3.850678038826927
+  },
+  "nf03__slots024__D_coaxial_plus5": {
+    "time": 0.04900000000000004,
+    "distal_width_qualified_length_um": 1.9912416411265987,
+    "distal_rear_bundle_start_um": 2.0188792193577876,
+    "distal_rear_bundle_end_um": 4.002072226196616,
+    "distal_pair_angle_max_deg": 9.069305959171148,
+    "distal_bundle_rear_angle_deg": 5.154131579425178
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "基準位相の7.936 ms保存姿勢から駆動継続と停止を比較し、両固定刻みで一致する範囲と接触による打ち切りを記録した。",
+  "scientific_acceptance": false,
+  "stage_decision": "await_short_screen",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "固定刻みの停止対照を両刻みで比較できた最終保存点は分岐後3.968 ms。反復が失敗した時刻以降は別の数値診断として扱う。",
+    "0.12秒の共通QCと固定視点再生、緩和後の周期平均前進は未判定。"
+  ],
+  "tests_reviewed": [
+    "継続と停止の2条件を4 µs・2 µsで再計算し、各分岐の最初の9保存姿勢が先の検証と完全一致。",
+    "駆動継続は双方の刻みで追加8.192 msを完走し、両方の257保存姿勢で3つの後方束の幾何条件を同時に確認。",
+    "停止側の全受理ステップでモーター力ゼロ。3.968 ms時点で両刻みの変位差は0.000009 nm未満。",
+    "保存した座標で4 µsの接触誤差を再現し、同一姿勢からの2、1、0.5 µsの再計算と終端変位を照合。",
+    "予約48・49の6条件の保存済み8.192 ms仕事監査は各256区間で再解析。予約46の過去4 CSVのSHA-256一致と、予約47の66 ms保存点の転送前後SHA-256一致を確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/codex-runs/20261201_020255_phase2_issue263_release_duration/evidence.json"
+  ],
+  "user_review_points": ["前進と回転の向き、緩和と駆動の時間差、固定刻みの比較範囲。"],
+  "adr_required": false,
+  "adr_reason": "固定モデルの局所検証と文書更新であり、採択や計算契約を変更していない。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約48・49の短期完走、区間ごとの仕事・後方束・回転・前進と固定カメラ再生を確認する。"]
+}

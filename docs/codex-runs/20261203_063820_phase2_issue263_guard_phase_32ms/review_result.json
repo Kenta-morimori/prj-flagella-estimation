@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "初期位相の−5°・+5°を各32 msまで完走し、基準位相を含む束幾何・仕事・材料回転を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "完全回転、32 msを超える位相摂動後の維持、cs10上の0.12秒同刻み比較が未確認。"
+  ],
+  "tests_reviewed": [
+    "Macの分離した2条件で各32,000ステップ、共通QC、801保存姿勢の幾何、固定視点2D・3D各41フレーム。",
+    "0°の22.8 ms付近と112 ms付近を高速化前後で照合し、菌体側の幅と保存軌道の座標を検査。",
+    "0°の80–120 msの1,001姿勢で鎖間距離の二乗からRMS幅を再構成し、遠位側の3組の増加を検査。",
+    "0.12秒の新しいソースでの初期離隔・並列計画・独立した保存先、JSON構文、SHA-256と差分チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_063820_phase2_issue263_guard_phase_32ms/evidence.json"
+  ],
+  "user_review_points": [
+    "菌体側の初超過、−5°での束長の余裕、完全回転の保留。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存のモデルを使った位相摂動の実行と保存軌道の診断である。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "0.12秒の同刻み比較で候補を絞り、−5°を含む初期位相で複数周期にわたる束維持を確認する。"
+  ]
+}

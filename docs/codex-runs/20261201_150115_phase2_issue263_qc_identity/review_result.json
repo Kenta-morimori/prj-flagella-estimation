@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "周期解析に渡す共通QCと保存軌道の出所を照合する。予約41と42で実際に合否が異なる条件を使い、短期の合格が長期の不合格に流用される組み合わせを検出した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "出所を持たない旧式の条件名と合否だけの表は診断用。正式評価では保存済みの各実行から共通QCを再生成する。"
+  ],
+  "tests_reviewed": [
+    "全pytest 1,240件と15サブテスト、対象27件が通過。Ruffの静的検査・書式とgit diff --checkが通過。",
+    "予約41～44の各37ファイル、計148ファイルのSHA-256を照合した。予約42では0.185秒で形状QCに失敗したJ条件を除外し、合格した3条件を解析した。",
+    "8通りの取り違え・内容変更に加え、予約42の軌道と予約41のQC表の組み合わせを検出した。予約43・44で評価表を再生成しても正しい組み合わせの合否と時系列・時間窓の解析結果は一致した。保存先を移した入力でも照合が通った。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261201_150115_phase2_issue263_qc_identity/evidence.json",
+    "docs/phase2/phase2_263_g1_pivot_screen.md"
+  ],
+  "user_review_points": [
+    "同じ条件名で短期・長期の合否が異なるときの除外結果。"
+  ],
+  "adr_required": false,
+  "adr_reason": "保存後解析で共通QCと入力実行の対応を検証する変更。",
+  "commit_type": "analysis",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約48・51・52が完了したら各予約の同期データから共通QCを生成し、0.12秒の3時間窓、固定視点の再生、仕事収支、束と運動を評価する。"
+  ]
+}

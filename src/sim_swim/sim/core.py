@@ -282,6 +282,8 @@ class Simulator:
             reaction_fallback_used=self.engine.motor_reaction_fallback_used,
         )
         manifest["geometry"]["actual"] = self.initial_geometry_summary["geometry"]
+        if self.model.initial_geometry_metadata:
+            manifest["geometry"]["initial_state"] = self.model.initial_geometry_metadata
         manifest["topology"] = {
             "total_beads": int(self.model.positions_m.shape[0]),
             "body_beads": int(self.model.body_indices.size),
@@ -606,6 +608,12 @@ class Simulator:
                 }
             )
 
+        if self.model.initial_geometry_metadata:
+            summary["initial_geometry_state"] = self.model.initial_geometry_metadata
+            summary["flagella"]["initial_phase_source"] = "imported common distal phase"
+            summary["flagella"]["source_of_truth"].append(
+                "flagella.initial_bundle_state_path + SHA-256"
+            )
         return summary
 
     def _observe(self, t: float, prev: SimulationState | None) -> SimulationState:
@@ -793,7 +801,12 @@ class Simulator:
         online_summary = OnlineRunSummary(expected_steps=total_steps)
         rotation_recorder = (
             RotationDiagnosticsRecorder(
-                self.model, step_summary_dir, archive_interval_s
+                self.model,
+                step_summary_dir,
+                archive_interval_s,
+                frozen_torsion_work=self.config.time.integration_method
+                == "torsion_exponential",
+                discrete_contact_work=self.config.time.uses_contact_integration,
             )
             if step_summary_dir is not None and self.config.output.rotation_diagnostics
             else None
@@ -803,12 +816,45 @@ class Simulator:
         completed_normally = False
         completion_reason = "completed all planned steps"
         completed = 0
+        attempting_step = None
         partial_checkpoint_written = False
 
         def emit_checkpoint(*, status: str, reason: str) -> None:
             nonlocal partial_checkpoint_written
             if checkpoint_callback is None:
                 return
+            terminal_state = None
+            terminal_work = None
+            if status == "partial":
+                accepted_t_s = self.engine.t_star * tau_s
+                if states[-1].t < accepted_t_s - 1e-15:
+                    boundary = compact_step_start
+                    if boundary.t < accepted_t_s - 1e-15:
+                        boundary = self._observe(accepted_t_s, boundary)
+                    states.append(boundary)
+                if rotation_recorder is not None:
+                    rotation_recorder.write(accepted_t_s)
+                    terminal_work = {
+                        "motor_work_J": rotation_recorder.motor_work,
+                        "motor_work_abs_J": rotation_recorder.motor_work_abs,
+                        "total_force_work_J": rotation_recorder.total_work,
+                        "dissipation_J": rotation_recorder.frozen_dissipation
+                        if rotation_recorder.dissipation_column
+                        else None,
+                    }
+                terminal_state = {
+                    "positions_m": self.model.positions_m,
+                    "flag_states": self.model.flag_states,
+                    "torque_signs": self.model.torque_signs,
+                    **{
+                        f"local_twist_{index}": orientation
+                        for index, orientation in enumerate(
+                            self.engine.local_twist_orientations
+                        )
+                    },
+                    "completed_steps": completed,
+                    "t_star": self.engine.t_star,
+                }
             elapsed_s = time.perf_counter() - wall_start
             checkpoint_callback(
                 status=status,
@@ -823,15 +869,20 @@ class Simulator:
                 states=states,
                 diagnostic_row=(debug_recorder.last_row if debug_recorder else None),
                 body_row=(body_diag_recorder.last_row if body_diag_recorder else None),
+                attempted_step=attempting_step,
+                terminal_state=terminal_state,
+                terminal_work=terminal_work,
             )
             partial_checkpoint_written = status == "partial"
 
         try:
             for step in range(total_steps):
                 t_star_before = self.engine.t_star
+                attempting_step = step + 1
                 step_diag = self.engine.step(dt_star)
                 t_star_after = self.engine.t_star
-                completed = step + 1
+                completed = attempting_step
+                attempting_step = None
                 if rotation_recorder is not None:
                     rotation_recorder.record(
                         step_diag, t_star_after * tau_s, final=completed == total_steps
@@ -924,12 +975,14 @@ class Simulator:
             else:
                 completed_normally = True
         except Exception as exc:
-            if rotation_recorder is not None:
-                rotation_recorder.close()
             if not isinstance(exc, SimulationInterrupted):
                 completion_reason = f"exception: {type(exc).__name__}: {exc}"
-            if checkpoint_callback is not None and not partial_checkpoint_written:
-                emit_checkpoint(status="partial", reason=completion_reason)
+            try:
+                if checkpoint_callback is not None and not partial_checkpoint_written:
+                    emit_checkpoint(status="partial", reason=completion_reason)
+            finally:
+                if rotation_recorder is not None:
+                    rotation_recorder.close()
             if step_summary_dir is not None and output_policy == "compact":
                 online_summary.write(
                     run_dir=step_summary_dir,
@@ -958,13 +1011,15 @@ class Simulator:
                 )
             raise
 
-        if rotation_recorder is not None:
-            rotation_recorder.close()
-        if checkpoint_callback is not None:
-            emit_checkpoint(
-                status="completed" if completed_normally else "partial",
-                reason=completion_reason,
-            )
+        try:
+            if checkpoint_callback is not None:
+                emit_checkpoint(
+                    status="completed" if completed_normally else "partial",
+                    reason=completion_reason,
+                )
+        finally:
+            if rotation_recorder is not None:
+                rotation_recorder.close()
 
         if logger is not None:
             logger.info(

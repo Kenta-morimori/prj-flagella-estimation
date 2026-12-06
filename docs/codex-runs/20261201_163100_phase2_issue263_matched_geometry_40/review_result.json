@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "同じ固定版、D駆動、根元ねじりなしで、初期のslot 2の平行移動が軸変位と束幅に与えた40 msまでの差を検証した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "局所計算は0.04秒。正式0.12秒の終了、共通QC、固定カメラ再生を待つ。"
+  ],
+  "tests_reviewed": [
+    "束幾何・ステップ内接触の対象17テスト、git diff --checkが通過。",
+    "同軸の再計算は固定版で10,000ステップを受理。既存の1,251保存姿勢と全ビーズがビット一致。",
+    "2条件の設定差は初期座標ファイルとSHAだけ。63点中slot 2の11点が同じ約119.45 nm移動した。",
+    "2条件の軸変位を座標から再積算し内部積算と0.0000001 nm未満で一致。40 msの幅は共通幾何診断で再現した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_coaxial_slot2.md",
+    "docs/codex-runs/20261201_163100_phase2_issue263_matched_geometry_40/evidence.json"
+  ],
+  "user_review_points": [
+    "同じ固定版で比較した前進の差と、両条件の束幅超過。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の条件と積分法による局所比較。",
+  "commit_type": "analysis",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約51・52の正式0.12秒の後半2窓を照合して1秒へ進む条件を判断する。"
+  ]
+}

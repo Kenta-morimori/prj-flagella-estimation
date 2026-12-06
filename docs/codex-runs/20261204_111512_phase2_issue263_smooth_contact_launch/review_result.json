@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "固定4 µsの停止を再現し、連続カットオフの3候補を短期比較後に予約57として起動した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "2秒の計算が進行中。緩和後の回転と束維持、位相摂動の再現性、駆動トルク増加時の挙動は未判定。"
+  ],
+  "tests_reviewed": [
+    "Ruff、軽量pytest、接触積分・共通QC・途中記録・部分再生・並列実行・キュー通知の対象テスト。",
+    "予約56の3停止の再現、連続カットオフの停止姿勢からの1 ms再計算9組、Macの120 ms共通QCと固定視点3D。",
+    "並列の1条件に故障を注入し、他条件の完走、受理姿勢と最終コマ、条件別通知の入力を照合。",
+    "予約57の固定コミット、設定SHA-256、3独立ワーカー、最初の10 msの共通QC・仕事収支・後方束を照合。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_111512_phase2_issue263_smooth_contact_launch/evidence.json"],
+  "user_review_points": ["反発則を連続化した物理候補の比較、予約57の条件、緩和後の判定条件。"],
+  "adr_required": false,
+  "adr_reason": "既存の連続反発則を候補評価に適用し、採択と既定値の変更を保留した。",
+  "commit_type": "complete",
+  "commit_hash": "6f56c1cb05ddab1ddc6ec0962f5ed7777cfec2d2",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約57の完走と緩和後の回転・束維持を確認し、選択した基準条件で駆動トルク増加と位相摂動を評価する。"]
+}

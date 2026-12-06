@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約42の共通QC-PASS軌道を再解析し、位相の逆行を含む場合の正方向の周期数と周期ごとの前方変位を照合した。",
+  "scientific_acceptance": false,
+  "blocking_issues": [],
+  "non_blocking_issues": ["予約48・49の短期結果と緩和後のG1の周期は実測待ち。"],
+  "tests_reviewed": [
+    "保存37ファイルのSHA-256と共通QCを確認。JはQC FAILで除外。",
+    "しきい値を複数回横切る人工位相と、サンプル間の通過時刻の補間を検算。",
+    "元の回転診断と幾何保存時刻の位相から、緩和前後の各鎖の周期数を独立に抽出して照合。",
+    "共通bundle_rotationを完走した軌道で再実行し、各鎖の周期境界で累積の菌体軸前進を補間。全条件の件数・符号・範囲を照合。",
+    "文書・証拠のみの変更に対しgit diff --checkとJSONの再読み込みを実施。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/phase2/phase2_263_dj_3p5s_result.md", "docs/codex-runs/20261201_030445_phase2_issue263_cycle_audit/cycle_evidence.json"],
+  "user_review_points": ["既存の単調周期、位相しきい値の初回通過、正味前進と束状態を区別した。"],
+  "adr_required": false,
+  "adr_reason": "保存した対照の再解析と選定用診断の検算。",
+  "commit_type": "diagnostic",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["G1の短期試験で有効な位相・方向と束幾何を調べ、長時間候補の周期間変位を同じ方法で評価する。"]
+}

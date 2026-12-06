@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "固定1 µsで155.407 msからの接触計算の停滞を再現し、既存の検査付き分割を8分割まで試すことで156 msまで続行した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "156 msで3本の完全回転と緩和後の束維持は保留。0.12秒の同じ初期姿勢・固定1 µsの2条件比較も残る。"
+  ],
+  "tests_reviewed": [
+    "固定1 µsの155.4 msまでの再生と元の位相・仕事の286行の完全一致、3,886保存姿勢の後方束、共通QC。",
+    "同一155.407 ms保存状態からの停滞の観測、検査付き8分割と独立した0.5 µs×2の終点照合。",
+    "固定1 µsの155.4–156 msの600ステップ、共通QCと16保存姿勢、仕事収支差0.0380%。",
+    "接触・分割・束・材料回転・仕事収支の対象テスト59件、SHA-256、JSONと差分チェック。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_074440_phase2_issue263_guard_155ms_contact_stall/evidence.json"
+  ],
+  "user_review_points": [
+    "最初の1周での束長、155.407 msでの同一姿勢の比較、3本の完全回転が保留であること。"
+  ],
+  "adr_required": false,
+  "adr_reason": "検査付き分割の上限を2・4から2・4・8に拡張した。固定外側刻みと力、既存の検証条件を同じにした局所的な数値更新である。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "156 msの保存状態から168 msを目安に続行し、遠位側の開きを追う。",
+    "0.12秒の同じ初期姿勢・固定1 µsの比較と、緩和後の各鎖の完全回転を確認する。"
+  ]
+}

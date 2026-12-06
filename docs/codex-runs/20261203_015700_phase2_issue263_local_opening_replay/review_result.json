@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "力腕重み付けの同じ24 ms保存点から2 µsで32 msまで再生し、束の短縮と角度・仕事収支を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "単一の局所再生。予約54の両刻みにおける40 ms後の幾何と、完全回転は未観測。",
+    "旧予約53との比較では駆動重み付けと刻みが異なる。位置・回転をそろえた診断値として扱う。"
+  ],
+  "tests_reviewed": [
+    "元の24 ms保存位置とモーターのねじり状態をSHA-256で固定し、2 µsの最初の1 msが以前の独立再生の全26保存姿勢と一致することを確認した。",
+    "受理4,000ステップの共通QC、保存201姿勢の後方束幾何、保存回転位相、仕事収支を照合した。",
+    "予約53の保存軌道と同時刻および最も遅い鎖の同じ回転量で比較した。軌道・要約・回転系列のマニフェストとSHA-256を照合した。",
+    "対象スクリプトの構文、JSON構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_015700_phase2_issue263_local_opening_replay/evidence.json"
+  ],
+  "user_review_points": [
+    "32 msでも菌体側端の移動が続き、現行幅に対する余裕が小さいことを確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存モデルの局所再生および評価記録。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54の2 µsと1 µsで32 ms付近と40 msまでの端点、幅の余裕、共通QCを比較する。"
+  ]
+}

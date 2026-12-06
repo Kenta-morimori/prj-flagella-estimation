@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "共有する軸区間のうち幅条件を満たす連続長を、菌体後方の位置・鎖間距離・材料回転と合わせて評価する共通解析を追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "初期緩和の区切りに既存の全鎖2回転を用いた。各鎖の評価周期が足りない場合は保留とする。",
+    "非hex対照の材料回転は保存座標から再構成した。保存点間に隠れる回転や開閉は解像できない。"
+  ],
+  "tests_reviewed": [
+    "束形状、束維持、回転周期、菌体自転の対象36テストが通過。",
+    "予約51の実機49 msで、基準位相と+5°の連続長は2.024856、1.991242 µm。2.5 µm未満であることを照合した。",
+    "予約44の共通QC済み4条件で既存CLIの新オプションを実行し、観測周期の不足を保留として出力した。",
+    "非hexの2010 project対照で、緩和後に各9完全回転と暫定条件の成立時間0%を確認した。元アーカイブと転送した抽出のSHA-256を記録した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261202_193131_phase2_issue263_rear_overlap/observed_49ms.json",
+    "docs/codex-runs/20261202_193131_phase2_issue263_rear_overlap/nonhex_control.json"
+  ],
+  "user_review_points": [
+    "暫定の束条件と、緩和後の回転が不足する場合の保留を確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "候補の観測指標を追加した。物理モデル、時間積分、正式な共通QCは変更していない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約51・52の保存軌道に新指標を適用して次の観測長を判断する。"
+  ]
+}

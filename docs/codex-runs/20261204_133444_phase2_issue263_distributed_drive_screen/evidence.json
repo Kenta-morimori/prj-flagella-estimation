@@ -1,0 +1,215 @@
+{
+  "source_issue": 263,
+  "dt_s": 4e-06,
+  "duration_s": 0.12,
+  "nominal_torque_Nm": 6.87740229227711e-20,
+  "drive_only_change": "distributed",
+  "source_commit": "3bd99160b2e4cd783897dc2bce769090d9acaf38",
+  "control_commit": "53b91164eb4c26f9ee721c1b78006f6a8c9ca2aa",
+  "execution": {
+    "status": "completed",
+    "row_count": 30000,
+    "step_indices_contiguous_from_zero": true,
+    "observed_first_t_s": 0.0,
+    "observed_final_t_s": 0.12000000000007624,
+    "expected_total_steps": 30000,
+    "expected_final_step_summary_t_s": 0.11999999999999998,
+    "reason": "completed all planned steps"
+  },
+  "common_qc": {
+    "status": "fail",
+    "first_failure_category": "flag",
+    "first_failure_t_s": 0.06899599999999305,
+    "max_flag_bend_error_deg": 60.860681301970246,
+    "flag_bend_limit_deg": 60.0
+  },
+  "post_simulation_diagnostics": {
+    "control_minimum_bundle_um": 2.8368589092750867,
+    "candidate_minimum_bundle_um": 1.2442038043358576,
+    "candidate_minimum_bundle_t_s": 0.057639999999998325,
+    "turns_candidate": [
+      1.173003826753285,
+      1.2827783348092616,
+      1.2467138022637456
+    ],
+    "turns_root_control": [
+      0.8228163891014378,
+      0.809883149849691,
+      0.6620463413823859
+    ],
+    "candidate_windows": [
+      {
+        "time_s": [
+          0.0,
+          0.03999999999999904
+        ],
+        "min_bundle_t_s": 0.03415999999999928,
+        "min_bundle_pose": {
+          "distal_axis_spread_max_um": 0.39637823214790274,
+          "distal_rear_bundle_start_um": 2.6942054469165146,
+          "distal_rear_bundle_end_um": 4.006593540886823,
+          "distal_pair_0_1_shared_proximal_um": 0.5649267629146549,
+          "distal_pair_0_2_shared_proximal_um": 0.7075994104738578,
+          "distal_pair_1_2_shared_proximal_um": 0.7708450902263623
+        },
+        "saved_failures_by_threshold": {
+          "length": 598,
+          "mutual_angle": 0,
+          "rear_angle": 0
+        },
+        "longest_opening_supported_by_two_poses_s": 0.023879999999999027,
+        "saved_poses": 1001,
+        "qualified_poses": 403,
+        "fraction_supported_by_both_poses": 0.40200000000001007,
+        "min_bundle_um": 1.3134156085195359,
+        "median_bundle_um": 1.857546281250335,
+        "median_rear_start_um": 2.1730166036348746,
+        "median_rear_end_um": 4.024848575955961,
+        "median_pair_separations_um": {
+          "distal_pair_0_1_shared_max_um": 0.4968262267957348,
+          "distal_pair_0_2_shared_max_um": 0.5716257600544964,
+          "distal_pair_1_2_shared_max_um": 0.586415195853817
+        }
+      },
+      {
+        "time_s": [
+          0.03999999999999904,
+          0.07999999999999742
+        ],
+        "min_bundle_t_s": 0.057639999999998325,
+        "min_bundle_pose": {
+          "distal_axis_spread_max_um": 0.47992406616070554,
+          "distal_rear_bundle_start_um": 2.7283488012182278,
+          "distal_rear_bundle_end_um": 3.9587461047811794,
+          "distal_pair_0_1_shared_proximal_um": 0.8378700709116647,
+          "distal_pair_0_2_shared_proximal_um": 0.9189076258651512,
+          "distal_pair_1_2_shared_proximal_um": 0.7256214597980003
+        },
+        "saved_failures_by_threshold": {
+          "length": 1001,
+          "mutual_angle": 0,
+          "rear_angle": 97
+        },
+        "longest_opening_supported_by_two_poses_s": 0.03999999999999838,
+        "saved_poses": 1001,
+        "qualified_poses": 0,
+        "fraction_supported_by_both_poses": 0.0,
+        "min_bundle_um": 1.2442038043358576,
+        "median_bundle_um": 1.289978051417643,
+        "median_rear_start_um": 2.709182279262478,
+        "median_rear_end_um": 3.9470160676461394,
+        "median_pair_separations_um": {
+          "distal_pair_0_1_shared_max_um": 0.7851157432039736,
+          "distal_pair_0_2_shared_max_um": 0.8440612987135998,
+          "distal_pair_1_2_shared_max_um": 0.718957905565523
+        }
+      },
+      {
+        "time_s": [
+          0.07999999999999742,
+          0.12000000000007624
+        ],
+        "min_bundle_t_s": 0.08071999999999739,
+        "min_bundle_pose": {
+          "distal_axis_spread_max_um": 0.4341370144554529,
+          "distal_rear_bundle_start_um": 2.2596866625153473,
+          "distal_rear_bundle_end_um": 3.830686749371491,
+          "distal_pair_0_1_shared_proximal_um": 0.8016300000064287,
+          "distal_pair_0_2_shared_proximal_um": 0.7510276341934919,
+          "distal_pair_1_2_shared_proximal_um": 0.699729491768116
+        },
+        "saved_failures_by_threshold": {
+          "length": 1001,
+          "mutual_angle": 0,
+          "rear_angle": 1001
+        },
+        "longest_opening_supported_by_two_poses_s": 0.04000000000007882,
+        "saved_poses": 1001,
+        "qualified_poses": 0,
+        "fraction_supported_by_both_poses": 0.0,
+        "min_bundle_um": 1.6335817123644132,
+        "median_bundle_um": 1.881103468965591,
+        "median_rear_start_um": 1.47970553660078,
+        "median_rear_end_um": 3.232912899179303,
+        "median_pair_separations_um": {
+          "distal_pair_0_1_shared_max_um": 0.6828632071539192,
+          "distal_pair_0_2_shared_max_um": 0.6285837741207484,
+          "distal_pair_1_2_shared_max_um": 0.6884117601218522
+        }
+      }
+    ],
+    "root_control_windows": [
+      {
+        "time_s": [
+          0.0,
+          0.03999999999999904
+        ],
+        "saved_poses": 1001,
+        "qualified_poses": 1001,
+        "fraction_supported_by_both_poses": 1.0,
+        "min_bundle_um": 3.3177242398432187,
+        "median_bundle_um": 3.3225299297896944,
+        "median_rear_start_um": 0.7048344382849882,
+        "median_rear_end_um": 4.023814868422348,
+        "median_pair_separations_um": {
+          "distal_pair_0_1_shared_max_um": 0.4976158012343426,
+          "distal_pair_0_2_shared_max_um": 0.48387160587253064,
+          "distal_pair_1_2_shared_max_um": 0.488022086810433
+        }
+      },
+      {
+        "time_s": [
+          0.03999999999999904,
+          0.07999999999999742
+        ],
+        "saved_poses": 1001,
+        "qualified_poses": 1001,
+        "fraction_supported_by_both_poses": 1.0,
+        "min_bundle_um": 3.1713075103096613,
+        "median_bundle_um": 3.2160165640992924,
+        "median_rear_start_um": 0.8094511035701905,
+        "median_rear_end_um": 4.020102832662806,
+        "median_pair_separations_um": {
+          "distal_pair_0_1_shared_max_um": 0.5224949505160701,
+          "distal_pair_0_2_shared_max_um": 0.499199378838948,
+          "distal_pair_1_2_shared_max_um": 0.4811207457292632
+        }
+      },
+      {
+        "time_s": [
+          0.07999999999999742,
+          0.12000000000007624
+        ],
+        "saved_poses": 1001,
+        "qualified_poses": 1001,
+        "fraction_supported_by_both_poses": 1.0,
+        "min_bundle_um": 2.8368589092750867,
+        "median_bundle_um": 3.2559333935137573,
+        "median_rear_start_um": 0.6874805015298443,
+        "median_rear_end_um": 3.9290902579650187,
+        "median_pair_separations_um": {
+          "distal_pair_0_1_shared_max_um": 0.5399043103935279,
+          "distal_pair_0_2_shared_max_um": 0.4935435207890547,
+          "distal_pair_1_2_shared_max_um": 0.5245601654652381
+        }
+      }
+    ]
+  },
+  "max_1ms_work_discrepancy": {
+    "start_us": 7000,
+    "end_us": 8000,
+    "status": "measured",
+    "work_defect_ratio": 0.0015057992031206348,
+    "motor_work_J": 2.7188948957396095e-18,
+    "gross_work_J": 2.7188948957396095e-18,
+    "passive_stored_change_J": 1.7600450320947382e-20,
+    "frozen_dissipated_J": 2.7053885551860354e-18
+  },
+  "stage_decision": "Hold distributed placement from longer runs based on shape QC and sustained opening in both comparison windows.",
+  "artifacts": {
+    "outputs/2026-12-04/111512/issue263_reservation56_repair/distributed_eval/evaluation_manifest.json": "86074b2b799025bc799419dc0b627a57e94a0a91264f2e669e81ea4b6fef3d59",
+    "outputs/2026-12-04/111512/issue263_reservation56_repair/distributed_eval/replay/dt1e-04/nf03/grid_swim3d.mp4": "4e771224da55d6121207ee193b8bd6043e8cae6457658bb635cc4cddda5253cf",
+    "outputs/2026-12-04/111512/issue263_reservation56_repair/distributed_bundle_diagnostic.json": "339572ebc141f2cc73dbbcaa81474f6377b8fdc815c895e1c3fd7b1d6669f5d4",
+    "outputs/2026-12-04/111512/issue263_reservation56_repair/distributed_work_diagnostic.json": "45829207d92af3ce626b1922afe2f60ef5221034055ae72de1c0c6c8c52eab58"
+  }
+}

@@ -1,0 +1,450 @@
+{
+  "previous_fixed_source": "b650f693c576adb840658ca7bd51caff23eda8ae",
+  "integration_method": "torsion_event_contact",
+  "physics_config_sha256": "485dda7f3d9694b4f8b3075a94bfc92ce580787a29bddf9034f81bbe6d11215b",
+  "source_sha256": {
+    "conf/phase2_multi_run/2010_hex_nf3_g1_coaxial_event_contact_012s_issue263.yaml": "485dda7f3d9694b4f8b3075a94bfc92ce580787a29bddf9034f81bbe6d11215b",
+    "src/sim_swim/dynamics/contact_events.py": "5206091459e6c6c3ab10dbb714bfc2ce484b667aa9051738d29b3f6d5c67510d",
+    "src/sim_swim/dynamics/contact_event_bounds.py": "5ad2c9af5f5a951a0d7dd1c44787d52676487298ce5a3c4cdd8b0af6318b857f",
+    "src/sim_swim/dynamics/engine.py": "e238a6093ecf26711579028548108364b199a459832416b90805a18fc0e80ec3",
+    "src/sim_swim/dynamics/contact_integration.py": "e60c2fe97ebd4e9d13e9cfc7170137f973cf187c1c8e87c3bc6d0dfd62c48e70",
+    "src/sim_swim/sim/core.py": "279d9c64bcefdcc37643d0bdf3184437684bfbc33b4e8b3c686a682bd68a33e8",
+    "src/sim_swim/sim/params.py": "6a1cb064ffd3b8c33ee75d70d56bcd8f96843b91fe73560520580a651d8b6fa1"
+  },
+  "local_diagnostic_directory": "outputs/2026-12-01/071631/issue263_contact_events",
+  "known_pose_sha256": "b64781abcc7a04772e11194b5e22df4ff3f86e3cce3d1dbaf3024eb50a803eeb",
+  "width_threshold_um": 0.286543,
+  "platforms": {
+    "mac": {
+      "scipy": "1.17.0",
+      "numpy": "2.4.1",
+      "machine": "arm64",
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "dt_s": 4e-06,
+      "displacement_norm_m": 1.5789063559141322e-10,
+      "motor_work_J": 8.273853652141375e-24,
+      "dissipation_J": 8.205167670026732e-24,
+      "wall_s": 0.7166624999954365,
+      "relative_displacement_error_vs_256": 4.047808373622909e-05
+    },
+    "cs10": {
+      "scipy": "1.15.3",
+      "numpy": "2.2.6",
+      "machine": "x86_64",
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "dt_s": 4e-06,
+      "displacement_norm_m": 1.5789063559141325e-10,
+      "motor_work_J": 8.273853652141375e-24,
+      "dissipation_J": 8.205167670026739e-24,
+      "wall_s": 0.38758614333346486,
+      "relative_displacement_error_vs_256": 4.047808373614679e-05
+    }
+  },
+  "platform_displacement_relative_difference": 2.070880808939902e-15,
+  "three_phases": [
+    {
+      "phase_deg": -5,
+      "condition": "nf03__slots024__D_coaxial_minus5",
+      "at_22272_us": {
+        "t_us": 22272,
+        "pca": [
+          0.2864706238764693,
+          4.343152507353188,
+          3.2162356574468776
+        ],
+        "screw": [
+          0.28986600395457185,
+          4.254057671023055,
+          2.8334748482409293
+        ],
+        "loss_J": 4.8696134624146515e-20,
+        "work_J": 5.0921976597019123e-20,
+        "defect_J": 1.5472497696360504e-24,
+        "forward_nm": 1.05238721618614,
+        "spin_deg": [
+          35.87920292372162,
+          37.82480362836684,
+          34.490859841456604
+        ]
+      },
+      "end": {
+        "t_us": 22528,
+        "pca": [
+          0.286893739501967,
+          4.3927260907100925,
+          3.2396728446042906
+        ],
+        "screw": [
+          0.2902976750630061,
+          4.302236550231065,
+          2.8677075119578497
+        ],
+        "loss_J": 4.9220588328054504e-20,
+        "work_J": 5.145060612382237e-20,
+        "defect_J": 1.5475429496482347e-24,
+        "forward_nm": 1.0614182745678922,
+        "spin_deg": [
+          36.29119396926466,
+          38.24043194754846,
+          34.877975707054084
+        ]
+      },
+      "last_byte_identical_saved_state_us": 21440,
+      "matching_baseline_frames": 671,
+      "sample_count": 705,
+      "first_saved_width_exceedance_us": {
+        "pca": 22336,
+        "screw": 20256
+      },
+      "wall_s": 467.4038259170484,
+      "accumulated_defect_fraction": 3.0078225821555485e-05,
+      "archive_sha256": "3f500d4e70ca35c70f06bd407a8c0664d3a86554e789de0750ea1349562b1c95"
+    },
+    {
+      "phase_deg": 0,
+      "condition": "nf03__slots024__D_coaxial_zero",
+      "at_22272_us": {
+        "t_us": 22272,
+        "pca": [
+          0.2889875685885236,
+          4.353294092106227,
+          3.0964843535418827
+        ],
+        "screw": [
+          0.2905321068594379,
+          4.330893603970945,
+          2.7239060133935467
+        ],
+        "loss_J": 4.863233373000034e-20,
+        "work_J": 5.086090645910735e-20,
+        "defect_J": 1.5507899574675753e-24,
+        "forward_nm": 0.8130565303671098,
+        "spin_deg": [
+          35.90568950335735,
+          37.71874426131949,
+          34.445673777772086
+        ]
+      },
+      "end": {
+        "t_us": 22528,
+        "pca": [
+          0.28943032720892364,
+          4.402595858742901,
+          3.118363034406842
+        ],
+        "screw": [
+          0.2909771919304124,
+          4.379560728176323,
+          2.7565675202897935
+        ],
+        "loss_J": 4.915569025978564e-20,
+        "work_J": 5.138846722906511e-20,
+        "defect_J": 1.5511580689981416e-24,
+        "forward_nm": 0.818651139287822,
+        "spin_deg": [
+          36.317757088777654,
+          38.133107987516645,
+          34.8318326869113
+        ]
+      },
+      "last_byte_identical_saved_state_us": 22272,
+      "matching_baseline_frames": 697,
+      "sample_count": 705,
+      "first_saved_width_exceedance_us": {
+        "pca": 20832,
+        "screw": 19904
+      },
+      "wall_s": 428.04615204100264,
+      "accumulated_defect_fraction": 3.018494523457615e-05,
+      "archive_sha256": "96053b230e245747e827406911d78fc3d44dfadb943c5fe0c1e17d9ffe553497"
+    },
+    {
+      "phase_deg": 5,
+      "condition": "nf03__slots024__D_coaxial_plus5",
+      "at_22272_us": {
+        "t_us": 22272,
+        "pca": [
+          0.29161733409709373,
+          4.350206669223221,
+          2.9652366358855193
+        ],
+        "screw": [
+          0.2912672738491335,
+          4.391676927527697,
+          2.606838005708162
+        ],
+        "loss_J": 4.8487457645107164e-20,
+        "work_J": 5.072580168565263e-20,
+        "defect_J": 1.5557715716353463e-24,
+        "forward_nm": 0.5591569028462764,
+        "spin_deg": [
+          35.89016383640619,
+          37.54164678581574,
+          34.340370806864044
+        ]
+      },
+      "end": {
+        "t_us": 22528,
+        "pca": [
+          0.2920774549674353,
+          4.399080121642214,
+          2.985450723231947
+        ],
+        "screw": [
+          0.2917254724665547,
+          4.440693613533715,
+          2.6378668534556575
+        ],
+        "loss_J": 4.9008720971578355e-20,
+        "work_J": 5.1251405126414286e-20,
+        "defect_J": 1.5562130076642749e-24,
+        "forward_nm": 0.561303026957698,
+        "spin_deg": [
+          36.301691936542795,
+          37.9539257043687,
+          34.724837882710396
+        ]
+      },
+      "last_byte_identical_saved_state_us": 22272,
+      "matching_baseline_frames": 697,
+      "sample_count": 705,
+      "first_saved_width_exceedance_us": {
+        "pca": 19328,
+        "screw": 19552
+      },
+      "wall_s": 482.59252495801775,
+      "accumulated_defect_fraction": 3.0364299355808757e-05,
+      "archive_sha256": "ae458ad30610320151a447f54b9a7a40d55e7506f1a128542cff7c6a86e93a47"
+    }
+  ],
+  "common_minus5_interval_21468_to_22272_us": {
+    "2": {
+      "last": {
+        "t_us": 22272,
+        "work_J": 1.6618180075782736e-21,
+        "loss_J": 1.648311979763873e-21,
+        "defect_J": 4.665008715332061e-28,
+        "pca": [
+          0.28647064479990497,
+          4.343151540212154,
+          3.2162366749588776
+        ],
+        "screw": [
+          0.2898660217731344,
+          4.254056752660237,
+          2.8334743277780587
+        ]
+      },
+      "steps": 402,
+      "defect_over_motor_work": 2.807171840754249e-07,
+      "wall_s": 138.36118045897456
+    },
+    "4": {
+      "last": {
+        "t_us": 22272,
+        "work_J": 1.6618204756751738e-21,
+        "loss_J": 1.648314390132238e-21,
+        "defect_J": 9.335058439446097e-28,
+        "pca": [
+          0.2864706238764693,
+          4.343152507353188,
+          3.2162356574468776
+        ],
+        "screw": [
+          0.28986600395457185,
+          4.254057671023055,
+          2.8334748482409293
+        ]
+      },
+      "steps": 201,
+      "defect_over_motor_work": 5.617368768821672e-07,
+      "wall_s": 60.73089595796773
+    },
+    "relative_displacement_4_vs_2": 1.654015959041516e-05
+  },
+  "independent_step_comparisons": [
+    {
+      "phase_deg": 0,
+      "t_us": 0,
+      "name": "initial",
+      "coarse_displacement_rel_to_finest": 0.0005019909710302708,
+      "reference_substeps": 64,
+      "legacy_fine_failure": null
+    },
+    {
+      "phase_deg": 0,
+      "t_us": 7936,
+      "name": "early_contact",
+      "coarse_displacement_rel_to_finest": 6.0477392765727484e-05,
+      "reference_substeps": 64,
+      "legacy_fine_failure": null
+    },
+    {
+      "phase_deg": 0,
+      "t_us": 20152,
+      "name": "two_site",
+      "coarse_displacement_rel_to_finest": 4.135164583085147e-05,
+      "reference_substeps": 64,
+      "legacy_fine_failure": null
+    },
+    {
+      "phase_deg": -5,
+      "t_us": 0,
+      "name": "initial",
+      "coarse_displacement_rel_to_finest": 0.0005047405439825146,
+      "reference_substeps": 64,
+      "legacy_fine_failure": null
+    },
+    {
+      "phase_deg": -5,
+      "t_us": 7936,
+      "name": "early_contact",
+      "coarse_displacement_rel_to_finest": 7.156060050204719e-05,
+      "reference_substeps": 64,
+      "legacy_fine_failure": null
+    },
+    {
+      "phase_deg": -5,
+      "t_us": 10404,
+      "name": "switch",
+      "coarse_displacement_rel_to_finest": 3.705850607444411e-05,
+      "reference_substeps": 4,
+      "legacy_fine_failure": "Discrete contact impulse did not converge"
+    },
+    {
+      "phase_deg": -5,
+      "t_us": 21468,
+      "name": "reentry",
+      "coarse_displacement_rel_to_finest": 4.0722782700703696e-05,
+      "reference_substeps": 64,
+      "legacy_fine_failure": null
+    },
+    {
+      "phase_deg": 5,
+      "t_us": 0,
+      "name": "initial",
+      "coarse_displacement_rel_to_finest": 0.0004994165927447255,
+      "reference_substeps": 64,
+      "legacy_fine_failure": null
+    },
+    {
+      "phase_deg": 5,
+      "t_us": 7936,
+      "name": "early_contact",
+      "coarse_displacement_rel_to_finest": 6.080088886242293e-05,
+      "reference_substeps": 64,
+      "legacy_fine_failure": null
+    },
+    {
+      "phase_deg": 5,
+      "t_us": 21440,
+      "name": "late_contact",
+      "coarse_displacement_rel_to_finest": 4.2570261552995015e-05,
+      "reference_substeps": 64,
+      "legacy_fine_failure": null
+    }
+  ],
+  "minus5_crossing_pca": {
+    "2": {
+      "prior_us": 22304,
+      "exceed_us": 22336,
+      "prior_width_um": 0.28652333989651146,
+      "exceed_width_um": 0.28657609078979085,
+      "end": {
+        "t_us": 22528,
+        "work_J": 5.286289383482473e-22,
+        "loss_J": 5.24453086346889e-22,
+        "defect_J": 1.4650001635724638e-28,
+        "pca": [
+          0.28689376674006556,
+          4.392724815015125,
+          3.239674138549087
+        ],
+        "screw": [
+          0.290297698372596,
+          4.30223536969577,
+          2.8677068776386276
+        ]
+      }
+    },
+    "4": {
+      "prior_us": 22304,
+      "exceed_us": 22336,
+      "prior_width_um": 0.28652331817731924,
+      "exceed_width_um": 0.2865760682768229,
+      "end": {
+        "t_us": 22528,
+        "work_J": 5.286295268032644e-22,
+        "loss_J": 5.244537039079954e-22,
+        "defect_J": 2.931800029684737e-28,
+        "pca": [
+          0.286893739501967,
+          4.3927260907100925,
+          3.2396728446042906
+        ],
+        "screw": [
+          0.2902976750630061,
+          4.302236550231065,
+          2.8677075119578497
+        ]
+      }
+    }
+  },
+  "scalar_trial": {
+    "t_us": 21712,
+    "dt_us": 2,
+    "initial_measured_gap_m": -5.293955920339377e-23,
+    "extrapolated_trial_gap_m": -0.0007446701582000696,
+    "decay_m": 2e-07,
+    "resolution": "Out-of-range trial bracket requests same-step event solve. The 2 us interval and its work and geometry checks then finish."
+  },
+  "event_solver_prototype": {
+    "synthetic_cases": [
+      [
+        "rest_on_face",
+        0
+      ],
+      [
+        "sliding_to_outside",
+        1
+      ],
+      [
+        "sliding_to_inside",
+        1
+      ],
+      [
+        "outside_to_sliding",
+        1
+      ],
+      [
+        "outside_to_inside",
+        1
+      ],
+      [
+        "inside_to_outside",
+        1
+      ],
+      [
+        "inside_to_sliding",
+        1
+      ]
+    ],
+    "input_pairs": 3840,
+    "reachable_pairs": 11,
+    "first_contact_times_us": [
+      0.0009515015161867514,
+      0.001431874866064595,
+      0.03357501240937819
+    ],
+    "reversed_pair_order_checked": true,
+    "hidden_reentry": "uncertified swept segment, state=1, lower_gap=-2.19916e-15, upper_gap=8.63383e-16, eps=2.84217e-21"
+  },
+  "parallel_plan": {
+    "workers": 3,
+    "worker_policy": "cs10_qualified",
+    "geometry": "PASS",
+    "separate_output_count": 3,
+    "job_sha256": "1d1666380c12f979919d2083081cafc8d14b489ee8559008f10c68277c89ab00",
+    "config_sha256": "485dda7f3d9694b4f8b3075a94bfc92ce580787a29bddf9034f81bbe6d11215b"
+  }
+}

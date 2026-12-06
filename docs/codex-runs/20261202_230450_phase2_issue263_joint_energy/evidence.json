@@ -1,0 +1,1897 @@
+{
+  "archive_sha256": "7b30ca14e4891ecf9690961e5a6364efa8cd3c64c642cf96ea10d2a60501f39a",
+  "fixed_commit": "44948f9772222720ba56bb8605e8fb8e6ca48c18",
+  "initial_time_s": 0.12,
+  "scope": "Fixed simulation physics and attachment sites, saved-pose branches from 120 ms. A continuation reports phase and work increments from its own start.",
+  "geometry_order": [
+    "posterior_overlap_um",
+    "near_endpoint_um",
+    "far_endpoint_um",
+    "pair_angle_deg",
+    "rear_angle_deg"
+  ],
+  "static_optimizations": {
+    "transverse": {
+      "allow_axial": false,
+      "energy_before_T": 2.3896161835218366,
+      "energy_after_T": 1.482471632832073,
+      "optimizer_message": "Optimization terminated successfully",
+      "iterations": 25,
+      "active_constraints": 279,
+      "direction_gradient_error_T_per_um": 1.0004098660587601e-09,
+      "max_proximal_bond_error_um": 6.486523540516487e-10,
+      "minimum_inequality": -3.1890626250863363e-10,
+      "geometry": [
+        2.866294063982276,
+        1.0740616787855186,
+        3.884353507612578,
+        15.000000002199577,
+        11.342428164141978
+      ],
+      "strict_geometry_um": 2.6999999144494304,
+      "translation_um": [
+        [
+          -0.028374249614284613,
+          0.08612213720924047
+        ],
+        [
+          0.053399160697014,
+          0.026801027447960583
+        ],
+        [
+          -0.006768586237808214,
+          0.10164363399800316
+        ]
+      ],
+      "rotation_deg": [
+        1.7250983665900446,
+        4.374669672415774,
+        5.199055998921428
+      ],
+      "clearance": {
+        "status": "PASS",
+        "minimum_required_m": 1.9999999999999996e-07,
+        "roundoff_tolerance_m": 8.505586547941191e-20,
+        "groups": {
+          "body_flagella": {
+            "pair_count": 3342,
+            "overlap_count": 0,
+            "min_distance_m": 2.0000009968109377e-07,
+            "witness": {
+              "segment_rows": [
+                1,
+                115
+              ],
+              "bead_indices": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  42,
+                  43
+                ]
+              ]
+            }
+          },
+          "flagella_flagella": {
+            "pair_count": 498,
+            "overlap_count": 0,
+            "min_distance_m": 2.000000999822971e-07,
+            "witness": {
+              "segment_rows": [
+                108,
+                130
+              ],
+              "bead_indices": [
+                [
+                  35,
+                  36
+                ],
+                [
+                  57,
+                  58
+                ]
+              ]
+            }
+          }
+        },
+        "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+      },
+      "immediate": {
+        "on_4us": {
+          "change_in_length_nm": -0.40880079334293384
+        },
+        "on_2us": {
+          "change_in_length_nm": -0.40831878715241743
+        },
+        "off_4us": {
+          "change_in_length_nm": -0.38463829701518293
+        },
+        "off_2us": {
+          "change_in_length_nm": -0.38412233989371103
+        }
+      },
+      "wall_s": 0.5370519579737447
+    },
+    "axial": {
+      "allow_axial": true,
+      "energy_before_T": 2.3896161835218366,
+      "energy_after_T": 1.0131062374297588,
+      "optimizer_message": "Optimization terminated successfully",
+      "iterations": 26,
+      "active_constraints": 287,
+      "direction_gradient_error_T_per_um": 1.0219238788522489e-09,
+      "max_proximal_bond_error_um": 1.4099388323529638e-11,
+      "minimum_inequality": -8.218287161909643e-12,
+      "geometry": [
+        2.8715868449773123,
+        0.9946156724833474,
+        3.8038415088821402,
+        15.000000000826262,
+        11.963074473481079
+      ],
+      "strict_geometry_um": 2.6999999125999854,
+      "translation_um": [
+        [
+          -0.08229655228427524,
+          0.07863233291001871,
+          -0.115
+        ],
+        [
+          -0.04642049902421421,
+          0.005902219505268778,
+          -0.115
+        ],
+        [
+          -0.0452451732293013,
+          0.08999713176312688,
+          -0.0837919996290108
+        ]
+      ],
+      "rotation_deg": [
+        2.7000007616806654,
+        4.390915662948356,
+        6.077135134058743
+      ],
+      "clearance": {
+        "status": "PASS",
+        "minimum_required_m": 1.9999999999999996e-07,
+        "roundoff_tolerance_m": 8.348397178722638e-20,
+        "groups": {
+          "body_flagella": {
+            "pair_count": 3342,
+            "overlap_count": 0,
+            "min_distance_m": 2.0000009999287254e-07,
+            "witness": {
+              "segment_rows": [
+                69,
+                114
+              ],
+              "bead_indices": [
+                [
+                  8,
+                  13
+                ],
+                [
+                  41,
+                  42
+                ]
+              ]
+            }
+          },
+          "flagella_flagella": {
+            "pair_count": 498,
+            "overlap_count": 0,
+            "min_distance_m": 2.0000010001051275e-07,
+            "witness": {
+              "segment_rows": [
+                111,
+                123
+              ],
+              "bead_indices": [
+                [
+                  38,
+                  39
+                ],
+                [
+                  50,
+                  51
+                ]
+              ]
+            }
+          }
+        },
+        "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+      },
+      "immediate": {
+        "on_4us": {
+          "change_in_length_nm": -0.30132486889078436
+        },
+        "on_2us": {
+          "change_in_length_nm": -0.30097570321885314
+        },
+        "off_4us": {
+          "change_in_length_nm": -0.27503194400102515
+        },
+        "off_2us": {
+          "change_in_length_nm": -0.27466770848727506
+        }
+      },
+      "wall_s": 0.8132298329728656
+    },
+    "gap202": {
+      "allow_axial": true,
+      "minimum_distance_um": 0.202,
+      "energy_before_T": 2.3896161835218366,
+      "energy_after_T": 1.0500066468767413,
+      "optimizer_message": "Optimization terminated successfully",
+      "iterations": 26,
+      "active_constraints": 288,
+      "direction_gradient_error_T_per_um": 1.0219238788522489e-09,
+      "max_proximal_bond_error_um": 2.0656849009093037e-09,
+      "minimum_inequality": -7.133125756730863e-10,
+      "geometry": [
+        2.8710558584531602,
+        0.9942821714172126,
+        3.802617309406768,
+        15.000000031515743,
+        12.000000007612238
+      ],
+      "strict_geometry_um": 2.6999999096868863,
+      "translation_um": [
+        [
+          -0.08283572482854817,
+          0.07937906042957552,
+          -0.11499999999998901
+        ],
+        [
+          -0.04435855835569332,
+          0.0030176731913329853,
+          -0.115
+        ],
+        [
+          -0.04700831025552795,
+          0.08747979589018587,
+          -0.08485033869130272
+        ]
+      ],
+      "rotation_deg": [
+        2.542475135833219,
+        4.466261884096484,
+        6.077135134060466
+      ],
+      "clearance": {
+        "status": "PASS",
+        "minimum_required_m": 1.9999999999999996e-07,
+        "roundoff_tolerance_m": 8.348632832628801e-20,
+        "groups": {
+          "body_flagella": {
+            "pair_count": 3342,
+            "overlap_count": 0,
+            "min_distance_m": 2.0199999994968556e-07,
+            "witness": {
+              "segment_rows": [
+                60,
+                126
+              ],
+              "bead_indices": [
+                [
+                  3,
+                  10
+                ],
+                [
+                  53,
+                  54
+                ]
+              ]
+            }
+          },
+          "flagella_flagella": {
+            "pair_count": 498,
+            "overlap_count": 0,
+            "min_distance_m": 2.0199999928668733e-07,
+            "witness": {
+              "segment_rows": [
+                120,
+                131
+              ],
+              "bead_indices": [
+                [
+                  47,
+                  48
+                ],
+                [
+                  58,
+                  59
+                ]
+              ]
+            }
+          }
+        },
+        "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+      },
+      "immediate": {
+        "on_4us": {
+          "change_in_length_nm": -0.3040959502746965
+        },
+        "on_2us": {
+          "change_in_length_nm": -0.30372172364856453
+        },
+        "off_4us": {
+          "change_in_length_nm": -0.27790126938365134
+        },
+        "off_2us": {
+          "change_in_length_nm": -0.2775197237010474
+        }
+      },
+      "wall_s": 0.4922551669878885
+    },
+    "gap210": {
+      "allow_axial": true,
+      "minimum_distance_um": 0.21,
+      "energy_before_T": 2.3896161835218366,
+      "energy_after_T": 1.2132374056408606,
+      "optimizer_message": "Optimization terminated successfully",
+      "iterations": 28,
+      "active_constraints": 295,
+      "direction_gradient_error_T_per_um": 1.0219238788522489e-09,
+      "max_proximal_bond_error_um": 2.1199504374180833e-09,
+      "minimum_inequality": -3.761046751815655e-09,
+      "geometry": [
+        2.86881417740498,
+        0.9930544247140954,
+        3.799228234251256,
+        14.999999999836309,
+        12.000000035859909
+      ],
+      "strict_geometry_um": 2.699999902912493,
+      "translation_um": [
+        [
+          -0.08361914330928465,
+          0.07629057758790164,
+          -0.11499999999993778
+        ],
+        [
+          -0.03496077392095594,
+          -0.0036734064706353867,
+          -0.11499999999993936
+        ],
+        [
+          -0.055116014702320325,
+          0.08224971135270628,
+          -0.08809803788532522
+        ]
+      ],
+      "rotation_deg": [
+        1.9916674183159275,
+        4.746750160802093,
+        5.92966034664444
+      ],
+      "clearance": {
+        "status": "PASS",
+        "minimum_required_m": 1.9999999999999996e-07,
+        "roundoff_tolerance_m": 8.350373510836061e-20,
+        "groups": {
+          "body_flagella": {
+            "pair_count": 3342,
+            "overlap_count": 0,
+            "min_distance_m": 2.09999999999963e-07,
+            "witness": {
+              "segment_rows": [
+                5,
+                104
+              ],
+              "bead_indices": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  31,
+                  32
+                ]
+              ]
+            }
+          },
+          "flagella_flagella": {
+            "pair_count": 498,
+            "overlap_count": 0,
+            "min_distance_m": 2.099999962389534e-07,
+            "witness": {
+              "segment_rows": [
+                111,
+                122
+              ],
+              "bead_indices": [
+                [
+                  38,
+                  39
+                ],
+                [
+                  49,
+                  50
+                ]
+              ]
+            }
+          }
+        },
+        "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+      },
+      "immediate": {
+        "on_4us": {
+          "change_in_length_nm": -0.3090967641146136
+        },
+        "on_2us": {
+          "change_in_length_nm": -0.30872149620719824
+        },
+        "off_4us": {
+          "change_in_length_nm": -0.28613245227715467
+        },
+        "off_2us": {
+          "change_in_length_nm": -0.28574903383349337
+        }
+      },
+      "wall_s": 0.48008850001497194
+    },
+    "gap215": {
+      "allow_axial": true,
+      "minimum_distance_um": 0.215,
+      "energy_before_T": 2.3896161835218366,
+      "energy_after_T": 1.3345965525195342,
+      "optimizer_message": "Optimization terminated successfully",
+      "iterations": 25,
+      "active_constraints": 300,
+      "direction_gradient_error_T_per_um": 1.0219238788522489e-09,
+      "max_proximal_bond_error_um": 2.9312475779974534e-09,
+      "minimum_inequality": -8.355566599727027e-09,
+      "geometry": [
+        2.8665728477082397,
+        0.9927246884956977,
+        3.796730240320582,
+        15.00000001008584,
+        12.000000078450052
+      ],
+      "strict_geometry_um": 2.699999897533101,
+      "translation_um": [
+        [
+          -0.08648268082277435,
+          0.07218564691112833,
+          -0.11499999999998974
+        ],
+        [
+          -0.02843913543580198,
+          -0.010428844646841089,
+          -0.11499999999999096
+        ],
+        [
+          -0.06276602643819577,
+          0.07607007807167306,
+          -0.09172709516230335
+        ]
+      ],
+      "rotation_deg": [
+        1.6902406628979298,
+        5.052616437731644,
+        5.769843961630333
+      ],
+      "clearance": {
+        "status": "PASS",
+        "minimum_required_m": 1.9999999999999996e-07,
+        "roundoff_tolerance_m": 8.352015561612439e-20,
+        "groups": {
+          "body_flagella": {
+            "pair_count": 3342,
+            "overlap_count": 0,
+            "min_distance_m": 2.1499999937967688e-07,
+            "witness": {
+              "segment_rows": [
+                5,
+                104
+              ],
+              "bead_indices": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  31,
+                  32
+                ]
+              ]
+            }
+          },
+          "flagella_flagella": {
+            "pair_count": 498,
+            "overlap_count": 0,
+            "min_distance_m": 2.1499999164443344e-07,
+            "witness": {
+              "segment_rows": [
+                111,
+                122
+              ],
+              "bead_indices": [
+                [
+                  38,
+                  39
+                ],
+                [
+                  49,
+                  50
+                ]
+              ]
+            }
+          }
+        },
+        "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+      },
+      "immediate": {
+        "on_4us": {
+          "change_in_length_nm": -0.31852833437895356
+        },
+        "on_2us": {
+          "change_in_length_nm": -0.31815334205909096
+        },
+        "off_4us": {
+          "change_in_length_nm": -0.29346839178678863
+        },
+        "off_2us": {
+          "change_in_length_nm": -0.293084495007534
+        }
+      },
+      "wall_s": 0.5249677079846151
+    },
+    "gap220": {
+      "allow_axial": true,
+      "minimum_distance_um": 0.22,
+      "energy_before_T": 2.3896161835218366,
+      "energy_after_T": 1.485432308874175,
+      "optimizer_message": "Optimization terminated successfully",
+      "iterations": 28,
+      "active_constraints": 308,
+      "direction_gradient_error_T_per_um": 1.0219238788522489e-09,
+      "max_proximal_bond_error_um": 4.2017378465430966e-09,
+      "minimum_inequality": -1.2513694247484608e-09,
+      "geometry": [
+        2.8678860510842092,
+        0.987744666532835,
+        3.7930403195592413,
+        15.000000022243338,
+        12.000000000993658
+      ],
+      "strict_geometry_um": 2.699999911872832,
+      "translation_um": [
+        [
+          -0.074191594599855,
+          0.05898036363034084,
+          -0.11499999999978697
+        ],
+        [
+          -0.01214709496526178,
+          -0.01833644299573951,
+          -0.1149999999998447
+        ],
+        [
+          -0.05889389074893313,
+          0.0664893509826533,
+          -0.09567511146508337
+        ]
+      ],
+      "rotation_deg": [
+        1.651473360505701,
+        5.108779642405154,
+        5.760195780715226
+      ],
+      "clearance": {
+        "status": "PASS",
+        "minimum_required_m": 1.9999999999999996e-07,
+        "roundoff_tolerance_m": 8.353419312739178e-20,
+        "groups": {
+          "body_flagella": {
+            "pair_count": 3342,
+            "overlap_count": 0,
+            "min_distance_m": 2.199999987486306e-07,
+            "witness": {
+              "segment_rows": [
+                5,
+                104
+              ],
+              "bead_indices": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  31,
+                  32
+                ]
+              ]
+            }
+          },
+          "flagella_flagella": {
+            "pair_count": 498,
+            "overlap_count": 0,
+            "min_distance_m": 2.2000000015764827e-07,
+            "witness": {
+              "segment_rows": [
+                111,
+                122
+              ],
+              "bead_indices": [
+                [
+                  38,
+                  39
+                ],
+                [
+                  49,
+                  50
+                ]
+              ]
+            }
+          }
+        },
+        "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+      },
+      "immediate": {
+        "on_4us": {
+          "change_in_length_nm": -0.3242730204640054
+        },
+        "on_2us": {
+          "change_in_length_nm": -0.3239097414615699
+        },
+        "off_4us": {
+          "change_in_length_nm": -0.2999572840849396
+        },
+        "off_2us": {
+          "change_in_length_nm": -0.29958415923392323
+        }
+      },
+      "wall_s": 0.5162610419793054
+    },
+    "phase_guard": {
+      "allow_axial": true,
+      "phase_guard_deg": [
+        -5,
+        5
+      ],
+      "minimum_distance_um": 0.21,
+      "energy_before_T": 1.2132374056408604,
+      "energy_after_T": 0.6883760982579211,
+      "optimizer_message": "Optimization terminated successfully",
+      "iterations": 25,
+      "active_constraints": 308,
+      "direction_gradient_error_T_per_um": 2.1522961191067225e-10,
+      "max_proximal_bond_error_um": 5.752243126266876e-10,
+      "minimum_inequality": -5.388411938866966e-12,
+      "geometry": [
+        2.86638038520107,
+        0.8943181000208454,
+        3.6980631332591716,
+        15.000000000091793,
+        12.000000000000782
+      ],
+      "strict_geometry_um": 2.69999982959368,
+      "translation_um": [
+        [
+          0.026431712185046478,
+          -0.04186804730755364,
+          -0.07827753569219442
+        ],
+        [
+          0.07926933917437849,
+          -0.0013740706255594328,
+          -0.06174563161158131
+        ],
+        [
+          -0.0033739763905733166,
+          -0.004553747419585666,
+          -0.10145873839972536
+        ]
+      ],
+      "rotation_deg": [
+        4.0784041950378445,
+        5.990066348059479,
+        4.43751799491294
+      ],
+      "clearance": {
+        "status": "PASS",
+        "minimum_required_m": 1.9999999999999996e-07,
+        "roundoff_tolerance_m": 8.230609682519859e-20,
+        "groups": {
+          "body_flagella": {
+            "pair_count": 3342,
+            "overlap_count": 0,
+            "min_distance_m": 2.0999999999966026e-07,
+            "witness": {
+              "segment_rows": [
+                2,
+                127
+              ],
+              "bead_indices": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  54,
+                  55
+                ]
+              ]
+            }
+          },
+          "flagella_flagella": {
+            "pair_count": 498,
+            "overlap_count": 0,
+            "min_distance_m": 2.1000000000194834e-07,
+            "witness": {
+              "segment_rows": [
+                111,
+                122
+              ],
+              "bead_indices": [
+                [
+                  38,
+                  39
+                ],
+                [
+                  49,
+                  50
+                ]
+              ]
+            }
+          }
+        },
+        "scope": "active nonadjacent spring segments, including hooks; body/body excluded"
+      },
+      "immediate": {
+        "on_4us": {
+          "change_in_length_nm": -0.1926710241568763
+        },
+        "on_2us": {
+          "change_in_length_nm": -0.19244967249898437
+        },
+        "off_4us": {
+          "change_in_length_nm": -0.17221418050095139
+        },
+        "off_2us": {
+          "change_in_length_nm": -0.1719884613646805
+        }
+      },
+      "wall_s": 0.7530035840463825
+    }
+  },
+  "local_branches": {
+    "transverse_on_4_12000": {
+      "start_us": 0,
+      "actual_last_us": 12000,
+      "start_geometry": [
+        2.866294063982276,
+        1.0740616787855186,
+        3.884353507612578,
+        15.000000002199577,
+        11.342428164141978
+      ],
+      "first_miss": null,
+      "last": {
+        "elapsed_us": 12000,
+        "geometry": [
+          2.5254565080984057,
+          1.3891571957267093,
+          3.860130878245965,
+          19.03179478366951,
+          11.920121521103894
+        ],
+        "minimum_runtime_segment_distance_um": 0.19999999383972816,
+        "elastic_T": 0.43098672281642403,
+        "flag_turns": [
+          0.040313065740627325,
+          0.041053833261904406,
+          0.03807605915969867
+        ],
+        "valid_phase": [
+          true,
+          true,
+          true
+        ],
+        "work": {
+          "passive_change_J": -2.584964209985185e-20,
+          "input_J": 1.8230541173013124e-20,
+          "dissipation_J": 4.4137335679514e-20,
+          "residual_J": 5.715240664902801e-23,
+          "residual_over_gross_motor_input": 0.0031349813539068914
+        }
+      },
+      "checkpoints": [
+        {
+          "elapsed_us": 1000,
+          "geometry": [
+            2.8022897341712896,
+            1.1336506720191093,
+            3.8806069306161763,
+            15.668481987511111,
+            11.402210209216598
+          ],
+          "minimum_runtime_segment_distance_um": 0.19646966828195264,
+          "elastic_T": 0.7525376961687421,
+          "flag_turns": [
+            0.003328383529904833,
+            0.0027116855891968976,
+            0.0028026564857774883
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -1.783797449388564e-20,
+            "input_J": 1.5001116148170069e-21,
+            "dissipation_J": 1.939109514061963e-20,
+            "residual_J": 5.300903191698172e-23,
+            "residual_over_gross_motor_input": 0.035336725209909194
+          }
+        },
+        {
+          "elapsed_us": 5000,
+          "geometry": [
+            2.6803317629276373,
+            1.2465390568708286,
+            3.8719486527044817,
+            17.041264744750247,
+            11.615406622456367
+          ],
+          "minimum_runtime_segment_distance_um": 0.19860154000757013,
+          "elastic_T": 0.5078367549193766,
+          "flag_turns": [
+            0.01682242009003606,
+            0.016609784623844423,
+            0.014985043748161805
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -2.3850120415015245e-20,
+            "input_J": 7.596518371846148e-21,
+            "dissipation_J": 3.150348994140367e-20,
+            "residual_J": 5.685115454227597e-23,
+            "residual_over_gross_motor_input": 0.007483843487165777
+          }
+        },
+        {
+          "elapsed_us": 12000,
+          "geometry": [
+            2.5254565080984057,
+            1.3891571957267093,
+            3.860130878245965,
+            19.03179478366951,
+            11.920121521103894
+          ],
+          "minimum_runtime_segment_distance_um": 0.19999999383972816,
+          "elastic_T": 0.43098672281642403,
+          "flag_turns": [
+            0.040313065740627325,
+            0.041053833261904406,
+            0.03807605915969867
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -2.584964209985185e-20,
+            "input_J": 1.8230541173013124e-20,
+            "dissipation_J": 4.4137335679514e-20,
+            "residual_J": 5.715240664902801e-23,
+            "residual_over_gross_motor_input": 0.0031349813539068914
+          }
+        }
+      ],
+      "observed_min_length_um": 2.5254565080984057,
+      "observed_min_segment_distance_um": 0.19637654152104791,
+      "valid_all_phase_observations": true,
+      "signed_axial_displacement_um": -0.003036754901042076,
+      "archive_sha256": "4b1853fe81bfacade616db4cc05ad12c60cbc1acbc28a79aad767190d80a4a4c",
+      "runtime_s": 99.02700879098848,
+      "seed_sha256": "9089d34155fadc84893231d48e1aefc05af1cc3a3bc46c576646aa9641577100"
+    },
+    "transverse_on_2_12000": {
+      "start_us": 0,
+      "actual_last_us": 12000,
+      "start_geometry": [
+        2.866294063982276,
+        1.0740616787855186,
+        3.884353507612578,
+        15.000000002199577,
+        11.342428164141978
+      ],
+      "first_miss": null,
+      "last": {
+        "elapsed_us": 12000,
+        "geometry": [
+          2.525454373121292,
+          1.3891586527590285,
+          3.8601314474123973,
+          19.03176930469029,
+          11.919989623161932
+        ],
+        "minimum_runtime_segment_distance_um": 0.19999999914057784,
+        "elastic_T": 0.4309924527384917,
+        "flag_turns": [
+          0.04031363917758707,
+          0.04105451956541622,
+          0.03807668817772016
+        ],
+        "valid_phase": [
+          true,
+          true,
+          true
+        ],
+        "work": {
+          "passive_change_J": -2.5849484583563473e-20,
+          "input_J": 1.8230806756704713e-20,
+          "dissipation_J": 4.410880936999826e-20,
+          "residual_J": 2.8518029730073317e-23,
+          "residual_over_gross_motor_input": 0.001564276891892636
+        }
+      },
+      "checkpoints": [
+        {
+          "elapsed_us": 1000,
+          "geometry": [
+            2.802309550474947,
+            1.1336316470674874,
+            3.880607506768152,
+            15.668235892059844,
+            11.402192133393633
+          ],
+          "minimum_runtime_segment_distance_um": 0.19647003267633234,
+          "elastic_T": 0.7526781956688207,
+          "flag_turns": [
+            0.003328550856022824,
+            0.0027123147571983847,
+            0.0028030328021232966
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -1.7834866783332015e-20,
+            "input_J": 1.500194955920984e-21,
+            "dissipation_J": 1.9361505772545405e-20,
+            "residual_J": 2.6444033292405874e-23,
+            "residual_over_gross_motor_input": 0.017627064527871064
+          }
+        },
+        {
+          "elapsed_us": 5000,
+          "geometry": [
+            2.680333083975101,
+            1.2465372609932515,
+            3.8719489128428326,
+            17.04119691029875,
+            11.615325747593333
+          ],
+          "minimum_runtime_segment_distance_um": 0.19860068355177105,
+          "elastic_T": 0.5078570322685718,
+          "flag_turns": [
+            0.01682282237760257,
+            0.016610187577003926,
+            0.014985536037166817
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -2.3849594088342504e-20,
+            "input_J": 7.596726883223907e-21,
+            "dissipation_J": 3.147468835972735e-20,
+            "residual_J": 2.836738816094073e-23,
+            "residual_over_gross_motor_input": 0.003734159276356945
+          }
+        },
+        {
+          "elapsed_us": 12000,
+          "geometry": [
+            2.525454373121292,
+            1.3891586527590285,
+            3.8601314474123973,
+            19.03176930469029,
+            11.919989623161932
+          ],
+          "minimum_runtime_segment_distance_um": 0.19999999914057784,
+          "elastic_T": 0.4309924527384917,
+          "flag_turns": [
+            0.04031363917758707,
+            0.04105451956541622,
+            0.03807668817772016
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -2.5849484583563473e-20,
+            "input_J": 1.8230806756704713e-20,
+            "dissipation_J": 4.410880936999826e-20,
+            "residual_J": 2.8518029730073317e-23,
+            "residual_over_gross_motor_input": 0.001564276891892636
+          }
+        }
+      ],
+      "observed_min_length_um": 2.525454373121292,
+      "observed_min_segment_distance_um": 0.19637742662195845,
+      "valid_all_phase_observations": true,
+      "signed_axial_displacement_um": -0.003036885018001841,
+      "archive_sha256": "9f4a74569137621d204fbc60c400df5dea91d253520e9162696ba87fb32862c6",
+      "runtime_s": 228.0869353750022,
+      "seed_sha256": "9089d34155fadc84893231d48e1aefc05af1cc3a3bc46c576646aa9641577100"
+    },
+    "axial_on_4_12000": {
+      "start_us": 0,
+      "actual_last_us": 12000,
+      "start_geometry": [
+        2.8715868449773123,
+        0.9946156724833474,
+        3.8038415088821402,
+        15.000000000826262,
+        11.963074473481079
+      ],
+      "first_miss": null,
+      "last": {
+        "elapsed_us": 12000,
+        "geometry": [
+          2.5860187920393742,
+          1.2581384139154765,
+          3.78005749609046,
+          18.247944350831016,
+          12.787470699495426
+        ],
+        "minimum_runtime_segment_distance_um": 0.20000000018214084,
+        "elastic_T": 0.3810462952800743,
+        "flag_turns": [
+          0.03766007137936469,
+          0.038477619935676874,
+          0.03925172179810426
+        ],
+        "valid_phase": [
+          true,
+          true,
+          true
+        ],
+        "work": {
+          "passive_change_J": -1.5690356210131513e-20,
+          "input_J": 1.7438824935998335e-20,
+          "dissipation_J": 3.315871677564391e-20,
+          "residual_J": 2.953562951406317e-23,
+          "residual_over_gross_motor_input": 0.0016936708535386373
+        }
+      },
+      "checkpoints": [
+        {
+          "elapsed_us": 1000,
+          "geometry": [
+            2.8221031801870704,
+            1.0418320735905378,
+            3.8014064585451597,
+            15.498538949430442,
+            12.084104103371203
+          ],
+          "minimum_runtime_segment_distance_um": 0.20000000398169468,
+          "elastic_T": 0.6320478096239954,
+          "flag_turns": [
+            0.002949350467291485,
+            0.0026382406713876777,
+            0.00291129108305127
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -9.452117396830797e-21,
+            "input_J": 1.3200331942257126e-21,
+            "dissipation_J": 1.0799045022040108e-20,
+            "residual_J": 2.6894430983599344e-23,
+            "residual_over_gross_motor_input": 0.02037405657770199
+          }
+        },
+        {
+          "elapsed_us": 5000,
+          "geometry": [
+            2.7170363922289287,
+            1.1391857751280714,
+            3.792767307486216,
+            16.64096318243442,
+            12.408331243114645
+          ],
+          "minimum_runtime_segment_distance_um": 0.2000000004284983,
+          "elastic_T": 0.45082938943797957,
+          "flag_turns": [
+            0.015398830718597722,
+            0.01546086267518011,
+            0.015537242761656845
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -1.3859290326589135e-20,
+            "input_J": 6.94245211886884e-21,
+            "dissipation_J": 2.0831099693435517e-20,
+            "residual_J": 2.9357247977542807e-23,
+            "residual_over_gross_motor_input": 0.004228656888789043
+          }
+        },
+        {
+          "elapsed_us": 12000,
+          "geometry": [
+            2.5860187920393742,
+            1.2581384139154765,
+            3.78005749609046,
+            18.247944350831016,
+            12.787470699495426
+          ],
+          "minimum_runtime_segment_distance_um": 0.20000000018214084,
+          "elastic_T": 0.3810462952800743,
+          "flag_turns": [
+            0.03766007137936469,
+            0.038477619935676874,
+            0.03925172179810426
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -1.5690356210131513e-20,
+            "input_J": 1.7438824935998335e-20,
+            "dissipation_J": 3.315871677564391e-20,
+            "residual_J": 2.953562951406317e-23,
+            "residual_over_gross_motor_input": 0.0016936708535386373
+          }
+        }
+      ],
+      "observed_min_length_um": 2.5860187920393742,
+      "observed_min_segment_distance_um": 0.19999959767537534,
+      "valid_all_phase_observations": true,
+      "signed_axial_displacement_um": -0.0028996922521742877,
+      "archive_sha256": "54ac1e0b3a0def8b946d8f2fd89b6426399eb4b9fb9d6a7c208ebfc0c7e993ff",
+      "runtime_s": 322.1585779999732,
+      "seed_sha256": "2930e4d4fef37120f33a4541ff522a375765e9fb074edb9ca973d6b743a68e1e"
+    },
+    "axial_off_4_12000": {
+      "start_us": 0,
+      "actual_last_us": 12000,
+      "start_geometry": [
+        2.8715868449773123,
+        0.9946156724833474,
+        3.8038415088821402,
+        15.000000000826262,
+        11.963074473481079
+      ],
+      "first_miss": null,
+      "last": {
+        "elapsed_us": 12000,
+        "geometry": [
+          2.6695302580135154,
+          1.194186059718607,
+          3.795605982011034,
+          17.306930378220553,
+          12.971899450987936
+        ],
+        "minimum_runtime_segment_distance_um": 0.19999999857948342,
+        "elastic_T": 0.2644755851534383,
+        "flag_turns": [
+          -0.007326253294413782,
+          -0.009605633180203297,
+          -0.015473693059829522
+        ],
+        "valid_phase": [
+          true,
+          true,
+          true
+        ],
+        "work": {
+          "passive_change_J": -2.009631752605996e-20,
+          "input_J": 0.0,
+          "dissipation_J": 2.0128349311179116e-20,
+          "residual_J": 3.203178511915538e-23,
+          "residual_over_gross_motor_input": null
+        }
+      },
+      "checkpoints": [
+        {
+          "elapsed_us": 1000,
+          "geometry": [
+            2.828709176917842,
+            1.0364017509333034,
+            3.8021648785659905,
+            15.43812036591313,
+            12.110225793283476
+          ],
+          "minimum_runtime_segment_distance_um": 0.20000000531548162,
+          "elastic_T": 0.6071492327045385,
+          "flag_turns": [
+            -0.0012372205092453018,
+            -0.001762763485561407,
+            -0.002013849360077246
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -1.0980243760908822e-20,
+            "input_J": 0.0,
+            "dissipation_J": 1.1008543943979298e-20,
+            "residual_J": 2.830018307047674e-23,
+            "residual_over_gross_motor_input": null
+          }
+        },
+        {
+          "elapsed_us": 5000,
+          "geometry": [
+            2.7527334423278975,
+            1.111420251887538,
+            3.798855595877369,
+            16.2946999840902,
+            12.505169567445115
+          ],
+          "minimum_runtime_segment_distance_um": 0.19999999092990445,
+          "elastic_T": 0.3724020145826038,
+          "flag_turns": [
+            -0.004209458485647922,
+            -0.005286258213225534,
+            -0.008071378926191036
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -1.7321075475954544e-20,
+            "input_J": 0.0,
+            "dissipation_J": 1.7352718245021242e-20,
+            "residual_J": 3.1642769066698064e-23,
+            "residual_over_gross_motor_input": null
+          }
+        },
+        {
+          "elapsed_us": 12000,
+          "geometry": [
+            2.6695302580135154,
+            1.194186059718607,
+            3.795605982011034,
+            17.306930378220553,
+            12.971899450987936
+          ],
+          "minimum_runtime_segment_distance_um": 0.19999999857948342,
+          "elastic_T": 0.2644755851534383,
+          "flag_turns": [
+            -0.007326253294413782,
+            -0.009605633180203297,
+            -0.015473693059829522
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -2.009631752605996e-20,
+            "input_J": 0.0,
+            "dissipation_J": 2.0128349311179116e-20,
+            "residual_J": 3.203178511915538e-23,
+            "residual_over_gross_motor_input": null
+          }
+        }
+      ],
+      "observed_min_length_um": 2.6695302580135154,
+      "observed_min_segment_distance_um": 0.19999968289946204,
+      "valid_all_phase_observations": true,
+      "signed_axial_displacement_um": -5.3817791624909474e-05,
+      "archive_sha256": "cb2064a7204aad2ea710ce9450a19a2feecdb7f7eead1fa1e8678f80346eb19e",
+      "runtime_s": 334.85718475002795,
+      "seed_sha256": "2930e4d4fef37120f33a4541ff522a375765e9fb074edb9ca973d6b743a68e1e"
+    },
+    "gap210_on_4_12000": {
+      "start_us": 0,
+      "actual_last_us": 12000,
+      "start_geometry": [
+        2.86881417740498,
+        0.9930544247140954,
+        3.799228234251256,
+        14.999999999836309,
+        12.000000035859909
+      ],
+      "first_miss": null,
+      "last": {
+        "elapsed_us": 12000,
+        "geometry": [
+          2.5828878663502857,
+          1.2564906222935193,
+          3.775337416396653,
+          18.321915615429084,
+          12.794842620450327
+        ],
+        "minimum_runtime_segment_distance_um": 0.19999999536090995,
+        "elastic_T": 0.39671274195636186,
+        "flag_turns": [
+          0.03789464462605477,
+          0.038040109667031426,
+          0.03851303034167742
+        ],
+        "valid_phase": [
+          true,
+          true,
+          true
+        ],
+        "work": {
+          "passive_change_J": -2.0374414050509894e-20,
+          "input_J": 1.715026231461589e-20,
+          "dissipation_J": 3.756374212983393e-20,
+          "residual_J": 3.906576470814449e-23,
+          "residual_over_gross_motor_input": 0.002277852314530003
+        }
+      },
+      "checkpoints": [
+        {
+          "elapsed_us": 1000,
+          "geometry": [
+            2.8197416415005936,
+            1.0401049928851789,
+            3.797004927951511,
+            15.523846593619497,
+            12.123995655461494
+          ],
+          "minimum_runtime_segment_distance_um": 0.1999999218489428,
+          "elastic_T": 0.6988404869008032,
+          "flag_turns": [
+            0.002934843589457782,
+            0.0028068371080441847,
+            0.003013351146208781
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -1.2930525194786119e-20,
+            "input_J": 1.3961374203191882e-21,
+            "dissipation_J": 1.4362470584834224e-20,
+            "residual_J": 3.58079697289166e-23,
+            "residual_over_gross_motor_input": 0.025647883372920482
+          }
+        },
+        {
+          "elapsed_us": 5000,
+          "geometry": [
+            2.715350935812847,
+            1.136843757666547,
+            3.7884604867625513,
+            16.68683024361509,
+            12.44448879951997
+          ],
+          "minimum_runtime_segment_distance_um": 0.19999999505549879,
+          "elastic_T": 0.4770179700682162,
+          "flag_turns": [
+            0.015470912602472055,
+            0.015607452330685317,
+            0.015411156086069135
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -1.8333154827082862e-20,
+            "input_J": 6.933628365190152e-21,
+            "dissipation_J": 2.5305605435958228e-20,
+            "residual_J": 3.8822243685215044e-23,
+            "residual_over_gross_motor_input": 0.0055991238123057905
+          }
+        },
+        {
+          "elapsed_us": 12000,
+          "geometry": [
+            2.5828878663502857,
+            1.2564906222935193,
+            3.775337416396653,
+            18.321915615429084,
+            12.794842620450327
+          ],
+          "minimum_runtime_segment_distance_um": 0.19999999536090995,
+          "elastic_T": 0.39671274195636186,
+          "flag_turns": [
+            0.03789464462605477,
+            0.038040109667031426,
+            0.03851303034167742
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -2.0374414050509894e-20,
+            "input_J": 1.715026231461589e-20,
+            "dissipation_J": 3.756374212983393e-20,
+            "residual_J": 3.906576470814449e-23,
+            "residual_over_gross_motor_input": 0.002277852314530003
+          }
+        }
+      ],
+      "observed_min_length_um": 2.5828878663502857,
+      "observed_min_segment_distance_um": 0.1999991662553045,
+      "valid_all_phase_observations": true,
+      "signed_axial_displacement_um": -0.003199958822327508,
+      "archive_sha256": "f7bd7c0970bf04bc3e40a7edea38d75b701fcb5bb9b1f65ee800e7ec28a119b0",
+      "runtime_s": 155.1775457089534,
+      "seed_sha256": "0d0088d83143528212fb07213c68ba09d5b0d1f3a54d37140cea930f2c3159d4"
+    },
+    "transverse_on_4_11600to20000": {
+      "start_us": 11600,
+      "actual_last_us": 13720,
+      "start_geometry": [
+        2.533296241481324,
+        1.3820524563591319,
+        3.860840622184574,
+        18.92266872468596,
+        11.904263892343417
+      ],
+      "first_miss": {
+        "elapsed_us": 13360,
+        "geometry": [
+          2.499541233260023,
+          1.4121461912409705,
+          3.85729017072697,
+          19.400112138611775,
+          11.972928344528952
+        ],
+        "minimum_runtime_segment_distance_um": 0.19999999587957037,
+        "elastic_T": 0.4237636653604784,
+        "flag_turns": [
+          0.005878404703450505,
+          0.006066759717229239,
+          0.005965962194703262
+        ],
+        "valid_phase": [
+          true,
+          true,
+          true
+        ],
+        "work": {
+          "passive_change_J": -2.406528543238617e-22,
+          "input_J": 2.6925033980672592e-21,
+          "dissipation_J": 2.9331599697823906e-21,
+          "residual_J": 3.7173912697213096e-27,
+          "residual_over_gross_motor_input": 1.380644968689636e-06
+        }
+      },
+      "last": {
+        "elapsed_us": 13720,
+        "geometry": [
+          2.4928624702300177,
+          1.4180537917756613,
+          3.856541680020705,
+          19.49696135675492,
+          11.98662540672715
+        ],
+        "minimum_runtime_segment_distance_um": 0.19999999618216385,
+        "elastic_T": 0.4219771552258467,
+        "flag_turns": [
+          0.00708103020844614,
+          0.007312627254898268,
+          0.007194081432499837
+        ],
+        "valid_phase": [
+          true,
+          true,
+          true
+        ],
+        "work": {
+          "passive_change_J": -2.8599600075954855e-22,
+          "input_J": 3.2452254510447217e-21,
+          "dissipation_J": 3.531224861995289e-21,
+          "residual_J": 3.4101910186771886e-27,
+          "residual_over_gross_motor_input": 1.0508333150103209e-06
+        }
+      },
+      "checkpoints": [
+        {
+          "elapsed_us": 12000,
+          "geometry": [
+            2.5254565080984053,
+            1.3891571957267104,
+            3.860130878245966,
+            19.03179478366951,
+            11.920121521103894
+          ],
+          "minimum_runtime_segment_distance_um": 0.1999999938397285,
+          "elastic_T": 0.4309867228164254,
+          "flag_turns": [
+            0.0013361227370979147,
+            0.0013756253724379408,
+            0.0013502413683034906
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -5.795138558637492e-23,
+            "input_J": 6.106255888951202e-22,
+            "dissipation_J": 6.685788135973073e-22,
+            "residual_J": 1.8391158121496296e-27,
+            "residual_over_gross_motor_input": 3.0118551295522474e-06
+          }
+        }
+      ],
+      "observed_min_length_um": 2.4928624702300177,
+      "observed_min_segment_distance_um": 0.19999999277431985,
+      "valid_all_phase_observations": true,
+      "signed_axial_displacement_um": -0.0008765449414128884,
+      "archive_sha256": "39d3521ba1ed53ba9408e9c504cc6881df1a449d548e7a3c433eca33e5933410",
+      "stop_reason": "repeated_geometry_breach",
+      "matched_overlap_count": 11,
+      "matched_overlap_max_m": 1.6940658945086007e-21,
+      "prior_sha256": "4b1853fe81bfacade616db4cc05ad12c60cbc1acbc28a79aad767190d80a4a4c"
+    },
+    "transverse_on_2_11600to20000": {
+      "start_us": 11600,
+      "actual_last_us": 13720,
+      "start_geometry": [
+        2.533296241481324,
+        1.3820524563591319,
+        3.860840622184574,
+        18.92266872468596,
+        11.904263892343417
+      ],
+      "first_miss": {
+        "elapsed_us": 13360,
+        "geometry": [
+          2.499541407015033,
+          1.4121460312574732,
+          3.857290259520221,
+          19.400108061460823,
+          11.972919668255562
+        ],
+        "minimum_runtime_segment_distance_um": 0.19999999816701056,
+        "elastic_T": 0.42376429948479377,
+        "flag_turns": [
+          0.005878424137982262,
+          0.00606676939737198,
+          0.0059660019221985956
+        ],
+        "valid_phase": [
+          true,
+          true,
+          true
+        ],
+        "work": {
+          "passive_change_J": -2.4063958385186446e-22,
+          "input_J": 2.6925153394710766e-21,
+          "dissipation_J": 2.9331567782421523e-21,
+          "residual_J": 1.8549192112403896e-27,
+          "residual_over_gross_motor_input": 6.889168592832506e-07
+        }
+      },
+      "last": {
+        "elapsed_us": 13720,
+        "geometry": [
+          2.492862662137733,
+          1.4180536170755282,
+          3.8565417871120187,
+          19.496956637982024,
+          11.986615032207883
+        ],
+        "minimum_runtime_segment_distance_um": 0.19999999833444956,
+        "elastic_T": 0.4219778600992202,
+        "flag_turns": [
+          0.007081054229470512,
+          0.00731264030955345,
+          0.007194129823260401
+        ],
+        "valid_phase": [
+          true,
+          true,
+          true
+        ],
+        "work": {
+          "passive_change_J": -2.859806991877832e-22,
+          "input_J": 3.245240318961634e-21,
+          "dissipation_J": 3.531222719079468e-21,
+          "residual_J": 1.70093005050267e-27,
+          "residual_over_gross_motor_input": 5.241306908965404e-07
+        }
+      },
+      "checkpoints": [
+        {
+          "elapsed_us": 12000,
+          "geometry": [
+            2.525456572755907,
+            1.3891571322602514,
+            3.8601308975749284,
+            19.031793633402145,
+            11.920119384766787
+          ],
+          "minimum_runtime_segment_distance_um": 0.1999999960905832,
+          "elastic_T": 0.43098692112714543,
+          "flag_turns": [
+            0.0013361261362703585,
+            0.0013756255880118297,
+            0.0013502488849516574
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -5.794809100529637e-23,
+            "input_J": 6.106274725100638e-22,
+            "dissipation_J": 6.685764814308586e-22,
+            "residual_J": 9.179154985029589e-28,
+            "residual_over_gross_motor_input": 1.5032332147286915e-06
+          }
+        }
+      ],
+      "observed_min_length_um": 2.492862662137733,
+      "observed_min_segment_distance_um": 0.19999999269408097,
+      "valid_all_phase_observations": true,
+      "signed_axial_displacement_um": -0.0008765445905999054,
+      "archive_sha256": "21b85d67679c54d710aff54d072219c83af679b312761035bce83b21644f4f18",
+      "stop_reason": "repeated_geometry_breach",
+      "matched_overlap_count": 11,
+      "matched_overlap_max_m": 1.5663483354864775e-13,
+      "prior_sha256": "4b1853fe81bfacade616db4cc05ad12c60cbc1acbc28a79aad767190d80a4a4c"
+    },
+    "gap210_on_4_11600to20000": {
+      "start_us": 11600,
+      "actual_last_us": 17640,
+      "start_geometry": [
+        2.589653595192395,
+        1.250454943683176,
+        3.7760592764613254,
+        18.23252531559566,
+        12.77865097517924
+      ],
+      "first_miss": {
+        "elapsed_us": 17280,
+        "geometry": [
+          2.4995370761240707,
+          1.3300995298098917,
+          3.7659733304113243,
+          19.477342278442492,
+          12.97198149790316
+        ],
+        "minimum_runtime_segment_distance_um": 0.19999999999999993,
+        "elastic_T": 0.3663617081533503,
+        "flag_turns": [
+          0.01854431717116894,
+          0.018672404737066387,
+          0.01941333869111681
+        ],
+        "valid_phase": [
+          true,
+          true,
+          true
+        ],
+        "work": {
+          "passive_change_J": -8.47913489124685e-22,
+          "input_J": 8.653539315082258e-21,
+          "dissipation_J": 9.501454957578048e-21,
+          "residual_J": 2.1533711049395893e-27,
+          "residual_over_gross_motor_input": 2.488428175494017e-07
+        }
+      },
+      "last": {
+        "elapsed_us": 17640,
+        "geometry": [
+          2.494219797130544,
+          1.3347486095860355,
+          3.7653462624466574,
+          19.55487087531228,
+          12.981889739392086
+        ],
+        "minimum_runtime_segment_distance_um": 0.19999999999999996,
+        "elastic_T": 0.36457909840244984,
+        "flag_turns": [
+          0.01973203740054742,
+          0.0198739082228066,
+          0.020661016188531386
+        ],
+        "valid_phase": [
+          true,
+          true,
+          true
+        ],
+        "work": {
+          "passive_change_J": -8.90239935880728e-22,
+          "input_J": 9.211027339997726e-21,
+          "dissipation_J": 1.0101270910931627e-20,
+          "residual_J": 3.6350531732118605e-27,
+          "residual_over_gross_motor_input": 3.9464144867175674e-07
+        }
+      },
+      "checkpoints": [
+        {
+          "elapsed_us": 12000,
+          "geometry": [
+            2.582887866350285,
+            1.2564906222935204,
+            3.775337416396654,
+            18.321915615429067,
+            12.794842620450298
+          ],
+          "minimum_runtime_segment_distance_um": 0.19999999536091015,
+          "elastic_T": 0.39671274195636097,
+          "flag_turns": [
+            0.0012946470883750966,
+            0.00129895784335005,
+            0.0013474635996401085
+          ],
+          "valid_phase": [
+            true,
+            true,
+            true
+          ],
+          "work": {
+            "passive_change_J": -6.975226561214906e-23,
+            "input_J": 6.000985362032552e-22,
+            "dissipation_J": 6.698525284400021e-22,
+            "residual_J": 1.7266245978138197e-27,
+            "residual_over_gross_motor_input": 2.877235143311542e-06
+          }
+        }
+      ],
+      "observed_min_length_um": 2.494219797130544,
+      "observed_min_segment_distance_um": 0.19999994396158918,
+      "valid_all_phase_observations": true,
+      "signed_axial_displacement_um": -0.0025282489030080874,
+      "archive_sha256": "273f2e518aef9a73eaf60560a5d2a7461b0c4db0e0ef9db8e7ffb3a5d8cf771f",
+      "stop_reason": "repeated_geometry_breach",
+      "matched_overlap_count": 11,
+      "matched_overlap_max_m": 1.2705494208814505e-21,
+      "prior_sha256": "f7bd7c0970bf04bc3e40a7edea38d75b701fcb5bb9b1f65ee800e7ec28a119b0"
+    }
+  },
+  "static_relative_phase_precheck_deg": {
+    "transverse": {
+      "0": {
+        "distal_clearance": "PASS",
+        "distal_filament_distance_um": 0.2000000999822971,
+        "matched_proximal_geometry": [
+          2.866294063982276,
+          1.0740616787855186,
+          3.884353507612578,
+          15.000000002199577,
+          11.342428164141978
+        ]
+      },
+      "-5": {
+        "distal_clearance": "FAIL",
+        "distal_filament_distance_um": 0.18774597234461007,
+        "matched_proximal_geometry": null
+      },
+      "5": {
+        "distal_clearance": "PASS",
+        "distal_filament_distance_um": 0.20000010006536376,
+        "matched_proximal_geometry": [
+          2.865145719908434,
+          1.0740616787855202,
+          3.883227600118316,
+          15.000000002199553,
+          11.342428164141978
+        ]
+      }
+    },
+    "gap210": {
+      "0": {
+        "distal_clearance": "PASS",
+        "distal_filament_distance_um": 0.2099999962389534,
+        "matched_proximal_geometry": [
+          2.86881417740498,
+          0.9930544247140954,
+          3.799228234251256,
+          14.999999999836309,
+          12.000000035859909
+        ]
+      },
+      "-5": {
+        "distal_clearance": "FAIL",
+        "distal_filament_distance_um": 0.19750498266837974,
+        "matched_proximal_geometry": null
+      },
+      "5": {
+        "distal_clearance": "PASS",
+        "distal_filament_distance_um": 0.2099999962389534,
+        "matched_proximal_geometry": [
+          2.8683546237053035,
+          0.9930544247140954,
+          3.7987787148762244,
+          14.999999999836309,
+          12.000000035859909
+        ]
+      }
+    },
+    "gap215": {
+      "-5": {
+        "distal_clearance": "FAIL",
+        "distal_filament_distance_um": 0.1957081140125999,
+        "matched_proximal_geometry": null
+      },
+      "5": {
+        "distal_clearance": "PASS",
+        "distal_filament_distance_um": 0.21499999164443345,
+        "matched_proximal_geometry": [
+          2.865612324183143,
+          0.9927246884956977,
+          3.795790681676823,
+          15.00000001008584,
+          12.000000078450052
+        ]
+      }
+    },
+    "gap220": {
+      "-5": {
+        "distal_clearance": "FAIL",
+        "distal_filament_distance_um": 0.19563817213524062,
+        "matched_proximal_geometry": null
+      },
+      "5": {
+        "distal_clearance": "PASS",
+        "distal_filament_distance_um": 0.22000000015764828,
+        "matched_proximal_geometry": [
+          2.8669359146983155,
+          0.9877446665328334,
+          3.792110919497435,
+          15.000000022243338,
+          12.000000000993628
+        ]
+      }
+    }
+  },
+  "constrained_phase_precheck_deg": {
+    "-5": {
+      "full_initial_clearance": "PASS",
+      "distal_filament_distance_um": 0.20050000000579263,
+      "proximal_geometry": [
+        2.8671776252779755,
+        0.8943181000208452,
+        3.698842952266259,
+        15.000000000091815,
+        12.000000000000782
+      ]
+    },
+    "5": {
+      "full_initial_clearance": "PASS",
+      "distal_filament_distance_um": 0.21000000000194832,
+      "proximal_geometry": [
+        2.865346747862755,
+        0.8943181000208452,
+        3.697052082678295,
+        15.000000000091793,
+        12.000000000000782
+      ]
+    }
+  }
+}

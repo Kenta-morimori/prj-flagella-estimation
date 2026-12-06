@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "べん毛間の近接反発を候補設定として追加し、根元曲げを組み合わせた固定4 µs・860 msの3位相比較を準備した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "短時間の同一姿勢再計算の結論は、初期姿勢からの短期検証と2秒検証で確認する。−5°と+5°で同じ2本の後方の束と滑らかな回転が再現するかは未確定。",
+    "全回帰はmerge前の最終候補で実行する。今回のローカルレビューは近接力、共通QC、既存接触計算、実行設定に関係する127件を対象とした。"
+  ],
+  "tests_reviewed": [
+    "nf3の物理比較と離散接触の32件が合格。近接項の対ごとの作用反作用、トルク収支、作用開始境界、接触診断と独立した作用対の選択を確認した。",
+    "接触診断、Phase 2並列計画・sweep profile、cs10 qualificationの95件が合格。",
+    "予約61の−5°を同じ保存姿勢から固定4 µsで40 ms再計算し、共通QCに合格。最大曲げ誤差は58.78°。変更した通常の設定経路から実行した軌道と試作の座標差は最大1.78×10⁻²¹ mだった。",
+    "−5°と+5°の保存姿勢4点から再計算し、全区間で共通QC、4 µsの保存点を結ぶ線形近似での全作用対の非交差を確認した。",
+    "860 msのdry-runで3位相、固定4 µsの215,000ステップ、初期離隔、cs10_qualifiedでの3ワーカー、条件別出力の分離を確認した。",
+    "変更ファイルのRuffとgit diff --checkに合格。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [],
+  "user_review_points": [],
+  "adr_required": true,
+  "adr_reason": "設定で選べる新しい近接力の比較をADR 0031に記録した。採用判断は物理検証の後に行う。",
+  "commit_type": "complete",
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "固定commitの860 ms比較を初期姿勢から実行し、共通QCと交差・回転・束を確認する。",
+    "複数の位相で短期検証が成立した候補について2秒の検証条件を決める。"
+  ]
+}

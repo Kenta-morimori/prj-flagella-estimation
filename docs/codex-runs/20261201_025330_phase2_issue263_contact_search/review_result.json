@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "線分間距離の上下界を使い、接触力・群別最近接診断・固定刻み積分で厳密距離を求める回数を削減した。",
+  "scientific_acceptance": false,
+  "stage_decision": "await_short_screen",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "cs10で計測した実費は保存姿勢での接触力と診断。1秒以降の軌道の実費は短期結果と合わせて見直す。"
+  ],
+  "tests_reviewed": [
+    "Full pytest: 1201 passed, 15 subtests passed.",
+    "Ruff lint and format, git diff --check.",
+    "Macで3位相・12姿勢の全46,080線分対を全探索。距離上下界、群別最接近点・力、移動距離3条件に対する順序付きの積分候補集合と最初の候補を照合した。",
+    "Macとcs10で12保存姿勢、および各50組で反発が働く3入力について、従来の全ビーズの力と全群の診断量が一致した。",
+    "Macで3位相・2区間・各64ステップの全座標と散逸が従来版と一致。基準位相2,048ステップでも257保存姿勢と累積散逸が一致した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_fixed_step_update.md",
+    "docs/codex-runs/20261201_025330_phase2_issue263_contact_search/runtime_evidence.json"
+  ],
+  "user_review_points": ["実測値の対象と次の固定コミットでの適用範囲。"],
+  "adr_required": false,
+  "adr_reason": "既存の接触力・時間積分の式、候補の判定と順序を維持した探索の高速化。",
+  "commit_type": "performance",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["予約48・49の短期結果と共通QC、固定視点再生、束・回転・前進を照合して長時間検証への移行を決める。"]
+}

@@ -1,0 +1,674 @@
+{
+  "provenance": {
+    "source_commit": "ad42874d90461d721ed3e9c87f2e4c753c08d0d4",
+    "source_dir": "outputs/2026-12-01/013604/issue263_drive_release",
+    "input_trajectories": {
+      "outputs/2026-12-01/005613/issue263_single_phase/free_public_0.npz": "d45d06bd35f28f83c2649b7a3a2a59fb16ddde45910e6dcdfd07c5cf23fc348e",
+      "outputs/2026-12-01/005613/issue263_single_phase/free_public_-5.npz": "ab0b90e70744d54676f3e2aa46cd302c7b42899c7738a59c89009d4e13290131",
+      "outputs/2026-12-01/005613/issue263_single_phase/free_public_5.npz": "2eb930ef5e1ccfa133fc6e059c1f31a04f3360ed38d1cbe123b1160ed43fbad1"
+    },
+    "sha256": {
+      "release_probe.py": "fed18c82df3da04329aff6e197919624362d6fdca44dc17ef77cc92d95201675",
+      "energy_check.py": "aa9287d52a45803c7611522023ca07d8eb4de0177703d8d31518c60b43212037",
+      "step_projection.py": "551defa850727c1b1962d4c7ef8d7e9be482eadfd615c9d2c17b42e6c188ec06",
+      "body_constraint.py": "e798bd703e8374a194622f323ab24e83eca767a71197732367f68f730def7656",
+      "summarize.py": "f644281cb30c83107e27883cbabeb49caff65c1c8b9e39bb7c7e75add58717d0",
+      "response.json": "7c0b0452b2426b4657d6d29692764a3240359cf71f8f4a5ffbf2c138c06a5bc7",
+      "poses.npz": "e17cc443a8fdf707699c1c32530668128bf906bcf042afea7b936daae4408b1d",
+      "energy.json": "e4a4796ddd43cae198506044c6e0f2c7a8d42f87bc37e14e54c8b2ae67fb70a6",
+      "projection.json": "7e3cd94a1c5cc3846f6ae395c67fcb294a5cf60e745ed941315a0571c7307893",
+      "rigid_tangent.json": "c2d2dc9d0060b1792fd1b0ef2747e506efceb85cae6bf375a164726243d919ee",
+      "run.log": "0b918b98b0d605f1ea349ebf5e86559c67af8d7e261715dc6fb739bf0f89580e"
+    },
+    "energy_reference_sha256": {
+      "issue263_discrete_energy_audit.py": "ec2c6125a81672627302d5c661225eed817e8cdfe2ec3354d5606418b00d4912",
+      "frozen_elastic_energy_reference.py": "e219a9a15d6a69a7475e2ace485ff23fa28032573a28fbb12736d67498a26a86"
+    }
+  },
+  "scope": "Paired 256 us continuation or release from previously recorded coaxial states. Polymorph, constitutive parameters including reference torque, viscosity, timestep and geometry common to pair. No steady swimming inference.",
+  "stage_decision": "await_short_screen",
+  "projection_method": "Mean of the step endpoint forward unit vectors, distributed over body beads, applied to accepted frozen response times each force. Contact uses the final average reaction returned by the accepted discrete solve. Body internal fields are subsets of the spring and bending fields.",
+  "conditions": [
+    {
+      "phase_deg": 0,
+      "start_us": 0,
+      "dt_us": 4,
+      "drive_on": true,
+      "forward_nm": -0.002208828888347262,
+      "spin_deg": [
+        0.4247343930055533,
+        0.4604794002071882,
+        0.41753167425670307
+      ],
+      "energy_change_over_T": 0.0007226602036638522,
+      "dissipation_over_T": 0.0357314424165091,
+      "drive_work_left_endpoint_over_T": 0.0364429017651628,
+      "balance_over_T": 1.1200855010148891e-05,
+      "projected_components_nm": {
+        "spring_forces": 0.0005745372874833087,
+        "bend_forces": 0.0011488446961647524,
+        "torsion_forces": 0.0004678377305239399,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.0,
+        "motor_forces": -0.004400048602499825
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -6.657520237253074e-05,
+        "body_bend": 6.085836732396713e-09
+      },
+      "max_projection_closure_error_nm": 1.7785692894584787e-14
+    },
+    {
+      "phase_deg": 0,
+      "start_us": 0,
+      "dt_us": 4,
+      "drive_on": false,
+      "forward_nm": 1.3107811701965646e-15,
+      "spin_deg": [
+        4.782759020066478e-13,
+        -2.372604044861169e-13,
+        9.151868379535176e-13
+      ],
+      "energy_change_over_T": -1.3290950398293207e-28,
+      "dissipation_over_T": 9.194995400980136e-28,
+      "drive_work_left_endpoint_over_T": 0.0,
+      "balance_over_T": 7.8659003611508145e-28
+    },
+    {
+      "phase_deg": 0,
+      "start_us": 4096,
+      "dt_us": 4,
+      "drive_on": true,
+      "forward_nm": 0.007826177978318286,
+      "spin_deg": [
+        0.4154040029581761,
+        0.44659323711187315,
+        0.4034355624383615
+      ],
+      "energy_change_over_T": 0.002205849014701604,
+      "dissipation_over_T": 0.022700361740756788,
+      "drive_work_left_endpoint_over_T": 0.024905640117609186,
+      "balance_over_T": 5.706378492058295e-07,
+      "projected_components_nm": {
+        "spring_forces": 0.003216013385963287,
+        "bend_forces": 0.00421463340901458,
+        "torsion_forces": 0.004430872089187811,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.0,
+        "motor_forces": -0.004035340905856896
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -0.002176618621596196,
+        "body_bend": -1.2470881290641118e-06
+      },
+      "max_projection_closure_error_nm": 2.071923904146955e-14
+    },
+    {
+      "phase_deg": 0,
+      "start_us": 4096,
+      "dt_us": 4,
+      "drive_on": false,
+      "forward_nm": 0.010254112686864773,
+      "spin_deg": [
+        -0.01198900528700543,
+        -0.011437066250235346,
+        -0.012822874393369639
+      ],
+      "energy_change_over_T": -0.008501626460066254,
+      "dissipation_over_T": 0.008511831895367089,
+      "drive_work_left_endpoint_over_T": 0.0,
+      "balance_over_T": 1.020543530083455e-05,
+      "fraction_of_released_energy_from_body": 0.9774492317427285
+    },
+    {
+      "phase_deg": 0,
+      "start_us": 7936,
+      "dt_us": 4,
+      "drive_on": true,
+      "forward_nm": 0.011552739751767634,
+      "spin_deg": [
+        0.4110139814851503,
+        0.4382890838161018,
+        0.3974783467521043
+      ],
+      "energy_change_over_T": 0.0009653596977567819,
+      "dissipation_over_T": 0.02162502590285597,
+      "drive_work_left_endpoint_over_T": 0.022590294319551965,
+      "balance_over_T": 9.128106078643006e-08,
+      "projected_components_nm": {
+        "spring_forces": -0.0029776355192446076,
+        "bend_forces": 0.006189546259821288,
+        "torsion_forces": 0.00714079875447841,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.005069094831380297,
+        "motor_forces": -0.0038690645747238087
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -0.003603270184423296,
+        "body_bend": 8.123521360115612e-06
+      },
+      "max_projection_closure_error_nm": 1.759714336052598e-14
+    },
+    {
+      "phase_deg": 0,
+      "start_us": 7936,
+      "dt_us": 4,
+      "drive_on": false,
+      "forward_nm": 0.011801602169666872,
+      "spin_deg": [
+        -0.018284675955327,
+        -0.01623552087891672,
+        -0.017578823074023957
+      ],
+      "energy_change_over_T": -0.011727558757970755,
+      "dissipation_over_T": 0.011740873000508963,
+      "drive_work_left_endpoint_over_T": 0.0,
+      "balance_over_T": 1.3314242538208648e-05,
+      "fraction_of_released_energy_from_body": 0.9761916272145996,
+      "projected_components_nm": {
+        "spring_forces": -0.0023939620972792566,
+        "bend_forces": 0.004810339697507431,
+        "torsion_forces": 0.006674882271058893,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.0027103422983739294,
+        "motor_forces": 0.0
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -0.003463904404059059,
+        "body_bend": 6.597341019563741e-06
+      },
+      "max_projection_closure_error_nm": 2.2425176949766867e-14
+    },
+    {
+      "phase_deg": 0,
+      "start_us": 7936,
+      "dt_us": 2,
+      "drive_on": true,
+      "forward_nm": 0.01155174710084509,
+      "spin_deg": [
+        0.4110126314861202,
+        0.43828832555354674,
+        0.39747751446732016
+      ],
+      "energy_change_over_T": 0.0009651246236733746,
+      "dissipation_over_T": 0.021624918055854068,
+      "drive_work_left_endpoint_over_T": 0.022589997065403468,
+      "balance_over_T": 4.561412397449671e-08
+    },
+    {
+      "phase_deg": 0,
+      "start_us": 7936,
+      "dt_us": 2,
+      "drive_on": false,
+      "forward_nm": 0.011794889929791759,
+      "spin_deg": [
+        -0.018279723615593435,
+        -0.016230010988202724,
+        -0.017574062530121233
+      ],
+      "energy_change_over_T": -0.011722054867680888,
+      "dissipation_over_T": 0.011728702791199492,
+      "drive_work_left_endpoint_over_T": 0.0,
+      "balance_over_T": 6.647923518603854e-06,
+      "fraction_of_released_energy_from_body": 0.9761891678679824
+    },
+    {
+      "phase_deg": -5,
+      "start_us": 0,
+      "dt_us": 4,
+      "drive_on": true,
+      "forward_nm": -0.0009449648923917415,
+      "spin_deg": [
+        0.4248062990188818,
+        0.4611387039356505,
+        0.4181812004915046
+      ],
+      "energy_change_over_T": 0.0007252166429125515,
+      "dissipation_over_T": 0.03575180124879942,
+      "drive_work_left_endpoint_over_T": 0.036465785405315435,
+      "balance_over_T": 1.123248639653407e-05,
+      "projected_components_nm": {
+        "spring_forces": 0.0006331582304241993,
+        "bend_forces": 0.001157144802766253,
+        "torsion_forces": 0.0004962524809687286,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.0,
+        "motor_forces": -0.003231520406597237
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -5.3974696081115486e-05,
+        "body_bend": 6.462424732011308e-09
+      },
+      "max_projection_closure_error_nm": 2.0364339012833577e-14
+    },
+    {
+      "phase_deg": -5,
+      "start_us": 0,
+      "dt_us": 4,
+      "drive_on": false,
+      "forward_nm": 1.136473916809938e-15,
+      "spin_deg": [
+        5.898823266518178e-13,
+        -7.44925673342238e-13,
+        9.451609374883673e-13
+      ],
+      "energy_change_over_T": -1.2036661558991795e-28,
+      "dissipation_over_T": 1.0569653071906713e-27,
+      "drive_work_left_endpoint_over_T": 0.0,
+      "balance_over_T": 9.365986916007533e-28
+    },
+    {
+      "phase_deg": -5,
+      "start_us": 4096,
+      "dt_us": 4,
+      "drive_on": true,
+      "forward_nm": 0.010069409818454339,
+      "spin_deg": [
+        0.41501642043784664,
+        0.4477396884087953,
+        0.40381596473959636
+      ],
+      "energy_change_over_T": 0.0021979127226352466,
+      "dissipation_over_T": 0.022720480970231115,
+      "drive_work_left_endpoint_over_T": 0.024917828775933376,
+      "balance_over_T": 5.649169329859094e-07,
+      "projected_components_nm": {
+        "spring_forces": 0.004480571941960848,
+        "bend_forces": 0.0039332780509027925,
+        "torsion_forces": 0.004463807893809668,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.0,
+        "motor_forces": -0.0028082480680905386
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -0.0020703798510680153,
+        "body_bend": -1.039217419540672e-06
+      },
+      "max_projection_closure_error_nm": 2.131151158324407e-14
+    },
+    {
+      "phase_deg": -5,
+      "start_us": 4096,
+      "dt_us": 4,
+      "drive_on": false,
+      "forward_nm": 0.011119191545329199,
+      "spin_deg": [
+        -0.012368242734822546,
+        -0.011531281891067143,
+        -0.012976854644890455
+      ],
+      "energy_change_over_T": -0.008523157121610149,
+      "dissipation_over_T": 0.008533400432697145,
+      "drive_work_left_endpoint_over_T": 0.0,
+      "balance_over_T": 1.0243311086996498e-05,
+      "fraction_of_released_energy_from_body": 0.9750010773728746
+    },
+    {
+      "phase_deg": -5,
+      "start_us": 7936,
+      "dt_us": 4,
+      "drive_on": true,
+      "forward_nm": 0.013865060604820604,
+      "spin_deg": [
+        0.4107722787630087,
+        0.4398662242302343,
+        0.39799232756127556
+      ],
+      "energy_change_over_T": 0.0009529936051939081,
+      "dissipation_over_T": 0.02166817287965547,
+      "drive_work_left_endpoint_over_T": 0.022621079586399032,
+      "balance_over_T": 8.689845034520749e-08,
+      "projected_components_nm": {
+        "spring_forces": -0.0013836086451008518,
+        "bend_forces": 0.0059574972894392685,
+        "torsion_forces": 0.007023387131967363,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.0048737763099422834,
+        "motor_forces": -0.002605991481220629
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -0.00354418310783496,
+        "body_bend": 7.949530793075374e-06
+      },
+      "max_projection_closure_error_nm": 2.03658433433479e-14
+    },
+    {
+      "phase_deg": -5,
+      "start_us": 7936,
+      "dt_us": 4,
+      "drive_on": false,
+      "forward_nm": 0.012690286150519125,
+      "spin_deg": [
+        -0.018504084758039142,
+        -0.016090176824220866,
+        -0.017611843056492788
+      ],
+      "energy_change_over_T": -0.011738531522769477,
+      "dissipation_over_T": 0.011751880837175651,
+      "drive_work_left_endpoint_over_T": 0.0,
+      "balance_over_T": 1.3349314406174012e-05,
+      "fraction_of_released_energy_from_body": 0.9743518680070042,
+      "projected_components_nm": {
+        "spring_forces": -0.0009131352579543451,
+        "bend_forces": 0.004544119986369248,
+        "torsion_forces": 0.006531440287346385,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.0025278611346976816,
+        "motor_forces": 0.0
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -0.0034144433868221443,
+        "body_bend": 6.537306832057458e-06
+      },
+      "max_projection_closure_error_nm": 2.0687444812761413e-14
+    },
+    {
+      "phase_deg": 5,
+      "start_us": 0,
+      "dt_us": 4,
+      "drive_on": true,
+      "forward_nm": -0.003526442441462218,
+      "spin_deg": [
+        0.42448427045309084,
+        0.4593154160255297,
+        0.41655348156878075
+      ],
+      "energy_change_over_T": 0.0007209041208553401,
+      "dissipation_over_T": 0.03569318271267338,
+      "drive_work_left_endpoint_over_T": 0.03640290929223115,
+      "balance_over_T": 1.117754129757037e-05,
+      "projected_components_nm": {
+        "spring_forces": 0.0005006695121227331,
+        "bend_forces": 0.0011268075058433011,
+        "torsion_forces": 0.00044032586449657473,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.0,
+        "motor_forces": -0.005594245324018452
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -7.862699595854208e-05,
+        "body_bend": 5.760117795574801e-09
+      },
+      "max_projection_closure_error_nm": 1.8465819693648522e-14
+    },
+    {
+      "phase_deg": 5,
+      "start_us": 0,
+      "dt_us": 4,
+      "drive_on": false,
+      "forward_nm": 1.1270788571263108e-15,
+      "spin_deg": [
+        4.607593646537948e-13,
+        3.9449076158817903e-13,
+        9.22815927402965e-13
+      ],
+      "energy_change_over_T": -1.3433756241682011e-28,
+      "dissipation_over_T": 9.975185018630871e-28,
+      "drive_work_left_endpoint_over_T": 0.0,
+      "balance_over_T": 8.63180939446267e-28
+    },
+    {
+      "phase_deg": 5,
+      "start_us": 4096,
+      "dt_us": 4,
+      "drive_on": true,
+      "forward_nm": 0.005397210798597281,
+      "spin_deg": [
+        0.415419087622951,
+        0.44467013347099876,
+        0.4024511096833744
+      ],
+      "energy_change_over_T": 0.0022179690493942597,
+      "dissipation_over_T": 0.02264471654029297,
+      "drive_work_left_endpoint_over_T": 0.024862108353063392,
+      "balance_over_T": 5.772366238367133e-07,
+      "projected_components_nm": {
+        "spring_forces": 0.0017805477866486466,
+        "bend_forces": 0.004467905901525555,
+        "torsion_forces": 0.004415586658592588,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.0,
+        "motor_forces": -0.005266829548169043
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -0.0022444310366048314,
+        "body_bend": -1.4763368027093088e-06
+      },
+      "max_projection_closure_error_nm": 2.5241188804890624e-14
+    },
+    {
+      "phase_deg": 5,
+      "start_us": 4096,
+      "dt_us": 4,
+      "drive_on": false,
+      "forward_nm": 0.009222437642333247,
+      "spin_deg": [
+        -0.011803785724141615,
+        -0.011625677323229026,
+        -0.012935848147211089
+      ],
+      "energy_change_over_T": -0.008489278728968375,
+      "dissipation_over_T": 0.00849945387150982,
+      "drive_work_left_endpoint_over_T": 0.0,
+      "balance_over_T": 1.0175142541445081e-05,
+      "fraction_of_released_energy_from_body": 0.9789734800250132
+    },
+    {
+      "phase_deg": 5,
+      "start_us": 7936,
+      "dt_us": 4,
+      "drive_on": true,
+      "forward_nm": 0.00909112541859445,
+      "spin_deg": [
+        0.4108222584918688,
+        0.43588690288246956,
+        0.3962594389206379
+      ],
+      "energy_change_over_T": 0.0009803759617695307,
+      "dissipation_over_T": 0.021544170781216582,
+      "drive_work_left_endpoint_over_T": 0.022524450743439055,
+      "balance_over_T": 9.599954705827307e-08,
+      "projected_components_nm": {
+        "spring_forces": -0.004701928571302439,
+        "bend_forces": 0.006401865402626012,
+        "torsion_forces": 0.0072724378086320325,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.005237848105492215,
+        "motor_forces": -0.005119097326841211
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -0.0036018305355206325,
+        "body_bend": 8.26300999819489e-06
+      },
+      "max_projection_closure_error_nm": 1.7428441502487235e-14
+    },
+    {
+      "phase_deg": 5,
+      "start_us": 7936,
+      "dt_us": 4,
+      "drive_on": false,
+      "forward_nm": 0.010756033175116662,
+      "spin_deg": [
+        -0.018320979718112324,
+        -0.016738998737391358,
+        -0.017918343294461042
+      ],
+      "energy_change_over_T": -0.011731152717040262,
+      "dissipation_over_T": 0.01174444363014418,
+      "drive_work_left_endpoint_over_T": 0.0,
+      "balance_over_T": 1.3290913103918e-05,
+      "fraction_of_released_energy_from_body": 0.9768435736272013,
+      "projected_components_nm": {
+        "spring_forces": -0.003997097291522736,
+        "bend_forces": 0.00505789160073965,
+        "torsion_forces": 0.006826284012008417,
+        "hook_forces": 0.0,
+        "step_average_contact": 0.0028689548538688684,
+        "motor_forces": 0.0
+      },
+      "body_internal_subset_nm": {
+        "body_spring": -0.0034535778566077546,
+        "body_bend": 6.636542068868642e-06
+      },
+      "max_projection_closure_error_nm": 2.2096257115689077e-14
+    }
+  ],
+  "instantaneous_body_constraint_without_contact": [
+    {
+      "phase_deg": 0,
+      "start_us": 0,
+      "contributions": {
+        "total": {
+          "flexible_nm_s": -17.29217709697993,
+          "rigid_nm_s": -23.21574337074085,
+          "constraint_force_norm_N": 5.453691126508453e-14
+        },
+        "motor": {
+          "flexible_nm_s": -17.292177097004256,
+          "rigid_nm_s": -23.21574337076682,
+          "constraint_force_norm_N": 5.453691126508452e-14
+        },
+        "passive": {
+          "flexible_nm_s": 2.4324703964900282e-11,
+          "rigid_nm_s": 2.599006535438786e-11,
+          "constraint_force_norm_N": 1.5617400797043236e-27
+        },
+        "body_internal": {
+          "flexible_nm_s": 2.507721281754213e-28,
+          "rigid_nm_s": 1.0847841938313965e-27,
+          "constraint_force_norm_N": 1.576213700060856e-27
+        }
+      }
+    },
+    {
+      "phase_deg": 0,
+      "start_us": 4096,
+      "contributions": {
+        "total": {
+          "flexible_nm_s": 30.638851141974126,
+          "rigid_nm_s": 25.949716077775392,
+          "constraint_force_norm_N": 1.3001988336172515e-14
+        },
+        "motor": {
+          "flexible_nm_s": -15.834937820710811,
+          "rigid_nm_s": -24.587020873251934,
+          "constraint_force_norm_N": 5.4566996389189456e-14
+        },
+        "passive": {
+          "flexible_nm_s": 46.47378896268498,
+          "rigid_nm_s": 50.53673695102735,
+          "constraint_force_norm_N": 4.5652924965121276e-14
+        },
+        "body_internal": {
+          "flexible_nm_s": -8.366868630853142,
+          "rigid_nm_s": -1.1439704715838684e-13,
+          "constraint_force_norm_N": 4.569285741913762e-14
+        }
+      }
+    },
+    {
+      "phase_deg": -5,
+      "start_us": 0,
+      "contributions": {
+        "total": {
+          "flexible_nm_s": -12.73760381431066,
+          "rigid_nm_s": -17.623439114316323,
+          "constraint_force_norm_N": 5.453628078219002e-14
+        },
+        "motor": {
+          "flexible_nm_s": -12.7376038143329,
+          "rigid_nm_s": -17.623439114340528,
+          "constraint_force_norm_N": 5.453628078219003e-14
+        },
+        "passive": {
+          "flexible_nm_s": 2.2269185674639026e-11,
+          "rigid_nm_s": 2.421413202541284e-11,
+          "constraint_force_norm_N": 1.5655550786843513e-27
+        },
+        "body_internal": {
+          "flexible_nm_s": 2.507721281754213e-28,
+          "rigid_nm_s": 1.0847841938313965e-27,
+          "constraint_force_norm_N": 1.576213700060856e-27
+        }
+      }
+    },
+    {
+      "phase_deg": -5,
+      "start_us": 4096,
+      "contributions": {
+        "total": {
+          "flexible_nm_s": 39.344415355730284,
+          "rigid_nm_s": 34.613898731506886,
+          "constraint_force_norm_N": 1.2968799550040786e-14
+        },
+        "motor": {
+          "flexible_nm_s": -11.049490837130877,
+          "rigid_nm_s": -18.905241499134316,
+          "constraint_force_norm_N": 5.4564989242488276e-14
+        },
+        "passive": {
+          "flexible_nm_s": 50.39390619286113,
+          "rigid_nm_s": 53.51914023064118,
+          "constraint_force_norm_N": 4.5668691859966396e-14
+        },
+        "body_internal": {
+          "flexible_nm_s": -7.941522209810093,
+          "rigid_nm_s": 4.1785885563961294e-14,
+          "constraint_force_norm_N": 4.5710926318319265e-14
+        }
+      }
+    },
+    {
+      "phase_deg": 5,
+      "start_us": 0,
+      "contributions": {
+        "total": {
+          "flexible_nm_s": -21.94982819168468,
+          "rigid_nm_s": -28.853625312868807,
+          "constraint_force_norm_N": 5.4539243624874625e-14
+        },
+        "motor": {
+          "flexible_nm_s": -21.94982819170714,
+          "rigid_nm_s": -28.853625312893733,
+          "constraint_force_norm_N": 5.4539243624874625e-14
+        },
+        "passive": {
+          "flexible_nm_s": 2.2489213609531657e-11,
+          "rigid_nm_s": 2.495354546225558e-11,
+          "constraint_force_norm_N": 1.5725497744556063e-27
+        },
+        "body_internal": {
+          "flexible_nm_s": 2.507721281754213e-28,
+          "rigid_nm_s": 1.0847841938313965e-27,
+          "constraint_force_norm_N": 1.576213700060856e-27
+        }
+      }
+    },
+    {
+      "phase_deg": 5,
+      "start_us": 4096,
+      "contributions": {
+        "total": {
+          "flexible_nm_s": 21.203442663438075,
+          "rigid_nm_s": 16.64537637791748,
+          "constraint_force_norm_N": 1.3031054583167498e-14
+        },
+        "motor": {
+          "flexible_nm_s": -20.64017422834112,
+          "rigid_nm_s": -30.21299648926139,
+          "constraint_force_norm_N": 5.457028808774473e-14
+        },
+        "passive": {
+          "flexible_nm_s": 41.843616891779234,
+          "rigid_nm_s": 46.85837286717886,
+          "constraint_force_norm_N": 4.563915890098526e-14
+        },
+        "body_internal": {
+          "flexible_nm_s": -8.645511978899656,
+          "rigid_nm_s": 1.0958288641371469e-13,
+          "constraint_force_norm_N": 4.567920629117091e-14
+        }
+      }
+    }
+  ]
+}

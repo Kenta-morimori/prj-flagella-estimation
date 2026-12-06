@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "根元曲げ剛性0.075の240 msを完走し、共通QCと束の開きの遅れを確認した。",
+  "blocking_issues": [],
+  "non_blocking_issues": ["緩和後の束維持と位相摂動での再現性は未判定。"],
+  "tests_reviewed": [
+    "0.075の60,000ステップ、共通QC、固定視点3D、240個の1 ms窓の仕事収支。",
+    "保存済み剛性0.1との実効物理パラメータ、同一時刻・同一材料回転量、両候補のarchive SHA-256。",
+    "±5°のdry-runで独立2条件、出力の分離、初期離隔、固定4 µs、60,000ステップを確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": ["docs/codex-runs/20261204_123634_phase2_issue263_root_bend_short/evidence.json"],
+  "user_review_points": ["剛性低下による束長と相互軸角の改善、判定窓、位相摂動の比較条件。"],
+  "adr_required": false,
+  "adr_reason": "候補の短期評価と追試設定を記録した。モデル採択と既定値の変更を保留した。",
+  "commit_type": "complete",
+  "commit_hash": "520f935",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["固定4 µsの同条件で±5°を確認し、予約57の長期結果と合わせて次の候補を絞る。"]
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "初期姿勢・動力学コード・刻みを固定し、根元曲げ剛性0.10と0.05の32 msまでの束幾何を比較した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "最遅鎖は両条件とも約0.198周で、緩和後の完全回転は未判定。",
+    "剛性0.05も菌体側の開きが続き、1 µsの初期姿勢からの比較が残る。"
+  ],
+  "tests_reviewed": [
+    "初期保存座標の一致とsrc・confの版一致、保存ファイルのSHA-256。",
+    "両条件の共通QC、仕事収支、40 µs間隔の801姿勢での幾何基準。",
+    "同じ時刻と回転量への整列、新旧剛性0.10のビーズ座標差、菌体側の幅の上限超過。",
+    "鎖間距離・相対位相・符号付き変位の窓別比較、JSON構文、git diff --check。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_031654_phase2_issue263_root_matched_solver/evidence.json"
+  ],
+  "user_review_points": [
+    "同じ回転量で生じた菌体側の差と、周期不足による保留を確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存候補の一因子比較と保存軌道の評価記録。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "予約54の剛性0.10の2刻み比較と、剛性0.05で1 µsの再現性および完全回転を調べる。"
+  ]
+}

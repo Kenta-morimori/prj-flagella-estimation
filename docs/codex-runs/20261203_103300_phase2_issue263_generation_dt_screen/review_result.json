@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "固定4 µsの40 msトルク比較、固定視点再生、仕事収支差の異常窓と同一状態での刻み診断を検証した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "40 msの3条件は共通QCと束の暫定幾何に合格した。1 ms窓の仕事収支差と緩和後の回転観測が残るため、2秒への移行は保留。",
+    "基準トルクの粗いステップにはばねの伸び制限が発動する中間姿勢があり、既存のエネルギー参照による仕事収支は有効な窓端から得た。",
+    "専用のトルク再構成はこの駆動方式に未対応。軸トルク、合力、合トルクの残差は実行時の全ステップ指標で照合した。"
+  ],
+  "tests_reviewed": [
+    "固定4 µsの独立3条件が各10,000ステップと共通QCを完了し、全1,001保存姿勢で束を維持。",
+    "既存の候補評価、材料回転と束の評価、固定視点2D・3D再生。",
+    "基準トルクの原軌道と保存点の照合、5–6 msの1 µs再計算と5.704–5.720 msの4・2・1 µs比較。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261203_103300_phase2_issue263_generation_dt_screen/evidence.json"
+  ],
+  "user_review_points": [
+    "同じ材料回転量での束長、トルクと仕事収支、4 µsのばねの伸び制限と2秒への移行保留。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存候補の短期試験と、保存状態からの局所再計算の記録で、方程式や出力契約の改版を伴わない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": [
+    "既存の積分経路を確認し、通常刻み4 µsで伸び制限に近いばねを安定に更新する候補を検証する。",
+    "保存点の数値診断を通過した候補を4 µsの短期比較に戻し、共通QC、束、仕事収支、計算時間を再測定する。"
+  ]
+}

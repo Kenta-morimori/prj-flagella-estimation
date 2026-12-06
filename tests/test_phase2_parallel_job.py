@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -352,6 +353,29 @@ def test_issue244_hex_torque_screen_has_ten_preflighted_cs10_shards() -> None:
     assert len(plan["configs"]) == 10
     assert plan["configs"][0]["condition_id"] == "nf01__tq1p0e20"
     assert plan["configs"][-1]["condition_id"] == "nf04__tq3p5e20"
+
+
+def test_generic_plan_validates_time_scaling_before_launch(tmp_path: Path) -> None:
+    job = load_parallel_job(
+        ROOT
+        / "conf/phase2_parallel/issue263_initial_bundle/nf3_g1_motor_placement_012s_job.yaml"
+    )
+    execution = resolve_execution(job, None)
+    invalid_job = replace(
+        job,
+        config_overrides={
+            job.configs[0]: ("motor.allow_reference_torque_mismatch=false",)
+        },
+    )
+    output = tmp_path / "job"
+
+    with pytest.raises(
+        ValueError, match=r"nf03__slots024__D_soft_root: motor\.torque_Nm"
+    ):
+        build_plan(invalid_job, execution, output)
+
+    assert not output.exists()
+    assert len(build_plan(job, execution, output)["configs"]) == 2
 
 
 def test_issue244_followup_jobs_are_preflighted_and_gated() -> None:

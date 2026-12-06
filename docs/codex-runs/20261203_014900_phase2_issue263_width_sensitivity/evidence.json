@@ -1,0 +1,533 @@
+{
+  "pitch_um": 2.5,
+  "base_width_um": 0.286543,
+  "scope": "Saved-trajectory geometry sensitivity. Standard angle/rear limits retained. Width thresholds are diagnostic.",
+  "conditions": {
+    "51 D_coaxial_plus5": {
+      "archive_sha256": "3fbf94119dea0c246324be862b05367faaceaa82667cf0ce53c9496cca803312",
+      "matched_all_original_provisional_pose_classifications": true,
+      "numerical_margins_cross_checked_at_samples": 1,
+      "windows": {
+        "40-80 ms": {
+          "saved_samples": 41,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.3268521552624012,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "smallest_width_supporting_90_percent_um": 0.3544749857628107,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              0.0,
+              0.0
+            ],
+            "0.296543": [
+              0.0,
+              6.938893903907228e-16
+            ],
+            "0.306543": [
+              0.15000000000000083,
+              0.17500000000000085
+            ]
+          }
+        },
+        "80-120 ms": {
+          "saved_samples": 41,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.40153810210331065,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "smallest_width_supporting_90_percent_um": 0.4353364786559175,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              0.0,
+              0.0
+            ],
+            "0.296543": [
+              0.0,
+              0.0
+            ],
+            "0.306543": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "51 D_coaxial_zero": {
+      "archive_sha256": "0ed61372685396fa80f0c69d831f93fcf0cdd4c9b935e534d3ca599426206c43",
+      "matched_all_original_provisional_pose_classifications": true,
+      "numerical_margins_cross_checked_at_samples": 1,
+      "windows": {
+        "40-80 ms": {
+          "saved_samples": 41,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.3238319216977716,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "smallest_width_supporting_90_percent_um": 0.3508641018925439,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              0.0,
+              0.0
+            ],
+            "0.296543": [
+              0.025000000000000716,
+              0.05000000000000074
+            ],
+            "0.306543": [
+              0.20000000000000087,
+              0.2250000000000009
+            ]
+          }
+        },
+        "80-120 ms": {
+          "saved_samples": 41,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.39714063097915253,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "smallest_width_supporting_90_percent_um": 0.4310805282456305,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              0.0,
+              0.0
+            ],
+            "0.296543": [
+              0.0,
+              0.0
+            ],
+            "0.306543": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "52 D_relaxed": {
+      "archive_sha256": "7b30ca14e4891ecf9690961e5a6364efa8cd3c64c642cf96ea10d2a60501f39a",
+      "matched_all_original_provisional_pose_classifications": true,
+      "numerical_margins_cross_checked_at_samples": 1,
+      "windows": {
+        "40-80 ms": {
+          "saved_samples": 41,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.31665693869784395,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "smallest_width_supporting_90_percent_um": 0.34310743860516496,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              0.0,
+              0.0
+            ],
+            "0.296543": [
+              0.1250000000000008,
+              0.15000000000000083
+            ],
+            "0.306543": [
+              0.30000000000000093,
+              0.32500000000000095
+            ]
+          }
+        },
+        "80-120 ms": {
+          "saved_samples": 41,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.39119098881963704,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "smallest_width_supporting_90_percent_um": 0.42633411759247825,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              0.0,
+              0.0
+            ],
+            "0.296543": [
+              0.0,
+              0.0
+            ],
+            "0.306543": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "53 root_three": {
+      "archive_sha256": "3b25df5e1797e680b9c5fe669da797f47e6e587e405fd94e13d3af86c14676f3",
+      "matched_all_original_provisional_pose_classifications": true,
+      "numerical_margins_cross_checked_at_samples": 1,
+      "windows": {
+        "40-80 ms": {
+          "saved_samples": 41,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.28530166211174063,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "smallest_width_supporting_90_percent_um": 0.2856515584447471,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              1.0,
+              1.0
+            ],
+            "0.296543": [
+              1.0,
+              1.0
+            ],
+            "0.306543": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "80-120 ms": {
+          "saved_samples": 41,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.28171713368639967,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "smallest_width_supporting_90_percent_um": 0.28393715934544095,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              1.0,
+              1.0
+            ],
+            "0.296543": [
+              1.0,
+              1.0
+            ],
+            "0.306543": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    "2010 project nonhex": {
+      "archive_sha256": "3d32307fa0120dcbdb8fbbe1acd3986e53d79f128644a0e6875a4c09c625f63f",
+      "matched_all_original_provisional_pose_classifications": true,
+      "numerical_margins_cross_checked_at_samples": 94,
+      "windows": {
+        "40-80 ms": {
+          "saved_samples": 1001,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.913404949358584,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "smallest_width_supporting_90_percent_um": 0.9179602806319922,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              0.0,
+              0.0
+            ],
+            "0.296543": [
+              0.0,
+              0.0
+            ],
+            "0.306543": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "80-120 ms": {
+          "saved_samples": 1001,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.9140223661902092,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "smallest_width_supporting_90_percent_um": 0.9176559636745454,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              0.0,
+              0.0
+            ],
+            "0.296543": [
+              0.0,
+              0.0
+            ],
+            "0.306543": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "post-relaxation": {
+          "saved_samples": 9248,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.39040084929454033,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 1.0,
+            "fraction_including_transitions": 1.0
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 0.019359431166549534,
+            "fraction_including_transitions": 0.019792044153511535
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 0.019359431166549534,
+            "fraction_including_transitions": 0.019792044153511535
+          },
+          "smallest_width_supporting_90_percent_um": null,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              0.0,
+              0.0
+            ],
+            "0.296543": [
+              0.0,
+              0.0
+            ],
+            "0.306543": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "source_commit": "f2d0ce82ff68ce0f41ce77e8d343213d6f2df296",
+      "source_full_archive_sha256": "1b0fca8fe633ce13114a4173c2068aeacd04f913485561070a5b7b96d0806394",
+      "post_relaxation_complete_turns_per_filament": [
+        9,
+        9,
+        9
+      ],
+      "post_relaxation_interval_s": [
+        1.3015842249476872,
+        5.000040000009312
+      ]
+    },
+    "Local arm weighted 2 us": {
+      "archive_sha256": "c27ec66b920de3faed97aa988723f61bae7501689764ffeeb27f9c07072b0389",
+      "matched_all_original_provisional_pose_classifications": true,
+      "numerical_margins_cross_checked_at_samples": 4,
+      "windows": {
+        "16-24 ms": {
+          "saved_samples": 201,
+          "median_required_rms_width_um_given_sufficient_rear_reach": 0.28215663518586626,
+          "reach_limit": {
+            "fraction_supported_by_both_poses": 0.9999999999997103,
+            "fraction_including_transitions": 0.9999999999997103
+          },
+          "angle_limit": {
+            "fraction_supported_by_both_poses": 0.9999999999997103,
+            "fraction_including_transitions": 0.9999999999997103
+          },
+          "joint_reach_and_angle_limit": {
+            "fraction_supported_by_both_poses": 0.9999999999997103,
+            "fraction_including_transitions": 0.9999999999997103
+          },
+          "smallest_width_supporting_90_percent_um": 0.2833750690311037,
+          "time_coverage_at_widths": {
+            "0.266543": [
+              0.0,
+              0.0
+            ],
+            "0.276543": [
+              0.0,
+              0.0
+            ],
+            "0.286543": [
+              0.9999999999997103,
+              0.9999999999997103
+            ],
+            "0.296543": [
+              0.9999999999997103,
+              0.9999999999997103
+            ],
+            "0.306543": [
+              0.9999999999997103,
+              0.9999999999997103
+            ]
+          }
+        }
+      }
+    }
+  },
+  "method": "Clip the full common span to points behind the body rear plane. For a fixed 2.5 \u00b5m interval, center on the minimum of the RMS-width-squared quadratic as closely as the clipped span permits. Time coverage weights intervals between saved poses where both ends qualify.",
+  "time_coverage_entry_order": [
+    "both_adjacent_poses_qualify",
+    "at_least_one_adjacent_pose_qualifies"
+  ]
+}

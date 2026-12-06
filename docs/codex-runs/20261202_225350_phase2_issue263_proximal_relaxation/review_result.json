@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_issue": 263,
+  "summary": "予約52の保存姿勢から近位弾性緩和と遠位軸の傾きを分け、後方束の連続長を短時間再生で比較した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "保存姿勢からの分岐であり、緩和後の完全回転と初期位相摂動は次段階の評価に残る。",
+    "実行時の軟らかい接触では、分岐後に公称直径を下回る区間がある。"
+  ],
+  "tests_reviewed": [
+    "保存軌道のSHA-256と元の固定commitを照合し、HEADの物理モデル・時間積分コードが同一であることを確認した。",
+    "近位リンク長と、全実行時対象セグメントの初期離隔を個別に確認した。エネルギー勾配を中心差分で照合した。",
+    "駆動の有無、4/2 µs刻み、遠位軸の傾き3段階を共通の後方束指標で比較した。",
+    "束形状が連続10点で基準を下回った駆動分岐を8.24 msで打ち切り、4/2/1 µs刻みで最初の1 msの仕事収支を比較した。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/phase2/phase2_263_g1_pivot_screen.md",
+    "docs/codex-runs/20261202_225350_phase2_issue263_proximal_relaxation/evidence.json"
+  ],
+  "user_review_points": ["束を広げる運動、短時間で保てた長さ、検証を打ち切った基準を確認する。"],
+  "adr_required": false,
+  "adr_reason": "固定モデル上で保存姿勢から分岐する診断であり、設定、物理モデル、採択基準を追加・変更していない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/264",
+  "next_actions": ["同じ長さ・角度の余裕を制約に、近位部と遠位部の位置を一緒に動かして弾性負荷を下げ、短時間再生で比較する。"]
+}
