@@ -52,6 +52,7 @@ manifest で不足する場合だけ読む。Phase 2 diagnostics では `run_sum
 * `execution:cs10` では、独立 condition が2以上なら `cs10_qualified` parallel-job YAML、condition ごとの output 分離、dry-run plan を確認するまで実行しない。serial 例外には Issue runbook の具体的理由と、開始前のユーザー明示 Issue コメント承認 URL が必要である。
 * `execution:cs10` の接続、`queue.py enqueue` / `cancel` / `pause` / `resume`、reservation の置換、dispatcher / tmux、job の開始・停止は別々の外部操作であり、それぞれに当該操作のユーザー明示承認が必要である。queue reservation は fixed-commit execution contract とし、enqueue 後の branch 移動から置換や cancel を推測しない。
 * 原因が未解明で有力な仮説が複数ある検証では、各仮説の予測・反証条件・短時間 screen を並行して設計する。共通実験で仮説を区別できる条件を優先し、screen の結果と所要時間に応じて長時間検証の順序を見直す。詳細は `docs/codex/codex_workflow.md` に従う。
+* 反復作業では目的を直接示す証拠・品質制約・診断値を区別し、目的への改善に基づいて続行を判断する。定性判断が成果を左右する節目では方向確認用の比較を提示し、未確定の判断に依存する追加実行・採択を保留する。分岐と提示物は `docs/codex/codex_workflow.md` を正本とする。
 * Phase 2 の `model_profile.implementation_status: pending` には `model-development-evaluation` skill と `development_evaluation` contract を用いる。Issue 固有 evaluator は追加せず、長時間 stage の前に short-screen QC / replay を行う。
 * 関連作業は GitHub-native relationship で管理する。bounded child task は parent の sub-issue にし、実際の完了依存だけに `blocking` / `blockedBy` を付ける。
 * 新規 Issue では `Roadmap category (Milestone)` を必須とし、`roadmap:triage` / `roadmap:needs-review` の Issue は metadata 修正まで実装しない。

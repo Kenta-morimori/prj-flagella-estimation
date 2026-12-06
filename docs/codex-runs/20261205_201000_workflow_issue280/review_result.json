@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "source_issue": 280,
+  "summary": "目的の証拠・制約・診断値に基づく続行／保留／再検討と定性レビューの節目を既存workflowに追加し、#263の保存記録へ時系列で机上試適用した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "研究上の候補採択は対象外。映像は未確認で、S6の直接artifact参照は不足。",
+    "PRの運用レビューと承認後一度のCloud reviewはmerge gateとして別管理。"
+  ],
+  "tests_reviewed": [
+    {
+      "command": "existing .venv/bin/python -m pytest -q tests/test_codex_completion_reporting_policy.py tests/test_cs10_parallel_policy.py",
+      "result": "PASS: 6 passed in 0.20s (uv cache権限制約のため既存Pythonから実行)"
+    },
+    {
+      "command": "Markdown構造・相対参照・固定commitのgit cat-file照合",
+      "result": "PASS: 5 files / 14 links"
+    },
+    {
+      "command": "JSON parse / review fields / source excerpt照合",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "full pytest / runtime / archive analysis / render",
+      "result": "NOT RUN: docs/workflow-only、研究実行は対象外"
+    }
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "docs/codex-runs/20261205_201000_workflow_issue280/tabletop_review.md"
+  ],
+  "user_review_points": [
+    "PR運用レビュー: 原則の短さと正本の位置、目的の証拠とQCの区別、各時点の保留と提示物、不要な確認停止とのバランス。研究上のvisual acceptanceは本taskに含めない。"
+  ],
+  "adr_required": true,
+  "adr_reason": "Codex workflowの続行判断を変更するためADR 0033に記録。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": null,
+  "next_actions": []
+}
