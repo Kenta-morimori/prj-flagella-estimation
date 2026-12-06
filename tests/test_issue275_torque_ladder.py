@@ -42,6 +42,7 @@ def condition_configs(path):
         ("step_check_job.yaml", 0.04, 2e-6, 20000, {2, 4, 8, 12}),
         ("long_duration_job.yaml", 2.0, 4e-6, 500000, {4, 12}),
         ("long_duration_remaining_job.yaml", 2.0, 4e-6, 500000, {2, 8}),
+        ("long_duration_4x_job.yaml", 2.0, 4e-6, 500000, {4}),
     ],
 )
 def test_torque_jobs_change_only_drive_and_diagnostic_settings(
