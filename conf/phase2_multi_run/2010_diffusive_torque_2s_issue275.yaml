@@ -15,7 +15,7 @@ development_evaluation:
   version: 1
   profile_id: 2010_hex_project
   stage: long_duration
-  expected_condition_count: 8
+  expected_condition_count: 10
   axes:
   - attachment_pattern
   qc:
@@ -97,6 +97,10 @@ sweep:
          placement_mode: seeded_surface, attachment_slots: []}
       - {n_flagella: 3, motor_torque: 3.0e-19, n_prism: 6,
          placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4]}
+      - {n_flagella: 3, motor_torque: 2.5e-19, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: []}
+      - {n_flagella: 3, motor_torque: 2.5e-19, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4]}
       labels:
       - nonhex 2x
       - hex 2x
@@ -106,6 +110,8 @@ sweep:
       - hex 8x
       - nonhex 12x
       - hex 12x
+      - nonhex 10x
+      - hex 10x
       ids:
       - nonhex_t02x
       - hex_t02x
@@ -115,6 +121,8 @@ sweep:
       - hex_t08x
       - nonhex_t12x
       - hex_t12x
+      - nonhex_t10x
+      - hex_t10x
 output:
   base_dir: outputs
   timestamp_subdir: true

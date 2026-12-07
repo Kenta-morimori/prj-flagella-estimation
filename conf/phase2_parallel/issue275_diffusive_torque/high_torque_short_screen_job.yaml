@@ -1,0 +1,13 @@
+schema_version: 1
+job_id: issue275_diffusive_high_torque_short_screen_job
+configs:
+- conf/phase2_multi_run/2010_diffusive_torque_40ms_issue275.yaml
+conditions:
+- nonhex_t10x_dt4us
+- hex_t10x_dt4us
+- nonhex_t10x_dt2us
+- hex_t10x_dt2us
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

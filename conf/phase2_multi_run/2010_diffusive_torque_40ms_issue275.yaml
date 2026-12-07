@@ -15,7 +15,7 @@ development_evaluation:
   version: 1
   profile_id: 2010_hex_project
   stage: short_screen
-  expected_condition_count: 16
+  expected_condition_count: 20
   axes:
   - attachment_pattern
   qc:
@@ -114,6 +114,14 @@ sweep:
          placement_mode: seeded_surface, attachment_slots: [], dt_star: 5.0e-05}
       - {n_flagella: 3, motor_torque: 3.0e-19, n_prism: 6,
          placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 5.0e-05}
+      - {n_flagella: 3, motor_torque: 2.5e-19, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 1.0e-04}
+      - {n_flagella: 3, motor_torque: 2.5e-19, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 1.0e-04}
+      - {n_flagella: 3, motor_torque: 2.5e-19, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 5.0e-05}
+      - {n_flagella: 3, motor_torque: 2.5e-19, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 5.0e-05}
       labels:
       - nonhex 2x 4us
       - hex 2x 4us
@@ -131,6 +139,10 @@ sweep:
       - hex 8x 2us
       - nonhex 12x 2us
       - hex 12x 2us
+      - nonhex 10x 4us
+      - hex 10x 4us
+      - nonhex 10x 2us
+      - hex 10x 2us
       ids:
       - nonhex_t02x_dt4us
       - hex_t02x_dt4us
@@ -148,6 +160,10 @@ sweep:
       - hex_t08x_dt2us
       - nonhex_t12x_dt2us
       - hex_t12x_dt2us
+      - nonhex_t10x_dt4us
+      - hex_t10x_dt4us
+      - nonhex_t10x_dt2us
+      - hex_t10x_dt2us
 output:
   base_dir: outputs
   timestamp_subdir: true
