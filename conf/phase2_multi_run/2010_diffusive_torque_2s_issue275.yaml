@@ -15,7 +15,7 @@ development_evaluation:
   version: 1
   profile_id: 2010_hex_project
   stage: long_duration
-  expected_condition_count: 10
+  expected_condition_count: 20
   axes:
   - attachment_pattern
   qc:
@@ -79,28 +79,49 @@ sweep:
         n_prism: body.prism.n_prism
         placement_mode: flagella.placement_mode
         attachment_slots: flagella.attachment_slots
+        dt_star: time.integration.dt_star
       short_name: comparison
       values:
       - {n_flagella: 3, motor_torque: 5.0e-20, n_prism: 3,
-         placement_mode: seeded_surface, attachment_slots: []}
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 1.0e-04}
       - {n_flagella: 3, motor_torque: 5.0e-20, n_prism: 6,
-         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4]}
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 1.0e-04}
       - {n_flagella: 3, motor_torque: 1.0e-19, n_prism: 3,
-         placement_mode: seeded_surface, attachment_slots: []}
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 1.0e-04}
       - {n_flagella: 3, motor_torque: 1.0e-19, n_prism: 6,
-         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4]}
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 1.0e-04}
       - {n_flagella: 3, motor_torque: 2.0e-19, n_prism: 3,
-         placement_mode: seeded_surface, attachment_slots: []}
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 1.0e-04}
       - {n_flagella: 3, motor_torque: 2.0e-19, n_prism: 6,
-         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4]}
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 1.0e-04}
       - {n_flagella: 3, motor_torque: 3.0e-19, n_prism: 3,
-         placement_mode: seeded_surface, attachment_slots: []}
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 1.0e-04}
       - {n_flagella: 3, motor_torque: 3.0e-19, n_prism: 6,
-         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4]}
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 1.0e-04}
       - {n_flagella: 3, motor_torque: 2.5e-19, n_prism: 3,
-         placement_mode: seeded_surface, attachment_slots: []}
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 1.0e-04}
       - {n_flagella: 3, motor_torque: 2.5e-19, n_prism: 6,
-         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4]}
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 1.0e-04}
+      - {n_flagella: 3, motor_torque: 2.5e-20, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 1.0e-03}
+      - {n_flagella: 3, motor_torque: 2.5e-20, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 1.0e-03}
+      - {n_flagella: 3, motor_torque: 1.0e-19, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 1.0e-03}
+      - {n_flagella: 3, motor_torque: 1.0e-19, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 1.0e-03}
+      - {n_flagella: 3, motor_torque: 2.0e-19, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 1.0e-03}
+      - {n_flagella: 3, motor_torque: 2.0e-19, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 1.0e-03}
+      - {n_flagella: 3, motor_torque: 2.5e-19, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 1.0e-03}
+      - {n_flagella: 3, motor_torque: 2.5e-19, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 1.0e-03}
+      - {n_flagella: 3, motor_torque: 3.0e-19, n_prism: 3,
+         placement_mode: seeded_surface, attachment_slots: [], dt_star: 1.0e-03}
+      - {n_flagella: 3, motor_torque: 3.0e-19, n_prism: 6,
+         placement_mode: explicit_center_layer_slots, attachment_slots: [0, 2, 4], dt_star: 1.0e-03}
       labels:
       - nonhex 2x
       - hex 2x
@@ -112,6 +133,16 @@ sweep:
       - hex 12x
       - nonhex 10x
       - hex 10x
+      - nonhex 1x 40us
+      - hex 1x 40us
+      - nonhex 4x 40us
+      - hex 4x 40us
+      - nonhex 8x 40us
+      - hex 8x 40us
+      - nonhex 10x 40us
+      - hex 10x 40us
+      - nonhex 12x 40us
+      - hex 12x 40us
       ids:
       - nonhex_t02x
       - hex_t02x
@@ -123,6 +154,16 @@ sweep:
       - hex_t12x
       - nonhex_t10x
       - hex_t10x
+      - nonhex_t01x_dt40us
+      - hex_t01x_dt40us
+      - nonhex_t04x_dt40us
+      - hex_t04x_dt40us
+      - nonhex_t08x_dt40us
+      - hex_t08x_dt40us
+      - nonhex_t10x_dt40us
+      - hex_t10x_dt40us
+      - nonhex_t12x_dt40us
+      - hex_t12x_dt40us
 output:
   base_dir: outputs
   timestamp_subdir: true

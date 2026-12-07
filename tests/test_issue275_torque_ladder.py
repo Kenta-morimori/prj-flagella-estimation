@@ -22,7 +22,7 @@ from sim_swim.sim.params import SimulationConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 JOBS = ROOT / "conf/phase2_parallel/issue275_diffusive_torque"
-TORQUES = {2: 5e-20, 4: 1e-19, 8: 2e-19, 10: 2.5e-19, 12: 3e-19}
+TORQUES = {1: 2.5e-20, 2: 5e-20, 4: 1e-19, 8: 2e-19, 10: 2.5e-19, 12: 3e-19}
 
 
 def condition_configs(path):
@@ -36,19 +36,28 @@ def condition_configs(path):
 
 
 @pytest.mark.parametrize(
-    "job_name,duration,steps_by_dt,levels",
+    "job_name,duration,conditions_by_dt",
     [
-        ("job.yaml", 0.04, {4e-6: 10000}, {2, 4, 8, 12}),
-        ("step_check_job.yaml", 0.04, {2e-6: 20000}, {2, 4, 8, 12}),
-        ("long_duration_job.yaml", 2.0, {4e-6: 500000}, {4, 12}),
-        ("long_duration_remaining_job.yaml", 2.0, {4e-6: 500000}, {2, 8}),
-        ("long_duration_4x_job.yaml", 2.0, {4e-6: 500000}, {4}),
-        ("high_torque_short_screen_job.yaml", 0.04, {4e-6: 10000, 2e-6: 20000}, {10}),
-        ("high_torque_2s_job.yaml", 2.0, {4e-6: 500000}, {10, 12}),
+        ("job.yaml", 0.04, {4e-6: (10000, {2, 4, 8, 12})}),
+        ("step_check_job.yaml", 0.04, {2e-6: (20000, {2, 4, 8, 12})}),
+        ("long_duration_job.yaml", 2.0, {4e-6: (500000, {4, 12})}),
+        ("long_duration_remaining_job.yaml", 2.0, {4e-6: (500000, {2, 8})}),
+        ("long_duration_4x_job.yaml", 2.0, {4e-6: (500000, {4})}),
+        (
+            "high_torque_short_screen_job.yaml",
+            0.04,
+            {4e-6: (10000, {10}), 2e-6: (20000, {10})},
+        ),
+        ("high_torque_2s_job.yaml", 2.0, {4e-6: (500000, {10, 12})}),
+        (
+            "coarse_torque_2s_job.yaml",
+            2.0,
+            {4e-6: (500000, {12}), 40e-6: (50000, {1, 4, 8, 10, 12})},
+        ),
     ],
 )
 def test_torque_jobs_change_only_drive_and_diagnostic_settings(
-    job_name, duration, steps_by_dt, levels, tmp_path
+    job_name, duration, conditions_by_dt, tmp_path
 ):
     job = load_parallel_job(JOBS / job_name)
     config = condition_configs(job.configs[0])
@@ -59,10 +68,10 @@ def test_torque_jobs_change_only_drive_and_diagnostic_settings(
     expected_conditions = {
         (geom, level, dt)
         for geom in ("nonhex", "hex")
+        for dt, (_, levels) in conditions_by_dt.items()
         for level in levels
-        for dt in steps_by_dt
     }
-    assert plan["execution"]["max_workers"] == len(expected_conditions)
+    assert plan["execution"]["max_workers"] == min(8, len(expected_conditions))
     assert plan["execution"]["worker_policy"] == "cs10_qualified"
     assert len({cell["output_dir"] for cell in plan["configs"]}) == len(
         expected_conditions
@@ -72,12 +81,13 @@ def test_torque_jobs_change_only_drive_and_diagnostic_settings(
         geom, torque_level, *_ = name.split("_")
         level = int(torque_level[1:-1])
         cfg = config[name]
-        observed.add((geom, level, cfg.dt_s))
+        dt = round(cfg.dt_s, 10)
+        observed.add((geom, level, dt))
         cfg.validate_time_scaling()
         assert cfg.motor_torque_Nm == TORQUES[level]
         assert cfg.torque_for_forces_Nm == cfg.reference_torque_Nm == 2.5e-20
         assert cfg.time.duration_s == pytest.approx(duration)
-        assert cfg.total_steps == steps_by_dt[cfg.dt_s]
+        assert cfg.total_steps == conditions_by_dt[dt][0]
         assert cfg.output.force_window_diagnostics and cfg.output.rotation_diagnostics
         ref = next(v for k, v in baseline.items() if k.startswith(geom + "_"))
         actual, expected = asdict(cfg), asdict(ref)
