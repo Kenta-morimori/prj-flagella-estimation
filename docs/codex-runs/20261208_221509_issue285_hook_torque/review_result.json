@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "summary": "Issue #285の実測5749窓・保存済み20条件60本を再解析し、絶対トルクと局所剛性の比較、判定表、基準トルクを固定した後続検証案を記録した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "実測の全hook曲げ応答とモデルの局所角度項、ビーズ負荷と自由遊泳の対応が未確立のため研究上の判定は全20条件で未判定。",
+    "既存のモータートルク収支QCは全20条件でFAIL。8倍・12倍の4 µs条件は形状QCもFAIL。"
+  ],
+  "tests_reviewed": [
+    "実測ZIP SHA-256、一致条件を検査したFig. 5b/c、84モーター5749窓",
+    "20アーカイブのSHA-256・固定コミットの実効設定・compact QC・初期トポロジー照合、60本のべん毛集計",
+    "再実行のmanifestがバイト一致、比較図2点を目視確認、公開する相対リンクと集計件数を検査",
+    "実装の粒子力との角度モーメント比較、中央差分と90°両側の極限",
+    "targeted pytest: 8 passed, 1 deselected。ruff check/format、git diff --check: PASS",
+    "実行範囲は保存済みデータの解析。full pytest、追加シミュレーション、Cloud reviewは未実行。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "report.md",
+    "comparison.png",
+    "hook_law_and_angles.png",
+    "condition_verdicts.csv",
+    "flagellum_response.csv",
+    "manifest.json"
+  ],
+  "user_review_points": [
+    "4 µs・8倍と12倍における局所比の差、90°境界をまたぐべん毛別角度、既存形状とトルク収支QCを併せて確認する。",
+    "追加試験とモデル採択は親Issue #263の後続判断。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存軌跡と論文の比較であり、物理モデル、QC基準、出力契約の採用判断は発生しない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": null,
+  "next_actions": [
+    "親Issue #263で負荷・曲げ座標の対応と#284の数値診断を踏まえ、追加の短時間検証を判断する。"
+  ]
+}
