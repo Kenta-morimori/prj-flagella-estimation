@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "summary": "#275／#276に、40 µsの1・4・8・10・12倍と4 µsの12倍を、両形状で各2秒実行する12条件のjobを追加した。PASSの対象は設定とローカル検証。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "ユーザー指定で全条件を2秒から開始する。40 µsの長時間挙動は診断として評価する。",
+    "12倍・4 µsの既存短期記録では菌体凸包への進入が検出された。"
+  ],
+  "tests_reviewed": [
+    "PASS: トルク設定、基準比較、並列launcherのtargeted tests 51件。",
+    "PASS: dry-runで実効8 workers、12個別出力、4 µsの2条件を先行投入、40 µsは50,000 steps、4 µsは500,000 stepsを確認。",
+    "PASS: 初期べん毛座標一致、既存10条件の実効override一致、入力SHA-256を確認。",
+    "PASS: Ruff check、Ruff format、git diff --check。",
+    "NOT RUN: full pytest、今回のcs10 dry-run・2秒実行、Cloud review。"
+  ],
+  "user_review_required": true,
+  "user_review_command": ".venv/bin/python scripts/01_simulate_swimming/run_parallel.py config=conf/phase2_parallel/issue275_diffusive_torque/coarse_torque_2s_job.yaml --dry-run",
+  "user_review_outputs": [
+    "docs/phase2/phase2_275_diffusive_comparison_runbook.md",
+    "outputs/2026-12-07/183431/issue275_coarse_2s_preflight/manifest.json"
+  ],
+  "user_review_points": [
+    "同じ倍率の4／40 µsで、形状、ロール、部分束、遠位部の各1周、逆回転を同じ固定視点で比較する。",
+    "診断条件の完走と物理モデルの採択を区別する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存モデルの駆動と刻みを組み合わせた診断設定。既存QCと出力契約を利用する。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/276",
+  "next_actions": [
+    "cs10で入力SHA-256と12条件のdry-runを照合し、固定コミットで2秒比較を開始する。",
+    "完走と途中停止の保存区間を回収し、固定視点replay、比較表とmanifestを確認する。"
+  ]
+}

@@ -1,0 +1,11 @@
+schema_version: 1
+job_id: issue275_2010_diffusive_nonhex_hex_012s
+configs:
+- conf/phase2_multi_run/2010_diffusive_nonhex_hex_012s_issue275.yaml
+conditions:
+- nonhex_as000_ps000
+- hex_slots024_ps000
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

@@ -23,6 +23,7 @@ from sim_swim.sim.debug_summary import (
     StepSummaryRecorder,
 )
 from sim_swim.sim.flagella_geometry import FlagellaRig
+from sim_swim.sim.force_window_diagnostics import ForceWindowDiagnosticsRecorder
 from sim_swim.sim.helix_axis import estimate_helix_radius_pitch_over_b
 from sim_swim.sim.params import SimulationConfig
 from sim_swim.sim.rotation_diagnostics import RotationDiagnosticsRecorder
@@ -798,6 +799,14 @@ class Simulator:
             if step_summary_dir is not None and self.config.output.rotation_diagnostics
             else None
         )
+        force_recorder = (
+            ForceWindowDiagnosticsRecorder(
+                self.model, step_summary_dir, archive_interval_s
+            )
+            if step_summary_dir is not None
+            and self.config.output.force_window_diagnostics
+            else None
+        )
         next_archive_t_s = archive_interval_s
         next_hydro_sample_t_s = 0.0
         completed_normally = False
@@ -809,6 +818,8 @@ class Simulator:
             nonlocal partial_checkpoint_written
             if checkpoint_callback is None:
                 return
+            if force_recorder is not None:
+                force_recorder.flush()
             elapsed_s = time.perf_counter() - wall_start
             checkpoint_callback(
                 status=status,
@@ -855,15 +866,22 @@ class Simulator:
                     )
                     if debug_recorder.last_row is not None:
                         online_summary.record(debug_recorder.last_row)
-                    if (
-                        stop_on_shape_fail
-                        and debug_recorder.last_row is not None
-                        and not bool(
-                            debug_recorder.last_row.get("shape_pass_nonbody", True)
-                        )
-                    ):
-                        completion_reason = "stopped on shape failure"
-                        break
+                if force_recorder is not None:
+                    force_recorder.record(
+                        step_diag,
+                        t_star_after * tau_s,
+                        debug_recorder.last_row if debug_recorder else None,
+                    )
+                if (
+                    stop_on_shape_fail
+                    and debug_recorder is not None
+                    and debug_recorder.last_row is not None
+                    and not bool(
+                        debug_recorder.last_row.get("shape_pass_nonbody", True)
+                    )
+                ):
+                    completion_reason = "stopped on shape failure"
+                    break
                 if body_diag_recorder is not None:
                     body_diag_recorder.record(
                         step=step, t_s=t_star_after * tau_s, diag=step_diag
@@ -926,6 +944,8 @@ class Simulator:
         except Exception as exc:
             if rotation_recorder is not None:
                 rotation_recorder.close()
+            if force_recorder is not None:
+                force_recorder.close()
             if not isinstance(exc, SimulationInterrupted):
                 completion_reason = f"exception: {type(exc).__name__}: {exc}"
             if checkpoint_callback is not None and not partial_checkpoint_written:
@@ -960,6 +980,8 @@ class Simulator:
 
         if rotation_recorder is not None:
             rotation_recorder.close()
+        if force_recorder is not None:
+            force_recorder.close()
         if checkpoint_callback is not None:
             emit_checkpoint(
                 status="completed" if completed_normally else "partial",

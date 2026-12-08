@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "summary": "#275の診断比較とPR #276の最終候補を照合した。指定された非hex・hexの2秒20条件は完走し、結果、再現条件、固定視点3D replay 2本、比較表、manifest、再解析用の保存軌道の参照先をrunbookに記録した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "全20条件でモータートルク残差が基準外のため共通QCはFAIL。形状QCは4 µsの1・2倍と40 µsの1倍が両形状で基準内。診断結果を倍率の採用判断に読み替えない。",
+    "4 µsの10倍は設定を準備した段階。基準1倍・4 µsは100 µsの力集計機能の導入前。",
+    "追加の実測照合と倍率の採用判断は後続で扱う。停止原因調査のための座標・位相・力診断は既存 #284 に共有済み。"
+  ],
+  "tests_reviewed": [
+    "PASS: .venv/bin/python -m pytest -q tests/test_issue244_torque_dt.py tests/test_issue245_long_duration.py tests/test_issue275_diffusive_campaign.py tests/test_issue275_torque_ladder.py tests/test_phase2_parallel_job.py（71件）。",
+    "PASS: PR差分のPython 7ファイルでRuff checkとformat check。変更JSON/YAMLのparseとgit diff --check。",
+    "PASS: ローカル成果物12ファイルのSHA-256と、20条件のrun_summary.jsonの完走状態およびstate_archive.npzのSHA-256を照合。両MP4はH.264、2400×960、25 fps、241フレーム、9.64秒で最後までdecodeできた。",
+    "NOT RUN: ローカルfull pytestと追加のcs10 simulation。最終候補で更新したのは結果記録とrunbookのみで、PRの診断機能と並列設定は対象テストおよびCIで扱う。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "outputs/00_issue275_torque_dt/replay_dt4us.mp4",
+    "outputs/00_issue275_torque_dt/replay_dt40us.mp4",
+    "outputs/00_issue275_torque_dt/condition_comparison.csv",
+    "outputs/00_issue275_torque_dt/manifest.json"
+  ],
+  "user_review_points": [
+    "診断比較と結果共有の受入条件が揃えば #275 を閉じる方針をユーザーが確認済み。物理モデルとトルク倍率の採用判断は後続で扱う。"
+  ],
+  "adr_required": false,
+  "adr_reason": "実行済み診断と計測結果の記録を更新する。モデルの既定値、物理計算、QC閾値、採用方針の変更はない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/276",
+  "next_actions": []
+}

@@ -1,0 +1,75 @@
+{
+  "issue": 275,
+  "scope": "configuration/preflight only; no cs10 or campaign execution or rendering",
+  "source_commit": "8fd3c95ff0cdb26c3d9b39fe8f1411628c9e9ec4",
+  "checks": [
+    {
+      "job": "conf/phase2_parallel/issue263_2010_diffusive_baseline/job.yaml",
+      "max_workers": 2,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "condition_ids": [
+        "nonhex_as000_ps000",
+        "hex_slots024_ps000"
+      ],
+      "separate_outputs": true,
+      "steps_per_condition": [
+        30000,
+        30000
+      ],
+      "duration_s": [
+        0.11999999999999998,
+        0.11999999999999998
+      ],
+      "body_beads": [
+        15,
+        30
+      ],
+      "max_attachment_delta_m": 0.0,
+      "max_flagella_initial_delta_m": 4.235164736271502e-22,
+      "root_distance_um": 0.8660254037844385
+    },
+    {
+      "job": "conf/phase2_parallel/issue263_2010_diffusive_baseline/long_duration_job.yaml",
+      "max_workers": 2,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "condition_ids": [
+        "nonhex_as000_ps000",
+        "hex_slots024_ps000"
+      ],
+      "separate_outputs": true,
+      "steps_per_condition": [
+        500000,
+        500000
+      ],
+      "duration_s": [
+        1.9999999999999998,
+        1.9999999999999998
+      ],
+      "body_beads": [
+        15,
+        30
+      ],
+      "max_attachment_delta_m": 0.0,
+      "max_flagella_initial_delta_m": 4.235164736271502e-22,
+      "root_distance_um": 0.8660254037844385
+    }
+  ],
+  "input_and_plan_sha256": {
+    "conf/phase2_parallel/issue263_2010_diffusive_baseline/job.yaml": "e5405052ae1c6c47bcbf4cde3b62592a7784902cccbfdaf2700bb6226bcd54e4",
+    "conf/phase2_multi_run/2010_diffusive_nonhex_hex_012s_issue275.yaml": "3bbc610b302b1327897faf2403da55f84c4a0ffb3fda82ff2ac072f61abe764d",
+    "conf/sim_swim_2010_hex.yaml": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+    "outputs/2026-12-05/192035/issue275_preflight/job_plan.json": "7698b83faa30613a561dda09fe596776b4aeee9b9398e5eab36b2896d8f95446",
+    "conf/phase2_parallel/issue263_2010_diffusive_baseline/long_duration_job.yaml": "6fc08ce9007abf5115c60fd6af93a537d6c98a973f6ee2b470a1bd32318e2ccb",
+    "conf/phase2_multi_run/2010_diffusive_nonhex_hex_2s_issue275.yaml": "a1ea820dd08ab419a39cece9c1cb770ec701dfa123557ac685697ad0320e892a",
+    "outputs/2026-12-05/192035/issue275_preflight/long_duration_job_plan.json": "5903128fe8fcc99431890ad6998cbdca693a56d7b105c6ebfafee1950c7b24bf"
+  },
+  "output_dir": "outputs/2026-12-05/192035/issue275_preflight"
+}

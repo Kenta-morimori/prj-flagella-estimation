@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "summary": "#275／#276 に駆動2・4・8・12倍の短期・刻み確認・2秒並列設定、100 µs力診断、#284への引継ぎを追加した。PASSは設定とローカル検証の結果。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "高トルクの形状・回転・束の物理結果は未取得。",
+    "100 µsの直接トルク区間集計は流体結合込みの原因特定には使わない。"
+  ],
+  "tests_reviewed": [
+    "PASS: torque ladder、基準のgeometry、共通evaluatorの選択範囲と回帰のtargeted tests 21件。",
+    "PASS: launcher、長期evaluator、hook geometryのtargeted regression 54件。",
+    "PASS: 4 local dry runs、実効8/8/4/4 workers、個別出力、設定SHA-256。",
+    "PASS: Ruff check / format check、git diff --check。",
+    "NOT RUN: full pytest、高トルク40 ms/2秒、cs10 dry-run・接続・実行、Cloud review。"
+  ],
+  "user_review_required": true,
+  "user_review_command": ".venv/bin/python scripts/01_simulate_swimming/run_parallel.py config=conf/phase2_parallel/issue275_diffusive_torque/job.yaml --dry-run",
+  "user_review_outputs": [
+    "docs/codex-runs/20261206_133213_phase2_issue275_torque_ladder/preflight_evidence.json",
+    "docs/phase2/phase2_275_diffusive_comparison_runbook.md"
+  ],
+  "user_review_points": [
+    "40 msのQCと固定視点replayを見て、刻み対照と長期初回の倍率を確定する。",
+    "長期の回転の増加、形状、同じペアの共有長・持続・逆回転を比較する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "基準の物理モデルとQC定義を変えず、比較用入力と任意観測を追加する。採択や出力必須契約の変更は行わない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/276",
+  "next_actions": [
+    "#275: 個別承認後にcs10上の固定コミットと入力を照合し、短期QC・replay・刻み比較を確認して長期に進む。",
+    "#284: トルク別軌道と低ロール・対照の時系列を受け取って原因を調査する。"
+  ],
+  "local_review": {
+    "acceptance_scope": "configuration and opt-in diagnostics",
+    "checks": "既存1倍設定を保持。力記録ON/OFFの座標一致・短い最終bin・evaluatorの明示subsetを確認。"
+  }
+}

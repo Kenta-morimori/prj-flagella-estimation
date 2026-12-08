@@ -1,0 +1,17 @@
+schema_version: 1
+job_id: issue275_diffusive_torque_job
+configs:
+- conf/phase2_multi_run/2010_diffusive_torque_40ms_issue275.yaml
+conditions:
+- nonhex_t02x_dt4us
+- hex_t02x_dt4us
+- nonhex_t04x_dt4us
+- hex_t04x_dt4us
+- nonhex_t08x_dt4us
+- hex_t08x_dt4us
+- nonhex_t12x_dt4us
+- hex_t12x_dt4us
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

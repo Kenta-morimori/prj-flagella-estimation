@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "summary": "#275／#276に10倍の40 ms刻み対照と、10・12倍の2秒診断用の並列jobを追加した。どちらも非hex・hexの計4条件。PASSの範囲は設定とローカル検証。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "12倍の40 msでは両刻みで菌体凸包への進入が検出された。",
+    "粗刻み対照または12倍超の追加条件は、今回のjobには含めていない。"
+  ],
+  "tests_reviewed": [
+    "PASS: トルク設定、基準比較、並列launcherのtargeted tests 50件。",
+    "PASS: 2件のローカルdry-run。実効4 workers、4個別出力、3本の付着配置、入力SHA-256を確認。",
+    "PASS: 既存の短期16条件と長期8条件の設定差分を照合し、保存済みの短期16条件と長期6条件を共通evaluatorで再検証。12倍の入力archiveのSHA-256は一致。",
+    "PASS: Ruff check、Ruff format --check、git diff --check。",
+    "NOT RUN: full pytest、今回のcs10 dry-run・short screen・2秒、Cloud review。"
+  ],
+  "user_review_required": true,
+  "user_review_command": ".venv/bin/python scripts/01_simulate_swimming/run_parallel.py config=conf/phase2_parallel/issue275_diffusive_torque/high_torque_short_screen_job.yaml --dry-run",
+  "user_review_outputs": [
+    "docs/phase2/phase2_275_diffusive_comparison_runbook.md",
+    "outputs/2026-12-07/181512/issue275_high_torque_preflight/manifest.json"
+  ],
+  "user_review_points": [
+    "10倍の短期QC・固定視点replay・刻み差を見て、診断として2秒へ進める条件を確定する。",
+    "粗刻みまたは12倍超を追加するか、見るべき差に応じて判断する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "駆動トルクの比較条件と並列実行入口の追加。共通QCや物理モデルの変更を伴わない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/276",
+  "next_actions": [
+    "操作ごとの承認を得てcs10で固定コミットと入力SHA-256を照合し、10倍の40 msを実行する。",
+    "短期の比較レビューを経て、10・12倍の2秒診断を判断する。"
+  ]
+}

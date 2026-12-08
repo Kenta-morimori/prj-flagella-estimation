@@ -31,6 +31,7 @@ from sim_swim.sim.debug_summary import (
     NONBODY_FLAG_TORSION_ERR_MAX_DEG_LIMIT,
     NONBODY_HOOK_REL_ERR_MAX_LIMIT,
 )
+from sim_swim.sim.params import SimulationConfig
 
 SCREEN_METRICS: tuple[tuple[str, str], ...] = (
     ("hook_angle_err_max_deg", "max hook angle error [deg]"),
@@ -845,9 +846,27 @@ def build_evaluation(
     output_dir: Path,
     render_replay: bool = False,
     dry_run: bool = False,
+    condition_ids: tuple[str, ...] = (),
 ) -> dict[str, Path]:
     config = load_yaml(config_path)
     contract = _development_contract(config)
+    if condition_ids:
+        expected = _expected_conditions(config)
+        if len(expected) != int(contract["expected_condition_count"]):
+            raise ValueError(
+                "development_evaluation.expected_condition_count does not match sweep"
+            )
+        if len(condition_ids) != len(set(condition_ids)):
+            raise ValueError("Duplicate selected condition IDs")
+        unknown = set(condition_ids) - expected.keys()
+        if unknown:
+            raise ValueError(
+                "Unknown selected condition IDs: " + ", ".join(sorted(unknown))
+            )
+        config["sweep"]["include_condition_ids"] = list(condition_ids)
+        config["development_evaluation"]["expected_condition_count"] = len(
+            condition_ids
+        )
     stage = str(contract["stage"])
     rows, provenance = collect_rows(config=config, run_dirs=run_dirs)
     if dry_run:
@@ -899,7 +918,18 @@ def build_evaluation(
         output_dir=output_dir, run_dirs=run_dirs, config=config, evaluation_rows=rows
     )
     outputs["replay_input"] = replay_input
+    # Slot maps and t=0 attachment plots currently support hex bodies only.
+    # Mixed-body comparisons still receive common QC plots and fixed-camera replays.
+    hex_attachment_campaign = False
     if rows and rows[0].get("attachment_pattern"):
+        base = SimulationConfig.from_dict(load_yaml(Path(str(config["base_config"]))))
+        # collect_rows already verifies these overrides against source records;
+        # legacy manifests need not contain an additional geometry block.
+        hex_attachment_campaign = all(
+            base.with_overrides(record["config_overrides"]).body.prism.n_prism == 6
+            for record in _expected_conditions(config).values()
+        )
+    if hex_attachment_campaign:
         from sim_swim.analysis.attachment_slot_map import render_attachment_slot_map
         from sim_swim.analysis.initial_geometry_plot import render_initial_geometry
 
@@ -984,6 +1014,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--render-replay", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--condition-id",
+        action="append",
+        default=[],
+        help="Evaluate an explicit subset; the supplied runs must match it exactly.",
+    )
     args = parser.parse_args(argv)
     outputs = build_evaluation(
         config_path=args.config,
@@ -991,6 +1027,7 @@ def main(argv: list[str] | None = None) -> None:
         output_dir=args.output_dir,
         render_replay=args.render_replay,
         dry_run=args.dry_run,
+        condition_ids=tuple(args.condition_id),
     )
     for path in outputs.values():
         print(path)

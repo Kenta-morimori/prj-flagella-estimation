@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "summary": "#275／#276の4倍の2秒比較を非hex・hexの独立したbatchにした。4倍の40 ms確認では4 µs・2 µsの両方で有限性・形状が基準内で、菌体凸包への進入は検出されなかった。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "4倍の40 ms共通QCではモータートルク残差が基準外。2秒の比較は診断として扱う。",
+    "12倍の2秒診断はユーザー判断待ち。"
+  ],
+  "tests_reviewed": [
+    "PASS: トルク設定、基準比較、並列launcherのtargeted tests 48件。",
+    "PASS: ローカルdry-runで非hex・hexの2条件、実効2 workers、個別出力、初期配置を確認。",
+    "PASS: Ruff check、Ruff format --check、git diff --check。",
+    "NOT RUN: full pytest、4倍のcs10 dry-run・2秒実行、Cloud review。"
+  ],
+  "user_review_required": true,
+  "user_review_command": ".venv/bin/python scripts/01_simulate_swimming/run_parallel.py config=conf/phase2_parallel/issue275_diffusive_torque/long_duration_4x_job.yaml --dry-run",
+  "user_review_outputs": [
+    "docs/phase2/phase2_275_diffusive_comparison_runbook.md",
+    "outputs/2026-12-06/135312/issue275_torque_screen_2us/screen_result.csv"
+  ],
+  "user_review_points": [
+    "4倍の2秒結果を基準および2・8倍と比較する。",
+    "12倍で見られた進入を含む診断を2秒まで行うか判断する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の4倍条件を独立して実行する入口を追加する。物理モデル・QC・出力契約は既存のものを使う。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/276",
+  "next_actions": [
+    "固定コミットで4倍のcs10 dry-runを照合し、非hex・hexの2秒比較を実行する。",
+    "完走または途中停止後の保存区間を同期し、比較と低ロール診断を#263・#284へ返す。"
+  ]
+}
