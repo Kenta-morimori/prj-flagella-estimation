@@ -1,4 +1,4 @@
-"""Summarize archive geometry and rotations over the 40 ms start-up interval."""
+"""Summarize archive geometry and rotations over a specified window."""
 
 import argparse
 import csv
@@ -47,6 +47,7 @@ def main():
     parser.add_argument("reviewed_methods", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--condition-id", action="append")
+    parser.add_argument("--start-s", type=float, default=0.0)
     args = parser.parse_args()
 
     for name in (
@@ -77,7 +78,10 @@ def main():
         assert np.all(np.diff(times) > 0) and np.isfinite(positions).all(), cid
         distinct = np.r_[np.diff(times) > config.dt_s / 100, True]
         times, positions = times[distinct], positions[distinct]
-        assert np.max(np.diff(times)) < 1.5e-4, cid
+        window = times >= args.start_s - 1e-9
+        times, positions = times[window], positions[window]
+        if len(times) < 2 or np.max(np.diff(times)) >= 1.5e-4:
+            raise ValueError(f"Insufficient archive coverage in {cid}")
         with (path / "rotation_diagnostics.csv").open() as handle:
             rows = list(csv.DictReader(handle))
         spin_times = np.array([float(row["t_s"]) for row in rows])
@@ -154,6 +158,7 @@ def main():
                 "condition_id": cid,
                 "n_flagella": len(flags),
                 "samples": len(times),
+                "time_start_s": float(times[0]),
                 "time_end_s": float(times[-1]),
                 "whole_chain_motion": per_flag_motion(whole_turns),
                 "distal_motion": per_flag_motion(distal_turns),
@@ -161,7 +166,7 @@ def main():
             }
         )
     evidence = {
-        "window": "available 0 to 40 ms start-up samples",
+        "analysis_window_start_s": args.start_s,
         "geometry": "rearward of the rearmost body bead, distal chain starting at bead index 3, pair RMS width <= 0.286543 um, no orientation angle threshold",
         "reference_overlap_um": limits.min_overlap_um,
         "phase_resolution": "saved intervals, 100 us nominal; sub-sample changes unobservable",

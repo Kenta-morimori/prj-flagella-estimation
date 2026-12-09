@@ -45,3 +45,9 @@ cs10予約65は6条件すべて10,000ステップまで完走。有限性と形�
 ローカルの `outputs/2026-12-09/184247/issue287_hex_flagella_count/` に、6軌跡を含む83ファイルの照合記録、共通視点の3D・2Dリプレイ各6本、`pilot_summary.md`、`manifest.json`、`run.log` を保存した。リプレイはすべて41フレームで、6本数で同じ3D表示範囲を使った。 [予備検証のIssue記録](https://github.com/Kenta-morimori/prj-flagella-estimation/issues/287#issuecomment-7547716282)
 
 2秒のcs10予約66は固定コミット `bbf5e87070def97f4cc0bfb9c63f5e978c7325c9` で開始。40 msの最遅条件は6本の1,807秒で、同じ速度なら2秒に約25時間6分かかる。 [本検証の開始記録](https://github.com/Kenta-morimori/prj-flagella-estimation/issues/287#issuecomment-7547686145)
+
+## 2秒の後処理
+
+予約66のaggregateをローカルへ同期し、`conf/phase2_multi_run/2010_diffusive_hex_flagella_count_2s_issue287.yaml` を指定して既存evaluatorを実行する。各本数のリプレイには同じcampaign envelopeと固定視点を使用し、401フレームの3D・2D動画を生成する。
+
+`scripts/03_dataset_building/analyze_issue287_hook_torque.py` に同期済みcampaign、評価summary、#275の2秒参照campaign、#285の実測窓CSVを渡す。集計の主窓は0.5〜2秒。旧3本の同一窓と、立ち上がり0〜40 msの結果も出力する。後方共有長とペア回転には `scripts/03_dataset_building/analyze_issue287_pairs.py --start-s 0.5` を使用する。#275のペア解析モジュールを再利用し、入力SHA-256を保存する。#275の既存2秒軌跡で、F1–F2が後方長1.25 µmを保って各1周する判定を再現した。

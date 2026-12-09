@@ -1,4 +1,4 @@
-"""Compare the #287 start-up archives with the #285 hook-torque analysis."""
+"""Compare the #287 flagella-count archives with the #285 hook-torque analysis."""
 
 from __future__ import annotations
 
@@ -374,6 +374,8 @@ def plot_hook_distributions(rows, path):
 
 
 def plot_hook_timeseries(conditions, path):
+    is_long = conditions[0]["times"][-1] > 1
+    scale = 1 if is_long else 1000
     fig, axes = plt.subplots(
         len(conditions),
         2,
@@ -389,14 +391,16 @@ def plot_hook_timeseries(conditions, path):
         for index, condition in enumerate(conditions):
             axis = axes[index, col]
             axis.axhline(benchmark, ls="--", color="#4e5660", lw=0.75)
+            if is_long:
+                axis.axvline(0.5, ls=":", color="#738698", lw=0.75)
             for flag, series in enumerate(condition["lengths"][col].T):
                 axis.plot(
-                    condition["times"] * 1000, series, color=FLAG_COLORS[flag], lw=0.8
+                    condition["times"] * scale, series, color=FLAG_COLORS[flag], lw=0.8
                 )
             axis.grid(alpha=0.16)
             if col == 0:
                 axis.set_ylabel(f"n={condition['nf']}", rotation=0, labelpad=16)
-        axes[-1, col].set_xlabel("Time (ms)")
+        axes[-1, col].set_xlabel("Time (s)" if is_long else "Time (ms)")
     axes[-1, 0].legend(
         handles=[
             Line2D([0], [0], color=color, label=f"F{i}")
@@ -493,7 +497,7 @@ def plot_experiment_windows(experiment, conditions, path):
     plt.close(fig)
 
 
-def plot_count_comparison(conditions, reference, experiment, path):
+def plot_count_comparison(conditions, reference, experiment, path, *, pilot):
     metrics = ("positive_K_pNnm_per_rad", "active_positive_ratio_rad")
     labels = ("Angular stiffness (pN·nm/rad)", "Torque / stiffness (rad)")
     fig, axes = plt.subplots(2, 3, figsize=(10, 4.6), sharex=True, layout="constrained")
@@ -531,7 +535,12 @@ def plot_count_comparison(conditions, reference, experiment, path):
     fig.legend(
         handles=[
             Line2D(
-                [0], [0], marker="o", color="#23344d", ls="none", label="#287, 0–40 ms"
+                [0],
+                [0],
+                marker="o",
+                color="#23344d",
+                ls="none",
+                label="#287, 0–40 ms" if pilot else "#287, 0.5–2 s",
             ),
             Line2D(
                 [0], [0], marker="o", color="#ba571d", ls="none", label="#275, 0–40 ms"
@@ -635,6 +644,15 @@ def main(argv=None):
     args.output.mkdir(parents=True, exist_ok=True)
 
     manifest = read_json(args.campaign / "run_manifest.json")
+    campaign_config = yaml.safe_load(Path(manifest["campaign_config"]).read_text())
+    evaluation = campaign_config["development_evaluation"]
+    pilot = evaluation["stage"] == "short_screen"
+    primary_start, end_s = (
+        (0, 0.04) if pilot else (0.5, float(evaluation["long_duration"]["duration_s"]))
+    )
+    expected_steps = (
+        10000 if pilot else int(evaluation["long_duration"]["expected_steps"])
+    )
     commit = campaign_commit(args.campaign)
     conditions = sorted(
         [
@@ -648,8 +666,8 @@ def main(argv=None):
     for condition in conditions:
         if (
             condition["phase_seed"] != 24
-            or condition["execution"]["row_count"] != 10000
-            or not np.isclose(condition["times"][-1], 0.04, atol=1e-7, rtol=0)
+            or condition["execution"]["row_count"] != expected_steps
+            or not np.isclose(condition["times"][-1], end_s, atol=1e-7, rtol=0)
         ):
             raise ValueError(f"Unexpected #287 execution: {condition['condition_id']}")
     baseline = read_json(args.reference_campaign / "run_manifest.json")
@@ -664,13 +682,25 @@ def main(argv=None):
     if previous["nf"] != 3 or previous["phase_seed"] != 0:
         raise ValueError("Unexpected #275 reference shape or phase seed")
     model_rows = [
-        row for data in conditions for row in calculate_rows(data, "issue287", 0, 0.04)
+        row
+        for data in conditions
+        for row in calculate_rows(data, "issue287", primary_start, end_s)
     ]
+    startup_rows = (
+        []
+        if pilot
+        else [
+            row
+            for data in conditions
+            for row in calculate_rows(data, "issue287_startup", 0, 0.04)
+        ]
+    )
     legacy_rows = [
         *calculate_rows(previous, "issue275_startup", 0, 0.04),
         *calculate_rows(previous, "issue285_main", 0.5, 2.0),
     ]
     model = [row for row in model_rows if row["flag_id"] == "all"]
+    startup = [row for row in startup_rows if row["flag_id"] == "all"]
     control = [row for row in legacy_rows if row["flag_id"] == "all"]
     previous_manifest = read_json(args.experiment_windows.with_name("manifest.json"))
     reference_inputs = previous_manifest["archive_inputs"]["hex_t08x"]
@@ -694,12 +724,14 @@ def main(argv=None):
         qc_rows = {row["condition_id"]: row for row in csv.DictReader(handle)}
     if set(qc_rows) != {row["condition_id"] for row in conditions}:
         raise ValueError("QC summary must have all six #287 conditions")
-    campaign_config = yaml.safe_load(Path(manifest["campaign_config"]).read_text())
-    qc_limits = campaign_config["development_evaluation"]["qc"]
+    qc_limits = evaluation["qc"]
     qc = [qc_row(row, qc_rows[row["condition_id"]], qc_limits) for row in conditions]
 
-    write_csv(args.output / "flagellum_hook_response.csv", [*model_rows, *legacy_rows])
-    write_csv(args.output / "count_hook_response.csv", [*model, *control])
+    write_csv(
+        args.output / "flagellum_hook_response.csv",
+        [*model_rows, *startup_rows, *legacy_rows],
+    )
+    write_csv(args.output / "count_hook_response.csv", [*model, *startup, *control])
     write_csv(args.output / "experiment_near_drive.csv", averages)
     write_csv(args.output / "count_qc.csv", qc)
     plot_hook_distributions(
@@ -710,7 +742,11 @@ def main(argv=None):
         experiment, model, args.output / "experiment_torque_stiffness.png"
     )
     plot_count_comparison(
-        model, control, averages, args.output / "count_torque_stiffness.png"
+        model,
+        control,
+        averages,
+        args.output / "count_torque_stiffness.png",
+        pilot=pilot,
     )
 
     files = (
@@ -726,6 +762,7 @@ def main(argv=None):
     provenance = {
         "analysis": "issue287_count_hook_torque",
         "simulation_commit": commit,
+        "primary_window_s": [primary_start, end_s],
         "reference_commit": previous["commit"],
         "experiment_windows_sha256": experiment_hash,
         "evaluation_summary_sha256": digest(args.evaluation_summary),
