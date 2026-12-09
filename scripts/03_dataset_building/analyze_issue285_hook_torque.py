@@ -8,6 +8,7 @@ import json
 import re
 import subprocess
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 import matplotlib
@@ -506,7 +507,66 @@ def plot_hook_length_series(traces, summaries, output):
     plt.close(figure)
 
 
-def plot_comparison(nearby, model, output):
+def plot_torque_distributions(ax, experimental, model):
+    # Common bins of 0.1 decade and a common width scale across bead loads.
+    log_torques = np.log10([row["torque_pNnm"] for row in experimental])
+    low_bin = int(np.floor(log_torques.min() * 10))
+    high_bin = int(np.ceil(log_torques.max() * 10))
+    edges = 10 ** (np.arange(low_bin, high_bin + 1) / 10)
+    loads = []
+    for radius in LOAD_STYLES:
+        rows = [row for row in experimental if row["bead_radius_nm"] == radius]
+        windows_by_motor = Counter(row["motor_id"] for row in rows)
+        n_motors = len(windows_by_motor)
+        weights = [1 / (n_motors * windows_by_motor[row["motor_id"]]) for row in rows]
+        mass, _ = np.histogram(
+            [row["torque_pNnm"] for row in rows], bins=edges, weights=weights
+        )
+        loads.append((radius, n_motors, mass))
+
+    max_mass = max(mass.max() for _, _, mass in loads)
+    for x, (radius, _, mass) in enumerate(loads):
+        widths = 0.72 * mass / max_mass
+        ax.barh(
+            edges[:-1],
+            widths,
+            height=np.diff(edges),
+            left=x - widths / 2,
+            align="edge",
+            color=LOAD_STYLES[radius][0],
+            alpha=0.8,
+            linewidth=0,
+        )
+    targets = sorted({round(row["torque_pNnm"]) for row in model})
+    for torque in targets:
+        ax.hlines(torque, -0.48, 2.43, color="0.25", lw=0.95, ls="--", zorder=3)
+        ax.text(2.47, torque, f"{torque:g}", va="center", fontsize=9, color="0.23")
+    ax.set(
+        xlabel="Bead radius (nm)",
+        ylabel="Torque (pN·nm per motor)",
+        xlim=(-0.54, 2.8),
+        ylim=(edges[0] / 1.13, edges[-1] * 1.20),
+        yscale="log",
+    )
+    ax.set_title("A  Measured torque distributions", loc="left")
+    ax.set_xticks(
+        range(len(loads)),
+        [f"{radius}\nn={n_motors} motors" for radius, n_motors, _ in loads],
+    )
+    ax.text(
+        0.04,
+        0.975,
+        "Dashed lines: model drive torque",
+        transform=ax.transAxes,
+        fontsize=9,
+        va="top",
+        color="0.23",
+    )
+    ax.grid(axis="y", alpha=0.20)
+    ax.set_axisbelow(True)
+
+
+def plot_comparison(experimental, nearby, model, output):
     figure = plt.figure(figsize=(12.6, 7.8), layout="constrained")
     grid = figure.add_gridspec(3, 2, height_ratios=(0.25, 1, 1))
     header = figure.add_subplot(grid[0, :])
@@ -514,37 +574,17 @@ def plot_comparison(nearby, model, output):
     header.text(
         0.5,
         0.84,
-        "4 µs simulation and matched bead-assay data",
+        "4 µs simulation and bead-assay data",
         ha="center",
         va="center",
         fontsize=16,
     )
-    parity = figure.add_subplot(grid[1:, 0])
+    distribution = figure.add_subplot(grid[1:, 0])
     stiffness = figure.add_subplot(grid[1, 1])
     ratio = figure.add_subplot(grid[2, 1], sharex=stiffness)
     torque_unit = "(pN·nm per motor)"
     torque_ticks = [0, 50, 100, 150, 200, 250, 300]
-    parity.set_title("A  Matched torque values", loc="left")
-    parity.set_xlabel(f"Model drive torque {torque_unit}")
-    parity.set_ylabel(f"Measured torque {torque_unit}")
-    parity.set_aspect("equal", adjustable="box")
-    parity.set_xlim(0, 340)
-    parity.set_ylim(0, 340)
-    parity.set_xticks(torque_ticks)
-    parity.set_yticks(torque_ticks)
-    parity.grid(alpha=0.2)
-    parity.set_axisbelow(True)
-    line = np.array([0, 340])
-    parity.fill_between(line, 0.9 * line, 1.1 * line, color="0.92", zorder=0)
-    parity.plot(line, line, ls="--", color="0.34", lw=1, zorder=1)
-    parity.text(
-        0.045,
-        0.94,
-        "1:1 line · shaded band: ±10% matching window",
-        transform=parity.transAxes,
-        fontsize=9,
-        va="top",
-    )
+    plot_torque_distributions(distribution, experimental, model)
 
     panels = (
         (
@@ -563,41 +603,6 @@ def plot_comparison(nearby, model, output):
         ),
     )
     matched = [row for row in nearby if row["motors"]]
-    annotation_offsets = {
-        (100, 250): (-14, 6),
-        (100, 500): (14, 10),
-        (200, 250): (-13, 7),
-        (200, 1000): (17, 2),
-        (300, 250): (-19, -13),
-        (300, 500): (0, 6),
-        (300, 1000): (21, -6),
-    }
-    for row in matched:
-        field = "motor_torque_pNnm"
-        torque = row["target_pNnm"]
-        radius = row["bead_radius_nm"]
-        center = row[f"{field}_p50"]
-        color, marker = LOAD_STYLES[radius]
-        parity.errorbar(
-            torque,
-            center,
-            yerr=[[center - row[f"{field}_min"]], [row[f"{field}_max"] - center]],
-            color=color,
-            fmt=marker,
-            mfc="none",
-            ms=6,
-            capsize=2,
-            zorder=3,
-        )
-        parity.annotate(
-            f"n={row['motors']}",
-            (torque, center),
-            xytext=annotation_offsets.get((torque, radius), (0, 9)),
-            textcoords="offset points",
-            ha="center",
-            color=color,
-            fontsize=8,
-        )
 
     for ax, title, ylabel, exp_field, model_field in panels:
         ax.set_title(title, loc="left")
@@ -643,7 +648,7 @@ def plot_comparison(nearby, model, output):
         ax.minorticks_off()
     stiffness.set_yticks([500, 1000, 2000, 5000], ["500", "1,000", "2,000", "5,000"])
     stiffness.set_ylim(350, 9000)
-    stiffness.tick_params(labelbottom=False)
+    stiffness.set_xlabel(f"Torque {torque_unit}")
     ratio.set_yticks(
         [0.01, 0.02, 0.05, 0.1, 0.2, 0.5], ["0.01", "0.02", "0.05", "0.1", "0.2", "0.5"]
     )
@@ -847,7 +852,7 @@ def main():
         strict=True,
     ):
         write_rows(args.output / name, rows)
-    plot_comparison(nearby, conditions, args.output)
+    plot_comparison(experimental, nearby, conditions, args.output)
     plot_hook_length_series(traces, lengths, args.output)
     plot_hook_response(flags, lengths, conditions, args.output)
     log = (
@@ -872,6 +877,8 @@ def main():
             "late_start_s": 1.0,
             "hook_length_exp_m": NORD_HOOK_M,
             "torque_neighborhood_fraction": 0.1,
+            "torque_distribution_bin_decades": 0.1,
+            "torque_distribution_weight": "equal per motor within bead load",
             "length_plot_window_s": [0, 2],
             "length_mean_window_s": [0.5, 2],
             "length_distribution_percentiles": [5, 50, 95],
