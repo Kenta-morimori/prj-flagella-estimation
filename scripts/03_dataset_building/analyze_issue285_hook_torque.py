@@ -153,7 +153,7 @@ def hook_angles(poses, triplets):
 
 
 def hook_response(theta, coefficient):
-    # Q_theta = -dU/dtheta for U = k_b cos(theta)^2 / 2 on the active side.
+    # M_theta = -dU/dtheta for U = k_b cos(theta)^2 / 2 on the active side.
     active = theta <= np.pi / 2
     moment = np.where(active, coefficient * np.cos(theta) * np.sin(theta), 0.0)
     stiffness = np.where(active, -coefficient * np.cos(2 * theta), 0.0)
@@ -501,9 +501,12 @@ def plot_hook_response(flags, output):
     )
     angles = np.linspace(0, 180, 1801)
     _, moment, stiffness = hook_response(np.deg2rad(angles), 500)
-    law.plot(angles, moment, color="#087c72", label="Qθ")
+    law.plot(angles, moment, color="#087c72", label=r"$M_\theta$")
     law.plot(
-        angles[angles <= 90], stiffness[angles <= 90], color="#4857a7", label="−dQθ/dθ"
+        angles[angles <= 90],
+        stiffness[angles <= 90],
+        color="#4857a7",
+        label=r"$K_\theta=-\mathrm{d}M_\theta/\mathrm{d}\theta$",
     )
     law.plot(angles[angles > 90], stiffness[angles > 90], color="#4857a7")
     law.scatter([90, 90], [500, 0], facecolors="white", edgecolors="#4857a7", zorder=3)
@@ -513,7 +516,7 @@ def plot_hook_response(flags, output):
         title="One-sided angle term",
     )
     law.axvline(90, linestyle=":", color="0.45")
-    law.legend()
+    law.legend(loc="upper right")
     rows = [row for row in flags if row["dt_us"] == 4 and row["multiplier"] in (8, 12)]
     y = list(range(len(rows)))
     observed.hlines(

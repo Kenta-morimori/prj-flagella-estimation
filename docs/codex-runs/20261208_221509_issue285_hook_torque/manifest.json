@@ -7,7 +7,7 @@
       "fig5c.txt"
     ]
   },
-  "script_sha256": "594239911a480742b3d3c0513ba8dc1d8bfc3c924d2ca4796ed96f4319765423",
+  "script_sha256": "237398f1265d1324f7ad99b5aee80085b3e6f9d905189623e91aa15da932590c",
   "index": {
     "path": "outputs/00_issue275_torque_dt/condition_comparison.csv",
     "sha256": "13a2f595bc159170eba52d15713e2ca7f93779258b060bb337a03358d617f2d6"
@@ -1743,7 +1743,7 @@
     "condition_verdicts.csv": "be692368aa7b6da89c39853dc2aab5aa4b3e272173e962ab278b50eedc7fc959",
     "flagellum_response.csv": "519f7ed7beaa77397b18d08b1bda741162e052dae0bd17d90ae94f98109c7636",
     "comparison.png": "d397cfc461d9fb0a1ffe10073cf82a5e9a5c721b30ae1aa5888e4b91c2d941fc",
-    "hook_law_and_angles.png": "c5315f0d006b6e1e7a057dd29117dbcc122be31aea745f7183ab46984b27a112",
+    "hook_law_and_angles.png": "6cf1697031df684b01fd536731f5c5e94b714c9cee39d94477702124dae31373",
     "run.log": "e310ca66761991370945f1caa8b76ff9cc7dd6fa6493949d37520a44ba5376d1"
   }
 }
