@@ -1,4 +1,4 @@
-"""Compare Nord et al. Fig. 5 with archived Issue #275 hook poses."""
+"""Compare Nord et al. Fig. 5 with archived 4 µs Issue #275 hook poses."""
 
 import argparse
 import ast
@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import yaml
-from matplotlib.transforms import offset_copy
+from matplotlib.lines import Line2D
 
 from sim_swim.analysis.flagella_count_behavior import normalize_base_overrides
 from sim_swim.sim.params import SimulationConfig
@@ -28,13 +28,18 @@ SOURCE_URL = (
 SOURCE_SHA = "fe2c86c5dbf8afbaeee27570a4d3c5dd17891a2a2e6735929d4cee74018ff3fa"
 NORD_HOOK_M = 60e-9
 PN_NM = 1e-21
-TARGETS = (25, 50, 100, 200, 250, 300)
+MULTIPLIERS = (1, 2, 4, 8, 12)
+TARGETS = (25, 50, 100, 200, 300)
+GEOMETRIES = ("nonhex", "hex")
+MODEL_STYLES = {"nonhex": ("#9a4131", "^"), "hex": ("#254d85", "v")}
+LOAD_STYLES = {250: ("#1e796e", "o"), 500: ("#a76411", "s"), 1000: ("#735299", "P")}
 OUTPUTS = (
     "experiment_windows.csv",
     "experiment_by_load.csv",
     "experiment_near_drive.csv",
     "condition_verdicts.csv",
     "flagellum_response.csv",
+    "hook_length_summary.csv",
     "comparison.png",
     "hook_law_and_angles.png",
     "run.log",
@@ -179,6 +184,47 @@ def response_summary(theta, coefficient, torque):
     }
 
 
+def summarize_hook_lengths(
+    poses, triplets, key, hook_reference_nm, flag_bond_reference_nm
+):
+    points = poses[:, triplets] * 1000  # archive coordinates are in µm
+    first_bond = np.linalg.norm(points[:, :, 1] - points[:, :, 0], axis=-1)
+    second_bond = np.linalg.norm(points[:, :, 2] - points[:, :, 1], axis=-1)
+    rows = []
+    for quantity, values, reference_nm in (
+        ("attach_to_first", first_bond, hook_reference_nm),
+        (
+            "two_bond_path",
+            first_bond + second_bond,
+            hook_reference_nm + flag_bond_reference_nm,
+        ),
+    ):
+        percentiles = np.quantile(values, [0, 0.05, 0.25, 0.50, 0.75, 0.95, 1])
+        rows.append(
+            {
+                **key,
+                "quantity": quantity,
+                "reference_nm": reference_nm,
+                "poses": values.size,
+                **dict(
+                    zip(
+                        (
+                            "min_nm",
+                            "p05_nm",
+                            "p25_nm",
+                            "p50_nm",
+                            "p75_nm",
+                            "p95_nm",
+                            "max_nm",
+                        ),
+                        percentiles,
+                    )
+                ),
+            }
+        )
+    return rows
+
+
 def archived_condition(row, archive_root, config_repo):
     archive = repo_path(row["state_archive_path"], archive_root)
     summary_path = repo_path(row["run_summary_path"], archive_root)
@@ -302,6 +348,18 @@ def archived_condition(row, archive_root, config_repo):
         "geometry": row["geometry"],
         "condition": condition,
     }
+    hook_reference_nm = cfg.hook.length_over_b * cfg.b_m * 1e9
+    flag_bond_reference_nm = cfg.flagella.bond_L_over_b * cfg.b_m * 1e9
+    initial_points_nm = poses[0, triplets] * 1000
+    np.testing.assert_allclose(
+        np.linalg.norm(np.diff(initial_points_nm, axis=1), axis=-1),
+        np.tile([hook_reference_nm, flag_bond_reference_nm], (len(triplets), 1)),
+        rtol=0,
+        atol=1e-9,
+    )
+    lengths = summarize_hook_lengths(
+        poses[start], triplets, key, hook_reference_nm, flag_bond_reference_nm
+    )
     torque = cfg.motor_torque_Nm / PN_NM
     coefficient = coefficient_nm / PN_NM
     flags = [
@@ -352,8 +410,7 @@ def archived_condition(row, archive_root, config_repo):
         ),
         "shared_distal_cycle_pairs": row["pairs_each_distal_turn_at_1p25um_after_0p5s"],
         "verdict": "未判定",
-        "reason": "全hookの曲げ応答・ビーズ負荷への対応が未確立"
-        + ("／菌体形状が持続破綻" if dt == 40 and multiplier >= 4 else ""),
+        "reason": "全hookの曲げ応答・ビーズ負荷への対応が未確立",
         "source_commit": commit,
         "archive_sha256": provenance["archive"]["sha256"],
     }
@@ -363,135 +420,235 @@ def archived_condition(row, archive_root, config_repo):
         raise ValueError(
             f"Archive condition compact QC step count mismatch for {condition}"
         )
-    return result, flags, provenance
+    return result, flags, lengths, provenance
 
 
-def plot_comparison(experiment, nearby, model, output):
-    colors = {250: "#087c72", 500: "#b45917", 1000: "#4857a7"}
-    figure, (overview, detail, exposure) = plt.subplots(
-        3, 1, figsize=(9, 10), layout="constrained", height_ratios=[1, 1, 0.75]
+def plot_length_distributions(figure, area, lengths):
+    layout = area.subgridspec(3, 1, height_ratios=(1, 1, 0.34), hspace=0.1)
+    path_axis = figure.add_subplot(layout[0])
+    hook_axis = figure.add_subplot(layout[1], sharex=path_axis)
+    nord_axis = figure.add_subplot(layout[2], sharex=path_axis)
+
+    path_axis.set_title("D  Hook-region length distributions", loc="left")
+    for ax, quantity, label in (
+        (path_axis, "two_bond_path", "Two-bond path"),
+        (hook_axis, "attach_to_first", "Attachment bond"),
+    ):
+        subset = [row for row in lengths if row["quantity"] == quantity]
+        references = {round(row["reference_nm"], 6) for row in subset}
+        if len(references) != 1:
+            raise ValueError(f"Expected a common reference length for {quantity}")
+        reference_nm = references.pop()
+        ax.axhline(reference_nm, ls="--", color="0.28", lw=0.85)
+        for geometry, offset in zip(GEOMETRIES, (-0.14, 0.14), strict=True):
+            selected = sorted(
+                (row for row in subset if row["geometry"] == geometry),
+                key=lambda row: row["multiplier"],
+            )
+            stats = [
+                {
+                    "whislo": row["p05_nm"],
+                    "q1": row["p25_nm"],
+                    "med": row["p50_nm"],
+                    "q3": row["p75_nm"],
+                    "whishi": row["p95_nm"],
+                }
+                for row in selected
+            ]
+            ax.bxp(
+                stats,
+                positions=np.arange(len(selected)) + offset,
+                widths=0.20,
+                manage_ticks=False,
+                showfliers=False,
+                patch_artist=True,
+                boxprops={"facecolor": MODEL_STYLES[geometry][0], "alpha": 0.72},
+                medianprops={"color": "white", "lw": 1.25},
+                whiskerprops={"color": "0.25"},
+                capprops={"color": "0.25"},
+            )
+        lower = min(row["p05_nm"] for row in subset)
+        upper = max(row["p95_nm"] for row in subset)
+        span = upper - lower
+        ax.set_ylim(lower - 0.11 * span, upper + 0.19 * span)
+        ax.text(
+            0.015,
+            0.97,
+            f"{label} · model reference {reference_nm:g} nm",
+            transform=ax.transAxes,
+            va="top",
+            fontsize=8.5,
+        )
+        ax.set_ylabel("Length (nm)")
+        ax.tick_params(axis="x", labelbottom=False, bottom=False)
+        ax.grid(axis="y", alpha=0.15)
+        ax.set_axisbelow(True)
+
+    reference_nm = NORD_HOOK_M * 1e9
+    nord_axis.axhline(reference_nm, color="#287044", lw=0.9, ls=":")
+    nord_axis.text(
+        0.015,
+        0.83,
+        f"Nord et al. · {reference_nm:g} nm anatomical reference",
+        transform=nord_axis.transAxes,
+        va="top",
+        fontsize=8.5,
+        color="#245d36",
     )
-    for radius, color in colors.items():
-        selection = [row for row in experiment if row["bead_radius_nm"] == radius]
-        overview.scatter(
-            [row["torque_pNnm"] for row in selection],
-            [row["ratio"] for row in selection],
+    nord_axis.set_yticks([round(reference_nm)])
+    nord_axis.set_ylim(reference_nm - 8, reference_nm + 18)
+    nord_axis.set_xticks(range(len(MULTIPLIERS)), [f"{m}×" for m in MULTIPLIERS])
+    nord_axis.set_xlim(-0.52, len(MULTIPLIERS) - 0.48)
+    nord_axis.set_xlabel("Drive multiplier")
+
+
+def plot_comparison(nearby, model, lengths, output):
+    figure = plt.figure(figsize=(12.4, 9), layout="constrained")
+    grid = figure.add_gridspec(3, 2, height_ratios=(0.23, 1, 1.45))
+    header = figure.add_subplot(grid[0, :])
+    header.set_axis_off()
+    header.text(
+        0.5,
+        0.87,
+        "4 µs simulation and matched bead-assay data",
+        ha="center",
+        va="center",
+        fontsize=16,
+    )
+    axes = (
+        figure.add_subplot(grid[1, 0]),
+        figure.add_subplot(grid[1, 1]),
+        figure.add_subplot(grid[2, 0]),
+    )
+    panels = (
+        ("A  Drive torque", "Motor torque (pN·nm per motor)", "torque_pNnm", None),
+        (
+            "B  Bending angular stiffness",
+            "Stiffness (pN·nm/rad)",
+            "K_pNnm_per_rad",
+            "positive_K_pNnm_per_rad",
+        ),
+        (
+            "C  Torque / angular stiffness",
+            "Torque / angular stiffness",
+            "ratio",
+            "active_positive_ratio",
+        ),
+    )
+    motor_offsets = dict(zip(LOAD_STYLES, (-0.32, -0.13, 0.06), strict=True))
+    model_offsets = dict(zip(GEOMETRIES, (0.22, 0.37), strict=True))
+    for ax, (title, ylabel, exp_field, model_field) in zip(axes, panels, strict=True):
+        ax.set_title(title, loc="left")
+        ax.set_ylabel(ylabel)
+        ax.set_xlabel("Drive multiplier")
+        ax.set_xticks(range(len(MULTIPLIERS)), [f"{m}×" for m in MULTIPLIERS])
+        ax.set_xlim(-0.53, len(MULTIPLIERS) - 0.45)
+        ax.grid(axis="y", alpha=0.22)
+        ax.set_axisbelow(True)
+        if model_field is None:
+            ax.plot(
+                np.arange(len(TARGETS)) + 0.30,
+                TARGETS,
+                ls="none",
+                marker="D",
+                color="#24272e",
+                ms=5,
+            )
+            ax.set_ylim(0, 363)
+        else:
+            ax.set_yscale("log")
+            if exp_field == "K_pNnm_per_rad":
+                ax.set_yticks(
+                    [500, 1000, 2000, 5000], ["500", "1,000", "2,000", "5,000"]
+                )
+                ax.set_ylim(360, 9000)
+            else:
+                ax.set_yticks(
+                    [0.01, 0.02, 0.05, 0.1, 0.2, 0.5],
+                    ["0.01", "0.02", "0.05", "0.1", "0.2", "0.5"],
+                )
+                ax.set_ylim(0.0075, 0.8)
+            ax.minorticks_off()
+            for row in model:
+                x = (
+                    MULTIPLIERS.index(row["multiplier"])
+                    + model_offsets[row["geometry"]]
+                )
+                midpoint = row[f"{model_field}_p50"]
+                style = MODEL_STYLES[row["geometry"]]
+                ax.errorbar(
+                    x,
+                    midpoint,
+                    yerr=[
+                        [midpoint - row[f"{model_field}_p05"]],
+                        [row[f"{model_field}_p95"] - midpoint],
+                    ],
+                    color=style[0],
+                    fmt=style[1],
+                    ms=5,
+                    capsize=2,
+                )
+        for row in nearby:
+            if not row["motors"]:
+                continue
+            radius = row["bead_radius_nm"]
+            x = TARGETS.index(row["target_pNnm"]) + motor_offsets[radius]
+            field = f"motor_{exp_field}"
+            midpoint = row[f"{field}_p50"]
+            color, marker = LOAD_STYLES[radius]
+            ax.errorbar(
+                x,
+                midpoint,
+                yerr=[
+                    [midpoint - row[f"{field}_min"]],
+                    [row[f"{field}_max"] - midpoint],
+                ],
+                color=color,
+                fmt=marker,
+                mfc="white",
+                ms=5,
+                capsize=2,
+            )
+            if model_field is None:
+                ax.annotate(
+                    f"n={row['motors']}",
+                    (x, row[f"{field}_max"]),
+                    xytext={250: (-3, 6), 500: (3, 15), 1000: (0, 6)}[radius],
+                    textcoords="offset points",
+                    ha="center",
+                    color=color,
+                    fontsize=7.5,
+                )
+
+    plot_length_distributions(figure, grid[2, 1], lengths)
+    legend = [
+        Line2D([], [], marker="D", ls="none", color="#24272e", label="Model drive in A")
+    ]
+    legend.extend(
+        Line2D([], [], marker=marker, ls="none", color=color, label=f"Model {geometry}")
+        for geometry, (color, marker) in MODEL_STYLES.items()
+    )
+    legend.extend(
+        Line2D(
+            [],
+            [],
+            marker=marker,
+            ls="none",
             color=color,
-            s=5,
-            alpha=0.24,
+            mfc="white",
             label=f"Bead radius {radius} nm",
         )
-        for row in nearby:
-            if row["bead_radius_nm"] != radius or not row["motors"]:
-                continue
-            x = row["target_pNnm"]
-            display = offset_copy(
-                detail.transData,
-                fig=figure,
-                x={250: -9, 500: -3, 1000: 3}[radius],
-                units="points",
-            )
-            detail.vlines(
-                x,
-                row["motor_ratio_min"],
-                row["motor_ratio_max"],
-                color=color,
-                transform=display,
-            )
-            detail.scatter(
-                x,
-                row["motor_ratio_p50"],
-                marker="o",
-                s=30,
-                facecolors="white",
-                edgecolors=color,
-                transform=display,
-            )
-    for ax in (overview, detail):
-        ax.plot(
-            TARGETS,
-            np.array(TARGETS) / 500,
-            "--",
-            color="0.45",
-            label="T / kᵦ (coefficient)",
-        )
-        ax.set_yscale("log")
-        ax.set_xscale("log")
-        ax.set_ylabel("Torque / angular stiffness")
-        ax.grid(axis="y", alpha=0.2)
-    overview.set_title("Nord et al. Fig. 5b: paired measurement windows")
-    overview.legend(ncols=2, loc="lower right", fontsize=8, markerscale=2)
-    markers = {
-        (4, "hex"): "^",
-        (4, "nonhex"): "v",
-        (40, "hex"): "s",
-        (40, "nonhex"): "D",
-    }
-    offsets = {
-        (4, "hex"): -6,
-        (4, "nonhex"): -2,
-        (40, "hex"): 2,
-        (40, "nonhex"): 6,
-    }
-    for key, marker in markers.items():
-        rows = [row for row in model if (row["dt_us"], row["geometry"]) == key]
-        x = [row["torque_pNnm"] for row in rows]
-        display = offset_copy(
-            detail.transData, fig=figure, x=offsets[key] + 10, units="points"
-        )
-        exposure_display = offset_copy(
-            exposure.transData, fig=figure, x=offsets[key], units="points"
-        )
-        label = f"Model {key[0]} µs {key[1]}"
-        detail.scatter(
-            x,
-            [row["active_positive_ratio_p50"] for row in rows],
-            marker=marker,
-            color="#232b38",
-            s=28,
-            label=label,
-            transform=display,
-        )
-        exposure.scatter(
-            x,
-            [row["inactive_fraction"] * 100 for row in rows],
-            marker=marker,
-            color="#232b38",
-            s=28,
-            transform=exposure_display,
-        )
-        exposure.scatter(
-            x,
-            [row["active_nonpositive_fraction"] * 100 for row in rows],
-            marker=marker,
-            color="#ae492c",
-            s=23,
-            facecolors="none",
-            transform=exposure_display,
-        )
-    for ax in (detail, exposure):
-        ax.set_xscale("log")
-        ax.set_xticks(TARGETS, labels=TARGETS)
-        ax.set_xlim(20, 375)
-        ax.minorticks_off()
-    detail.set_title(
-        "Local comparison at ±10% torque\nOpen circles: median and range of motor medians"
+        for radius, (color, marker) in LOAD_STYLES.items()
     )
-    detail.set_ylim(0.006, 1.25)
-    detail.legend(loc="upper left", ncols=2, fontsize=8)
-    exposure.set_title("Model poses without a positive local bending stiffness")
-    exposure.set_ylabel("Saved poses (%)")
-    exposure.set_ylim(-4, 105)
-    exposure.set_xlabel("Motor torque per flagellum (pN·nm)")
-    exposure.text(
-        0.04,
-        0.79,
-        "Filled: term off\nOpen: term on, stiffness ≤ 0",
-        transform=exposure.transAxes,
-        fontsize=8,
+    header.legend(
+        handles=legend,
+        loc="center",
+        bbox_to_anchor=(0.5, 0.28),
+        ncols=6,
+        frameon=False,
+        fontsize=9,
     )
-    overview.set_xlabel("Motor torque per flagellum (pN·nm)")
-    figure.savefig(output / "comparison.png", dpi=150)
+    figure.savefig(output / "comparison.png", dpi=160)
     plt.close(figure)
 
 
@@ -549,19 +706,20 @@ def main():
     config_repo = Path(__file__).resolve().parents[2]
     index = root / "outputs/00_issue275_torque_dt/condition_comparison.csv"
     with index.open() as handle:
-        source_conditions = list(csv.DictReader(handle))
+        source_conditions = [
+            row for row in csv.DictReader(handle) if row["dt_us"] == "4"
+        ]
     keys = {
         (row["dt_us"], row["torque_multiplier"], row["geometry"])
         for row in source_conditions
     }
     expected = {
-        (dt, str(multiplier), geometry)
-        for dt, multipliers in (("4", (1, 2, 4, 8, 12)), ("40", (1, 4, 8, 10, 12)))
-        for multiplier in multipliers
-        for geometry in ("hex", "nonhex")
+        ("4", str(multiplier), geometry)
+        for multiplier in MULTIPLIERS
+        for geometry in GEOMETRIES
     }
     if keys != expected or len(source_conditions) != len(expected):
-        raise ValueError("Expected the complete Issue #275 20-condition comparison")
+        raise ValueError("Expected the complete Issue #275 4 µs comparison")
     experimental = experiment_data(args.source_zip)
     load_rows, nearby = [], []
     for radius in sorted({row["bead_radius_nm"] for row in experimental}):
@@ -579,9 +737,9 @@ def main():
                 }
             )
 
-    conditions, flags, provenance = [], [], {}
+    conditions, flags, lengths, provenance = [], [], [], {}
     for row in source_conditions:
-        result, by_flag, inputs = archived_condition(row, root, config_repo)
+        result, by_flag, by_length, inputs = archived_condition(row, root, config_repo)
         anchor = next(
             sample
             for sample in nearby
@@ -597,18 +755,21 @@ def main():
         )
         conditions.append(result)
         flags.extend(by_flag)
+        lengths.extend(by_length)
         provenance[result["condition"]] = inputs
     args.output.mkdir(parents=True, exist_ok=False)
     for name, rows in zip(
-        OUTPUTS[:5], (experimental, load_rows, nearby, conditions, flags), strict=True
+        OUTPUTS[:6],
+        (experimental, load_rows, nearby, conditions, flags, lengths),
+        strict=True,
     ):
         write_rows(args.output / name, rows)
-    plot_comparison(experimental, nearby, conditions, args.output)
+    plot_comparison(nearby, conditions, lengths, args.output)
     plot_hook_response(flags, args.output)
     log = (
         f"Verified Nord archive and cross-checked Fig. 5b/5c: {len(experimental)} windows\n"
         f"Verified archive hashes, configuration and initial geometry: {len(conditions)} conditions\n"
-        f"Processed {len(flags)} flagella; post-0.5 s, sensitivity window post-1.0 s\n"
+        f"Processed {len(flags)} flagella and {len(lengths)} length summaries; post-0.5 s, sensitivity window post-1.0 s\n"
         "Archived states only. New simulation count: 0.\n"
     )
     (args.output / "run.log").write_text(log)
@@ -622,10 +783,12 @@ def main():
         "index": {"path": str(index.relative_to(root)), "sha256": digest(index)},
         "archive_inputs": provenance,
         "analysis": {
+            "dt_us": 4,
             "start_s": 0.5,
             "late_start_s": 1.0,
             "hook_length_exp_m": NORD_HOOK_M,
             "torque_neighborhood_fraction": 0.1,
+            "length_whisker_percentiles": [5, 95],
         },
         "output_sha256": {name: digest(args.output / name) for name in OUTPUTS},
     }

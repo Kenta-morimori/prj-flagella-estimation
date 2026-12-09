@@ -1,10 +1,10 @@
 {
   "status": "PASS",
-  "summary": "Issue #285の実測5749窓・保存済み20条件60本を再解析し、絶対トルクと局所剛性の比較、判定表、基準トルクを固定した後続検証案を記録した。",
+  "summary": "Issue #285の実測84モーター・5749窓と4 µsの保存済み10条件・30本を比較した。3負荷別のトルク・曲げ角剛性・比、フック付近の2種類の長さ分布を記録した。",
   "blocking_issues": [],
   "non_blocking_issues": [
-    "実測の全hook曲げ応答とモデルの局所角度項、ビーズ負荷と自由遊泳の対応が未確立のため研究上の判定は全20条件で未判定。",
-    "既存のモータートルク収支QCは全20条件でFAIL。8倍・12倍の4 µs条件は形状QCもFAIL。"
+    "実測の全hook曲げ応答とモデルの局所角度項、ビーズ負荷と自由遊泳の対応が未確立のため研究上の判定は全10条件で未判定。",
+    "既存のモータートルク収支QCは全10条件でFAIL。4倍・8倍・12倍は両形状で形状QCもFAIL。"
   ],
   "tests_reviewed": [
     "実測ZIP SHA-256、一致条件を検査したFig. 5b/c、84モーター5749窓",
@@ -14,7 +14,10 @@
     "targeted pytest: 8 passed, 1 deselected。ruff check/format、git diff --check: PASS",
     "実行範囲は保存済みデータの解析。full pytest、追加シミュレーション、Cloud reviewは未実行。",
     "12月9日の記号修正で全CSVと比較図のSHA-256一致、変更した応答図の Mθ・Kθ 表記を目視確認。NordらのFig. 2・3・5cとの参照を照合。",
-    "報告書の改訂で全20条件の同単位比較表を実測・モデルのCSVと照合。EI/Lの換算、報告書のリンク、元の出力SHA-256を確認。"
+    "報告書の改訂で全20条件の同単位比較表を実測・モデルのCSVと照合。EI/Lの換算、報告書のリンク、元の出力SHA-256を確認。",
+    "4 µsの10条件・30本と実測の3負荷15トルク近傍（該当9）を初版のCSVと全行照合。実測5749窓のEIからの換算を検査。",
+    "各条件45006姿勢・2種類の長さの分位点を保存座標から独立に再計算。10アーカイブ・固定コミットの設定・再実行した全ファイルのSHA-256を照合。",
+    "図の4パネルと3本の参照線を目視。報告書の参照と相対リンクを検査。対象pytest 8 passed、1 deselected。ruff check/formatもPASS。"
   ],
   "user_review_required": false,
   "user_review_command": null,
@@ -24,6 +27,7 @@
     "hook_law_and_angles.png",
     "condition_verdicts.csv",
     "flagellum_response.csv",
+    "hook_length_summary.csv",
     "manifest.json"
   ],
   "user_review_points": [
