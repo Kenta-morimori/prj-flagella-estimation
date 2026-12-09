@@ -7,7 +7,7 @@
       "fig5c.txt"
     ]
   },
-  "script_sha256": "8c5d71b31b6c97e209afb583570d3748c8a7414a79b69298670ce343c382a654",
+  "script_sha256": "86c0e402ffdf3f54c8e15c66fa3f21dbf1c45a326cac9854dfc06154a517cb0e",
   "index": {
     "path": "outputs/00_issue275_torque_dt/condition_comparison.csv",
     "sha256": "13a2f595bc159170eba52d15713e2ca7f93779258b060bb337a03358d617f2d6"
@@ -884,6 +884,8 @@
       250,
       830
     ],
+    "length_sensitivity_scatter": "all published measurement windows",
+    "model_trend_lines": "drive-ordered medians by geometry",
     "length_plot_window_s": [
       0,
       2
@@ -905,8 +907,8 @@
     "condition_verdicts.csv": "1563d58baae94ff6fee92959dfc6963c4d087bcd39ab6e731813c1dbb7821ab0",
     "flagellum_response.csv": "204dafd8b87692367bf4f233e9eedf28f889f2ec627bd816c632f5befa3b6c8f",
     "hook_length_summary.csv": "b20b12ac1d0c22a4f81353b1951564d1c69e59efa7830b1ddb3b849cc42b0234",
-    "comparison.png": "8db89ae7749e82d079b41c3e83ee34d522061ddb6ad7e2cc2e15eb87512d22f2",
-    "hook_length_sensitivity.png": "09b49219697b7d854e1205831668d9bf33889d0addb04e09c2ada8db1ca8e5fb",
+    "comparison.png": "6342669d11dbeb1adde8e7fa17b8341772f14840eca307c69c00c508bbdd0291",
+    "hook_length_sensitivity.png": "3c9c6cad835ae0c9a56d3f8d152d630ac13f6fd78274410f7817e6e52700c3a8",
     "hook_law_and_angles.png": "99d495ad0620747e357770aff03eb82067cbc1208168b94716651ff13b1258b7",
     "hook_length_timeseries.png": "50c851cfc41b75e2004af6a3e2927f8e50e3042171678f89ca6b013f26353646",
     "run.log": "bd143ad696b0c40c62a97f77c8913099f66ee22c288d5a348b927647487bf96e"
