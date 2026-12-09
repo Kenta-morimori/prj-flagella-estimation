@@ -35,6 +35,26 @@ TARGETS = (25, 50, 100, 200, 300)
 GEOMETRIES = ("nonhex", "hex")
 MODEL_STYLES = {"nonhex": ("#9a4131", "^"), "hex": ("#254d85", "v")}
 LOAD_STYLES = {250: ("#1e796e", "o"), 500: ("#a76411", "s"), 1000: ("#735299", "P")}
+SENSITIVITY_STYLES = {
+    60: ("#55585b", "o"),
+    250: ("#087569", "s"),
+    830: ("#735299", "D"),
+}
+RESPONSE_PLOTS = (
+    (
+        "Bending angular stiffness",
+        "Stiffness (pN·nm/rad)",
+        "K_pNnm_per_rad",
+        "positive_K_pNnm_per_rad",
+    ),
+    (
+        "Torque / angular stiffness",
+        "Torque / angular stiffness (rad)",
+        "ratio",
+        "active_positive_ratio",
+    ),
+)
+TORQUE_LABEL = "Torque (pN·nm per motor)"
 LENGTH_LABELS = {
     "attach_to_first": "Attachment bond length",
     "two_bond_path": "Two-bond path length",
@@ -48,6 +68,7 @@ OUTPUTS = (
     "flagellum_response.csv",
     "hook_length_summary.csv",
     "comparison.png",
+    "hook_length_sensitivity.png",
     "hook_law_and_angles.png",
     "hook_length_timeseries.png",
     "run.log",
@@ -566,7 +587,42 @@ def plot_torque_distributions(ax, experimental, model):
     ax.set_axisbelow(True)
 
 
-def plot_comparison(experimental, nearby, model, output):
+def plot_model_response(ax, model, model_field):
+    for row in model:
+        midpoint = row[f"{model_field}_p50"]
+        color, marker = MODEL_STYLES[row["geometry"]]
+        ax.errorbar(
+            row["torque_pNnm"],
+            midpoint,
+            yerr=[
+                [midpoint - row[f"{model_field}_p05"]],
+                [row[f"{model_field}_p95"] - midpoint],
+            ],
+            color=color,
+            fmt=marker,
+            mfc="none",
+            ms=6.5,
+            capsize=2,
+            zorder=4,
+        )
+
+
+def model_legend_handles():
+    return [
+        Line2D(
+            [],
+            [],
+            marker=marker,
+            ls="none",
+            color=color,
+            mfc="none",
+            label=f"Model {geometry}",
+        )
+        for geometry, (color, marker) in MODEL_STYLES.items()
+    ]
+
+
+def plot_comparison(experimental, model, output):
     figure = plt.figure(figsize=(12.6, 7.8), layout="constrained")
     grid = figure.add_gridspec(3, 2, height_ratios=(0.25, 1, 1))
     header = figure.add_subplot(grid[0, :])
@@ -582,91 +638,43 @@ def plot_comparison(experimental, nearby, model, output):
     distribution = figure.add_subplot(grid[1:, 0])
     stiffness = figure.add_subplot(grid[1, 1])
     ratio = figure.add_subplot(grid[2, 1], sharex=stiffness)
-    torque_unit = "(pN·nm per motor)"
-    torque_ticks = [0, 50, 100, 150, 200, 250, 300]
     plot_torque_distributions(distribution, experimental, model)
 
-    panels = (
-        (
-            stiffness,
-            "B  Bending angular stiffness",
-            "Stiffness (pN·nm/rad)",
-            "K_pNnm_per_rad",
-            "positive_K_pNnm_per_rad",
-        ),
-        (
-            ratio,
-            "C  Torque / angular stiffness",
-            "Torque / angular stiffness (rad)",
-            "ratio",
-            "active_positive_ratio",
-        ),
-    )
-    matched = [row for row in nearby if row["motors"]]
-
-    for ax, title, ylabel, exp_field, model_field in panels:
-        ax.set_title(title, loc="left")
-        ax.set_ylabel(ylabel)
-        ax.set_xlim(0, 335)
-        ax.set_xticks(torque_ticks)
-        ax.set_yscale("log")
+    by_load = {
+        radius: [row for row in experimental if row["bead_radius_nm"] == radius]
+        for radius in LOAD_STYLES
+    }
+    for letter, ax, (title, ylabel, exp_field, model_field) in zip(
+        ("B", "C"), (stiffness, ratio), RESPONSE_PLOTS, strict=True
+    ):
+        ax.set_title(f"{letter}  {title}", loc="left")
+        ax.set(xscale="log", yscale="log", xlabel=TORQUE_LABEL, ylabel=ylabel)
         ax.grid(alpha=0.22)
         ax.set_axisbelow(True)
-        for row in model:
-            midpoint = row[f"{model_field}_p50"]
-            color, marker = MODEL_STYLES[row["geometry"]]
-            ax.errorbar(
-                row["torque_pNnm"],
-                midpoint,
-                yerr=[
-                    [midpoint - row[f"{model_field}_p05"]],
-                    [row[f"{model_field}_p95"] - midpoint],
-                ],
+        for radius, rows in by_load.items():
+            color, marker = LOAD_STYLES[radius]
+            ax.scatter(
+                [row["torque_pNnm"] for row in rows],
+                [row[exp_field] for row in rows],
                 color=color,
-                fmt=marker,
-                mfc="none",
-                ms=6.5,
-                capsize=2,
+                marker=marker,
+                alpha=0.28,
+                s=10,
+                linewidths=0,
             )
-        for row in matched:
-            field = f"motor_{exp_field}"
-            midpoint = row[f"{field}_p50"]
-            color, marker = LOAD_STYLES[row["bead_radius_nm"]]
-            ax.errorbar(
-                row["motor_torque_pNnm_p50"],
-                midpoint,
-                yerr=[
-                    [midpoint - row[f"{field}_min"]],
-                    [row[f"{field}_max"] - midpoint],
-                ],
-                color=color,
-                fmt=marker,
-                mfc="white",
-                ms=5,
-                capsize=2,
-            )
+        plot_model_response(ax, model, model_field)
         ax.minorticks_off()
-    stiffness.set_yticks([500, 1000, 2000, 5000], ["500", "1,000", "2,000", "5,000"])
-    stiffness.set_ylim(350, 9000)
-    stiffness.set_xlabel(f"Torque {torque_unit}")
-    ratio.set_yticks(
-        [0.01, 0.02, 0.05, 0.1, 0.2, 0.5], ["0.01", "0.02", "0.05", "0.1", "0.2", "0.5"]
-    )
-    ratio.set_ylim(0.0075, 0.8)
-    ratio.set_xlabel(f"Torque {torque_unit}")
+    torque_ticks = [1, 3, 10, 30, 100, 300, 1000, 3000]
+    ratio.set_xticks(torque_ticks, [f"{tick:,}" for tick in torque_ticks])
+    ratio.set_xlim(1, 3500)
+    stiffness_ticks = [500, 1000, 3000, 10000, 30000, 100000]
+    stiffness.set_yticks(stiffness_ticks, [f"{tick:,}" for tick in stiffness_ticks])
+    stiffness.set_ylim(350, 120000)
+    ratio_ticks = [0.0005, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1]
+    ratio.set_yticks(ratio_ticks, [f"{tick:g}" for tick in ratio_ticks])
+    ratio.set_ylim(0.0004, 1.2)
 
-    legend = [
-        Line2D(
-            [],
-            [],
-            marker=marker,
-            ls="none",
-            color=color,
-            mfc="none",
-            label=f"Model {geometry}",
-        )
-        for geometry, (color, marker) in MODEL_STYLES.items()
-    ]
+    legend = model_legend_handles()
     legend.extend(
         Line2D(
             [],
@@ -674,7 +682,6 @@ def plot_comparison(experimental, nearby, model, output):
             marker=marker,
             ls="none",
             color=color,
-            mfc="white",
             label=f"Bead radius {radius} nm",
         )
         for radius, (color, marker) in LOAD_STYLES.items()
@@ -688,6 +695,86 @@ def plot_comparison(experimental, nearby, model, output):
         fontsize=9,
     )
     figure.savefig(output / "comparison.png", dpi=160)
+    plt.close(figure)
+
+
+def plot_hook_length_sensitivity(nearby, model, output):
+    figure = plt.figure(figsize=(12.6, 6.8), layout="constrained")
+    grid = figure.add_gridspec(3, 3, height_ratios=(0.29, 1, 1))
+    header = figure.add_subplot(grid[0, :])
+    header.set_axis_off()
+    header.text(
+        0.5,
+        0.82,
+        "Hook-length sensitivity at matched torques · published EI held fixed",
+        ha="center",
+        va="center",
+        fontsize=15,
+    )
+    legend = model_legend_handles()
+    legend.extend(
+        Line2D(
+            [],
+            [],
+            marker=marker,
+            ls="none",
+            color=color,
+            label=f"Experiment, {length} nm",
+        )
+        for length, (color, marker) in SENSITIVITY_STYLES.items()
+    )
+    header.legend(
+        handles=legend,
+        loc="center",
+        bbox_to_anchor=(0.5, 0.25),
+        ncols=5,
+        frameon=False,
+        fontsize=9,
+    )
+    figure.supxlabel(TORQUE_LABEL)
+
+    first_axis = None
+    for i, (_, ylabel, exp_field, model_field) in enumerate(RESPONSE_PLOTS):
+        row_axis = None
+        for j, radius in enumerate(LOAD_STYLES):
+            ax = figure.add_subplot(grid[i + 1, j], sharex=first_axis, sharey=row_axis)
+            if first_axis is None:
+                first_axis = ax
+            if j == 0:
+                row_axis = ax
+                ax.set_ylabel(f"{'AB'[i]}  {ylabel}")
+            if i == 0:
+                ax.set_title(f"Bead radius {radius} nm")
+            ax.tick_params(labelbottom=i == 1, labelleft=j == 0)
+            ax.set_yscale("log")
+            ax.minorticks_off()
+            ax.grid(alpha=0.22)
+            ax.set_axisbelow(True)
+            plot_model_response(ax, model, model_field)
+            matched = [
+                row
+                for row in nearby
+                if row["bead_radius_nm"] == radius and row["motors"]
+            ]
+            torques = [row["motor_torque_pNnm_p50"] for row in matched]
+            measured = np.array([row[f"motor_{exp_field}_p50"] for row in matched])
+            for length, (color, marker) in SENSITIVITY_STYLES.items():
+                scale = length / (NORD_HOOK_M * 1e9)
+                adjusted = (
+                    measured * scale if exp_field == "ratio" else measured / scale
+                )
+                ax.scatter(torques, adjusted, c=color, marker=marker, s=26, zorder=5)
+        if i == 0:
+            ticks = [60, 100, 200, 500, 1000, 2000, 5000]
+            row_axis.set_yticks(ticks, [f"{tick:,}" for tick in ticks])
+            row_axis.set_ylim(52, 7600)
+        else:
+            ticks = [0.01, 0.03, 0.1, 0.3, 1, 2]
+            row_axis.set_yticks(ticks, [f"{tick:g}" for tick in ticks])
+            row_axis.set_ylim(0.008, 2.2)
+    first_axis.set_xticks([0, 50, 100, 150, 200, 250, 300])
+    first_axis.set_xlim(0, 325)
+    figure.savefig(output / "hook_length_sensitivity.png", dpi=160)
     plt.close(figure)
 
 
@@ -852,7 +939,8 @@ def main():
         strict=True,
     ):
         write_rows(args.output / name, rows)
-    plot_comparison(experimental, nearby, conditions, args.output)
+    plot_comparison(experimental, conditions, args.output)
+    plot_hook_length_sensitivity(nearby, conditions, args.output)
     plot_hook_length_series(traces, lengths, args.output)
     plot_hook_response(flags, lengths, conditions, args.output)
     log = (
@@ -879,6 +967,8 @@ def main():
             "torque_neighborhood_fraction": 0.1,
             "torque_distribution_bin_decades": 0.1,
             "torque_distribution_weight": "equal per motor within bead load",
+            "comparison_scatter": "all published measurement windows",
+            "length_sensitivity_nm": list(SENSITIVITY_STYLES),
             "length_plot_window_s": [0, 2],
             "length_mean_window_s": [0.5, 2],
             "length_distribution_percentiles": [5, 50, 95],
