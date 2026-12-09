@@ -17,6 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 from matplotlib.lines import Line2D
+from matplotlib.ticker import MaxNLocator
 
 from sim_swim.analysis.flagella_count_behavior import normalize_base_overrides
 from sim_swim.sim.params import SimulationConfig
@@ -33,12 +34,9 @@ TARGETS = (25, 50, 100, 200, 300)
 GEOMETRIES = ("nonhex", "hex")
 MODEL_STYLES = {"nonhex": ("#9a4131", "^"), "hex": ("#254d85", "v")}
 LOAD_STYLES = {250: ("#1e796e", "o"), 500: ("#a76411", "s"), 1000: ("#735299", "P")}
-LENGTH_PLOTS = {
-    "attach_to_first": (
-        "Attachment bond length",
-        "hook_attachment_length_timeseries.png",
-    ),
-    "two_bond_path": ("Two-bond path length", "hook_two_bond_length_timeseries.png"),
+LENGTH_LABELS = {
+    "attach_to_first": "Attachment bond length",
+    "two_bond_path": "Two-bond path length",
 }
 FLAG_COLORS = ("#136582", "#a74b2c", "#6b478b")
 OUTPUTS = (
@@ -50,7 +48,7 @@ OUTPUTS = (
     "hook_length_summary.csv",
     "comparison.png",
     "hook_law_and_angles.png",
-    *(filename for _, filename in LENGTH_PLOTS.values()),
+    "hook_length_timeseries.png",
     "run.log",
 )
 
@@ -436,69 +434,76 @@ def archived_condition(row, archive_root, config_repo):
 
 
 def plot_hook_length_series(traces, summaries, output):
-    for quantity, (title, filename) in LENGTH_PLOTS.items():
-        figure, axes = plt.subplots(
-            len(TARGETS),
-            len(GEOMETRIES),
-            sharex=True,
-            sharey=True,
-            figsize=(11.2, 11),
-            layout="constrained",
+    figure = plt.figure(figsize=(15.5, 9.5), layout="constrained")
+    grid = figure.add_gridspec(6, 4, height_ratios=[0.42, 1, 1, 1, 1, 1])
+    figure.suptitle(
+        "Hook-region length over time · 4 µs archived simulations\n"
+        "Values above each panel are individual means over 0.5–2 s (nm)",
+        fontsize=15,
+    )
+    figure.supxlabel("Time (s)")
+    by_flag = {
+        (row["condition"], row["quantity"], row["flag_id"]): row
+        for row in summaries
+        if row["flag_id"] != "all"
+    }
+    shared_time = None
+    for block, (quantity, title) in enumerate(LENGTH_LABELS.items()):
+        column = 2 * block
+        header = figure.add_subplot(grid[0, column : column + 2])
+        header.set_axis_off()
+        header.text(
+            0.5, 0.83, f"{title} (nm)", ha="center", fontsize=12, weight="medium"
         )
-        figure.suptitle(
-            f"{title} · 4 µs archived simulations\n"
-            "F0–F2 = individual flagella · labels give mean length over 0.5–2 s",
-            fontsize=14,
-        )
-        figure.supxlabel("Time (s)")
-        figure.supylabel("Length (nm)")
-        by_flag = {
-            (row["condition"], row["flag_id"]): row
-            for row in summaries
-            if row["quantity"] == quantity and row["flag_id"] != "all"
-        }
+        for j, geometry in enumerate(GEOMETRIES):
+            header.text(0.25 + 0.5 * j, 0.15, geometry, ha="center", fontsize=10)
         for i, torque in enumerate(TARGETS):
+            shared_length = None
             for j, geometry in enumerate(GEOMETRIES):
-                ax = axes[i, j]
-                condition, times, series = traces[torque, geometry]
-                ax.set_title(
-                    f"{torque} pN·nm per motor · {geometry}", loc="left", fontsize=10
+                ax = figure.add_subplot(
+                    grid[i + 1, column + j], sharex=shared_time, sharey=shared_length
                 )
-                ax.axvline(0.5, lw=0.7, color="0.6", ls=":", zorder=1)
-                reference = by_flag[condition, 0]["reference_nm"]
+                if j == 0:
+                    shared_length = ax
+                if shared_time is None:
+                    shared_time = ax
+                ax.tick_params(labelbottom=i == len(TARGETS) - 1, labelleft=j == 0)
+                if block == 0 and j == 0:
+                    ax.set_ylabel(f"{torque} pN·nm", fontsize=9, weight="medium")
+                condition, times, series = traces[torque, geometry]
+                ax.axvline(0.5, lw=0.75, color="0.5", ls=":", zorder=1)
+                reference = by_flag[condition, quantity, 0]["reference_nm"]
+                ax.axhline(reference, lw=0.8, color="0.27", ls="--", zorder=1)
                 for flag_id, (values, color) in enumerate(
                     zip(series[quantity].T, FLAG_COLORS, strict=True)
                 ):
-                    mean = by_flag[condition, flag_id]["mean_nm"]
+                    mean = by_flag[condition, quantity, flag_id]["mean_nm"]
                     ax.plot(
                         times,
                         values,
                         color=color,
-                        lw=0.65,
+                        lw=0.57,
                         alpha=0.85,
                         label=f"F{flag_id}  {mean:.1f}",
                     )
-                ax.axhline(
-                    reference,
-                    lw=0.9,
-                    color="0.22",
-                    ls="--",
-                    label=f"Ref.  {reference:g}",
-                )
                 ax.legend(
-                    loc="upper right",
-                    ncols=4,
+                    loc="lower left",
+                    bbox_to_anchor=(0.01, 1.015, 0.98, 0),
+                    mode="expand",
+                    borderaxespad=0,
+                    ncols=3,
                     fontsize=8,
-                    framealpha=0.9,
-                    handlelength=1.4,
-                    columnspacing=0.9,
+                    frameon=False,
+                    handlelength=1.5,
+                    columnspacing=0.65,
                 )
+                ax.yaxis.set_major_locator(MaxNLocator(4))
                 ax.grid(axis="y", alpha=0.16)
                 ax.set_axisbelow(True)
-        axes[-1, 0].set_xlim(0, 2.0)
-        axes[-1, 0].set_xticks([0, 0.5, 1, 1.5, 2])
-        figure.savefig(output / filename, dpi=160)
-        plt.close(figure)
+    shared_time.set_xlim(-0.015, 2.015)
+    shared_time.set_xticks([0, 0.5, 1, 1.5, 2])
+    figure.savefig(output / "hook_length_timeseries.png", dpi=160)
+    plt.close(figure)
 
 
 def plot_comparison(nearby, model, output):
@@ -681,9 +686,18 @@ def plot_comparison(nearby, model, output):
     plt.close(figure)
 
 
-def plot_hook_response(flags, output):
-    figure, (law, observed) = plt.subplots(
-        1, 2, figsize=(10, 4.4), layout="constrained"
+def plot_hook_response(flags, lengths, model, output):
+    figure = plt.figure(figsize=(15.2, 5.1), layout="constrained")
+    grid = figure.add_gridspec(1, 4, width_ratios=(1.45, 1.05, 1, 1))
+    law = figure.add_subplot(grid[0, 0])
+    observed = figure.add_subplot(grid[0, 1])
+    distributions = {
+        quantity: figure.add_subplot(grid[0, column], sharey=observed)
+        for column, quantity in enumerate(LENGTH_LABELS, start=2)
+    }
+    figure.suptitle(
+        "Hook response and per-flagellum distributions · 0.5–2 s medians and 5–95%",
+        fontsize=15,
     )
     angles = np.linspace(0, 180, 1801)
     _, moment, stiffness = hook_response(np.deg2rad(angles), 500)
@@ -703,24 +717,58 @@ def plot_hook_response(flags, output):
     )
     law.axvline(90, linestyle=":", color="0.45")
     law.legend(loc="upper right")
-    rows = [row for row in flags if row["dt_us"] == 4 and row["multiplier"] in (8, 12)]
-    y = list(range(len(rows)))
-    observed.hlines(
-        y,
-        [row["theta_deg_p05"] for row in rows],
-        [row["theta_deg_p95"] for row in rows],
-        color="#4857a7",
+    torques = {row["condition"]: round(row["torque_pNnm"]) for row in model}
+    rows = sorted(
+        (row for row in flags if torques[row["condition"]] in (200, 300)),
+        key=lambda row: (
+            torques[row["condition"]],
+            GEOMETRIES.index(row["geometry"]),
+            row["flag_id"],
+        ),
     )
-    observed.scatter([row["theta_deg_p50"] for row in rows], y, color="#4857a7", s=20)
-    labels = [
-        f"{row['multiplier']}× {row['geometry']} F{row['flag_id']}" for row in rows
-    ]
-    observed.set_yticks(y, labels)
-    observed.invert_yaxis()
+    position = list(range(len(rows)))
+    colors = [FLAG_COLORS[row["flag_id"]] for row in rows]
+    observed.set_yticks(
+        position,
+        [
+            f"{torques[row['condition']]} {row['geometry']} F{row['flag_id']}"
+            for row in rows
+        ],
+    )
+    observed.set_ylim(len(rows) - 0.5, -0.5)
     observed.axvline(90, linestyle=":", color="0.45")
-    observed.set(
-        xlabel="Model triplet angle θ (deg)", title="0.5–2 s: median and 5–95%"
-    )
+    observed.set(xlabel="Model triplet angle θ (deg)", title="Angle distribution")
+
+    by_flag = {
+        (row["condition"], row["quantity"], row["flag_id"]): row
+        for row in lengths
+        if row["flag_id"] != "all"
+    }
+    panels = [(observed, rows, ("theta_deg_p05", "theta_deg_p50", "theta_deg_p95"))]
+    for quantity, ax in distributions.items():
+        subset = [by_flag[row["condition"], quantity, row["flag_id"]] for row in rows]
+        reference = subset[0]["reference_nm"]
+        ax.axvline(reference, linestyle="--", color="0.38", linewidth=0.9)
+        ax.set(
+            xlabel=f"Length (nm) · ref. {reference:g} nm",
+            title=LENGTH_LABELS[quantity],
+        )
+        ax.tick_params(axis="y", left=False, labelleft=False)
+        panels.append((ax, subset, ("p05_nm", "p50_nm", "p95_nm")))
+    for ax, data, fields in panels:
+        for boundary in (2.5, 5.5, 8.5):
+            ax.axhline(boundary, color="0.87", lw=0.75, zorder=0)
+        ax.hlines(
+            position,
+            [row[fields[0]] for row in data],
+            [row[fields[2]] for row in data],
+            color=colors,
+            linewidth=1.3,
+        )
+        ax.scatter(
+            [row[fields[1]] for row in data], position, color=colors, s=19, zorder=3
+        )
+        ax.xaxis.set_major_locator(MaxNLocator(5))
     figure.savefig(output / "hook_law_and_angles.png", dpi=150)
     plt.close(figure)
 
@@ -801,7 +849,7 @@ def main():
         write_rows(args.output / name, rows)
     plot_comparison(nearby, conditions, args.output)
     plot_hook_length_series(traces, lengths, args.output)
-    plot_hook_response(flags, args.output)
+    plot_hook_response(flags, lengths, conditions, args.output)
     log = (
         f"Verified Nord archive and cross-checked Fig. 5b/5c: {len(experimental)} windows\n"
         f"Verified archive hashes, configuration and initial geometry: {len(conditions)} conditions\n"
@@ -826,6 +874,7 @@ def main():
             "torque_neighborhood_fraction": 0.1,
             "length_plot_window_s": [0, 2],
             "length_mean_window_s": [0.5, 2],
+            "length_distribution_percentiles": [5, 50, 95],
         },
         "output_sha256": {name: digest(args.output / name) for name in OUTPUTS},
     }

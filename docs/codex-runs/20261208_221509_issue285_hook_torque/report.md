@@ -32,13 +32,15 @@ Source Dataの `fig5b.txt` を配布順に読み、同じ辞書・窓インデ�
 
 曲げ項は $\theta\leq90^\circ$ で $U=\tfrac{1}{2}k_b\cos^2\theta$、復元モーメントは角度増加向きを正として $M_\theta=-\partial U/\partial\theta=k_b\sin\theta\cos\theta$。局所剛性 $K_\theta=-\partial M_\theta/\partial\theta=-k_b\cos(2\theta)$ は $45^\circ <\theta<90^\circ$ で正、45°でゼロ、その下で負。90°を越えると項が切れ、$M_\theta=K_\theta=0$ となる。90°のモーメントは連続で、剛性の左極限は500、右極限は0 pN·nm/rad。境界の角度変動を単一の勾配で表すことはできない。集計では実装の `<=` に従い境界値を左枝に割り当てる。曲げモーメントには材料力学で用いられる $M$ を使い、添字で曲げ座標 $\theta$ を示す。$M_\theta$ から分母の局所剛性を求め、比較の分子にはべん毛の長軸回りの駆動を使った。 [固定コミットの曲げ力実装](https://github.com/Kenta-morimori/prj-flagella-estimation/blob/b4eed5bd9e91d482fb61cf719f224b12d3867dab/src/sim_swim/dynamics/forces.py)
 
-**フック近傍の長さ。** 保存座標から、菌体の付着粒子 $P_0$、第1べん毛粒子 $P_1$、第2べん毛粒子 $P_2$ を各べん毛について同定した。接続ばね長 $L_{01}=\lVert P_1-P_0\rVert$ と、曲げ角を作る2辺の経路長 $L_{01}+L_{12}=\lVert P_1-P_0\rVert+\lVert P_2-P_1\rVert$ を各時刻で求めた。Watari & Larson（2010）に基づく現行設定では、接続ばねの基準は $0.25b$、第1〜第2べん毛粒子間は $0.58b$ で、$b=1\,\mu\mathrm m$ より前者は250 nm、和は830 nm。和は $P_0$ と $P_2$ の直線距離とは区別する。時系列では、各条件のF0・F1・F2を別々の線で示し、0〜2 sの保存点を使った。凡例に付けた数値は、0.5〜2 sの保存点からべん毛ごとに求めた算術平均（nm）。曲げ項が有効かどうかにかかわらず集計した。破線はモデルの基準長、縦の点線は平均を取る窓の開始時刻を示す。Nordらは剛性の換算にフックの代表長60 nmを使用した。 [Watari & Larsonの3粒子モデル](https://pmc.ncbi.nlm.nih.gov/articles/PMC2800969/#fig2) · [設定とアーカイブの参照](manifest.json) · [べん毛別の平均と分位点](hook_length_summary.csv)
+**フック近傍の長さ。** 保存座標から、菌体の付着粒子 $P_0$、第1べん毛粒子 $P_1$、第2べん毛粒子 $P_2$ を各べん毛について同定した。接続ばね長 $L_{01}=\lVert P_1-P_0\rVert$ と、曲げ角を作る2辺の経路長 $L_{01}+L_{12}=\lVert P_1-P_0\rVert+\lVert P_2-P_1\rVert$ を各時刻で求めた。Watari & Larson（2010）に基づく現行設定では、接続ばねの基準は $0.25b$、第1〜第2べん毛粒子間は $0.58b$ で、$b=1\,\mu\mathrm m$ より前者は250 nm、和は830 nm。和は $P_0$ と $P_2$ の直線距離とは区別する。時系列では、各条件のF0・F1・F2を別々の線で示し、0〜2 sの保存点を使った。平均値は0.5〜2 sの保存点からべん毛ごとに求めた算術平均。曲げ項が有効かどうかにかかわらず集計した。破線はモデルの基準長、縦の点線は平均を取る窓の開始時刻を示す。Nordらは剛性の換算にフックの代表長60 nmを使用した。 [Watari & Larsonの3粒子モデル](https://pmc.ncbi.nlm.nih.gov/articles/PMC2800969/#fig2) · [設定とアーカイブの参照](manifest.json) · [べん毛別の平均と分位点](hook_length_summary.csv)
 
-![接続ばね長の時系列。各条件でF0〜F2の軌跡と平均値を表示](hook_attachment_length_timeseries.png)
+![接続ばね長（左）と2辺の経路長（右）の時系列。各条件でF0〜F2の軌跡と平均値を表示](hook_length_timeseries.png)
 
-![2辺の経路長の時系列。各条件でF0〜F2の軌跡と平均値を表示](hook_two_bond_length_timeseries.png)
+各行は共通の駆動トルク。各長さの非hexとhexの縦軸範囲をそろえ、保存点の全範囲を収めた。各パネルの上にF0〜F2の平均（nm）を示す。
 
-![90度の両側の曲げ応答と重点4条件のべん毛別の角度分布](hook_law_and_angles.png)
+![90度の両側の曲げ応答、重点4条件のべん毛別の角度分布、接続ばね長と2辺の経路長の分布](hook_law_and_angles.png)
+
+左から、90°の両側の曲げ応答、角度分布、接続ばね長と2辺の経路長の分布。右の3パネルは、200・300 pN·nm/本の各形状について同じべん毛を行で対応させた。点は0.5〜2 sの中央値、線分は5〜95パーセンタイル。長さの破線はそれぞれ250 nmと830 nmのモデル基準長。 [べん毛別の角度集計](flagellum_response.csv) · [べん毛別の長さ集計](hook_length_summary.csv)
 
 ## 3. 実測値とシミュレーション結果の比較
 
@@ -166,4 +168,4 @@ PYTHONPATH=src .venv/bin/python scripts/03_dataset_building/analyze_issue285_hoo
   --archive-root "$archive_root" --source-zip "$nord_zip" --output "$recheck_dir/issue285_hook_torque"
 ```
 
-正式なローカル出力は `outputs/2026-12-08/221509/issue285_hook_torque/`。再現確認では上記の一時ディレクトリへ出力し、manifestのSHA-256を正式出力と照合する。出力は全5749窓の `experiment_windows.csv`、負荷別とトルク近傍の集計、10条件・30本のCSV、接続ばねと2辺の経路長の `hook_length_summary.csv`（`flag_id` が0〜2の行は各べん毛、`all` の行は3本を合わせた集計）、べん毛ごとの時系列図2枚、比較図、`run.log`、`manifest.json`。入力の固定コミット、条件設定、保存軌跡と元のrun summaryのSHA-256はmanifestから確認できる。元データの取得先と集計を記録した。 [スクリプト](../../../scripts/03_dataset_building/analyze_issue285_hook_torque.py) · [入力と出力のmanifest](manifest.json)
+正式なローカル出力は `outputs/2026-12-08/221509/issue285_hook_torque/`。再現確認では上記の一時ディレクトリへ出力し、manifestのSHA-256を正式出力と照合する。出力は全5749窓の `experiment_windows.csv`、負荷別とトルク近傍の集計、10条件・30本のCSV、接続ばねと2辺の経路長の `hook_length_summary.csv`（`flag_id` が0〜2の行は各べん毛、`all` の行は3本を合わせた集計）、横並びの時系列図、曲げ応答とべん毛別分布の図、実測比較図、`run.log`、`manifest.json`。入力の固定コミット、条件設定、保存軌跡と元のrun summaryのSHA-256はmanifestから確認できる。元データの取得先と集計を記録した。 [スクリプト](../../../scripts/03_dataset_building/analyze_issue285_hook_torque.py) · [入力と出力のmanifest](manifest.json)

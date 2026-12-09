@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "summary": "Issue #285の4 µsの10条件を出力し、実測3負荷との比較図を実トルク軸で表示した。保存済みの各条件で3本のべん毛のフック近傍の長さと0.5〜2 sの平均を記録した。",
+  "summary": "Issue #285の4 µsの10条件を実測3負荷と比較。重点4条件で角度分布と長さ分布をべん毛ごとに対応させ、全条件の長さ時系列を同じトルクのhex・nonhexで縦軸をそろえて表示した。",
   "blocking_issues": [],
   "non_blocking_issues": [
     "実測の全hook曲げ応答とモデルの局所角度項、ビーズ負荷と自由遊泳の対応が未確立のため研究上の判定は全10条件で未判定。",
@@ -18,7 +18,8 @@
     "4 µsの10条件・30本と実測の3負荷15トルク近傍（該当9）を初版のCSVと全行照合。実測5749窓のEIからの換算を検査。",
     "各条件45006姿勢・2種類の長さの分位点を保存座標から独立に再計算。10アーカイブ・固定コミットの設定・再実行した全ファイルのSHA-256を照合。",
     "図の4パネルと3本の参照線を目視。報告書の参照と相対リンクを検査。対象pytest 8 passed、1 deselected。ruff check/formatもPASS。",
-    "実トルク版のAの一致線と±10%照合範囲、B・Cの実トルク横軸、F0〜F2の時系列図2点を目視。全30本の2種類の平均・分位点を保存座標から独立に再計算し、従来の比較CSVと3本統合集計の一致、2回の再解析のSHA-256一致を確認。対象pytest 8 passed、1 deselected。ruff check/formatもPASS。"
+    "実トルク版のAの一致線と±10%照合範囲、B・Cの実トルク横軸、F0〜F2の時系列図2点を目視。全30本の2種類の平均・分位点を保存座標から独立に再計算し、従来の比較CSVと3本統合集計の一致、2回の再解析のSHA-256一致を確認。対象pytest 8 passed、1 deselected。ruff check/formatもPASS。",
+    "角度と長さの分布12行・250/830 nmの参照線、時系列20パネルの条件別共通縦軸と全保存点の収まりを確認。作図2回のSHA-256、比較図とCSVの従来版との一致、目視、pytest対象8件、ruffを確認。"
   ],
   "user_review_required": false,
   "user_review_command": null,
@@ -30,8 +31,7 @@
     "flagellum_response.csv",
     "hook_length_summary.csv",
     "manifest.json",
-    "hook_attachment_length_timeseries.png",
-    "hook_two_bond_length_timeseries.png"
+    "hook_length_timeseries.png"
   ],
   "user_review_points": [
     "200・300 pN·nm/本における局所比の差、90°境界をまたぐべん毛別角度、既存形状とトルク収支QCを併せて確認する。",
