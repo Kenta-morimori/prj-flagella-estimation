@@ -13,7 +13,8 @@
     "実装の粒子力との角度モーメント比較、中央差分と90°両側の極限",
     "targeted pytest: 8 passed, 1 deselected。ruff check/format、git diff --check: PASS",
     "実行範囲は保存済みデータの解析。full pytest、追加シミュレーション、Cloud reviewは未実行。",
-    "12月9日の記号修正で全CSVと比較図のSHA-256一致、変更した応答図の Mθ・Kθ 表記を目視確認。NordらのFig. 2・3・5cとの参照を照合。"
+    "12月9日の記号修正で全CSVと比較図のSHA-256一致、変更した応答図の Mθ・Kθ 表記を目視確認。NordらのFig. 2・3・5cとの参照を照合。",
+    "報告書の改訂で全20条件の同単位比較表を実測・モデルのCSVと照合。EI/Lの換算、報告書のリンク、元の出力SHA-256を確認。"
   ],
   "user_review_required": false,
   "user_review_command": null,
