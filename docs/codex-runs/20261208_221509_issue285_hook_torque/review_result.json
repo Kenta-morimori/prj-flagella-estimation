@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "summary": "Issue #285の4 µsの10条件と実測全5749窓を比較し、Appendix Fig. A1に固定姿勢でフック参照トルクを駆動値に合わせた角剛性・比の感度を追加した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "実測の全hook曲げ応答とモデルの局所角度項、ビーズ負荷と自由遊泳の対応が未確立のため研究上の判定は全10条件で未判定。",
+    "既存のモータートルク収支QCは全10条件でFAIL。4倍・8倍・12倍は両形状で形状QCもFAIL。"
+  ],
+  "tests_reviewed": [
+    "実測ZIP SHA-256、一致条件を検査したFig. 5b/c、84モーター5749窓",
+    "20アーカイブのSHA-256・固定コミットの実効設定・compact QC・初期トポロジー照合、60本のべん毛集計",
+    "再実行のmanifestがバイト一致、比較図2点を目視確認、公開する相対リンクと集計件数を検査",
+    "実装の粒子力との角度モーメント比較、中央差分と90°両側の極限",
+    "targeted pytest: 8 passed, 1 deselected。ruff check/format、git diff --check: PASS",
+    "実行範囲は保存済みデータの解析。full pytest、追加シミュレーション、Cloud reviewは未実行。",
+    "12月9日の記号修正で全CSVと比較図のSHA-256一致、変更した応答図の Mθ・Kθ 表記を目視確認。NordらのFig. 2・3・5cとの参照を照合。",
+    "報告書の改訂で全20条件の同単位比較表を実測・モデルのCSVと照合。EI/Lの換算、報告書のリンク、元の出力SHA-256を確認。",
+    "4 µsの10条件・30本と実測の3負荷15トルク近傍（該当9）を初版のCSVと全行照合。実測5749窓のEIからの換算を検査。",
+    "各条件45006姿勢・2種類の長さの分位点を保存座標から独立に再計算。10アーカイブ・固定コミットの設定・再実行した全ファイルのSHA-256を照合。",
+    "図の4パネルと3本の参照線を目視。報告書の参照と相対リンクを検査。対象pytest 8 passed、1 deselected。ruff check/formatもPASS。",
+    "実トルク版のAの一致線と±10%照合範囲、B・Cの実トルク横軸、F0〜F2の時系列図2点を目視。全30本の2種類の平均・分位点を保存座標から独立に再計算し、従来の比較CSVと3本統合集計の一致、2回の再解析のSHA-256一致を確認。対象pytest 8 passed、1 deselected。ruff check/formatもPASS。",
+    "角度と長さの分布12行・250/830 nmの参照線、時系列20パネルの条件別共通縦軸と全保存点の収まりを確認。作図2回のSHA-256、比較図とCSVの従来版との一致、目視、pytest対象8件、ruffを確認。",
+    "図Aの全5749窓・84モーターの等重み分布と5駆動線、B・Cの実測9点の横位置、実測窓から独立に計算した2長さの換算表全9行を照合。作図2回のSHA-256、前版のCSV・保存軌跡図との一致、図の目視、対象pytest 8件とruffを確認。",
+    "Fig. 3B・Cの全5749点の座標を同一窓のトルクとEIから独立に照合。Fig. 4の6パネル・3換算長の座標、共通軸、図番号と相対リンク、再作図2回のハッシュ、元CSV・図1と図2の一致を確認。対象pytest 8件、ruff、画像の目視もPASS。",
+    "Fig. 3B・CとFig. 4全6パネルの各5749窓について、実測トルク・EIから座標を独立に照合。Fig. 4の共通軸、各形状の5点を結ぶ線と中央値、図番号と相対リンク、再作図2回のSHA-256、既存CSVの一致を確認。図の目視、対象pytest 8件、ruffもPASS。",
+    "Fig. A1の各5749実測点と60・250・830 nm換算、形状別の固定参照対照と駆動参照試算の中央値・5/95分位点を照合。既存図およびCSVはSHA-256一致。再現性、図目視、相対リンク、対象pytest 8件、ruffを確認。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "report.md",
+    "comparison.png",
+    "hook_law_and_angles.png",
+    "condition_verdicts.csv",
+    "flagellum_response.csv",
+    "hook_length_summary.csv",
+    "manifest.json",
+    "hook_length_timeseries.png",
+    "hook_length_sensitivity.png",
+    "hook_reference_torque_sensitivity.png"
+  ],
+  "user_review_points": [
+    "200・300 pN·nm/本における局所比の差、90°境界をまたぐべん毛別角度、既存形状とトルク収支QCを併せて確認する。",
+    "追加試験とモデル採択は親Issue #263の後続判断。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存軌跡と論文の比較であり、物理モデル、QC基準、出力契約の採用判断は発生しない。",
+  "commit_type": "complete",
+  "commit_hash": null,
+  "push_status": "not_pushed",
+  "pull_request_url": null,
+  "next_actions": [
+    "親Issue #263で負荷・曲げ座標の対応と#284の数値診断を踏まえ、追加の短時間検証を判断する。"
+  ]
+}
