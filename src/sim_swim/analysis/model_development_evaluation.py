@@ -262,6 +262,7 @@ def _row(
     *,
     qc: dict[str, Any],
     stage: str,
+    base_config: dict[str, Any],
 ) -> dict[str, Any]:
     output_dir = Path(str(record["output_dir"])).resolve()
     summary = _read_json(output_dir / "run_summary.json")
@@ -299,9 +300,15 @@ def _row(
         "first_failure_at": first_failure_at,
     }
     if stage == "short_screen":
+        torque_Nm = axes.get("motor_torque")
+        if torque_Nm is None:
+            condition_config = SimulationConfig.from_dict(base_config).with_overrides(
+                record["config_overrides"]
+            )
+            torque_Nm = condition_config.motor.torque_Nm
         values.update(
             {
-                "torque_Nm": float(axes["motor_torque"]),
+                "torque_Nm": float(torque_Nm),
                 "dt_star": float(time["dt_star"]),
                 "dt_internal_s": float(time["dt_internal_s"]),
             }
@@ -370,10 +377,9 @@ def collect_rows(
         raise ValueError(
             "development_evaluation.expected_condition_count does not match sweep"
         )
-    expected_profile = dict(
-        load_yaml(Path(str(config["base_config"]))).get("model_profile") or {}
-    )
     expected_base_config = str(config["base_config"])
+    base_config = load_yaml(Path(expected_base_config))
+    expected_profile = dict(base_config.get("model_profile") or {})
     accepted_campaigns = {str(item) for item in contract["accepted_source_campaigns"]}
     qc = dict(contract["qc"])
     records_by_id: dict[str, tuple[dict[str, Any], dict[str, str]]] = {}
@@ -473,7 +479,7 @@ def collect_rows(
     if missing:
         raise ValueError("Missing expected conditions: " + ", ".join(missing))
     rows = [
-        _row(*records_by_id[condition_id], qc=qc, stage=stage)
+        _row(*records_by_id[condition_id], qc=qc, stage=stage, base_config=base_config)
         for condition_id in sorted(expected)
     ]
     rows.sort(

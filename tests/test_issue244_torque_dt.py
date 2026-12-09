@@ -261,3 +261,53 @@ def test_common_evaluation_rejects_missing_cell(tmp_path: Path) -> None:
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ValueError, match="Missing expected conditions"):
         collect_rows(config=load_yaml(CONFIG), run_dirs=[fine, coarse])
+
+
+def test_common_evaluation_resolves_fixed_drive_torque(tmp_path: Path) -> None:
+    campaign = (
+        "conf/phase2_multi_run/2010_diffusive_hex_flagella_count_40ms_issue287.yaml"
+    )
+    config = load_yaml(ROOT / campaign)
+    conditions = build_campaign_conditions(normalize_campaign_config(config))
+    assert all(
+        "motor_torque" not in condition["axis_values"] for condition in conditions
+    )
+
+    records = []
+    for condition in conditions:
+        condition_dir = tmp_path / "conditions" / condition["condition_id"]
+        condition_dir.mkdir(parents=True)
+        (condition_dir / "run_summary.json").write_text(json.dumps(_summary()))
+        (condition_dir / "performance.json").write_text(
+            json.dumps({"wall_time_s": 10.0, "steps_per_s": 100.0})
+        )
+        records.append(
+            {
+                **condition,
+                "output_dir": str(condition_dir),
+                "time": {"dt_star": 1.0e-4, "dt_internal_s": 4.0e-6},
+            }
+        )
+
+    (tmp_path / "run_manifest.json").write_text(
+        json.dumps(
+            {
+                "base_config": config["base_config"],
+                "campaign_config": campaign,
+                "model_profile": load_yaml(ROOT / config["base_config"])[
+                    "model_profile"
+                ],
+                "git": {"commit": "fixed-drive-test", "is_clean": True},
+                "conditions": records,
+            }
+        )
+    )
+    with (tmp_path / "summary.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(("condition_id", "completed"))
+        writer.writerows((record["condition_id"], True) for record in records)
+
+    rows, _ = collect_rows(config=config, run_dirs=[tmp_path])
+
+    assert [row["n_flagella"] for row in rows] == [1, 2, 3, 4, 5, 6]
+    assert {row["torque_Nm"] for row in rows} == {2.0e-19}

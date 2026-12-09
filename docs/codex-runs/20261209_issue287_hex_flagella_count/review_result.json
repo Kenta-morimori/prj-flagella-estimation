@@ -1,28 +1,34 @@
 {
   "status": "PASS",
-  "summary": "Issue #287の40 ms短期ジョブ設定をローカルで検証した。6条件の配置と実効設定、6 workerの並列実行計画、条件別の出力分離を確認した。",
+  "summary": "Issue #287の40 ms短期ジョブ設定と固定駆動トルク条件のQC集計をローカルで検証した。",
   "blocking_issues": [],
   "non_blocking_issues": [
     "cs10の実行結果、QC、リプレイはこの設定レビューの対象外。"
   ],
   "tests_reviewed": [
     "51 passed: tests/test_phase2_parallel_job.py tests/test_cs10_qualification.py tests/test_issue275_torque_ladder.py",
+    "27 passed: tests/test_issue244_torque_dt.py tests/test_issue245_long_duration.py tests/test_issue275_diffusive_campaign.py。#287の6条件を使い、比較軸に駆動トルクがない場合も200 pN·nm/本を取得できることを確認。",
     "dry-run: geometry preflight 6条件、cs10_qualified 6 workers、各数値ライブラリ1 thread、条件別出力6件。",
     "#275のhex 8倍・4 µs・40 msの実効設定と比較し、本数・付着点・位相seedの差を確認。",
     "静的な初期座標から、共通phase seed 24の全条件で非付着ビーズおよび異なるべん毛間の線分の離隔を確認。",
-    "git diff --check: PASS。simulation・full pytestは未実行。"
+    "git diff --check: PASS。simulation・full pytestは未実行。",
+    "変更したPythonファイルのruff format/check: PASS。"
   ],
   "user_review_required": false,
   "user_review_command": null,
-  "user_review_outputs": ["work_log.md"],
+  "user_review_outputs": [
+    "work_log.md"
+  ],
   "user_review_points": [
     "短期実行後に、形状、トルク収支、同じペアの後方共有長と回転を評価する。"
   ],
   "adr_required": false,
   "adr_reason": "既存候補の短期診断設定で、力学実装、標準プロファイルおよびQC閾値の変更は発生しない。",
   "commit_type": "complete",
-  "commit_hash": null,
-  "push_status": "not_pushed",
-  "pull_request_url": null,
-  "next_actions": ["子Issue #287でcs10実行とローカル同期を追跡する。"]
+  "commit_hash": "2bce2b6d30c161bc879c13c8476874541570a8bc",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/288",
+  "next_actions": [
+    "子Issue #287でcs10実行とローカル同期を追跡する。"
+  ]
 }

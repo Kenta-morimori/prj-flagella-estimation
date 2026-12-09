@@ -20,12 +20,14 @@
   config=conf/phase2_parallel/hex_flagella_count_diffusive/job.yaml --dry-run
 ```
 
-予約・開始は[cs10 runbook](../../codex/cs10_runbook.md)の操作別の承認に従う。完走後はaggregateのmanifestと6条件のrun summaryを照合する。固定視点replayとQCは次の既存evaluatorで作成する。途中停止の結果は最後の受理時刻・座標とQCを残し、完走結果と区別する。
+予約・開始は[cs10 runbook](../../codex/cs10_runbook.md)の操作別の承認に従う。予約65の実行コミットは `2bce2b6d30c161bc879c13c8476874541570a8bc`。完走後はaggregateのmanifestと6条件のrun summaryを照合する。途中停止の結果には最後の受理時刻・座標とQCを記録する。
+
+キャンペーンと固定コミットのprovenanceをローカルへ同期し、件数とSHA-256を照合する。ローカルの共通evaluatorでQC集計と固定視点replayを作成し、manifestとローカル解析の `run.log` を残す。駆動トルクが比較軸に含まれない条件では、検証済みの条件設定から駆動トルクを取得する。
 
 ```bash
-.venv-cs10/bin/python -m sim_swim.analysis.model_development_evaluation \
+uv run python -m sim_swim.analysis.model_development_evaluation \
   --config conf/phase2_multi_run/2010_diffusive_hex_flagella_count_40ms_issue287.yaml \
   --run-dir "$CAMPAIGN_DIR" --output-dir "$EVALUATION_DIR" --render-replay
 ```
 
-ローカルにはrun.log、manifest、QC集計、固定視点replay、必要な再解析用archiveを同期し、件数・SHA-256・QCを照合する。親#263には条件別結果と後続の比較候補を返す。
+親 #263 に条件別の結果と後続検証の判断材料を共有する。
