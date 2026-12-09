@@ -37,3 +37,11 @@ uv run python -m sim_swim.analysis.model_development_evaluation \
 ユーザー指定により最終報告の根拠を2秒の6条件とし、40 msの予約65は予備QCとして扱う。2秒版は `conf/phase2_parallel/hex_flagella_count_diffusive/long_duration_job.yaml`。同じ6条件を初期状態から独立に並列実行し、時間を50τ、各500,000ステップに延長する。ローカルの設定照合とdry-runでは、継続時間以外の実効設定、初期配置、実効6 workers、各1 thread、条件別の出力分離が40 ms版と一致した。
 
 最終報告のモデル比較は0.5〜2秒を主窓とする。#285と同じフック角・曲げモーメント・局所角剛性・トルク／剛性・2種類の長さの定義を用い、実測60/250/830 nm換算を併記する。共通QCに加えて、同一ペアの後方共有長と遠位回転を比較する。
+
+## 40 ms予備検証の結果
+
+cs10予約65は6条件すべて10,000ステップまで完走。有限性と形状は全条件で基準内だった。モータートルク収支残差最大は本数順に0.743、0.362、0.255、0.227、0.211、0.191で、全条件が閾値0.02を超えた。短期の共通QCは0/6 PASS。正の曲げ角剛性の中央値は495.5〜499.6 pN·nm/radで、曲げ項の有効割合は26.2〜60.3%だった。
+
+ローカルの `outputs/2026-12-09/184247/issue287_hex_flagella_count/` に、6軌跡を含む83ファイルの照合記録、共通視点の3D・2Dリプレイ各6本、`pilot_summary.md`、`manifest.json`、`run.log` を保存した。リプレイはすべて41フレームで、6本数で同じ3D表示範囲を使った。 [予備検証のIssue記録](https://github.com/Kenta-morimori/prj-flagella-estimation/issues/287#issuecomment-7547716282)
+
+2秒のcs10予約66は固定コミット `bbf5e87070def97f4cc0bfb9c63f5e978c7325c9` で開始。40 msの最遅条件は6本の1,807秒で、同じ速度なら2秒に約25時間6分かかる。 [本検証の開始記録](https://github.com/Kenta-morimori/prj-flagella-estimation/issues/287#issuecomment-7547686145)

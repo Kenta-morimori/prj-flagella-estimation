@@ -1,9 +1,10 @@
 {
   "status": "PASS",
-  "summary": "Issue #287の40 ms短期ジョブ設定と固定駆動トルク条件のQC集計をローカルで検証した。",
+  "summary": "40 ms予備検証の6条件について、完走、アーカイブ照合、固定視点リプレイ、フック再解析を確認した。本報告の2秒結果は別途回収する。",
   "blocking_issues": [],
   "non_blocking_issues": [
-    "cs10の実行結果、QC、リプレイはこの設定レビューの対象外。"
+    "40 msでは有限性と形状は6/6で基準内。モータートルク収支残差は全条件で0.02を超え、共通QCは0/6 PASS。",
+    "本報告用の2秒版はcs10予約66で実行中。"
   ],
   "tests_reviewed": [
     "51 passed: tests/test_phase2_parallel_job.py tests/test_cs10_qualification.py tests/test_issue275_torque_ladder.py",
@@ -12,7 +13,8 @@
     "#275のhex 8倍・4 µs・40 msの実効設定と比較し、本数・付着点・位相seedの差を確認。",
     "静的な初期座標から、共通phase seed 24の全条件で非付着ビーズおよび異なるべん毛間の線分の離隔を確認。",
     "git diff --check: PASS。simulation・full pytestは未実行。",
-    "変更したPythonファイルのruff format/check: PASS。"
+    "変更したPythonファイルのruff format/check: PASS。",
+    "関連6 test module、78 tests PASS。実結果6条件、同期83ファイルのSHA-256、固定視点12本×41フレームを照合。"
   ],
   "user_review_required": false,
   "user_review_command": null,
@@ -29,6 +31,6 @@
   "push_status": "pushed",
   "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/288",
   "next_actions": [
-    "子Issue #287でcs10実行とローカル同期を追跡する。"
+    "予約66の2秒アーカイブを照合し、新規報告書にまとめる。"
   ]
 }
