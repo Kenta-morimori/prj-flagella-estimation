@@ -192,4 +192,17 @@ PYTHONPATH=src .venv/bin/python scripts/03_dataset_building/analyze_issue285_hoo
   --archive-root "$archive_root" --source-zip "$nord_zip" --output "$recheck_dir/issue285_hook_torque"
 ```
 
-正式なローカル出力は `outputs/2026-12-08/221509/issue285_hook_torque/`。再現確認では上記の一時ディレクトリへ出力し、manifestのSHA-256を正式出力と照合する。出力は全5749窓の `experiment_windows.csv`、負荷別とトルク近傍の集計、10条件・30本のCSV、接続ばねと2辺の経路長の `hook_length_summary.csv`（`flag_id` が0〜2の行は各べん毛、`all` の行は3本を合わせた集計）、横並びの時系列図、曲げ応答とべん毛別分布の図、実測比較図、基準長の換算比較図、`run.log`、`manifest.json`。入力の固定コミット、条件設定、保存軌跡と元のrun summaryのSHA-256はmanifestから確認できる。元データの取得先と集計を記録した。 [スクリプト](../../../scripts/03_dataset_building/analyze_issue285_hook_torque.py) · [入力と出力のmanifest](manifest.json)
+正式なローカル出力は `outputs/2026-12-08/221509/issue285_hook_torque/`。再現確認では上記の一時ディレクトリへ出力し、manifestのSHA-256を正式出力と照合する。出力は全5749窓の `experiment_windows.csv`、負荷別とトルク近傍の集計、10条件・30本のCSV、接続ばねと2辺の経路長の `hook_length_summary.csv`（`flag_id` が0〜2の行は各べん毛、`all` の行は3本を合わせた集計）、横並びの時系列図、曲げ応答とべん毛別分布の図、実測比較図、基準長の換算比較図、Appendixのフック参照トルク感度図、`run.log`、`manifest.json`。入力の固定コミット、条件設定、保存軌跡と元のrun summaryのSHA-256はmanifestから確認できる。元データの取得先と集計を記録した。 [スクリプト](../../../scripts/03_dataset_building/analyze_issue285_hook_torque.py) · [入力と出力のmanifest](manifest.json)
+
+
+## Appendix A. フックの曲げ係数に使う参照トルクの感度
+
+各条件の保存姿勢と駆動トルク $T_{\mathrm{drive}}$ を使い、フックの曲げ係数 $k_b=20T_{\mathrm{ref}}$ の計算で参照トルクを25 pN·nm/本から $|T_{\mathrm{drive}}|$ に置いた場合を試算した。曲げ角が同じため、$q=|T_{\mathrm{drive}}|/(25\,\mathrm{pN\,nm})$ とすると、局所角剛性 $K'_{\theta}=qK_{\theta}$、比 $T_{\mathrm{drive}}/K'_{\theta}=(T_{\mathrm{drive}}/K_{\theta})/q$ となる。曲げ項が有効で正の剛性を持つ保存姿勢を使い、中央値と5〜95パーセンタイルに同じ換算を適用した。
+
+![フックの曲げ係数に使う参照トルクを変更した角剛性と比。列は60・250・830 nm](hook_reference_torque_sensitivity.png)
+
+**Fig. A1. フックの参照トルクを駆動値に合わせた場合の感度。** 上段（A）は曲げ角剛性、下段（B）はトルク／角剛性。列は実測の換算長60・250・830 nm。ビーズ半径ごとに色分けし、公開5,749窓すべてを、各窓の実測トルクに1窓1点の散布で示した。モデルの非hexは実線、hexは破線。濃い線はフックの参照トルクを駆動値に合わせた試算、薄い線は参照25 pN·nm/本の保存結果。両軸は対数で、各行の縦軸範囲は3列で共通。 [モデルの元集計](condition_verdicts.csv)
+
+駆動200・300 pN·nm/本では、試算した角剛性の中央値は約3,950・5,930 pN·nm/rad、比はいずれも約0.051。60 nm換算の半径250 nm負荷では実測角剛性が2,434・2,312 pN·nm/radで、試算値が上回る。半径1000 nm負荷の300 pN·nm近傍では実測5,571 pN·nm/radに近いが、この近傍の実測は2モーターである。 [実測トルク近傍の元集計](experiment_near_drive.csv)
+
+この図は、保存姿勢におけるフック曲げ項の係数感度を示す。シミュレーション設定全体の参照トルクを変更すると、時間尺度、他の弾性・反発係数、曲げ角の分布も変わり得る。採用判断には、これらを含む動力学とQCの確認が必要になる。

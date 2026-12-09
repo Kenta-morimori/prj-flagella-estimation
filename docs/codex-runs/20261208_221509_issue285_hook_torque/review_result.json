@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "summary": "Issue #285の4 µsの10条件と実測全5749窓をFig. 3および換算長60・250・830 nmを列にしたFig. 4に示した。各図ではモデル中央値を非hex・hex別に結んだ。",
+  "summary": "Issue #285の4 µsの10条件と実測全5749窓を比較し、Appendix Fig. A1に固定姿勢でフック参照トルクを駆動値に合わせた角剛性・比の感度を追加した。",
   "blocking_issues": [],
   "non_blocking_issues": [
     "実測の全hook曲げ応答とモデルの局所角度項、ビーズ負荷と自由遊泳の対応が未確立のため研究上の判定は全10条件で未判定。",
@@ -22,7 +22,8 @@
     "角度と長さの分布12行・250/830 nmの参照線、時系列20パネルの条件別共通縦軸と全保存点の収まりを確認。作図2回のSHA-256、比較図とCSVの従来版との一致、目視、pytest対象8件、ruffを確認。",
     "図Aの全5749窓・84モーターの等重み分布と5駆動線、B・Cの実測9点の横位置、実測窓から独立に計算した2長さの換算表全9行を照合。作図2回のSHA-256、前版のCSV・保存軌跡図との一致、図の目視、対象pytest 8件とruffを確認。",
     "Fig. 3B・Cの全5749点の座標を同一窓のトルクとEIから独立に照合。Fig. 4の6パネル・3換算長の座標、共通軸、図番号と相対リンク、再作図2回のハッシュ、元CSV・図1と図2の一致を確認。対象pytest 8件、ruff、画像の目視もPASS。",
-    "Fig. 3B・CとFig. 4全6パネルの各5749窓について、実測トルク・EIから座標を独立に照合。Fig. 4の共通軸、各形状の5点を結ぶ線と中央値、図番号と相対リンク、再作図2回のSHA-256、既存CSVの一致を確認。図の目視、対象pytest 8件、ruffもPASS。"
+    "Fig. 3B・CとFig. 4全6パネルの各5749窓について、実測トルク・EIから座標を独立に照合。Fig. 4の共通軸、各形状の5点を結ぶ線と中央値、図番号と相対リンク、再作図2回のSHA-256、既存CSVの一致を確認。図の目視、対象pytest 8件、ruffもPASS。",
+    "Fig. A1の各5749実測点と60・250・830 nm換算、形状別の固定参照対照と駆動参照試算の中央値・5/95分位点を照合。既存図およびCSVはSHA-256一致。再現性、図目視、相対リンク、対象pytest 8件、ruffを確認。"
   ],
   "user_review_required": false,
   "user_review_command": null,
@@ -35,7 +36,8 @@
     "hook_length_summary.csv",
     "manifest.json",
     "hook_length_timeseries.png",
-    "hook_length_sensitivity.png"
+    "hook_length_sensitivity.png",
+    "hook_reference_torque_sensitivity.png"
   ],
   "user_review_points": [
     "200・300 pN·nm/本における局所比の差、90°境界をまたぐべん毛別角度、既存形状とトルク収支QCを併せて確認する。",

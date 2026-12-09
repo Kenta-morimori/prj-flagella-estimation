@@ -65,6 +65,7 @@ OUTPUTS = (
     "hook_length_summary.csv",
     "comparison.png",
     "hook_length_sensitivity.png",
+    "hook_reference_torque_sensitivity.png",
     "hook_law_and_angles.png",
     "hook_length_timeseries.png",
     "run.log",
@@ -583,7 +584,7 @@ def plot_torque_distributions(ax, experimental, model):
     ax.set_axisbelow(True)
 
 
-def plot_model_response(ax, model, model_field):
+def plot_model_response(ax, model, model_field, *, alpha=1.0):
     for geometry, (color, marker, linestyle) in MODEL_STYLES.items():
         rows = sorted(
             (row for row in model if row["geometry"] == geometry),
@@ -603,6 +604,7 @@ def plot_model_response(ax, model, model_field):
             mfc="none",
             ms=6.5,
             capsize=2,
+            alpha=alpha,
             zorder=4,
         )
 
@@ -698,7 +700,34 @@ def plot_comparison(experimental, model, output):
     plt.close(figure)
 
 
-def plot_hook_length_sensitivity(experimental, model, output):
+def rescale_hook_response_to_drive(model):
+    scaled = []
+    for row in model:
+        factor = abs(row["torque_pNnm"]) / row["reference_pNnm"]
+        response = row.copy()
+        for quantile in ("p05", "p50", "p95"):
+            stiffness = f"positive_K_pNnm_per_rad_{quantile}"
+            ratio = f"active_positive_ratio_{quantile}"
+            response[stiffness] *= factor
+            response[ratio] /= factor
+        scaled.append(response)
+    return scaled
+
+
+def plot_hook_length_sensitivity(
+    experimental, model, output, *, match_reference_to_drive=False
+):
+    title = "Hook-length sensitivity · published EI held fixed"
+    filename = "hook_length_sensitivity.png"
+    legend = response_legend_handles()
+    drive_scaled = None
+    if match_reference_to_drive:
+        title = "Hook reference set to drive torque · fixed saved poses"
+        filename = "hook_reference_torque_sensitivity.png"
+        drive_scaled = rescale_hook_response_to_drive(model)
+        legend.append(
+            Line2D([], [], color="0.70", label="Fixed 25 pN·nm reference (faint)")
+        )
     figure = plt.figure(figsize=(13.4, 7.3), layout="constrained")
     grid = figure.add_gridspec(3, 3, height_ratios=(0.29, 1, 1))
     header = figure.add_subplot(grid[0, :])
@@ -706,16 +735,16 @@ def plot_hook_length_sensitivity(experimental, model, output):
     header.text(
         0.5,
         0.82,
-        "Hook-length sensitivity · published EI held fixed",
+        title,
         ha="center",
         va="center",
         fontsize=15,
     )
     header.legend(
-        handles=response_legend_handles(),
+        handles=legend,
         loc="center",
         bbox_to_anchor=(0.5, 0.25),
-        ncols=5,
+        ncols=len(legend),
         frameon=False,
         fontsize=9,
     )
@@ -742,7 +771,11 @@ def plot_hook_length_sensitivity(experimental, model, output):
                 length / reference_nm if exp_field == "ratio" else reference_nm / length
             )
             plot_measured_response(ax, experimental, exp_field, scale)
-            plot_model_response(ax, model, model_field)
+            if drive_scaled is None:
+                plot_model_response(ax, model, model_field)
+            else:
+                plot_model_response(ax, model, model_field, alpha=0.32)
+                plot_model_response(ax, drive_scaled, model_field)
         if i == 0:
             ticks = [50, 100, 300, 1000, 3000, 10000, 30000, 100000]
             row_axis.set_yticks(ticks, [f"{tick:,}" for tick in ticks])
@@ -754,7 +787,7 @@ def plot_hook_length_sensitivity(experimental, model, output):
     torque_ticks = [1, 10, 100, 300, 1000, 3000]
     first_axis.set_xticks(torque_ticks, [f"{tick:,}" for tick in torque_ticks])
     first_axis.set_xlim(1, 3500)
-    figure.savefig(output / "hook_length_sensitivity.png", dpi=160)
+    figure.savefig(output / filename, dpi=160)
     plt.close(figure)
 
 
@@ -921,6 +954,9 @@ def main():
         write_rows(args.output / name, rows)
     plot_comparison(experimental, conditions, args.output)
     plot_hook_length_sensitivity(experimental, conditions, args.output)
+    plot_hook_length_sensitivity(
+        experimental, conditions, args.output, match_reference_to_drive=True
+    )
     plot_hook_length_series(traces, lengths, args.output)
     plot_hook_response(flags, lengths, conditions, args.output)
     log = (
@@ -951,6 +987,12 @@ def main():
             "length_sensitivity_nm": list(SENSITIVITY_LENGTHS_NM),
             "length_sensitivity_scatter": "all published measurement windows",
             "model_trend_lines": "drive-ordered medians by geometry",
+            "hook_reference_torque_sensitivity": {
+                "poses": "fixed archived poses",
+                "baseline_reference_pNnm": 25,
+                "alternate_reference": "absolute drive torque",
+                "scaled_term": "hook bending only",
+            },
             "length_plot_window_s": [0, 2],
             "length_mean_window_s": [0.5, 2],
             "length_distribution_percentiles": [5, 50, 95],
