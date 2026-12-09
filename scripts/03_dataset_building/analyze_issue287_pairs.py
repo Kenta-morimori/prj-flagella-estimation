@@ -10,6 +10,7 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
+from scipy.spatial import ConvexHull
 
 from sim_swim.analysis.multi_run_campaign import load_yaml
 from sim_swim.model.builder import ModelBuilder
@@ -39,6 +40,32 @@ def per_flag_motion(phases):
             for good, values in zip(resolved, increments.T, strict=True)
         ],
     }
+
+
+def body_hull_penetration(times, positions, body_indices, flagella_indices):
+    """Diagnose flagellar bead centers inside the body bead-center hull."""
+    deepest_um = np.zeros((len(times), len(flagella_indices)))
+    for frame, pose in enumerate(positions * 1e6):
+        equations = ConvexHull(pose[body_indices]).equations
+        for flag, indices in enumerate(flagella_indices):
+            bead_points = pose[indices]
+            signed = bead_points @ equations[:, :3].T + equations[:, 3]
+            deepest_um[frame, flag] = max(0.0, -float(np.min(np.max(signed, axis=1))))
+    inside = deepest_um > 1e-9
+    rows = []
+    for flag, frame_count in enumerate(inside.sum(axis=0)):
+        time_index = int(np.argmax(deepest_um[:, flag]))
+        rows.append(
+            {
+                "flag_id": flag,
+                "inside_frames": int(frame_count),
+                "max_depth_um": float(deepest_um[time_index, flag])
+                if frame_count
+                else 0.0,
+                "max_depth_t_s": float(times[time_index]) if frame_count else None,
+            }
+        )
+    return rows
 
 
 def main():
@@ -162,6 +189,9 @@ def main():
                 "time_end_s": float(times[-1]),
                 "whole_chain_motion": per_flag_motion(whole_turns),
                 "distal_motion": per_flag_motion(distal_turns),
+                "body_hull_penetration": body_hull_penetration(
+                    times, positions, model.body_indices, model.flagella_indices
+                ),
                 "pairs": pairs,
             }
         )
@@ -169,6 +199,7 @@ def main():
         "analysis_window_start_s": args.start_s,
         "geometry": "rearward of the rearmost body bead, distal chain starting at bead index 3, pair RMS width <= 0.286543 um, no orientation angle threshold",
         "reference_overlap_um": limits.min_overlap_um,
+        "body_hull": "convex hull of body bead centers, positive interior depth above 1e-9 um",
         "phase_resolution": "saved intervals, 100 us nominal; sub-sample changes unobservable",
         "previous_analysis_module_sha256": {
             name: hashlib.sha256(

@@ -51,3 +51,5 @@ cs10予約65は6条件すべて10,000ステップまで完走。有限性と形�
 予約66のaggregateをローカルへ同期し、`conf/phase2_multi_run/2010_diffusive_hex_flagella_count_2s_issue287.yaml` を指定して既存evaluatorを実行する。各本数のリプレイには同じcampaign envelopeと固定視点を使用し、401フレームの3D・2D動画を生成する。
 
 `scripts/03_dataset_building/analyze_issue287_hook_torque.py` に同期済みcampaign、評価summary、#275の2秒参照campaign、#285の実測窓CSVを渡す。集計の主窓は0.5〜2秒。旧3本の同一窓と、立ち上がり0〜40 msの結果も出力する。後方共有長とペア回転には `scripts/03_dataset_building/analyze_issue287_pairs.py --start-s 0.5` を使用する。#275のペア解析モジュールを再利用し、入力SHA-256を保存する。#275の既存2秒軌跡で、F1–F2が後方長1.25 µmを保って各1周する判定を再現した。
+
+同じ保存座標で、べん毛ビーズ中心の菌体ビーズ中心凸包への進入も記録する。診断には全べん毛の保存姿勢を使い、べん毛別の進入フレーム数・最大深さ・時刻を出力する。#275参照の0.5〜2秒で、既存の後方共有長の判定と同時に実行できることを確認した。
