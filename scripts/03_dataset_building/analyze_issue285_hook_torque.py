@@ -33,6 +33,14 @@ TARGETS = (25, 50, 100, 200, 300)
 GEOMETRIES = ("nonhex", "hex")
 MODEL_STYLES = {"nonhex": ("#9a4131", "^"), "hex": ("#254d85", "v")}
 LOAD_STYLES = {250: ("#1e796e", "o"), 500: ("#a76411", "s"), 1000: ("#735299", "P")}
+LENGTH_PLOTS = {
+    "attach_to_first": (
+        "Attachment bond length",
+        "hook_attachment_length_timeseries.png",
+    ),
+    "two_bond_path": ("Two-bond path length", "hook_two_bond_length_timeseries.png"),
+}
+FLAG_COLORS = ("#136582", "#a74b2c", "#6b478b")
 OUTPUTS = (
     "experiment_windows.csv",
     "experiment_by_load.csv",
@@ -42,6 +50,7 @@ OUTPUTS = (
     "hook_length_summary.csv",
     "comparison.png",
     "hook_law_and_angles.png",
+    *(filename for _, filename in LENGTH_PLOTS.values()),
     "run.log",
 )
 
@@ -184,44 +193,44 @@ def response_summary(theta, coefficient, torque):
     }
 
 
-def summarize_hook_lengths(
-    poses, triplets, key, hook_reference_nm, flag_bond_reference_nm
-):
+def hook_lengths(poses, triplets):
     points = poses[:, triplets] * 1000  # archive coordinates are in µm
     first_bond = np.linalg.norm(points[:, :, 1] - points[:, :, 0], axis=-1)
     second_bond = np.linalg.norm(points[:, :, 2] - points[:, :, 1], axis=-1)
+    return {"attach_to_first": first_bond, "two_bond_path": first_bond + second_bond}
+
+
+def summarize_hook_lengths(lengths, key, references, start):
     rows = []
-    for quantity, values, reference_nm in (
-        ("attach_to_first", first_bond, hook_reference_nm),
-        (
-            "two_bond_path",
-            first_bond + second_bond,
-            hook_reference_nm + flag_bond_reference_nm,
-        ),
-    ):
-        percentiles = np.quantile(values, [0, 0.05, 0.25, 0.50, 0.75, 0.95, 1])
-        rows.append(
-            {
-                **key,
-                "quantity": quantity,
-                "reference_nm": reference_nm,
-                "poses": values.size,
-                **dict(
-                    zip(
-                        (
-                            "min_nm",
-                            "p05_nm",
-                            "p25_nm",
-                            "p50_nm",
-                            "p75_nm",
-                            "p95_nm",
-                            "max_nm",
-                        ),
-                        percentiles,
-                    )
-                ),
-            }
-        )
+    for quantity, series in lengths.items():
+        window = series[start]
+        for flag_id, values in [("all", window), *enumerate(window.T)]:
+            percentiles = np.quantile(values, [0, 0.05, 0.25, 0.50, 0.75, 0.95, 1])
+            rows.append(
+                {
+                    **key,
+                    "quantity": quantity,
+                    "flag_id": flag_id,
+                    "reference_nm": references[quantity],
+                    "poses": values.size,
+                    "mean_nm": values.mean(),
+                    **dict(
+                        zip(
+                            (
+                                "min_nm",
+                                "p05_nm",
+                                "p25_nm",
+                                "p50_nm",
+                                "p75_nm",
+                                "p95_nm",
+                                "max_nm",
+                            ),
+                            percentiles,
+                            strict=True,
+                        )
+                    ),
+                }
+            )
     return rows
 
 
@@ -357,9 +366,12 @@ def archived_condition(row, archive_root, config_repo):
         rtol=0,
         atol=1e-9,
     )
-    lengths = summarize_hook_lengths(
-        poses[start], triplets, key, hook_reference_nm, flag_bond_reference_nm
-    )
+    length_series = hook_lengths(poses, triplets)
+    references = {
+        "attach_to_first": hook_reference_nm,
+        "two_bond_path": hook_reference_nm + flag_bond_reference_nm,
+    }
+    lengths = summarize_hook_lengths(length_series, key, references, start)
     torque = cfg.motor_torque_Nm / PN_NM
     coefficient = coefficient_nm / PN_NM
     flags = [
@@ -420,184 +432,198 @@ def archived_condition(row, archive_root, config_repo):
         raise ValueError(
             f"Archive condition compact QC step count mismatch for {condition}"
         )
-    return result, flags, lengths, provenance
+    return result, flags, lengths, (times, length_series), provenance
 
 
-def plot_length_distributions(figure, area, lengths):
-    layout = area.subgridspec(3, 1, height_ratios=(1, 1, 0.34), hspace=0.1)
-    path_axis = figure.add_subplot(layout[0])
-    hook_axis = figure.add_subplot(layout[1], sharex=path_axis)
-    nord_axis = figure.add_subplot(layout[2], sharex=path_axis)
-
-    path_axis.set_title("D  Hook-region length distributions", loc="left")
-    for ax, quantity, label in (
-        (path_axis, "two_bond_path", "Two-bond path"),
-        (hook_axis, "attach_to_first", "Attachment bond"),
-    ):
-        subset = [row for row in lengths if row["quantity"] == quantity]
-        references = {round(row["reference_nm"], 6) for row in subset}
-        if len(references) != 1:
-            raise ValueError(f"Expected a common reference length for {quantity}")
-        reference_nm = references.pop()
-        ax.axhline(reference_nm, ls="--", color="0.28", lw=0.85)
-        for geometry, offset in zip(GEOMETRIES, (-0.14, 0.14), strict=True):
-            selected = sorted(
-                (row for row in subset if row["geometry"] == geometry),
-                key=lambda row: row["multiplier"],
-            )
-            stats = [
-                {
-                    "whislo": row["p05_nm"],
-                    "q1": row["p25_nm"],
-                    "med": row["p50_nm"],
-                    "q3": row["p75_nm"],
-                    "whishi": row["p95_nm"],
-                }
-                for row in selected
-            ]
-            ax.bxp(
-                stats,
-                positions=np.arange(len(selected)) + offset,
-                widths=0.20,
-                manage_ticks=False,
-                showfliers=False,
-                patch_artist=True,
-                boxprops={"facecolor": MODEL_STYLES[geometry][0], "alpha": 0.72},
-                medianprops={"color": "white", "lw": 1.25},
-                whiskerprops={"color": "0.25"},
-                capprops={"color": "0.25"},
-            )
-        lower = min(row["p05_nm"] for row in subset)
-        upper = max(row["p95_nm"] for row in subset)
-        span = upper - lower
-        ax.set_ylim(lower - 0.11 * span, upper + 0.19 * span)
-        ax.text(
-            0.015,
-            0.97,
-            f"{label} · model reference {reference_nm:g} nm",
-            transform=ax.transAxes,
-            va="top",
-            fontsize=8.5,
+def plot_hook_length_series(traces, summaries, output):
+    for quantity, (title, filename) in LENGTH_PLOTS.items():
+        figure, axes = plt.subplots(
+            len(TARGETS),
+            len(GEOMETRIES),
+            sharex=True,
+            sharey=True,
+            figsize=(11.2, 11),
+            layout="constrained",
         )
-        ax.set_ylabel("Length (nm)")
-        ax.tick_params(axis="x", labelbottom=False, bottom=False)
-        ax.grid(axis="y", alpha=0.15)
-        ax.set_axisbelow(True)
+        figure.suptitle(
+            f"{title} · 4 µs archived simulations\n"
+            "F0–F2 = individual flagella · labels give mean length over 0.5–2 s",
+            fontsize=14,
+        )
+        figure.supxlabel("Time (s)")
+        figure.supylabel("Length (nm)")
+        by_flag = {
+            (row["condition"], row["flag_id"]): row
+            for row in summaries
+            if row["quantity"] == quantity and row["flag_id"] != "all"
+        }
+        for i, torque in enumerate(TARGETS):
+            for j, geometry in enumerate(GEOMETRIES):
+                ax = axes[i, j]
+                condition, times, series = traces[torque, geometry]
+                ax.set_title(
+                    f"{torque} pN·nm per motor · {geometry}", loc="left", fontsize=10
+                )
+                ax.axvline(0.5, lw=0.7, color="0.6", ls=":", zorder=1)
+                reference = by_flag[condition, 0]["reference_nm"]
+                for flag_id, (values, color) in enumerate(
+                    zip(series[quantity].T, FLAG_COLORS, strict=True)
+                ):
+                    mean = by_flag[condition, flag_id]["mean_nm"]
+                    ax.plot(
+                        times,
+                        values,
+                        color=color,
+                        lw=0.65,
+                        alpha=0.85,
+                        label=f"F{flag_id}  {mean:.1f}",
+                    )
+                ax.axhline(
+                    reference,
+                    lw=0.9,
+                    color="0.22",
+                    ls="--",
+                    label=f"Ref.  {reference:g}",
+                )
+                ax.legend(
+                    loc="upper right",
+                    ncols=4,
+                    fontsize=8,
+                    framealpha=0.9,
+                    handlelength=1.4,
+                    columnspacing=0.9,
+                )
+                ax.grid(axis="y", alpha=0.16)
+                ax.set_axisbelow(True)
+        axes[-1, 0].set_xlim(0, 2.0)
+        axes[-1, 0].set_xticks([0, 0.5, 1, 1.5, 2])
+        figure.savefig(output / filename, dpi=160)
+        plt.close(figure)
 
-    reference_nm = NORD_HOOK_M * 1e9
-    nord_axis.axhline(reference_nm, color="#287044", lw=0.9, ls=":")
-    nord_axis.text(
-        0.015,
-        0.83,
-        f"Nord et al. · {reference_nm:g} nm anatomical reference",
-        transform=nord_axis.transAxes,
-        va="top",
-        fontsize=8.5,
-        color="#245d36",
-    )
-    nord_axis.set_yticks([round(reference_nm)])
-    nord_axis.set_ylim(reference_nm - 8, reference_nm + 18)
-    nord_axis.set_xticks(range(len(MULTIPLIERS)), [f"{m}×" for m in MULTIPLIERS])
-    nord_axis.set_xlim(-0.52, len(MULTIPLIERS) - 0.48)
-    nord_axis.set_xlabel("Drive multiplier")
 
-
-def plot_comparison(nearby, model, lengths, output):
-    figure = plt.figure(figsize=(12.4, 9), layout="constrained")
-    grid = figure.add_gridspec(3, 2, height_ratios=(0.23, 1, 1.45))
+def plot_comparison(nearby, model, output):
+    figure = plt.figure(figsize=(12.6, 7.8), layout="constrained")
+    grid = figure.add_gridspec(3, 2, height_ratios=(0.25, 1, 1))
     header = figure.add_subplot(grid[0, :])
     header.set_axis_off()
     header.text(
         0.5,
-        0.87,
+        0.84,
         "4 µs simulation and matched bead-assay data",
         ha="center",
         va="center",
         fontsize=16,
     )
-    axes = (
-        figure.add_subplot(grid[1, 0]),
-        figure.add_subplot(grid[1, 1]),
-        figure.add_subplot(grid[2, 0]),
+    parity = figure.add_subplot(grid[1:, 0])
+    stiffness = figure.add_subplot(grid[1, 1])
+    ratio = figure.add_subplot(grid[2, 1], sharex=stiffness)
+    torque_unit = "(pN·nm per motor)"
+    torque_ticks = [0, 50, 100, 150, 200, 250, 300]
+    parity.set_title("A  Matched torque values", loc="left")
+    parity.set_xlabel(f"Model drive torque {torque_unit}")
+    parity.set_ylabel(f"Measured torque {torque_unit}")
+    parity.set_aspect("equal", adjustable="box")
+    parity.set_xlim(0, 340)
+    parity.set_ylim(0, 340)
+    parity.set_xticks(torque_ticks)
+    parity.set_yticks(torque_ticks)
+    parity.grid(alpha=0.2)
+    parity.set_axisbelow(True)
+    line = np.array([0, 340])
+    parity.fill_between(line, 0.9 * line, 1.1 * line, color="0.92", zorder=0)
+    parity.plot(line, line, ls="--", color="0.34", lw=1, zorder=1)
+    parity.text(
+        0.045,
+        0.94,
+        "1:1 line · shaded band: ±10% matching window",
+        transform=parity.transAxes,
+        fontsize=9,
+        va="top",
     )
+
     panels = (
-        ("A  Drive torque", "Motor torque (pN·nm per motor)", "torque_pNnm", None),
         (
+            stiffness,
             "B  Bending angular stiffness",
             "Stiffness (pN·nm/rad)",
             "K_pNnm_per_rad",
             "positive_K_pNnm_per_rad",
         ),
         (
+            ratio,
             "C  Torque / angular stiffness",
-            "Torque / angular stiffness",
+            "Torque / angular stiffness (rad)",
             "ratio",
             "active_positive_ratio",
         ),
     )
-    motor_offsets = dict(zip(LOAD_STYLES, (-0.32, -0.13, 0.06), strict=True))
-    model_offsets = dict(zip(GEOMETRIES, (0.22, 0.37), strict=True))
-    for ax, (title, ylabel, exp_field, model_field) in zip(axes, panels, strict=True):
+    matched = [row for row in nearby if row["motors"]]
+    annotation_offsets = {
+        (100, 250): (-14, 6),
+        (100, 500): (14, 10),
+        (200, 250): (-13, 7),
+        (200, 1000): (17, 2),
+        (300, 250): (-19, -13),
+        (300, 500): (0, 6),
+        (300, 1000): (21, -6),
+    }
+    for row in matched:
+        field = "motor_torque_pNnm"
+        torque = row["target_pNnm"]
+        radius = row["bead_radius_nm"]
+        center = row[f"{field}_p50"]
+        color, marker = LOAD_STYLES[radius]
+        parity.errorbar(
+            torque,
+            center,
+            yerr=[[center - row[f"{field}_min"]], [row[f"{field}_max"] - center]],
+            color=color,
+            fmt=marker,
+            mfc="none",
+            ms=6,
+            capsize=2,
+            zorder=3,
+        )
+        parity.annotate(
+            f"n={row['motors']}",
+            (torque, center),
+            xytext=annotation_offsets.get((torque, radius), (0, 9)),
+            textcoords="offset points",
+            ha="center",
+            color=color,
+            fontsize=8,
+        )
+
+    for ax, title, ylabel, exp_field, model_field in panels:
         ax.set_title(title, loc="left")
         ax.set_ylabel(ylabel)
-        ax.set_xlabel("Drive multiplier")
-        ax.set_xticks(range(len(MULTIPLIERS)), [f"{m}×" for m in MULTIPLIERS])
-        ax.set_xlim(-0.53, len(MULTIPLIERS) - 0.45)
-        ax.grid(axis="y", alpha=0.22)
+        ax.set_xlim(0, 335)
+        ax.set_xticks(torque_ticks)
+        ax.set_yscale("log")
+        ax.grid(alpha=0.22)
         ax.set_axisbelow(True)
-        if model_field is None:
-            ax.plot(
-                np.arange(len(TARGETS)) + 0.30,
-                TARGETS,
-                ls="none",
-                marker="D",
-                color="#24272e",
-                ms=5,
+        for row in model:
+            midpoint = row[f"{model_field}_p50"]
+            color, marker = MODEL_STYLES[row["geometry"]]
+            ax.errorbar(
+                row["torque_pNnm"],
+                midpoint,
+                yerr=[
+                    [midpoint - row[f"{model_field}_p05"]],
+                    [row[f"{model_field}_p95"] - midpoint],
+                ],
+                color=color,
+                fmt=marker,
+                mfc="none",
+                ms=6.5,
+                capsize=2,
             )
-            ax.set_ylim(0, 363)
-        else:
-            ax.set_yscale("log")
-            if exp_field == "K_pNnm_per_rad":
-                ax.set_yticks(
-                    [500, 1000, 2000, 5000], ["500", "1,000", "2,000", "5,000"]
-                )
-                ax.set_ylim(360, 9000)
-            else:
-                ax.set_yticks(
-                    [0.01, 0.02, 0.05, 0.1, 0.2, 0.5],
-                    ["0.01", "0.02", "0.05", "0.1", "0.2", "0.5"],
-                )
-                ax.set_ylim(0.0075, 0.8)
-            ax.minorticks_off()
-            for row in model:
-                x = (
-                    MULTIPLIERS.index(row["multiplier"])
-                    + model_offsets[row["geometry"]]
-                )
-                midpoint = row[f"{model_field}_p50"]
-                style = MODEL_STYLES[row["geometry"]]
-                ax.errorbar(
-                    x,
-                    midpoint,
-                    yerr=[
-                        [midpoint - row[f"{model_field}_p05"]],
-                        [row[f"{model_field}_p95"] - midpoint],
-                    ],
-                    color=style[0],
-                    fmt=style[1],
-                    ms=5,
-                    capsize=2,
-                )
-        for row in nearby:
-            if not row["motors"]:
-                continue
-            radius = row["bead_radius_nm"]
-            x = TARGETS.index(row["target_pNnm"]) + motor_offsets[radius]
+        for row in matched:
             field = f"motor_{exp_field}"
             midpoint = row[f"{field}_p50"]
-            color, marker = LOAD_STYLES[radius]
+            color, marker = LOAD_STYLES[row["bead_radius_nm"]]
             ax.errorbar(
-                x,
+                row["motor_torque_pNnm_p50"],
                 midpoint,
                 yerr=[
                     [midpoint - row[f"{field}_min"]],
@@ -609,25 +635,28 @@ def plot_comparison(nearby, model, lengths, output):
                 ms=5,
                 capsize=2,
             )
-            if model_field is None:
-                ax.annotate(
-                    f"n={row['motors']}",
-                    (x, row[f"{field}_max"]),
-                    xytext={250: (-3, 6), 500: (3, 15), 1000: (0, 6)}[radius],
-                    textcoords="offset points",
-                    ha="center",
-                    color=color,
-                    fontsize=7.5,
-                )
-
-    plot_length_distributions(figure, grid[2, 1], lengths)
-    legend = [
-        Line2D([], [], marker="D", ls="none", color="#24272e", label="Model drive in A")
-    ]
-    legend.extend(
-        Line2D([], [], marker=marker, ls="none", color=color, label=f"Model {geometry}")
-        for geometry, (color, marker) in MODEL_STYLES.items()
+        ax.minorticks_off()
+    stiffness.set_yticks([500, 1000, 2000, 5000], ["500", "1,000", "2,000", "5,000"])
+    stiffness.set_ylim(350, 9000)
+    stiffness.tick_params(labelbottom=False)
+    ratio.set_yticks(
+        [0.01, 0.02, 0.05, 0.1, 0.2, 0.5], ["0.01", "0.02", "0.05", "0.1", "0.2", "0.5"]
     )
+    ratio.set_ylim(0.0075, 0.8)
+    ratio.set_xlabel(f"Torque {torque_unit}")
+
+    legend = [
+        Line2D(
+            [],
+            [],
+            marker=marker,
+            ls="none",
+            color=color,
+            mfc="none",
+            label=f"Model {geometry}",
+        )
+        for geometry, (color, marker) in MODEL_STYLES.items()
+    ]
     legend.extend(
         Line2D(
             [],
@@ -643,8 +672,8 @@ def plot_comparison(nearby, model, lengths, output):
     header.legend(
         handles=legend,
         loc="center",
-        bbox_to_anchor=(0.5, 0.28),
-        ncols=6,
+        bbox_to_anchor=(0.5, 0.23),
+        ncols=5,
         frameon=False,
         fontsize=9,
     )
@@ -737,9 +766,11 @@ def main():
                 }
             )
 
-    conditions, flags, lengths, provenance = [], [], [], {}
+    conditions, flags, lengths, traces, provenance = [], [], [], {}, {}
     for row in source_conditions:
-        result, by_flag, by_length, inputs = archived_condition(row, root, config_repo)
+        result, by_flag, by_length, series, inputs = archived_condition(
+            row, root, config_repo
+        )
         anchor = next(
             sample
             for sample in nearby
@@ -753,6 +784,10 @@ def main():
         result["conditional_ratio_fold_250nm"] = (
             result["active_positive_ratio_p50"] / anchor["motor_ratio_p50"]
         )
+        traces[anchor["target_pNnm"], result["geometry"]] = (
+            result["condition"],
+            *series,
+        )
         conditions.append(result)
         flags.extend(by_flag)
         lengths.extend(by_length)
@@ -764,7 +799,8 @@ def main():
         strict=True,
     ):
         write_rows(args.output / name, rows)
-    plot_comparison(nearby, conditions, lengths, args.output)
+    plot_comparison(nearby, conditions, args.output)
+    plot_hook_length_series(traces, lengths, args.output)
     plot_hook_response(flags, args.output)
     log = (
         f"Verified Nord archive and cross-checked Fig. 5b/5c: {len(experimental)} windows\n"
@@ -788,7 +824,8 @@ def main():
             "late_start_s": 1.0,
             "hook_length_exp_m": NORD_HOOK_M,
             "torque_neighborhood_fraction": 0.1,
-            "length_whisker_percentiles": [5, 95],
+            "length_plot_window_s": [0, 2],
+            "length_mean_window_s": [0.5, 2],
         },
         "output_sha256": {name: digest(args.output / name) for name in OUTPUTS},
     }

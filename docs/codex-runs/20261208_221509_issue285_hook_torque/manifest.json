@@ -7,7 +7,7 @@
       "fig5c.txt"
     ]
   },
-  "script_sha256": "6af473d3064e506f1e731915f75919c5cb031bc036d4bc3486be1d2d07ac3aad",
+  "script_sha256": "d365a6c945dbc553150c6589dbe3b280d6aa52ace3b2853149bd2e819c92f1ea",
   "index": {
     "path": "outputs/00_issue275_torque_dt/condition_comparison.csv",
     "sha256": "13a2f595bc159170eba52d15713e2ca7f93779258b060bb337a03358d617f2d6"
@@ -876,9 +876,13 @@
     "late_start_s": 1.0,
     "hook_length_exp_m": 6e-08,
     "torque_neighborhood_fraction": 0.1,
-    "length_whisker_percentiles": [
-      5,
-      95
+    "length_plot_window_s": [
+      0,
+      2
+    ],
+    "length_mean_window_s": [
+      0.5,
+      2
     ]
   },
   "output_sha256": {
@@ -887,9 +891,11 @@
     "experiment_near_drive.csv": "ce20e51e7672a07be6a67e9f67337d329fd1b630c664e23045106f8d995ba89b",
     "condition_verdicts.csv": "1563d58baae94ff6fee92959dfc6963c4d087bcd39ab6e731813c1dbb7821ab0",
     "flagellum_response.csv": "204dafd8b87692367bf4f233e9eedf28f889f2ec627bd816c632f5befa3b6c8f",
-    "hook_length_summary.csv": "f2af56a427aea80cae455413eded5c200457b0f011943955f49d2f71bfbc4309",
-    "comparison.png": "beec5f65501a4db4324ce2ca96155401c5927a5ea0abc5d49f5331e94411e8cf",
+    "hook_length_summary.csv": "b20b12ac1d0c22a4f81353b1951564d1c69e59efa7830b1ddb3b849cc42b0234",
+    "comparison.png": "b71a533ae1bd1212a26988989a22f71958a7f0d56a2e7a4f03c304e525b87fe3",
     "hook_law_and_angles.png": "6cf1697031df684b01fd536731f5c5e94b714c9cee39d94477702124dae31373",
-    "run.log": "170aae95cee9d6385bad1dbcf16401a365b43e4cd6463e3ca52e7d9ce4d6558e"
+    "hook_attachment_length_timeseries.png": "ce2a94cfef0e379c1f213d710f76e5c7ab3fc2a43744eab6e8e48ff287f409d3",
+    "hook_two_bond_length_timeseries.png": "a3b54c5b68ea3864e7bcafe75873cffcfac94b9a99bc17579218377939dd102e",
+    "run.log": "bd143ad696b0c40c62a97f77c8913099f66ee22c288d5a348b927647487bf96e"
   }
 }
