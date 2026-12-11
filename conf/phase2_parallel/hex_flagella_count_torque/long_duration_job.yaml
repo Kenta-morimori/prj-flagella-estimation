@@ -1,0 +1,33 @@
+schema_version: 1
+job_id: issue287_diffusive_hex_flagella_count_torque_2s
+configs:
+  - conf/phase2_multi_run/2010_diffusive_hex_flagella_count_torque_2s_issue287.yaml
+conditions:
+  - nf06__slots012345__t300
+  - nf06__slots012345__t100
+  - nf06__slots012345__t050
+  - nf06__slots012345__t025
+  - nf05__slots01234__t300
+  - nf05__slots01234__t100
+  - nf05__slots01234__t050
+  - nf05__slots01234__t025
+  - nf04__slots0134__t300
+  - nf04__slots0134__t100
+  - nf04__slots0134__t050
+  - nf04__slots0134__t025
+  - nf03__slots024__t300
+  - nf03__slots024__t100
+  - nf03__slots024__t050
+  - nf03__slots024__t025
+  - nf02__slots03__t300
+  - nf02__slots03__t100
+  - nf02__slots03__t050
+  - nf02__slots03__t025
+  - nf01__slots0__t300
+  - nf01__slots0__t100
+  - nf01__slots0__t050
+  - nf01__slots0__t025
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified
