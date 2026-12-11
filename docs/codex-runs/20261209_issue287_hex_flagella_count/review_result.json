@@ -1,36 +1,34 @@
 {
   "status": "PASS",
-  "summary": "40 ms予備検証の6条件について、完走、アーカイブ照合、固定視点リプレイ、フック再解析を確認した。本報告の2秒結果は別途回収する。",
+  "summary": "cs10予約66の2秒検証6条件について、完走、83ファイルのSHA-256、共通QC、固定視点の動画12本、比較解析、Markdownと全7ページA4縦PDFを照合した。",
   "blocking_issues": [],
   "non_blocking_issues": [
-    "40 msでは有限性と形状は6/6で基準内。モータートルク収支残差は全条件で0.02を超え、共通QCは0/6 PASS。",
-    "本報告用の2秒版はcs10予約66で実行中。"
+    "200 pN·nm/本で6条件が完走した。トルク収支残差は全条件で閾値0.02を超え、共通QCは0/6 PASS。",
+    "形状QCは1本のみPASS。ペア回転の結果は共通QC基準外の軌跡の診断として扱う。"
   ],
   "tests_reviewed": [
-    "51 passed: tests/test_phase2_parallel_job.py tests/test_cs10_qualification.py tests/test_issue275_torque_ladder.py",
-    "27 passed: tests/test_issue244_torque_dt.py tests/test_issue245_long_duration.py tests/test_issue275_diffusive_campaign.py。#287の6条件を使い、比較軸に駆動トルクがない場合も200 pN·nm/本を取得できることを確認。",
-    "dry-run: geometry preflight 6条件、cs10_qualified 6 workers、各数値ライブラリ1 thread、条件別出力6件。",
-    "#275のhex 8倍・4 µs・40 msの実効設定と比較し、本数・付着点・位相seedの差を確認。",
-    "静的な初期座標から、共通phase seed 24の全条件で非付着ビーズおよび異なるべん毛間の線分の離隔を確認。",
-    "git diff --check: PASS。simulation・full pytestは未実行。",
-    "変更したPythonファイルのruff format/check: PASS。",
-    "関連6 test module、78 tests PASS。実結果6条件、同期83ファイルのSHA-256、固定視点12本×41フレームを照合。"
+    "Mac/cs10で固定コミットのdry-runを照合。6条件、6 workers、各数値ライブラリ1 thread、出力分離を確認。",
+    "対象6モジュールのpytest 78件PASS。変更に関連するPythonファイルのruff check、ruff format --check、git diff --check PASS。",
+    "2秒の条件別run summaryとmanifestを照合し、6アーカイブを含む同期83ファイルのSHA-256一致を確認。",
+    "0.5〜2秒の本数比較、フック21本の統計、実測の60・250・830 nm換算、全組合せのペア診断を照合。",
+    "固定視点の3D・2D動画各6本で401フレームを確認。全6条件の3D表示範囲は一致。",
+    "PDF全7ページをレンダリングし、A4縦、主要な数値と見出し、Markdownのローカルリンクを確認。"
   ],
   "user_review_required": false,
   "user_review_command": null,
   "user_review_outputs": [
-    "work_log.md"
+    "work_log.md",
+    "outputs/2026-12-09/191437/issue287_hex_flagella_count_2s/report.md",
+    "outputs/2026-12-09/191437/issue287_hex_flagella_count_2s/report.pdf"
   ],
   "user_review_points": [
-    "短期実行後に、形状、トルク収支、同じペアの後方共有長と回転を評価する。"
+    "局所角剛性とT/Kの近さは正剛性姿勢の統計。共通QCと同一ペアの回転は独立した出力として確認する。"
   ],
   "adr_required": false,
-  "adr_reason": "既存候補の短期診断設定で、力学実装、標準プロファイルおよびQC閾値の変更は発生しない。",
+  "adr_reason": "既存の力学実装、標準プロファイル、QC閾値を使用した追加比較である。",
   "commit_type": "complete",
-  "commit_hash": "2bce2b6d30c161bc879c13c8476874541570a8bc",
+  "commit_hash": "bbf5e87070def97f4cc0bfb9c63f5e978c7325c9",
   "push_status": "pushed",
   "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/288",
-  "next_actions": [
-    "予約66の2秒アーカイブを照合し、新規報告書にまとめる。"
-  ]
+  "next_actions": []
 }
