@@ -106,7 +106,9 @@ def campaign_commit(campaign):
     raise FileNotFoundError(f"Missing parallel job provenance for {campaign}")
 
 
-def read_condition(campaign, manifest, record, git_commit):
+def read_condition(
+    campaign, manifest, record, git_commit, *, expected_drive=DRIVE_PN_NM
+):
     cid = record["condition_id"]
     path = campaign / "conditions" / cid
     archive = path / "state_archive.npz"
@@ -148,7 +150,7 @@ def read_condition(campaign, manifest, record, git_commit):
             ref_nm,
             ref_nm + second_nm,
         ],
-        [4e-6, DRIVE_PN_NM, 25, 500, 500, DRIVE_PN_NM, DRIVE_PN_NM, 250, 830],
+        [4e-6, expected_drive, 25, 500, 500, expected_drive, expected_drive, 250, 830],
         rtol=1e-12,
         atol=0,
     )
@@ -295,10 +297,8 @@ def read_experiment(path):
     return rows
 
 
-def experiment_comparison(experiment):
-    selected = experiment[
-        np.abs(experiment["torque"] - DRIVE_PN_NM) <= DRIVE_PN_NM * 0.10
-    ]
+def experiment_comparison(experiment, *, drive=DRIVE_PN_NM):
+    selected = experiment[np.abs(experiment["torque"] - drive) <= drive * 0.10]
     out = []
     for length in LENGTHS_NM:
         for bead in BEAD_COLORS:
@@ -373,7 +373,7 @@ def plot_hook_distributions(rows, path):
     plt.close(fig)
 
 
-def plot_hook_timeseries(conditions, path):
+def plot_hook_timeseries(conditions, path, *, annotate_means=False):
     is_long = conditions[0]["times"][-1] > 1
     scale = 1 if is_long else 1000
     fig, axes = plt.subplots(
@@ -396,6 +396,27 @@ def plot_hook_timeseries(conditions, path):
             for flag, series in enumerate(condition["lengths"][col].T):
                 axis.plot(
                     condition["times"] * scale, series, color=FLAG_COLORS[flag], lw=0.8
+                )
+            if annotate_means:
+                selected = condition["times"] >= 0.5 - 1e-9
+                means = condition["lengths"][col][selected].mean(axis=0)
+                label_text = "  ".join(
+                    f"F{i} {value:.1f}" for i, value in enumerate(means)
+                )
+                axis.text(
+                    0.01,
+                    0.98,
+                    label_text,
+                    transform=axis.transAxes,
+                    va="top",
+                    fontsize=6.4,
+                    color="#223046",
+                    bbox={
+                        "facecolor": "white",
+                        "edgecolor": "none",
+                        "alpha": 0.78,
+                        "pad": 1.5,
+                    },
                 )
             axis.grid(alpha=0.16)
             if col == 0:
