@@ -149,6 +149,8 @@ def plot_model(axis, model, key):
                     zorder=3,
                 )
     axis.set(xscale="log", yscale="log")
+    torque_ticks = (1, 10, *DRIVES, 1000)
+    axis.set_xticks(torque_ticks, [str(t) for t in torque_ticks])
     axis.grid(which="major", alpha=0.18)
 
 
@@ -191,6 +193,17 @@ def plot_torque_distribution(ax, experiment):
         ax.fill_betweenx(10**centers, i - width, i + width, color=color, alpha=0.56)
     for t in DRIVES:
         ax.axhline(t, color="#263141", ls="--", lw=0.6, alpha=0.6)
+        ax.text(
+            0.992,
+            t,
+            str(t),
+            transform=ax.get_yaxis_transform(),
+            ha="right",
+            va="center",
+            fontsize=7,
+            color="#263141",
+            bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.8},
+        )
     ax.set(yscale="log", ylabel="Torque (pN·nm)", xlabel="Bead radius (nm)")
     ax.set_xticks(range(1, 4), list(BEAD_COLORS))
     ax.set_xlim(0.5, 3.5)
@@ -234,6 +247,7 @@ def plot_fig6(experiment, model, path):
                 ax.set_ylabel(label)
             if j == 1:
                 ax.set_xlabel("Torque (pN·nm per motor)")
+                plt.setp(ax.get_xticklabels(), rotation=35, ha="right")
     figure_legend(fig)
     fig.savefig(path, dpi=180)
     plt.close(fig)
@@ -338,7 +352,8 @@ def original_seed_comparison(source, model):
 
 def high_drive_motion(reused, primary, cases):
     if (
-        reused["previous_analysis_module_sha256"] != primary["previous_analysis_module_sha256"]
+        reused["previous_analysis_module_sha256"]
+        != primary["previous_analysis_module_sha256"]
         or reused["geometry"] != primary["geometry"]
         or reused["reference_overlap_um"] != 1.25
         or primary["reference_overlap_um"] != 1.25
@@ -348,19 +363,26 @@ def high_drive_motion(reused, primary, cases):
         expected = {cases[(nf, drive)][0]["condition_id"]: nf for nf in range(1, 7)}
         observed = {row["condition_id"]: row for row in source["conditions"]}
         if set(observed) != set(expected) or source["analysis_window_start_s"] != 0.5:
-            raise ValueError(f"High-drive motion has incorrect coverage at {drive} pN·nm")
+            raise ValueError(
+                f"High-drive motion has incorrect coverage at {drive} pN·nm"
+            )
         for condition, nf in expected.items():
             row = observed[condition]
             if row["n_flagella"] != nf or len(row["pairs"]) != nf * (nf - 1) // 2:
-                raise ValueError(f"High-drive motion has an incorrect count: {condition}")
+                raise ValueError(
+                    f"High-drive motion has an incorrect count: {condition}"
+                )
             if not (
                 abs(row["time_start_s"] - 0.5) < 1e-8
                 and abs(row["time_end_s"] - 2.0) < 1e-8
             ):
-                raise ValueError(f"High-drive motion has an insufficient window: {condition}")
+                raise ValueError(
+                    f"High-drive motion has an insufficient window: {condition}"
+                )
             turns = row["distal_motion"]["net_turns"]
             lengths = [
-                pair["max_rear_shared_um"] for pair in row["pairs"]
+                pair["max_rear_shared_um"]
+                for pair in row["pairs"]
                 if pair["max_rear_shared_um"] is not None
             ]
             yield {
@@ -385,7 +407,8 @@ def measurement_folds(model, measurements):
             continue
         experimental = m["T_over_K_rad_median"]
         model_values = [
-            row["active_positive_ratio_rad_p50"] for row in model
+            row["active_positive_ratio_rad_p50"]
+            for row in model
             if row["drive_pNnm_per_motor"] == drive
             and row["active_positive_ratio_rad_p50"] is not None
         ]
@@ -395,8 +418,59 @@ def measurement_folds(model, measurements):
             m["n_motor_records"],
             f"{experimental:.4f}" if experimental is not None else "—",
             f"{min(model_values) / experimental:.2f}–{max(model_values) / experimental:.2f}"
-            if model_values and experimental else "—",
+            if model_values and experimental
+            else "—",
         )
+
+
+def findings(model, rotation_rows):
+    series = {
+        nf: sorted(
+            (row for row in model if row["nf"] == nf),
+            key=lambda row: row["drive_pNnm_per_motor"],
+        )
+        for nf in range(1, 7)
+    }
+    increasing = 0
+    for rows in series.values():
+        ratios = [row["active_positive_ratio_rad_p50"] for row in rows]
+        if all(ratio is not None for ratio in ratios) and np.all(np.diff(ratios) > 0):
+            increasing += 1
+    slopes = [float(slope) for _, _, slope in torque_dependence(model) if slope != "—"]
+    slope_range = f"{min(slopes):.3f}〜{max(slopes):.3f}" if slopes else "算出なし"
+    gaps = {nf: [] for nf in series}
+    for nf, rows in series.items():
+        for row, ref in zip(rows, series[3], strict=True):
+            ratio = row["active_positive_ratio_rad_p50"]
+            reference = ref["active_positive_ratio_rad_p50"]
+            if ratio is not None and reference is not None:
+                gaps[nf].append(100 * abs(ratio / reference - 1))
+    single_gap = max(gaps[1], default=None)
+    multiple_gap = max((gap for nf in range(2, 7) for gap in gaps[nf]), default=None)
+    gap_summary = (
+        f"同じ駆動での3本との差は、2〜6本で最大{multiple_gap:.2f}%、1本で最大{single_gap:.1f}%。"
+        if single_gap is not None and multiple_gap is not None
+        else ""
+    )
+    high_drive_counts = []
+    for drive in (200, 300):
+        qualifying = [
+            row["nf"]
+            for row in rotation_rows
+            if row["drive_pNnm_per_motor"] == drive and row["qualifying_pair_count"]
+        ]
+        counts = "、".join(map(str, qualifying))
+        high_drive_counts.append(
+            f"{drive} pN·nm/本で{counts}本" if counts else f"{drive} pN·nm/本で0条件"
+        )
+    return (
+        f"**フック応答。** 駆動に伴うT/K中央値の増加を、1〜6本のうち{increasing}種類の本数で確認した。"
+        f"対数軸の傾きは{slope_range}。{gap_summary}この比較では曲げ係数を500 pN·nmに固定しており、"
+        "正の局所角剛性の変化には保存姿勢の曲げ角が反映される。\n\n"
+        f"**高トルク時の運動。** 後方共有長と遠位部の各1周を両方満たすペアは、"
+        f"{'、'.join(high_drive_counts)}の条件で観察された。"
+        "各ペアの成立は診断結果として扱い、設定トルクの採用判断には下記の共通QCを用いる。"
+    )
 
 
 def build_markdown(original, out, model, qc_rows, rotation_rows, measurements):
@@ -448,16 +522,24 @@ def build_markdown(original, out, model, qc_rows, rotation_rows, measurements):
         measurement_folds(model, measurements),
     )
     high_drive = markdown_table(
-        ("駆動", "本数", "遠位部の正味回転数 F0〜F5", "最大後方共有長（µm）", "基準を満たすペア"),
+        (
+            "駆動",
+            "本数",
+            "遠位部の正味回転数 F0〜F5",
+            "最大後方共有長（µm）",
+            "基準を満たすペア",
+        ),
         (
             (
                 row["drive_pNnm_per_motor"],
                 row["nf"],
                 row["distal_net_turns"],
                 f"{row['max_rear_shared_um']:.3f}"
-                if row["max_rear_shared_um"] is not None else "—",
+                if row["max_rear_shared_um"] is not None
+                else "—",
                 f"{row['qualifying_pair_count']}/{row['pair_count']}"
-                if row["pair_count"] else "—",
+                if row["pair_count"]
+                else "—",
             )
             for row in rotation_rows
         ),
@@ -473,6 +555,10 @@ def build_markdown(original, out, model, qc_rows, rotation_rows, measurements):
 ### 検証条件
 
 hexでべん毛1〜6本を比較した。基準トルク25 pN·nm/本、位相seed 24、刻み4 µs、各2秒・50万ステップをそろえ、駆動を25・50・100・200・300 pN·nm/本とした。200の6条件は予約66を再利用し、残り24条件を新規計算した。フック応答の解析窓は0.5〜2秒。QCには全2秒を用いた。元レポートの3本（位相seed 0）は、今回の同じ位相seedでそろえた本数比較とは別の基準として参照する。 [完走条件と入力ハッシュ](torque_grid_manifest.json) · [Issue #287](https://github.com/Kenta-morimori/prj-flagella-estimation/issues/287)
+
+### 結果の要約
+
+{findings(model, rotation_rows)}
 
 ### トルク、フック曲げ角剛性、トルク／剛性
 
@@ -508,7 +594,7 @@ hexでべん毛1〜6本を比較した。基準トルク25 pN·nm/本、位相se
 
 ### 完走とQC
 
-全30条件を完走し、共通QCは{passed}/30条件が合格した。QC不合格は表に記録し、計算中の形状QCを停止条件にしていない。局所応答の比較にはQC基準外の軌跡の診断も含む。 [QCの詳細](grid_qc.csv)
+全30条件を完走し、共通QCは{passed}/30条件が合格した。QC不合格は表に記録し、計算中の形状QCを停止条件にしていない。トルク収支残差の上限は0.02。局所応答の比較にはQC基準外の軌跡の診断も含む。 [QCの詳細](grid_qc.csv)
 
 {qc_table}
 
@@ -616,7 +702,9 @@ def main():
     plot_bending_law(out / "grid_hook_law.png")
     reused_motion = args.reservation_66 / "rear_pair_rotation.json"
     rotation_rows = list(
-        high_drive_motion(read_json(reused_motion), read_json(args.high_drive_motion), cases)
+        high_drive_motion(
+            read_json(reused_motion), read_json(args.high_drive_motion), cases
+        )
     )
     write_csv(out / "grid_high_drive_motion.csv", rotation_rows)
     for source, drive in ((reused_motion, 200), (args.high_drive_motion, 300)):
