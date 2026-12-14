@@ -1,0 +1,94 @@
+kind: generic_multi_run
+metadata:
+  role: sweep
+  canonical: false
+  source_issue: https://github.com/Kenta-morimori/prj-flagella-estimation/issues/287
+  description: 'Issue #287 fixed-reference 2010 diffusive hex torque sweep, nf=1–6, 2s.'
+  model_id: 2010_diffusive_hex_flagella_count_torque_issue287
+  model_notes:
+    - Keep the #287 reference torque and mechanical settings. The completed 200 pN·nm cases are analyzed separately.
+    - Compare balanced middle-layer placements at a common phase seed with static clearance.
+    - Use the short screen and long trajectories to compare hook response and QC.
+
+development_evaluation:
+  version: 1
+  profile_id: 2010_hex_project
+  stage: long_duration
+  expected_condition_count: 24
+  axes:
+    - n_flagella
+    - motor_torque
+  qc:
+    exclude_diagnostics_from_gate:
+      - hook_angle_err_max_deg
+    required_gates: [finite, shape_body, hook_length, flag, motor]
+    max_motor_force_balance_residual_ratio: 1.0e-8
+    max_motor_torque_balance_residual_ratio: 0.02
+  accepted_source_campaigns:
+    - conf/phase2_multi_run/2010_diffusive_hex_flagella_count_torque_2s_issue287.yaml
+  replay:
+    group_by: [n_flagella, motor_torque]
+    camera_3d: fixed
+    view_range_mode: campaign-envelope
+    show_flagella_axes: true
+  long_duration:
+    duration_s: 2.0
+    reference_tau: 50
+    expected_steps: 500000
+    feature_evaluation: separate_issue
+
+base_config: conf/sim_swim_2010_hex.yaml
+base_overrides:
+  time.duration: {value: 50.0, unit: tau}
+  time.scale_policy: reference_torque
+  time.integration.dt_star: 0.0001
+  motor.reference_torque_Nm: 2.5e-20
+  motor.allow_reference_torque_mismatch: true
+  motor.force_distribution: root_torque_segment_couples
+  motor.torque_distribution_profile: diffusive
+  motor.enable_switching: false
+  brownian.enabled: false
+  potentials.spring_spring_repulsion.body_flagella_enabled: false
+  potentials.spring_spring_repulsion.flagella_flagella_enabled: true
+  flagella.placement_mode: explicit_center_layer_slots
+  flagella.initial_phase_mode: seeded
+  flagella.initial_helix_axis_from_rear_deg: 0
+  seed.attach_seed: 0
+  seed.phase_seed: 24
+  output.policy: compact
+  output.archive_interval_s: 0.0001
+  output.rotation_diagnostics: true
+  output.force_window_diagnostics: true
+  output_sampling.out_all_steps_3d: false
+  render.follow_camera_3d: false
+
+sweep:
+  axes:
+    flagella_placement:
+      keys:
+        n_flagella: flagella.n_flagella
+        attachment_slots: flagella.attachment_slots
+      short_name: slots
+      values:
+        - {n_flagella: 1, attachment_slots: [0]}
+        - {n_flagella: 2, attachment_slots: [0, 3]}
+        - {n_flagella: 3, attachment_slots: [0, 2, 4]}
+        - {n_flagella: 4, attachment_slots: [0, 1, 3, 4]}
+        - {n_flagella: 5, attachment_slots: [0, 1, 2, 3, 4]}
+        - {n_flagella: 6, attachment_slots: [0, 1, 2, 3, 4, 5]}
+      labels: [slots0, slots03, slots024, slots0134, slots01234, slots012345]
+      ids: [nf01__slots0, nf02__slots03, nf03__slots024, nf04__slots0134,
+            nf05__slots01234, nf06__slots012345]
+
+    motor_torque:
+      key: motor.torque_Nm
+      short_name: torque
+      values: [2.5e-20, 5.0e-20, 1.0e-19, 3.0e-19]
+      labels: ['25 pN·nm', '50 pN·nm', '100 pN·nm', '300 pN·nm']
+      ids: [t025, t050, t100, t300]
+
+output:
+  base_dir: outputs
+  timestamp_subdir: true
+  save_state_archive: true
+  progress_interval: 1000

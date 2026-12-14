@@ -1,0 +1,15 @@
+schema_version: 1
+job_id: issue287_diffusive_hex_flagella_count_40ms
+configs:
+  - conf/phase2_multi_run/2010_diffusive_hex_flagella_count_40ms_issue287.yaml
+conditions:
+  - nf01__slots0
+  - nf02__slots03
+  - nf03__slots024
+  - nf04__slots0134
+  - nf05__slots01234
+  - nf06__slots012345
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

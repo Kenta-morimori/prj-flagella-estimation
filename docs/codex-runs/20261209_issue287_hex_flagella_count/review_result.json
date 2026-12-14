@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "summary": "cs10予約66・68の2秒全30条件、同期400ファイル、条件別QC、フック応答と実測換算および統合報告書を照合した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "共通QCは0/30合格。全条件のモータートルク収支残差が閾値0.02を超えた。形状QCは13/30合格。",
+    "回転と部分束は、1配置・1位相seedで得たQC基準外の軌跡の診断として扱った。"
+  ],
+  "tests_reviewed": [
+    "Macとcs10のdry-runで24条件、個別出力、cs10_qualifiedの8ワーカー、各数値ライブラリ1スレッド、固定コミットを確認。",
+    "予約67の全24条件が40 msに達し、固定視点の3Dと2Dの各24条件を確認。",
+    "対象6モジュールのpytest 78件、変更2スクリプトのruff checkとruff format --check、git diff --checkがPASS。",
+    "全30条件の2秒・500,000受理ステップ、317新規と83再利用ファイルのSHA-256、べん毛105本の0.5〜2秒の統計を照合。",
+    "実測5,749窓、60・250・830 nmの換算、12条件の高トルク回転、30行のQCを照合。",
+    "元報告書の本文とAppendix Aの保持を機械照合。Fig. 5、6とAppendix B、Markdownのローカルリンク、23ページのA4縦PDFを確認。",
+    "PR #286の実測比較を取り込んだ最終候補で対象7モジュールのpytest 141件、ruff、JSON・成果物ハッシュと報告書リンク、git diff --checkを確認。",
+    "Codex review 1回の指摘2件に対応。リポジトリ内の原稿から再生成し、移動後のソースリンクと既存比較表を照合。予約68の24条件から固定3D・2Dを各6グリッド・41フレームで生成。回帰テストを含む対象142件PASS。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "work_log.md",
+    "outputs/2026-12-11/143426/issue287_torque_grid_2s/report.md",
+    "outputs/2026-12-11/143426/issue287_torque_grid_2s/report.pdf",
+    "outputs/2026-12-11/143426/issue287_torque_grid_2s/grid_qc.csv",
+    "outputs/2026-12-11/143426/issue287_torque_grid_2s/torque_grid_manifest.json"
+  ],
+  "user_review_points": [
+    "トルク／剛性の本数依存、200・300 pN·nm/本での回転と後方共有、条件別QCを確認する。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存の力学実装とQC閾値に基づく追加検証である。",
+  "commit_type": "complete",
+  "commit_hash": "9b42ac9c8069c9bd83fa25f63eee1552cac3511b",
+  "push_status": "pushed",
+  "pull_request_url": "https://github.com/Kenta-morimori/prj-flagella-estimation/pull/288",
+  "next_actions": []
+}
