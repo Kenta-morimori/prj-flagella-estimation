@@ -1,0 +1,923 @@
+{
+  "source": {
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-30295-7/MediaObjects/41467_2022_30295_MOESM4_ESM.zip",
+    "sha256": "fe2c86c5dbf8afbaeee27570a4d3c5dd17891a2a2e6735929d4cee74018ff3fa",
+    "files": [
+      "fig5b.txt",
+      "fig5c.txt"
+    ]
+  },
+  "script_sha256": "1d693fb71208fca3ab10adbcb36fae3ebf9788f82824c55e7e9ea599799efafa",
+  "index": {
+    "path": "outputs/00_issue275_torque_dt/condition_comparison.csv",
+    "sha256": "13a2f595bc159170eba52d15713e2ca7f93779258b060bb337a03358d617f2d6"
+  },
+  "archive_inputs": {
+    "hex_slots024_ps000": {
+      "archive": {
+        "path": "outputs/2026-12-05/202042/issue275_diffusive_2s/campaign/conditions/hex_slots024_ps000/state_archive.npz",
+        "sha256": "703c8f5c51e7f997d03ec857d117020621a297eda7465e70584e2820df33ad26"
+      },
+      "run_summary": {
+        "path": "outputs/2026-12-05/202042/issue275_diffusive_2s/campaign/conditions/hex_slots024_ps000/run_summary.json",
+        "sha256": "0362b701e02e251a9fdc16b6bf2dd10210f2ca0535f6b4c7362a20cf4861a31a"
+      },
+      "geometry": {
+        "path": "outputs/2026-12-05/202042/issue275_diffusive_2s/campaign/conditions/hex_slots024_ps000/initial_geometry_summary.json",
+        "sha256": "b8f928a2cf0b62b735fe07113bcc553bd8490bc14cb5b376ed76163f65a6e990"
+      },
+      "campaign": {
+        "path": "outputs/2026-12-05/202042/issue275_diffusive_2s/campaign/run_manifest.json",
+        "sha256": "dee24f4da0bcab7f492671e453f528d92b17e0023941d75c618c19986e059ace"
+      },
+      "job": {
+        "path": "outputs/2026-12-05/202042/issue275_diffusive_2s/job_manifest.json",
+        "sha256": "8f4ddddf343bd82cc5d07e0a52be09081be29a5a582c052b727b2f04362cc3cc"
+      },
+      "fixed_config": {
+        "commit": "826198a9b7bae2636c7efbf2703a478f5cb01a20",
+        "base_path": "conf/sim_swim_2010_hex.yaml",
+        "base_sha256": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+        "overrides": {
+          "time": {
+            "duration": {
+              "value": 50.0,
+              "unit": "tau"
+            },
+            "scale_policy": "reference_torque",
+            "integration": {
+              "dt_star": 0.0001
+            }
+          },
+          "motor": {
+            "torque_Nm": 2.5e-20,
+            "reference_torque_Nm": 2.5e-20,
+            "force_distribution": "root_torque_segment_couples",
+            "torque_distribution_profile": "diffusive",
+            "enable_switching": false
+          },
+          "brownian": {
+            "enabled": false
+          },
+          "potentials": {
+            "spring_spring_repulsion": {
+              "body_flagella_enabled": false,
+              "flagella_flagella_enabled": true
+            }
+          },
+          "flagella": {
+            "initial_phase_mode": "seeded",
+            "initial_helix_axis_from_rear_deg": 0,
+            "n_flagella": 3,
+            "placement_mode": "explicit_center_layer_slots",
+            "attachment_slots": [
+              0,
+              2,
+              4
+            ]
+          },
+          "seed": {
+            "attach_seed": 0,
+            "phase_seed": 0
+          },
+          "output": {
+            "policy": "compact",
+            "archive_interval_s": 0.0001,
+            "rotation_diagnostics": true
+          },
+          "output_sampling": {
+            "out_all_steps_3d": false
+          },
+          "render": {
+            "follow_camera_3d": false
+          },
+          "body": {
+            "prism": {
+              "n_prism": 6
+            }
+          }
+        }
+      }
+    },
+    "nonhex_as000_ps000": {
+      "archive": {
+        "path": "outputs/2026-12-05/202042/issue275_diffusive_2s/campaign/conditions/nonhex_as000_ps000/state_archive.npz",
+        "sha256": "bef3259e7aea72797164db9124b8caca394688f0adb0f1a4d7de0eab4c3679bb"
+      },
+      "run_summary": {
+        "path": "outputs/2026-12-05/202042/issue275_diffusive_2s/campaign/conditions/nonhex_as000_ps000/run_summary.json",
+        "sha256": "c1dde8172489e7ceb06773f3e88c2f9e9c824e9f992279ad1b5456c1c3b23aea"
+      },
+      "geometry": {
+        "path": "outputs/2026-12-05/202042/issue275_diffusive_2s/campaign/conditions/nonhex_as000_ps000/initial_geometry_summary.json",
+        "sha256": "e40244f716bd93c88af76fd1b5555e78c97cd107c7457f4187b79ca35941c35e"
+      },
+      "campaign": {
+        "path": "outputs/2026-12-05/202042/issue275_diffusive_2s/campaign/run_manifest.json",
+        "sha256": "dee24f4da0bcab7f492671e453f528d92b17e0023941d75c618c19986e059ace"
+      },
+      "job": {
+        "path": "outputs/2026-12-05/202042/issue275_diffusive_2s/job_manifest.json",
+        "sha256": "8f4ddddf343bd82cc5d07e0a52be09081be29a5a582c052b727b2f04362cc3cc"
+      },
+      "fixed_config": {
+        "commit": "826198a9b7bae2636c7efbf2703a478f5cb01a20",
+        "base_path": "conf/sim_swim_2010_hex.yaml",
+        "base_sha256": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+        "overrides": {
+          "time": {
+            "duration": {
+              "value": 50.0,
+              "unit": "tau"
+            },
+            "scale_policy": "reference_torque",
+            "integration": {
+              "dt_star": 0.0001
+            }
+          },
+          "motor": {
+            "torque_Nm": 2.5e-20,
+            "reference_torque_Nm": 2.5e-20,
+            "force_distribution": "root_torque_segment_couples",
+            "torque_distribution_profile": "diffusive",
+            "enable_switching": false
+          },
+          "brownian": {
+            "enabled": false
+          },
+          "potentials": {
+            "spring_spring_repulsion": {
+              "body_flagella_enabled": false,
+              "flagella_flagella_enabled": true
+            }
+          },
+          "flagella": {
+            "initial_phase_mode": "seeded",
+            "initial_helix_axis_from_rear_deg": 0,
+            "n_flagella": 3,
+            "placement_mode": "seeded_surface",
+            "attachment_slots": []
+          },
+          "seed": {
+            "attach_seed": 0,
+            "phase_seed": 0
+          },
+          "output": {
+            "policy": "compact",
+            "archive_interval_s": 0.0001,
+            "rotation_diagnostics": true
+          },
+          "output_sampling": {
+            "out_all_steps_3d": false
+          },
+          "render": {
+            "follow_camera_3d": false
+          },
+          "body": {
+            "prism": {
+              "n_prism": 3
+            }
+          }
+        }
+      }
+    },
+    "hex_t02x": {
+      "archive": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/hex_t02x/state_archive.npz",
+        "sha256": "dd54c85850b1d1deaa020c76d82e88bc7515d69280a9a01c7154ae4a5d1b98ca"
+      },
+      "run_summary": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/hex_t02x/run_summary.json",
+        "sha256": "fd29a3d9c0313c2879efa17e8f5ccde13b794792c9917ed548fea1ea200042c0"
+      },
+      "geometry": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/hex_t02x/initial_geometry_summary.json",
+        "sha256": "b8f928a2cf0b62b735fe07113bcc553bd8490bc14cb5b376ed76163f65a6e990"
+      },
+      "campaign": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/run_manifest.json",
+        "sha256": "04936516c332a62a0668586f73ad24091acc79c522f6e605d135d535708b4c20"
+      },
+      "job": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/job_manifest.json",
+        "sha256": "c4709efe391a5c3d69fa2afd1edc7f4787930fe49bc8aabfea0b0b9f94c0dfe7"
+      },
+      "fixed_config": {
+        "commit": "5d4564f511c0d8ad8f252d9f44d8b9105a2566e5",
+        "base_path": "conf/sim_swim_2010_hex.yaml",
+        "base_sha256": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+        "overrides": {
+          "time": {
+            "duration": {
+              "value": 50.0,
+              "unit": "tau"
+            },
+            "scale_policy": "reference_torque",
+            "integration": {
+              "dt_star": 0.0001
+            }
+          },
+          "motor": {
+            "torque_Nm": 5e-20,
+            "reference_torque_Nm": 2.5e-20,
+            "force_distribution": "root_torque_segment_couples",
+            "torque_distribution_profile": "diffusive",
+            "enable_switching": false,
+            "allow_reference_torque_mismatch": true
+          },
+          "brownian": {
+            "enabled": false
+          },
+          "potentials": {
+            "spring_spring_repulsion": {
+              "body_flagella_enabled": false,
+              "flagella_flagella_enabled": true
+            }
+          },
+          "flagella": {
+            "initial_phase_mode": "seeded",
+            "initial_helix_axis_from_rear_deg": 0,
+            "n_flagella": 3,
+            "placement_mode": "explicit_center_layer_slots",
+            "attachment_slots": [
+              0,
+              2,
+              4
+            ]
+          },
+          "seed": {
+            "attach_seed": 0,
+            "phase_seed": 0
+          },
+          "output": {
+            "policy": "compact",
+            "archive_interval_s": 0.0001,
+            "rotation_diagnostics": true,
+            "force_window_diagnostics": true
+          },
+          "output_sampling": {
+            "out_all_steps_3d": false
+          },
+          "render": {
+            "follow_camera_3d": false
+          },
+          "body": {
+            "prism": {
+              "n_prism": 6
+            }
+          }
+        }
+      }
+    },
+    "nonhex_t02x": {
+      "archive": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/nonhex_t02x/state_archive.npz",
+        "sha256": "67da9d62dcb5ac94efec0fd6c347dfb4fa5881c622281364f19086424d6715c5"
+      },
+      "run_summary": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/nonhex_t02x/run_summary.json",
+        "sha256": "10d8af1d14d4c8df934e0b9b4754c627772eabbec69bc434bbc346efe517829d"
+      },
+      "geometry": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/nonhex_t02x/initial_geometry_summary.json",
+        "sha256": "e40244f716bd93c88af76fd1b5555e78c97cd107c7457f4187b79ca35941c35e"
+      },
+      "campaign": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/run_manifest.json",
+        "sha256": "04936516c332a62a0668586f73ad24091acc79c522f6e605d135d535708b4c20"
+      },
+      "job": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/job_manifest.json",
+        "sha256": "c4709efe391a5c3d69fa2afd1edc7f4787930fe49bc8aabfea0b0b9f94c0dfe7"
+      },
+      "fixed_config": {
+        "commit": "5d4564f511c0d8ad8f252d9f44d8b9105a2566e5",
+        "base_path": "conf/sim_swim_2010_hex.yaml",
+        "base_sha256": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+        "overrides": {
+          "time": {
+            "duration": {
+              "value": 50.0,
+              "unit": "tau"
+            },
+            "scale_policy": "reference_torque",
+            "integration": {
+              "dt_star": 0.0001
+            }
+          },
+          "motor": {
+            "torque_Nm": 5e-20,
+            "reference_torque_Nm": 2.5e-20,
+            "force_distribution": "root_torque_segment_couples",
+            "torque_distribution_profile": "diffusive",
+            "enable_switching": false,
+            "allow_reference_torque_mismatch": true
+          },
+          "brownian": {
+            "enabled": false
+          },
+          "potentials": {
+            "spring_spring_repulsion": {
+              "body_flagella_enabled": false,
+              "flagella_flagella_enabled": true
+            }
+          },
+          "flagella": {
+            "initial_phase_mode": "seeded",
+            "initial_helix_axis_from_rear_deg": 0,
+            "n_flagella": 3,
+            "placement_mode": "seeded_surface",
+            "attachment_slots": []
+          },
+          "seed": {
+            "attach_seed": 0,
+            "phase_seed": 0
+          },
+          "output": {
+            "policy": "compact",
+            "archive_interval_s": 0.0001,
+            "rotation_diagnostics": true,
+            "force_window_diagnostics": true
+          },
+          "output_sampling": {
+            "out_all_steps_3d": false
+          },
+          "render": {
+            "follow_camera_3d": false
+          },
+          "body": {
+            "prism": {
+              "n_prism": 3
+            }
+          }
+        }
+      }
+    },
+    "hex_t04x": {
+      "archive": {
+        "path": "outputs/2026-12-06/220812/issue275_torque_long_4x/campaign/conditions/hex_t04x/state_archive.npz",
+        "sha256": "c8319082f4e720347761996131726aa3b7b5b83c1e6854e3c105598574513782"
+      },
+      "run_summary": {
+        "path": "outputs/2026-12-06/220812/issue275_torque_long_4x/campaign/conditions/hex_t04x/run_summary.json",
+        "sha256": "0ad3db5211d06f96ac526c2dc5d7542bc84c397072b9af66faa85377923e9077"
+      },
+      "geometry": {
+        "path": "outputs/2026-12-06/220812/issue275_torque_long_4x/campaign/conditions/hex_t04x/initial_geometry_summary.json",
+        "sha256": "b8f928a2cf0b62b735fe07113bcc553bd8490bc14cb5b376ed76163f65a6e990"
+      },
+      "campaign": {
+        "path": "outputs/2026-12-06/220812/issue275_torque_long_4x/campaign/run_manifest.json",
+        "sha256": "64d062860fea05c954c254f76e66fa78515dd0b1de10b42fddba16b075c6ee9e"
+      },
+      "job": {
+        "path": "outputs/2026-12-06/220812/issue275_torque_long_4x/job_manifest.json",
+        "sha256": "dde52474077836c6c6435e98c4bd7dd537f4a4584a59caa9ee38d601c94f9f4b"
+      },
+      "fixed_config": {
+        "commit": "b3b057b6945cbf2115aff493ad9854faf85fb363",
+        "base_path": "conf/sim_swim_2010_hex.yaml",
+        "base_sha256": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+        "overrides": {
+          "time": {
+            "duration": {
+              "value": 50.0,
+              "unit": "tau"
+            },
+            "scale_policy": "reference_torque",
+            "integration": {
+              "dt_star": 0.0001
+            }
+          },
+          "motor": {
+            "torque_Nm": 1e-19,
+            "reference_torque_Nm": 2.5e-20,
+            "force_distribution": "root_torque_segment_couples",
+            "torque_distribution_profile": "diffusive",
+            "enable_switching": false,
+            "allow_reference_torque_mismatch": true
+          },
+          "brownian": {
+            "enabled": false
+          },
+          "potentials": {
+            "spring_spring_repulsion": {
+              "body_flagella_enabled": false,
+              "flagella_flagella_enabled": true
+            }
+          },
+          "flagella": {
+            "initial_phase_mode": "seeded",
+            "initial_helix_axis_from_rear_deg": 0,
+            "n_flagella": 3,
+            "placement_mode": "explicit_center_layer_slots",
+            "attachment_slots": [
+              0,
+              2,
+              4
+            ]
+          },
+          "seed": {
+            "attach_seed": 0,
+            "phase_seed": 0
+          },
+          "output": {
+            "policy": "compact",
+            "archive_interval_s": 0.0001,
+            "rotation_diagnostics": true,
+            "force_window_diagnostics": true
+          },
+          "output_sampling": {
+            "out_all_steps_3d": false
+          },
+          "render": {
+            "follow_camera_3d": false
+          },
+          "body": {
+            "prism": {
+              "n_prism": 6
+            }
+          }
+        }
+      }
+    },
+    "nonhex_t04x": {
+      "archive": {
+        "path": "outputs/2026-12-06/220812/issue275_torque_long_4x/campaign/conditions/nonhex_t04x/state_archive.npz",
+        "sha256": "8b1c9ef07bbb65a6a99a7e873fe756f6aba0fb73f92c6b1596a2eeb70e146929"
+      },
+      "run_summary": {
+        "path": "outputs/2026-12-06/220812/issue275_torque_long_4x/campaign/conditions/nonhex_t04x/run_summary.json",
+        "sha256": "995b79c11f140fa252c2740e9e237f3de3b1e9825c87b838b9004ac48e109983"
+      },
+      "geometry": {
+        "path": "outputs/2026-12-06/220812/issue275_torque_long_4x/campaign/conditions/nonhex_t04x/initial_geometry_summary.json",
+        "sha256": "e40244f716bd93c88af76fd1b5555e78c97cd107c7457f4187b79ca35941c35e"
+      },
+      "campaign": {
+        "path": "outputs/2026-12-06/220812/issue275_torque_long_4x/campaign/run_manifest.json",
+        "sha256": "64d062860fea05c954c254f76e66fa78515dd0b1de10b42fddba16b075c6ee9e"
+      },
+      "job": {
+        "path": "outputs/2026-12-06/220812/issue275_torque_long_4x/job_manifest.json",
+        "sha256": "dde52474077836c6c6435e98c4bd7dd537f4a4584a59caa9ee38d601c94f9f4b"
+      },
+      "fixed_config": {
+        "commit": "b3b057b6945cbf2115aff493ad9854faf85fb363",
+        "base_path": "conf/sim_swim_2010_hex.yaml",
+        "base_sha256": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+        "overrides": {
+          "time": {
+            "duration": {
+              "value": 50.0,
+              "unit": "tau"
+            },
+            "scale_policy": "reference_torque",
+            "integration": {
+              "dt_star": 0.0001
+            }
+          },
+          "motor": {
+            "torque_Nm": 1e-19,
+            "reference_torque_Nm": 2.5e-20,
+            "force_distribution": "root_torque_segment_couples",
+            "torque_distribution_profile": "diffusive",
+            "enable_switching": false,
+            "allow_reference_torque_mismatch": true
+          },
+          "brownian": {
+            "enabled": false
+          },
+          "potentials": {
+            "spring_spring_repulsion": {
+              "body_flagella_enabled": false,
+              "flagella_flagella_enabled": true
+            }
+          },
+          "flagella": {
+            "initial_phase_mode": "seeded",
+            "initial_helix_axis_from_rear_deg": 0,
+            "n_flagella": 3,
+            "placement_mode": "seeded_surface",
+            "attachment_slots": []
+          },
+          "seed": {
+            "attach_seed": 0,
+            "phase_seed": 0
+          },
+          "output": {
+            "policy": "compact",
+            "archive_interval_s": 0.0001,
+            "rotation_diagnostics": true,
+            "force_window_diagnostics": true
+          },
+          "output_sampling": {
+            "out_all_steps_3d": false
+          },
+          "render": {
+            "follow_camera_3d": false
+          },
+          "body": {
+            "prism": {
+              "n_prism": 3
+            }
+          }
+        }
+      }
+    },
+    "hex_t08x": {
+      "archive": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/hex_t08x/state_archive.npz",
+        "sha256": "57688aabb318fb8458ef888361b0cfa2b61f6df7499bcd1aa27f802ce49d9a4e"
+      },
+      "run_summary": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/hex_t08x/run_summary.json",
+        "sha256": "f5b3cf0bf60b9779858a865e02567d8512add7798c118b371a40c9f227ad9839"
+      },
+      "geometry": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/hex_t08x/initial_geometry_summary.json",
+        "sha256": "b8f928a2cf0b62b735fe07113bcc553bd8490bc14cb5b376ed76163f65a6e990"
+      },
+      "campaign": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/run_manifest.json",
+        "sha256": "04936516c332a62a0668586f73ad24091acc79c522f6e605d135d535708b4c20"
+      },
+      "job": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/job_manifest.json",
+        "sha256": "c4709efe391a5c3d69fa2afd1edc7f4787930fe49bc8aabfea0b0b9f94c0dfe7"
+      },
+      "fixed_config": {
+        "commit": "5d4564f511c0d8ad8f252d9f44d8b9105a2566e5",
+        "base_path": "conf/sim_swim_2010_hex.yaml",
+        "base_sha256": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+        "overrides": {
+          "time": {
+            "duration": {
+              "value": 50.0,
+              "unit": "tau"
+            },
+            "scale_policy": "reference_torque",
+            "integration": {
+              "dt_star": 0.0001
+            }
+          },
+          "motor": {
+            "torque_Nm": 2e-19,
+            "reference_torque_Nm": 2.5e-20,
+            "force_distribution": "root_torque_segment_couples",
+            "torque_distribution_profile": "diffusive",
+            "enable_switching": false,
+            "allow_reference_torque_mismatch": true
+          },
+          "brownian": {
+            "enabled": false
+          },
+          "potentials": {
+            "spring_spring_repulsion": {
+              "body_flagella_enabled": false,
+              "flagella_flagella_enabled": true
+            }
+          },
+          "flagella": {
+            "initial_phase_mode": "seeded",
+            "initial_helix_axis_from_rear_deg": 0,
+            "n_flagella": 3,
+            "placement_mode": "explicit_center_layer_slots",
+            "attachment_slots": [
+              0,
+              2,
+              4
+            ]
+          },
+          "seed": {
+            "attach_seed": 0,
+            "phase_seed": 0
+          },
+          "output": {
+            "policy": "compact",
+            "archive_interval_s": 0.0001,
+            "rotation_diagnostics": true,
+            "force_window_diagnostics": true
+          },
+          "output_sampling": {
+            "out_all_steps_3d": false
+          },
+          "render": {
+            "follow_camera_3d": false
+          },
+          "body": {
+            "prism": {
+              "n_prism": 6
+            }
+          }
+        }
+      }
+    },
+    "nonhex_t08x": {
+      "archive": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/nonhex_t08x/state_archive.npz",
+        "sha256": "251ac29eb16bd20397e3d35184cfd13dece5e0e0cc9056016b20d4125a17a3fd"
+      },
+      "run_summary": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/nonhex_t08x/run_summary.json",
+        "sha256": "a0fbfaf42e2fb88f3917a80a9995cfd9b16a61ff16d4c1521563392c8fe94743"
+      },
+      "geometry": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/conditions/nonhex_t08x/initial_geometry_summary.json",
+        "sha256": "e40244f716bd93c88af76fd1b5555e78c97cd107c7457f4187b79ca35941c35e"
+      },
+      "campaign": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/campaign/run_manifest.json",
+        "sha256": "04936516c332a62a0668586f73ad24091acc79c522f6e605d135d535708b4c20"
+      },
+      "job": {
+        "path": "outputs/2026-12-06/142055/issue275_torque_long_2x_8x/job_manifest.json",
+        "sha256": "c4709efe391a5c3d69fa2afd1edc7f4787930fe49bc8aabfea0b0b9f94c0dfe7"
+      },
+      "fixed_config": {
+        "commit": "5d4564f511c0d8ad8f252d9f44d8b9105a2566e5",
+        "base_path": "conf/sim_swim_2010_hex.yaml",
+        "base_sha256": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+        "overrides": {
+          "time": {
+            "duration": {
+              "value": 50.0,
+              "unit": "tau"
+            },
+            "scale_policy": "reference_torque",
+            "integration": {
+              "dt_star": 0.0001
+            }
+          },
+          "motor": {
+            "torque_Nm": 2e-19,
+            "reference_torque_Nm": 2.5e-20,
+            "force_distribution": "root_torque_segment_couples",
+            "torque_distribution_profile": "diffusive",
+            "enable_switching": false,
+            "allow_reference_torque_mismatch": true
+          },
+          "brownian": {
+            "enabled": false
+          },
+          "potentials": {
+            "spring_spring_repulsion": {
+              "body_flagella_enabled": false,
+              "flagella_flagella_enabled": true
+            }
+          },
+          "flagella": {
+            "initial_phase_mode": "seeded",
+            "initial_helix_axis_from_rear_deg": 0,
+            "n_flagella": 3,
+            "placement_mode": "seeded_surface",
+            "attachment_slots": []
+          },
+          "seed": {
+            "attach_seed": 0,
+            "phase_seed": 0
+          },
+          "output": {
+            "policy": "compact",
+            "archive_interval_s": 0.0001,
+            "rotation_diagnostics": true,
+            "force_window_diagnostics": true
+          },
+          "output_sampling": {
+            "out_all_steps_3d": false
+          },
+          "render": {
+            "follow_camera_3d": false
+          },
+          "body": {
+            "prism": {
+              "n_prism": 3
+            }
+          }
+        }
+      }
+    },
+    "hex_t12x": {
+      "archive": {
+        "path": "outputs/2026-12-07/184537/issue275_coarse_torque_2s/campaign/conditions/hex_t12x/state_archive.npz",
+        "sha256": "e050b6f42f2bbdeb32ea7ac517f4bee10277d7e2571e8a86e04e9cbe463639aa"
+      },
+      "run_summary": {
+        "path": "outputs/2026-12-07/184537/issue275_coarse_torque_2s/campaign/conditions/hex_t12x/run_summary.json",
+        "sha256": "04816413f0f8bce99df168494ed3fcb4ba51e2138c163e31c934643329139e88"
+      },
+      "geometry": {
+        "path": "outputs/2026-12-07/184537/issue275_coarse_torque_2s/campaign/conditions/hex_t12x/initial_geometry_summary.json",
+        "sha256": "b8f928a2cf0b62b735fe07113bcc553bd8490bc14cb5b376ed76163f65a6e990"
+      },
+      "campaign": {
+        "path": "outputs/2026-12-07/184537/issue275_coarse_torque_2s/campaign/run_manifest.json",
+        "sha256": "f2ccb3fe20ccac0af9d4bed70a1d997bcb891b7d795472d6a9da25ff8152acc6"
+      },
+      "job": {
+        "path": "outputs/2026-12-07/184537/issue275_coarse_torque_2s/job_manifest.json",
+        "sha256": "4c9088cdff56f8c887aadbed1b05185526f909014cc75a438a1a71eaf27e370e"
+      },
+      "fixed_config": {
+        "commit": "d330d7259d566ed187cd279301f2d4336f1eb36a",
+        "base_path": "conf/sim_swim_2010_hex.yaml",
+        "base_sha256": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+        "overrides": {
+          "time": {
+            "duration": {
+              "value": 50.0,
+              "unit": "tau"
+            },
+            "scale_policy": "reference_torque",
+            "integration": {
+              "dt_star": 0.0001
+            }
+          },
+          "motor": {
+            "torque_Nm": 3e-19,
+            "reference_torque_Nm": 2.5e-20,
+            "force_distribution": "root_torque_segment_couples",
+            "torque_distribution_profile": "diffusive",
+            "enable_switching": false,
+            "allow_reference_torque_mismatch": true
+          },
+          "brownian": {
+            "enabled": false
+          },
+          "potentials": {
+            "spring_spring_repulsion": {
+              "body_flagella_enabled": false,
+              "flagella_flagella_enabled": true
+            }
+          },
+          "flagella": {
+            "initial_phase_mode": "seeded",
+            "initial_helix_axis_from_rear_deg": 0,
+            "n_flagella": 3,
+            "placement_mode": "explicit_center_layer_slots",
+            "attachment_slots": [
+              0,
+              2,
+              4
+            ]
+          },
+          "seed": {
+            "attach_seed": 0,
+            "phase_seed": 0
+          },
+          "output": {
+            "policy": "compact",
+            "archive_interval_s": 0.0001,
+            "rotation_diagnostics": true,
+            "force_window_diagnostics": true
+          },
+          "output_sampling": {
+            "out_all_steps_3d": false
+          },
+          "render": {
+            "follow_camera_3d": false
+          },
+          "body": {
+            "prism": {
+              "n_prism": 6
+            }
+          }
+        }
+      }
+    },
+    "nonhex_t12x": {
+      "archive": {
+        "path": "outputs/2026-12-07/184537/issue275_coarse_torque_2s/campaign/conditions/nonhex_t12x/state_archive.npz",
+        "sha256": "54544c2adb94cd823791e0e5978aeeefa632d861159a249688ceb541abb7ef54"
+      },
+      "run_summary": {
+        "path": "outputs/2026-12-07/184537/issue275_coarse_torque_2s/campaign/conditions/nonhex_t12x/run_summary.json",
+        "sha256": "395ade1e843441486499e86396c8772034ab7d649f90a0288e1dba2b6562b183"
+      },
+      "geometry": {
+        "path": "outputs/2026-12-07/184537/issue275_coarse_torque_2s/campaign/conditions/nonhex_t12x/initial_geometry_summary.json",
+        "sha256": "e40244f716bd93c88af76fd1b5555e78c97cd107c7457f4187b79ca35941c35e"
+      },
+      "campaign": {
+        "path": "outputs/2026-12-07/184537/issue275_coarse_torque_2s/campaign/run_manifest.json",
+        "sha256": "f2ccb3fe20ccac0af9d4bed70a1d997bcb891b7d795472d6a9da25ff8152acc6"
+      },
+      "job": {
+        "path": "outputs/2026-12-07/184537/issue275_coarse_torque_2s/job_manifest.json",
+        "sha256": "4c9088cdff56f8c887aadbed1b05185526f909014cc75a438a1a71eaf27e370e"
+      },
+      "fixed_config": {
+        "commit": "d330d7259d566ed187cd279301f2d4336f1eb36a",
+        "base_path": "conf/sim_swim_2010_hex.yaml",
+        "base_sha256": "76ea34312f1962d7b79d199631675e0cb1a3df73de50eed13b51b560a746c54f",
+        "overrides": {
+          "time": {
+            "duration": {
+              "value": 50.0,
+              "unit": "tau"
+            },
+            "scale_policy": "reference_torque",
+            "integration": {
+              "dt_star": 0.0001
+            }
+          },
+          "motor": {
+            "torque_Nm": 3e-19,
+            "reference_torque_Nm": 2.5e-20,
+            "force_distribution": "root_torque_segment_couples",
+            "torque_distribution_profile": "diffusive",
+            "enable_switching": false,
+            "allow_reference_torque_mismatch": true
+          },
+          "brownian": {
+            "enabled": false
+          },
+          "potentials": {
+            "spring_spring_repulsion": {
+              "body_flagella_enabled": false,
+              "flagella_flagella_enabled": true
+            }
+          },
+          "flagella": {
+            "initial_phase_mode": "seeded",
+            "initial_helix_axis_from_rear_deg": 0,
+            "n_flagella": 3,
+            "placement_mode": "seeded_surface",
+            "attachment_slots": []
+          },
+          "seed": {
+            "attach_seed": 0,
+            "phase_seed": 0
+          },
+          "output": {
+            "policy": "compact",
+            "archive_interval_s": 0.0001,
+            "rotation_diagnostics": true,
+            "force_window_diagnostics": true
+          },
+          "output_sampling": {
+            "out_all_steps_3d": false
+          },
+          "render": {
+            "follow_camera_3d": false
+          },
+          "body": {
+            "prism": {
+              "n_prism": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "analysis": {
+    "dt_us": 4,
+    "start_s": 0.5,
+    "late_start_s": 1.0,
+    "hook_length_exp_m": 6e-08,
+    "torque_neighborhood_fraction": 0.1,
+    "torque_distribution_bin_decades": 0.1,
+    "torque_distribution_weight": "equal per motor within bead load",
+    "comparison_scatter": "all published measurement windows",
+    "length_sensitivity_nm": [
+      60,
+      250,
+      830
+    ],
+    "length_sensitivity_scatter": "all published measurement windows",
+    "model_trend_lines": "drive-ordered medians by geometry",
+    "hook_reference_torque_sensitivity": {
+      "poses": "fixed archived poses",
+      "baseline_reference_pNnm": 25,
+      "alternate_reference": "absolute drive torque",
+      "scaled_term": "hook bending only"
+    },
+    "length_plot_window_s": [
+      0,
+      2
+    ],
+    "length_mean_window_s": [
+      0.5,
+      2
+    ],
+    "length_distribution_percentiles": [
+      5,
+      50,
+      95
+    ]
+  },
+  "output_sha256": {
+    "experiment_windows.csv": "e1264283e398cc4982dbc25a1464e3b40bd3c2fcb75a1b25f79601fea6c95945",
+    "experiment_by_load.csv": "34d9817199dda7ff35bfb327f14a386fce0762b944328afa171318ed7c6b00fc",
+    "experiment_near_drive.csv": "ce20e51e7672a07be6a67e9f67337d329fd1b630c664e23045106f8d995ba89b",
+    "condition_verdicts.csv": "1563d58baae94ff6fee92959dfc6963c4d087bcd39ab6e731813c1dbb7821ab0",
+    "flagellum_response.csv": "204dafd8b87692367bf4f233e9eedf28f889f2ec627bd816c632f5befa3b6c8f",
+    "hook_length_summary.csv": "b20b12ac1d0c22a4f81353b1951564d1c69e59efa7830b1ddb3b849cc42b0234",
+    "comparison.png": "6342669d11dbeb1adde8e7fa17b8341772f14840eca307c69c00c508bbdd0291",
+    "hook_length_sensitivity.png": "3c9c6cad835ae0c9a56d3f8d152d630ac13f6fd78274410f7817e6e52700c3a8",
+    "hook_reference_torque_sensitivity.png": "03f9b57bd0f2fca49698e81a7d9994f739b638c9fa27fa445b32796b1c0617af",
+    "hook_law_and_angles.png": "99d495ad0620747e357770aff03eb82067cbc1208168b94716651ff13b1258b7",
+    "hook_length_timeseries.png": "50c851cfc41b75e2004af6a3e2927f8e50e3042171678f89ca6b013f26353646",
+    "run.log": "bd143ad696b0c40c62a97f77c8913099f66ee22c288d5a348b927647487bf96e"
+  }
+}
