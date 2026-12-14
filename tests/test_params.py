@@ -463,6 +463,27 @@ def test_default_config_sets_phase2_dt_star() -> None:
     assert sim_cfg.time.dt_star == pytest.approx(1.0e-4)
 
 
+@pytest.mark.parametrize("reference_torque_pN_nm", [0.25, 2.5, 25, 250, 2500])
+def test_tau_duration_keeps_fixed_step_count_across_reference_torques(
+    reference_torque_pN_nm: float,
+) -> None:
+    cfg_path = Path(__file__).resolve().parents[1] / "conf" / "sim_swim_2010_hex.yaml"
+    cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+    cfg["time"].update(
+        duration={"value": 12.5, "unit": "tau"},
+        scale_policy="reference_torque",
+        integration={"dt_star": 1.0e-4},
+    )
+    cfg["motor"].update(
+        torque_Nm=2.0e-19,
+        reference_torque_Nm=reference_torque_pN_nm * 1.0e-21,
+        allow_reference_torque_mismatch=True,
+    )
+    sim_cfg = SimulationConfig.from_dict(cfg)
+    assert sim_cfg.total_steps == 125_000
+    assert sim_cfg.total_steps * sim_cfg.dt_s == pytest.approx(12.5 * sim_cfg.tau_s)
+
+
 def test_default_config_sets_phase2_local_scales() -> None:
     cfg_path = Path(__file__).resolve().parents[1] / "conf" / "sim_swim_2010.yaml"
     raw_cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))

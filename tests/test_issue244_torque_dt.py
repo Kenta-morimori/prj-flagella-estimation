@@ -9,6 +9,7 @@ import pytest
 from sim_swim.analysis.model_development_evaluation import (
     build_evaluation,
     collect_rows,
+    screen_status,
 )
 from sim_swim.analysis.multi_run_campaign import (
     build_campaign_conditions,
@@ -46,6 +47,44 @@ def _summary(*, hook_angle_only: bool = False, hook_length_fail: bool = False) -
         },
         "all_step_metrics": metrics,
     }
+
+
+def test_axial_qc_uses_only_finite_axial_reaction_observations() -> None:
+    summary = _summary()
+    metrics = summary["all_step_metrics"]
+    metrics["motor_torque_balance_residual_ratio"]["max"] = 0.5
+    force_limit = {"max_motor_force_balance_residual_ratio": 1.0e-8}
+    vector_qc = {**force_limit, "max_motor_torque_balance_residual_ratio": 0.02}
+    axial_qc = {**force_limit, "max_motor_reaction_axial_residual_ratio": 1.0e-4}
+    assert screen_status(summary, qc=vector_qc) == "fail"
+    assert screen_status(summary, qc=axial_qc) == "fail"
+
+    metric = "motor_reaction_axial_residual_ratio_max"
+    metrics[metric] = {"max": 1.0e-8, "finite": True}
+    assert screen_status(summary, qc=axial_qc) == "pass"
+    metrics[metric]["finite"] = False
+    assert screen_status(summary, qc=axial_qc) == "fail"
+    metrics[metric] = {"max": 1.0e-3, "finite": True}
+    assert screen_status(summary, qc=axial_qc) == "fail"
+
+
+def test_torsion_threshold_can_be_excluded_without_weakening_other_shape_qc() -> None:
+    summary = _summary()
+    metrics = summary["all_step_metrics"]
+    metrics["flag_torsion_err_max_deg"]["max"] = 155.0
+    qc = {
+        "max_motor_force_balance_residual_ratio": 1.0e-8,
+        "max_motor_torque_balance_residual_ratio": 0.02,
+    }
+    assert screen_status(summary, qc=qc) == "fail"
+
+    diagnostic_qc = {
+        **qc,
+        "exclude_diagnostics_from_gate": ["flag_torsion_err_max_deg"],
+    }
+    assert screen_status(summary, qc=diagnostic_qc) == "pass"
+    metrics["flag_bend_err_max_deg"]["max"] = 61.0
+    assert screen_status(summary, qc=diagnostic_qc) == "fail"
 
 
 def _write_runs(

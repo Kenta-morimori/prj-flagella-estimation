@@ -22,6 +22,11 @@ DRIVE_COLUMNS = (
     "motor_drive_correction_relative_norm_max",
     "motor_drive_force_norm_max_N",
 )
+
+MOTOR_REACTION_RESIDUAL_COLUMNS = (
+    "motor_reaction_axial_residual_ratio_max",
+    "motor_reaction_transverse_residual_ratio_max",
+)
 BALANCE_COLUMNS = (
     [
         f"component_{component}_{quantity}_{suffix}"
@@ -30,6 +35,7 @@ BALANCE_COLUMNS = (
         for suffix in (f"x_{unit}", f"y_{unit}", f"z_{unit}", f"norm_{unit}")
     ]
     + list(DRIVE_COLUMNS)
+    + list(MOTOR_REACTION_RESIDUAL_COLUMNS)
     + [
         "force_evaluation_t_s",
         "motor_reaction_support_count_min",

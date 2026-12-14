@@ -265,6 +265,37 @@ class OnlineRunSummary:
             },
         }
 
+    def write_prefix(self, *, run_dir: Path, expected_prefix_steps: int) -> Path:
+        if self.count != expected_prefix_steps:
+            raise ValueError("QC prefix does not cover the requested number of steps")
+        path = run_dir / "run_summary_prefix.json"
+        temporary = path.with_suffix(".json.tmp")
+        temporary.write_text(
+            json.dumps(
+                {
+                    "schema_version": "1.0",
+                    "kind": "phase2_run_qc_prefix",
+                    "window": {
+                        "start_step": 0,
+                        "end_step_exclusive": self.count,
+                        "observed_final_t_s": self.last_t_s,
+                    },
+                    "gates": self.gates,
+                    "all_step_metrics": self.extrema,
+                    "extrema": {
+                        key: {"value": value["max"], "t_s": self.maximum_times.get(key)}
+                        for key, value in self.extrema.items()
+                    },
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        temporary.replace(path)
+        return path
+
     def write(
         self,
         *,

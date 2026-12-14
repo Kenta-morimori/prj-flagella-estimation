@@ -187,6 +187,8 @@ def _has_body_failure(row: dict[str, str]) -> bool:
 
 def _fail_label(row: dict[str, str]) -> str:
     development_status = row.get("development_evaluation_status", "").lower()
+    if development_status == "diagnostic_only":
+        return "DIAGNOSTIC ONLY"
     if development_status in {"pass", "fail"}:
         stage = row.get("development_evaluation_stage", "development_evaluation")
         suffix = " (diagnostic-only)" if development_status == "fail" else ""

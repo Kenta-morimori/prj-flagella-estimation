@@ -602,6 +602,7 @@ class OutputParams:
     policy: str = "debug"
     archive_interval_s: float = 0.001
     checkpoint_interval_steps: int = 2500
+    qc_prefix_steps: int | None = None
     rotation_diagnostics: bool = False
     force_window_diagnostics: bool = False
 
@@ -1158,10 +1159,16 @@ class SimulationConfig:
 
     @property
     def dt_star(self) -> float:
+        if self.time.dt_star is not None:
+            return max(self.time.dt_star, 0.0)
         return self.dt_s / max(self.tau_s, 1e-30)
 
     @property
     def duration_star(self) -> float:
+        if self.time.duration_unit == "tau":
+            # Retain the configured value so changing the physical time scale
+            # cannot change the step count through a floating-point round trip.
+            return max(self.time.duration_value, 0.0)
         return max(self.time.duration_s, 0.0) / max(self.tau_s, 1e-30)
 
     @property
@@ -1962,6 +1969,11 @@ class SimulationConfig:
         for name in ("rotation_diagnostics", "force_window_diagnostics"):
             if not isinstance(output_raw.get(name, False), bool):
                 raise ValueError(f"output.{name} must be boolean")
+        qc_prefix_steps = output_raw.get("qc_prefix_steps")
+        if qc_prefix_steps is not None and (
+            type(qc_prefix_steps) is not int or qc_prefix_steps <= 0
+        ):
+            raise ValueError("output.qc_prefix_steps must be a positive integer")
         output = OutputParams(
             base_dir=str(_get(output_raw, "base_dir", "outputs")),
             timestamp_subdir=bool(_get(output_raw, "timestamp_subdir", True)),
@@ -1972,6 +1984,7 @@ class SimulationConfig:
             checkpoint_interval_steps=int(
                 _get(output_raw, "checkpoint_interval_steps", 2500)
             ),
+            qc_prefix_steps=qc_prefix_steps,
         )
         if output.policy not in {"debug", "compact"}:
             raise ValueError("output.policy must be 'debug' or 'compact'")

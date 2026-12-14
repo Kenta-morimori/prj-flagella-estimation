@@ -105,6 +105,10 @@ def _override_item_to_nested(raw: str) -> dict[str, Any]:
     return node
 
 
+def _coerce_axis_value(value: Any) -> Any:
+    return None if value is None else _coerce_cli_value(str(value))
+
+
 def _normalize_axis(axis_name: str, raw_axis: dict[str, Any]) -> dict[str, Any]:
     key = str(raw_axis.get("key") or "").strip()
     raw_keys = raw_axis.get("keys")
@@ -136,7 +140,7 @@ def _normalize_axis(axis_name: str, raw_axis: dict[str, Any]) -> dict[str, Any]:
 
     short_name = str(raw_axis.get("short_name") or axis_name).strip() or axis_name
     if linked_keys is None:
-        normalized_values = [_coerce_cli_value(str(value)) for value in values]
+        normalized_values = [_coerce_axis_value(value) for value in values]
     else:
         normalized_values = []
         expected = set(linked_keys)
@@ -149,9 +153,9 @@ def _normalize_axis(axis_name: str, raw_axis: dict[str, Any]) -> dict[str, Any]:
             normalized_values.append(
                 {
                     name: (
-                        [_coerce_cli_value(str(slot)) for slot in item]
+                        [_coerce_axis_value(slot) for slot in item]
                         if isinstance(item, list)
-                        else _coerce_cli_value(str(item))
+                        else _coerce_axis_value(item)
                     )
                     for name, item in value.items()
                 }

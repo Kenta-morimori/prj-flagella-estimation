@@ -8,7 +8,11 @@ from typing import Callable
 
 import numpy as np
 
-from sim_swim.dynamics.balance_diagnostics import BALANCE_COLUMNS, component_balance
+from sim_swim.dynamics.balance_diagnostics import (
+    BALANCE_COLUMNS,
+    MOTOR_REACTION_RESIDUAL_COLUMNS,
+    component_balance,
+)
 from sim_swim.dynamics.brownian import sample_brownian_displacement
 from sim_swim.dynamics.forces import (
     MotorForceDiagnostics,
@@ -1170,7 +1174,10 @@ class DynamicsEngine:
                 },
             )
         )
+        balance.update(dict.fromkeys(MOTOR_REACTION_RESIDUAL_COLUMNS, float("nan")))
         balance.update(dict(motor_diag.drive_metrics))
+        if motor_diag.degenerate_axis_count:
+            balance.update(dict.fromkeys(MOTOR_REACTION_RESIDUAL_COLUMNS, float("nan")))
         support = motor_diag.reaction_support_bead_counts
         balance.update(
             {
