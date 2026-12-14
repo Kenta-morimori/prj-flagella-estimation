@@ -5,9 +5,11 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import quote
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -475,17 +477,35 @@ def findings(model, rotation_rows):
 
 def build_markdown(original, out, model, qc_rows, rotation_rows, measurements):
     text = (original / "report.md").read_text(encoding="utf-8")
+    link_pattern = re.compile(r"\]\(([^)#]+)\)")
+    repo_root = Path(__file__).resolve().parents[2]
     local_assets = {
         href
-        for href in re.findall(r"\]\(([^)#]+)\)", text)
+        for href in link_pattern.findall(text)
         if not href.startswith(("https://", "http://"))
     }
+    source_links = {}
     for name in local_assets:
         path = Path(name)
-        if path.is_absolute() or ".." in path.parts or not (original / path).is_file():
+        source = original / path
+        if path.is_absolute() or not source.is_file():
             raise ValueError(f"Cannot preserve original report asset: {name}")
+        if ".." in path.parts:
+            # Repository source references stay in place when the report moves.
+            source = source.resolve()
+            if not source.is_relative_to(repo_root):
+                raise ValueError(f"Original report link leaves the repository: {name}")
+            relative_source = Path(os.path.relpath(source, out.resolve()))
+            source_links[name] = quote(relative_source.as_posix())
+            continue
         (out / path).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(original / path, out / path)
+        shutil.copy2(source, out / path)
+    text = link_pattern.sub(
+        lambda match: f"]({source_links[match[1]]})"
+        if match[1] in source_links
+        else match[0],
+        text,
+    )
 
     failures = [
         (

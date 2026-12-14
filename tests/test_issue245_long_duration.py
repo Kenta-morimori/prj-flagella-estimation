@@ -347,6 +347,45 @@ def test_attachment_pattern_replay_keeps_six_conditions_on_one_grid(
     assert len(selected) == 6
 
 
+def test_long_torque_sweep_replay_pages_each_count(monkeypatch, tmp_path: Path) -> None:
+    config = normalize_campaign_config(
+        load_yaml(
+            ROOT
+            / "conf/phase2_multi_run/2010_diffusive_hex_flagella_count_torque_2s_issue287.yaml"
+        )
+    )
+    rows = [
+        {
+            "condition_id": condition["condition_id"],
+            "n_flagella": condition["axis_values"]["n_flagella"],
+        }
+        for condition in build_campaign_conditions(config)
+    ]
+    calls = []
+    monkeypatch.setattr("sim_swim.analysis.phase2_replay.main", calls.append)
+
+    _render_replays(
+        rows,
+        replay_input=tmp_path / "replay_input",
+        output_dir=tmp_path / "evaluation",
+        stage="long_duration",
+        group_by=tuple(config["development_evaluation"]["replay"]["group_by"]),
+    )
+
+    assert len(calls) == 6
+    for nf, args in enumerate(calls, start=1):
+        assert Path(args[args.index("--output-dir") + 1]).name == f"nf{nf:02d}"
+        assert args[args.index("--camera-3d") + 1] == "fixed"
+        assert args[args.index("--camera-2d") + 1] == "fixed"
+        selected = [
+            args[index + 1] for index, arg in enumerate(args) if arg == "--condition-id"
+        ]
+        assert selected == [
+            row["condition_id"] for row in rows if row["n_flagella"] == nf
+        ]
+        assert len(selected) == 4
+
+
 def test_long_duration_rejects_missing_or_mismatched_archive(tmp_path: Path) -> None:
     run_dir = _write_long_run(tmp_path)
     archive = run_dir / "conditions/nf01__slots0/state_archive.npz"

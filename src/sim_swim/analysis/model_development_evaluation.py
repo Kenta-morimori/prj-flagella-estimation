@@ -776,12 +776,21 @@ def _write_replay_input(
 
 
 def _render_replays(
-    rows: list[dict[str, Any]], *, replay_input: Path, output_dir: Path, stage: str
+    rows: list[dict[str, Any]],
+    *,
+    replay_input: Path,
+    output_dir: Path,
+    stage: str,
+    group_by: tuple[str, ...] = (),
 ) -> None:
     from sim_swim.analysis.phase2_replay import main as replay_main
 
     groups: list[tuple[str, list[str]]]
-    if rows and rows[0].get("attachment_pattern"):
+    long_torque_sweep = stage == "long_duration" and group_by == (
+        "n_flagella",
+        "motor_torque",
+    )
+    if rows and (rows[0].get("attachment_pattern") or long_torque_sweep):
         groups = [
             (
                 f"nf{n_flagella:02d}",
@@ -952,7 +961,11 @@ def build_evaluation(
         )
     if render_replay:
         _render_replays(
-            rows, replay_input=replay_input, output_dir=output_dir, stage=stage
+            rows,
+            replay_input=replay_input,
+            output_dir=output_dir,
+            stage=stage,
+            group_by=tuple((contract.get("replay") or {}).get("group_by") or ()),
         )
         outputs["replay"] = output_dir / "replay"
     manifest = {
