@@ -43,15 +43,6 @@ segment-couple 駆動では、各べん毛の第1ビーズを共通原点とし�
 駆動トルク自体の設定値からのずれは `motor_drive_axial_error_ratio_max`、
 計算不能な軸や力対は `motor_degenerate_axis_count` で確認する。
 方向別残差を計算できないステップでは、全ステップ集約の `finite` が false になる。
-共通の開発評価では、QCに `max_motor_reaction_axial_residual_ratio` を指定すると
-軸方向のみをトルク合否に使う。全ベクトルで判定する既存キャンペーンは
-`max_motor_torque_balance_residual_ratio` を指定する。横方向残差はどちらでも診断に残る。
-
-## ねじれ角の診断扱い
-
-開発評価の `qc.exclude_diagnostics_from_gate` に `flag_torsion_err_max_deg` を
-指定した場合は、ねじれ角の上限超過を合否判定から外す。測定値は実行要約と評価表に
-残り、有限性およびほかの形状・モーターの判定には従来の条件を使う。
 
 共通開発評価の `qc.mode: diagnostic_only` は全診断・超過の記録を保持し、
 閾値による合否を付けない。完了した軌跡の評価表とリプレイには診断扱いを明記する。

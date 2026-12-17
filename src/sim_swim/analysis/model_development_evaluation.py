@@ -44,10 +44,7 @@ SCREEN_METRICS: tuple[tuple[str, str], ...] = (
     ("steps_per_s", "steps/s"),
 )
 DIAGNOSTIC_ONLY = "diagnostic_only"
-FLAG_TORSION_METRIC = "flag_torsion_err_max_deg"
 AXIAL_TORQUE_METRIC = "motor_reaction_axial_residual_ratio_max"
-AXIAL_TORQUE_LIMIT = "max_motor_reaction_axial_residual_ratio"
-VECTOR_TORQUE_LIMIT = "max_motor_torque_balance_residual_ratio"
 LONG_DURATION_REQUIRED_ARTIFACTS = (
     "run_summary.json",
     "performance.json",
@@ -88,8 +85,7 @@ def screen_status(summary: dict[str, Any], *, qc: dict[str, Any]) -> str:
     Hook angle remains a diagnostic metric.  Its old 30-degree generic gate
     is intentionally excluded: it detects an initial geometric mismatch, not
     an irreversible shape failure.  Hook length, flag geometry, body and
-    motor balance remain required. A campaign can keep the maximum flagellum
-    torsion angle as a diagnostic by listing it in exclude_diagnostics_from_gate.
+    motor balance remain required.
     """
 
     if qc.get("mode") == DIAGNOSTIC_ONLY:
@@ -103,36 +99,24 @@ def screen_status(summary: dict[str, Any], *, qc: dict[str, Any]) -> str:
     flag = [
         _maximum(summary, "flag_bond_rel_err_max"),
         _maximum(summary, "flag_bend_err_max_deg"),
-        _maximum(summary, FLAG_TORSION_METRIC),
+        _maximum(summary, "flag_torsion_err_max_deg"),
     ]
-    if AXIAL_TORQUE_LIMIT in qc:
-        torque_limit = AXIAL_TORQUE_LIMIT
-        torque_metric = AXIAL_TORQUE_METRIC
-        record = (summary.get("all_step_metrics") or {}).get(torque_metric, {})
-        if record.get("finite") is not True:
-            return "fail"
-    else:
-        torque_limit = VECTOR_TORQUE_LIMIT
-        torque_metric = "motor_torque_balance_residual_ratio"
     motor = [
         _maximum(summary, "motor_force_balance_residual_ratio"),
-        _maximum(summary, torque_metric),
+        _maximum(summary, "motor_torque_balance_residual_ratio"),
     ]
     if not _all_finite([*hook, *flag, *motor]):
         return "fail"
     if motor[0] > float(qc["max_motor_force_balance_residual_ratio"]) or motor[
         1
-    ] > float(qc[torque_limit]):
+    ] > float(qc["max_motor_torque_balance_residual_ratio"]):
         return "fail"
     if max(hook) > NONBODY_HOOK_REL_ERR_MAX_LIMIT:
         return "fail"
     if (
         flag[0] > NONBODY_FLAG_BOND_REL_ERR_MAX_LIMIT
         or flag[1] > NONBODY_FLAG_BEND_ERR_MAX_DEG_LIMIT
-        or (
-            FLAG_TORSION_METRIC not in (qc.get("exclude_diagnostics_from_gate") or [])
-            and flag[2] > NONBODY_FLAG_TORSION_ERR_MAX_DEG_LIMIT
-        )
+        or flag[2] > NONBODY_FLAG_TORSION_ERR_MAX_DEG_LIMIT
     ):
         return "fail"
     return "pass"
@@ -185,13 +169,10 @@ def _development_contract(config: dict[str, Any]) -> dict[str, Any]:
         raise ValueError(
             "development_evaluation.qc.mode must be strict or diagnostic_only"
         )
-    torque_limits = {AXIAL_TORQUE_LIMIT, VECTOR_TORQUE_LIMIT}.intersection(qc)
-    if len(torque_limits) != 1:
-        raise ValueError(
-            "development_evaluation.qc must declare exactly one motor torque "
-            f"limit: {AXIAL_TORQUE_LIMIT} or {VECTOR_TORQUE_LIMIT}"
-        )
-    for name in ("max_motor_force_balance_residual_ratio", *torque_limits):
+    for name in (
+        "max_motor_force_balance_residual_ratio",
+        "max_motor_torque_balance_residual_ratio",
+    ):
         if not math.isfinite(float(qc.get(name, float("nan")))):
             raise ValueError(f"development_evaluation.qc.{name} is required")
     return contract
@@ -1088,25 +1069,12 @@ def build_evaluation(
         "qc_policy": (
             "All metrics are diagnostic; no threshold-based PASS/FAIL"
             if contract["qc"].get("mode") == DIAGNOSTIC_ONLY
-            else "The listed diagnostic metrics are excluded from threshold-based PASS/FAIL"
+            else "hook_angle_err_max_deg is diagnostic-only; all other required QC remains PASS/FAIL"
         ),
-        "diagnostic_only_threshold_metrics": [
-            "hook_angle_err_max_deg",
-            *(
-                [FLAG_TORSION_METRIC]
-                if FLAG_TORSION_METRIC
-                in (contract["qc"].get("exclude_diagnostics_from_gate") or [])
-                else []
-            ),
-        ],
         "motor_torque_qc_metric": (
             None
             if contract["qc"].get("mode") == DIAGNOSTIC_ONLY
-            else (
-                AXIAL_TORQUE_METRIC
-                if AXIAL_TORQUE_LIMIT in contract["qc"]
-                else "motor_torque_balance_residual_ratio"
-            )
+            else "motor_torque_balance_residual_ratio"
         ),
         "full_ring_rotation_equivalent_condition_ids": [
             row["condition_id"]
