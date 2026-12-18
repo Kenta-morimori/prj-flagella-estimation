@@ -1242,6 +1242,19 @@ def compute_root_torque_segment_couples_forces(
             degenerate_count += body_degenerate
             continue
 
+        # Use the same pre-step origin for the two sides of this motor.
+        reaction_torque = np.sum(
+            np.cross(positions_m[body_idx] - origin, body_forces[body_idx]), axis=0
+        )
+        residual = applied_flag_torque + reaction_torque
+        axial_residual = float(np.dot(residual, axis))
+        transverse_residual = float(np.linalg.norm(residual - axial_residual * axis))
+        for name, value in (
+            ("motor_reaction_axial_residual_ratio_max", abs(axial_residual)),
+            ("motor_reaction_transverse_residual_ratio_max", transverse_residual),
+        ):
+            drive_metrics[name] = max(drive_metrics.get(name, 0.0), value / abs(tau))
+
         forces += flag_forces + body_forces
         valid_count += 1
         degenerate_count += local_degenerate

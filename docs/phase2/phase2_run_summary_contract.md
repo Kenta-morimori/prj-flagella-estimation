@@ -34,6 +34,30 @@ partial evidenceは通常の3D+2D replayだけを対象とする。hydrodynamics
 replayはpartial manifestを明示的に拒否する。partial flow replayが必要になった場合は、保存量・QC・
 provenanceを別Issueで設計する。
 
+## モーター反作用の方向別診断
+
+segment-couple 駆動では、各べん毛の第1ビーズを共通原点として、駆動トルクと菌体反作用の
+合計を同じ力評価時刻で求める。`motor_reaction_axial_residual_ratio_max` と
+`motor_reaction_transverse_residual_ratio_max` は、それぞれ当該べん毛軸への射影の絶対値と
+軸直交成分のノルムを設定駆動トルクの絶対値で割った、べん毛間の最大値である。
+駆動トルク自体の設定値からのずれは `motor_drive_axial_error_ratio_max`、
+計算不能な軸や力対は `motor_degenerate_axis_count` で確認する。
+方向別残差を計算できないステップでは、全ステップ集約の `finite` が false になる。
+
+共通開発評価の `qc.mode: diagnostic_only` は全診断・超過の記録を保持し、
+閾値による合否を付けない。完了した軌跡の評価表とリプレイには診断扱いを明記する。
+実際の計算例外、未完走、出力の不足は実行上の失敗として扱う。
+
+## 固定ステップの先頭区間
+
+compact run で `output.qc_prefix_steps` に正の整数を指定すると、そのステップを受理して
+菌体とべん毛の診断を集約した時点で `run_summary_prefix.json` を原子的に保存する。
+指定値は総ステップ数より小さくする。同ファイルの `window` はゼロ始まりの半開ステップ区間
+と物理時刻を持つ。`all_step_metrics`、`extrema`、`gates` はこの区間だけの値で、
+その後の実行で上書きしない。実行全体の完了判定には `run_summary.json` を使う。
+長時間の共通開発評価は、先頭区間の結果を `prefix_window_qc.csv` に出力し、
+`window_qc.csv` の全実行区間の結果と区別する。
+
 ## Location and reading order
 
 - Single simulation: `<run>/sim/run_summary.json`

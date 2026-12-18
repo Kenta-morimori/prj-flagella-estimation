@@ -144,6 +144,17 @@ def test_drive_correction_full_vector_balance_and_minimum_norm(deform):
     metrics = dict(diag.drive_metrics)
     assert metrics["motor_drive_transverse_ratio_max"] < 1e-9
     assert metrics["motor_drive_axial_error_ratio_max"] < 1e-9
+    assert metrics["motor_reaction_axial_residual_ratio_max"] < 1e-9
+    assert metrics["motor_reaction_transverse_residual_ratio_max"] < 1e-9
+    axial_only_kwargs = {
+        **common,
+        "full_vector_body_reaction": False,
+        "body_reaction_support": "all_body",
+    }
+    _, axial_only = compute_root_torque_segment_couples_forces(**axial_only_kwargs)
+    axial_metrics = dict(axial_only.drive_metrics)
+    assert axial_metrics["motor_reaction_axial_residual_ratio_max"] < 1e-9
+    assert axial_metrics["motor_reaction_transverse_residual_ratio_max"] > 1e-3
     assert np.linalg.norm(corrected.sum(0)) < np.linalg.norm(corrected) * 1e-10
     assert (
         np.linalg.norm(np.cross(pos - pos.mean(0), corrected).sum(0))
@@ -183,6 +194,8 @@ def test_engine_correction_telemetry():
     metrics = diag.force_balance_diagnostics
     assert metrics["force_evaluation_t_s"] == pytest.approx(0, abs=1e-12)
     assert metrics["motor_drive_transverse_ratio_max"] < 1e-9
+    assert metrics["motor_reaction_axial_residual_ratio_max"] < 1e-9
+    assert metrics["motor_reaction_transverse_residual_ratio_max"] < 1e-9
     assert metrics["motor_reaction_support_count_min"] == 5
     assert metrics["motor_reaction_solver_success"] == 1
     assert metrics["motor_reaction_fallback_used"] == 0

@@ -43,6 +43,8 @@ SCREEN_METRICS: tuple[tuple[str, str], ...] = (
     ("wall_time_s", "wall time [s]"),
     ("steps_per_s", "steps/s"),
 )
+DIAGNOSTIC_ONLY = "diagnostic_only"
+AXIAL_TORQUE_METRIC = "motor_reaction_axial_residual_ratio_max"
 LONG_DURATION_REQUIRED_ARTIFACTS = (
     "run_summary.json",
     "performance.json",
@@ -86,6 +88,8 @@ def screen_status(summary: dict[str, Any], *, qc: dict[str, Any]) -> str:
     motor balance remain required.
     """
 
+    if qc.get("mode") == DIAGNOSTIC_ONLY:
+        return DIAGNOSTIC_ONLY
     if _gate_failed(summary, "finite") or _gate_failed(summary, "shape_body"):
         return "fail"
     hook = [
@@ -155,14 +159,22 @@ def _development_contract(config: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(contract.get("axes"), list) or not contract["axes"]:
         raise ValueError("development_evaluation.axes is required")
     qc = dict(contract.get("qc", {}) or {})
+    if not isinstance(contract.get("accepted_source_campaigns"), list):
+        raise ValueError("development_evaluation.accepted_source_campaigns is required")
+    if qc.get("mode") == DIAGNOSTIC_ONLY:
+        if set(qc) != {"mode"}:
+            raise ValueError("diagnostic-only evaluation must not configure QC gates")
+        return contract
+    if qc.get("mode", "strict") != "strict":
+        raise ValueError(
+            "development_evaluation.qc.mode must be strict or diagnostic_only"
+        )
     for name in (
         "max_motor_force_balance_residual_ratio",
         "max_motor_torque_balance_residual_ratio",
     ):
         if not math.isfinite(float(qc.get(name, float("nan")))):
             raise ValueError(f"development_evaluation.qc.{name} is required")
-    if not isinstance(contract.get("accepted_source_campaigns"), list):
-        raise ValueError("development_evaluation.accepted_source_campaigns is required")
     return contract
 
 
@@ -256,6 +268,35 @@ def _first_failure(summary: dict[str, Any]) -> tuple[str, float | str]:
     return ("", "")
 
 
+def _prefix_qc(
+    output_dir: Path,
+    *,
+    prefix_steps: int | None,
+    dt_s: float,
+    qc: dict[str, Any],
+) -> dict[str, Any]:
+    if prefix_steps is None:
+        return {}
+    path = output_dir / "run_summary_prefix.json"
+    summary = _read_json(path)
+    window = summary.get("window") or {}
+    end_s = window.get("observed_final_t_s")
+    if (
+        summary.get("kind") != "phase2_run_qc_prefix"
+        or window.get("start_step") != 0
+        or window.get("end_step_exclusive") != prefix_steps
+        or not isinstance(end_s, (float, int))
+        or not math.isclose(end_s, prefix_steps * dt_s, rel_tol=1e-7)
+    ):
+        raise ValueError(f"QC prefix does not match the declared step window: {path}")
+    return {
+        "prefix_step_count": prefix_steps,
+        "prefix_end_s": end_s,
+        "prefix_strict_status": screen_status(summary, qc=qc),
+        "prefix_summary_sha256": _sha256(path),
+    }
+
+
 def _row(
     record: dict[str, Any],
     source_row: dict[str, str],
@@ -314,6 +355,9 @@ def _row(
             }
         )
     elif stage == "long_duration":
+        prefix_steps = (record["config_overrides"].get("output") or {}).get(
+            "qc_prefix_steps", (base_config.get("output") or {}).get("qc_prefix_steps")
+        )
         values.update(
             {
                 "duration_s": float(time.get("duration_s", 0.0)),
@@ -321,8 +365,21 @@ def _row(
                 "run_summary_sha256": _sha256(output_dir / "run_summary.json"),
                 "performance_sha256": _sha256(output_dir / "performance.json"),
                 "state_archive_sha256": _sha256(output_dir / "state_archive.npz"),
+                "prefix_step_count": "",
+                "prefix_end_s": "",
+                "prefix_strict_status": "",
+                "prefix_summary_sha256": "",
             }
         )
+        if prefix_steps is not None:
+            values.update(
+                _prefix_qc(
+                    output_dir,
+                    prefix_steps=prefix_steps,
+                    dt_s=float(time["dt_internal_s"]),
+                    qc=qc,
+                )
+            )
     for metric, _ in SCREEN_METRICS[:6]:
         values[metric] = _maximum(summary, metric)
     values["local_attach_first_rel_err"] = _maximum(
@@ -330,6 +387,10 @@ def _row(
     )
     values["flag_bend_err_max_deg"] = _maximum(summary, "flag_bend_err_max_deg")
     values["flag_torsion_err_max_deg"] = _maximum(summary, "flag_torsion_err_max_deg")
+    values[AXIAL_TORQUE_METRIC] = _maximum(summary, AXIAL_TORQUE_METRIC)
+    values["motor_reaction_transverse_residual_ratio_max"] = _maximum(
+        summary, "motor_reaction_transverse_residual_ratio_max"
+    )
     values["source_completed"] = source_row.get("completed", "")
     return values
 
@@ -499,6 +560,14 @@ def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         writer.writerows(rows)
 
 
+def _evaluation_panels(rows: list[dict[str, Any]]) -> tuple[tuple[str, str], ...]:
+    if rows[0]["screen_status"] == DIAGNOSTIC_ONLY:
+        return (
+            (AXIAL_TORQUE_METRIC, "max motor axial residual ratio"),
+        ) + SCREEN_METRICS
+    return (("screen_status", "screen status"),) + SCREEN_METRICS
+
+
 def _plot_count(rows: list[dict[str, Any]], output_path: Path) -> None:
     import matplotlib.pyplot as plt
     from matplotlib.colors import BoundaryNorm, ListedColormap
@@ -506,7 +575,7 @@ def _plot_count(rows: list[dict[str, Any]], output_path: Path) -> None:
     torques = sorted({float(row["torque_Nm"]) for row in rows})
     dts = sorted({float(row["dt_star"]) for row in rows})
     by_cell = {(float(row["torque_Nm"]), float(row["dt_star"])): row for row in rows}
-    panels = (("screen_status", "screen status"),) + SCREEN_METRICS
+    panels = _evaluation_panels(rows)
     figure, axes = plt.subplots(3, 3, figsize=(15, 13), constrained_layout=True)
     for axis, (metric, label) in zip(axes.flat, panels, strict=False):
         matrix = np.full((len(torques), len(dts)), np.nan)
@@ -580,7 +649,7 @@ def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> 
     by_cell = {
         (int(row["n_flagella"]), str(row["attachment_pattern"])): row for row in rows
     }
-    panels = (("screen_status", "screen status"),) + SCREEN_METRICS
+    panels = _evaluation_panels(rows)
     figure, axes = plt.subplots(3, 3, figsize=(22, 13), constrained_layout=True)
     for axis, (metric, label) in zip(axes.flat, panels, strict=False):
         matrix = np.full((len(counts), len(patterns)), np.nan)
@@ -648,7 +717,7 @@ def _plot_reaction_pairs(rows: list[dict[str, Any]], output_path: Path) -> None:
     }
     if len(by_cell) != len(rows) or len(by_cell) != len(patterns) * len(arms):
         raise ValueError("Reaction-pair heatmap requires exactly two arms per shape")
-    panels = (("screen_status", "screen status"),) + SCREEN_METRICS
+    panels = _evaluation_panels(rows)
     figure, axes = plt.subplots(
         3, 3, figsize=(14, max(10, 2.0 * len(patterns))), constrained_layout=True
     )
@@ -929,6 +998,22 @@ def build_evaluation(
         window_path = output_dir / "window_qc.csv"
         _write_csv(window_path, window_rows)
         outputs["window_qc_csv"] = window_path
+        prefix_rows = [
+            {
+                "condition_id": row["condition_id"],
+                "window_start_s": 0.0,
+                "window_end_s": row["prefix_end_s"],
+                "step_count": row["prefix_step_count"],
+                "strict_status": row["prefix_strict_status"],
+                "source_sha256": row["prefix_summary_sha256"],
+            }
+            for row in rows
+            if row["prefix_step_count"] != ""
+        ]
+        if prefix_rows:
+            prefix_path = output_dir / "prefix_window_qc.csv"
+            _write_csv(prefix_path, prefix_rows)
+            outputs["prefix_window_qc_csv"] = prefix_path
     replay_input = _write_replay_input(
         output_dir=output_dir, run_dirs=run_dirs, config=config, evaluation_rows=rows
     )
@@ -975,9 +1060,22 @@ def build_evaluation(
         "condition_count": len(rows),
         "status_counts": {
             status: sum(row["screen_status"] == status for row in rows)
-            for status in ("pass", "fail")
+            for status in (
+                (DIAGNOSTIC_ONLY,)
+                if contract["qc"].get("mode") == DIAGNOSTIC_ONLY
+                else ("pass", "fail")
+            )
         },
-        "qc_policy": "hook_angle_err_max_deg is diagnostic-only; all other required QC remains PASS/FAIL",
+        "qc_policy": (
+            "All metrics are diagnostic; no threshold-based PASS/FAIL"
+            if contract["qc"].get("mode") == DIAGNOSTIC_ONLY
+            else "hook_angle_err_max_deg is diagnostic-only; all other required QC remains PASS/FAIL"
+        ),
+        "motor_torque_qc_metric": (
+            None
+            if contract["qc"].get("mode") == DIAGNOSTIC_ONLY
+            else "motor_torque_balance_residual_ratio"
+        ),
         "full_ring_rotation_equivalent_condition_ids": [
             row["condition_id"]
             for row in rows

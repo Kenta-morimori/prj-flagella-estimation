@@ -330,6 +330,56 @@ def test_generic_multi_run_builds_conditions_and_cli_override() -> None:
     assert conditions[1]["config_overrides"]["motor"]["torque_Nm"] == 2.0e-20
 
 
+def test_generic_campaign_writes_qc_prefix_for_only_the_requested_condition(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    campaign_path = tmp_path / "linked_schedule.yaml"
+    output_dir = tmp_path / "output"
+    campaign_path.write_text(
+        f"""kind: generic_multi_run
+base_config: conf/sim_swim_2010_hex.yaml
+base_overrides:
+  output.policy: compact
+  output.archive_interval_s: 4.0e-6
+  motor.torque_Nm: 2.0e-19
+  motor.allow_reference_torque_mismatch: true
+sweep:
+  axes:
+    schedule:
+      keys:
+        duration: time.duration
+        prefix: output.qc_prefix_steps
+      values:
+        - {{duration: {{unit: tau, value: 0.0004}}, prefix: 2}}
+        - {{duration: {{unit: tau, value: 0.0002}}, prefix: null}}
+      ids: [full_with_prefix, short_comparison]
+output:
+  base_dir: {output_dir}
+  timestamp_subdir: false
+""",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr("sim_swim.core.run_context._require_clean_git", lambda: None)
+
+    run_campaign(["--campaign-config", str(campaign_path)])
+
+    full_dir = output_dir / "full_with_prefix"
+    short_dir = output_dir / "short_comparison"
+    prefix = json.loads((full_dir / "run_summary_prefix.json").read_text())
+    full = json.loads((full_dir / "run_summary.json").read_text())
+    short = json.loads((short_dir / "run_summary.json").read_text())
+    assert prefix["window"]["end_step_exclusive"] == 2
+    assert full["execution"]["row_count"] == 4
+    assert short["execution"]["row_count"] == 2
+    assert full["execution"]["status"] == short["execution"]["status"] == "completed"
+    assert not (short_dir / "run_summary_prefix.json").exists()
+    for field in ("gates", "all_step_metrics", "extrema"):
+        assert prefix[field] == short[field]
+    assert prefix["all_step_metrics"]["motor_reaction_axial_residual_ratio_max"][
+        "finite"
+    ]
+
+
 def test_generic_multi_run_accepts_hydrodynamics_cli_override() -> None:
     campaign = apply_campaign_cli_overrides(
         load_yaml(

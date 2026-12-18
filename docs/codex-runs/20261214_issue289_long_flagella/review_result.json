@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "summary": "固定コミットの全10条件を完走・同期し、2秒の本数比較と等ステップの基準トルク感度比較をリプレイ、集計、出典付きで記録した。",
+  "blocking_issues": [],
+  "non_blocking_issues": [
+    "基準25 pN·nm、駆動200 pN·nm/本では、nf=2〜6の4区間すべてで回転の符号が一貫し、正味長軸変位が前方だった。nf=1は後半に菌体ロールと長軸変位が反転した。",
+    "基準0.25・2.5 pN·nmは大きな変形を伴う。250・2500 pN·nmは短い観測窓で、長時間の持続性は保留する。",
+    "ねじれ角、凸包進入、軸方向・横方向トルク残差を診断値として記録した。"
+  ],
+  "tests_reviewed": [
+    "全pytest 1,044件PASS。未使用の閾値オプションと専用テストを除外した現在のコードで確認した。",
+    "Mac・cs10で固定コミット、短時間と本検証それぞれ10条件、実効8ワーカー、条件別出力をdry-runで確認。",
+    "短時間予約69の全10条件が各10,000ステップ完走。135ファイルのファイル集合とSHA-256を照合。3D・2DのMP4各6本が41フレーム。",
+    "本検証予約70の起動前にcs10で固定コミット、設定SHA-256、10条件、8ワーカー、条件別出力を照合。",
+    "現行コードで短時間スクリーンの10条件を再集計し、summary.csv が固定コミットでの集計とバイト一致。",
+    "本検証予約70の全10条件、標準6×500,000ステップと追加4×125,000ステップを確認し、同期した136ファイルの集合とSHA-256を照合。",
+    "基準25 pN·nmのnf=3の先頭125,000ステップを、完走アーカイブの保存座標・回転診断5,001サンプルとQC要約に照合。",
+    "2秒標準比較の固定視点3D・2Dは各401フレーム、基準トルクの等ステップ比較は各41フレーム。全4本のデコードフレーム数とSHA-256を検証。",
+    "対象テスト88件、Ruff、フォーマット、差分チェックを通過。"
+  ],
+  "user_review_required": false,
+  "user_review_command": null,
+  "user_review_outputs": [
+    "outputs/2026-12-15/194954/issue289_validation/results.md",
+    "outputs/2026-12-15/194954/issue289_validation/standard_replay/grid_swim3d.mp4",
+    "outputs/2026-12-15/194954/issue289_validation/standard_replay/grid_projection2d_labeled.mp4",
+    "outputs/2026-12-15/194954/issue289_validation/reference_replay/grid_swim3d.mp4",
+    "outputs/2026-12-15/194954/issue289_validation/reference_replay/grid_projection2d_labeled.mp4",
+    "outputs/2026-12-15/194954/issue289_validation/comparison/flagella_count_comparison.csv",
+    "outputs/2026-12-15/194954/issue289_validation/comparison/reference_torque_comparison.csv",
+    "outputs/2026-12-15/194954/issue289_validation/deliverables_verification.json"
+  ],
+  "user_review_points": [
+    "2秒間の菌体ロール、各べん毛の相対回転、0.5秒ごとの推進、形状診断を照合する。",
+    "基準25 pN·nmは継続検証の基準値として提示した。基準トルク採択と長時間感度の追加範囲は研究上の判断事項。"
+  ],
+  "adr_required": false,
+  "adr_reason": "既存のADR 0021の候補評価手順に従う。診断と固定ステップ先頭区間の出力は既存のrun summary contractに追記した。",
+  "commit_type": "complete",
+  "commit_hash": "2e8be82026b922aa0d5a3306f757aac438484098",
+  "push_status": "not_pushed",
+  "pull_request_url": null,
+  "next_actions": []
+}

@@ -119,6 +119,27 @@ def _make_cfg(
     )
 
 
+def test_compact_qc_prefix_matches_a_standalone_short_run(tmp_path: Path) -> None:
+    cfg = _make_cfg(motor_torque_Nm=2.5e-20, n_flagella=1).with_overrides(
+        {"output": {"policy": "compact"}}
+    )
+    long_dir = tmp_path / "long"
+    short_dir = tmp_path / "short"
+    cfg_with_prefix = cfg.with_overrides({"output": {"qc_prefix_steps": 2}})
+    Simulator(cfg_with_prefix).run(4 * cfg.dt_s, step_summary_dir=long_dir)
+    Simulator(cfg).run(2 * cfg.dt_s, step_summary_dir=short_dir)
+    prefix = json.loads((long_dir / "run_summary_prefix.json").read_text())
+    short = json.loads((short_dir / "run_summary.json").read_text())
+    final = json.loads((long_dir / "run_summary.json").read_text())
+    assert prefix["window"]["start_step"] == 0
+    assert prefix["window"]["end_step_exclusive"] == 2
+    assert prefix["window"]["observed_final_t_s"] == pytest.approx(2 * cfg.dt_s)
+    for field in ("gates", "all_step_metrics", "extrema"):
+        assert prefix[field] == short[field]
+    assert final["execution"]["row_count"] == 4
+    assert not (short_dir / "run_summary_prefix.json").exists()
+
+
 def _make_phase0a_cfg(duration_s: float = 1.0e-2) -> SimulationConfig:
     """Phase0a: body-only static (no flagella, motor off)."""
     return _make_cfg(

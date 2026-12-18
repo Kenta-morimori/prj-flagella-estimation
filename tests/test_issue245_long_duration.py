@@ -71,8 +71,8 @@ def _summary() -> dict:
     }
 
 
-def _write_long_run(root: Path) -> Path:
-    config = normalize_campaign_config(load_yaml(CONFIG))
+def _write_long_run(root: Path, raw_config: dict | None = None) -> Path:
+    config = normalize_campaign_config(raw_config or load_yaml(CONFIG))
     run_dir = root / "synchronized"
     run_dir.mkdir(parents=True)
     records, rows = [], []
@@ -232,6 +232,83 @@ def test_long_duration_collects_portable_archives_and_window_qc(
     assert manifest["full_ring_rotation_equivalent_condition_ids"] == [
         "nf06__slots012345",
     ]
+
+
+def test_long_evaluation_keeps_prefix_qc_separate_from_full_qc(
+    monkeypatch, tmp_path: Path
+) -> None:
+    import yaml
+
+    import sim_swim.analysis.attachment_slot_map as slot_map
+    import sim_swim.analysis.initial_geometry_plot as geometry_plot
+
+    monkeypatch.setattr(slot_map, "render_attachment_slot_map", lambda *_: {})
+    monkeypatch.setattr(geometry_plot, "render_initial_geometry", lambda *_, **__: {})
+    config = load_yaml(CONFIG)
+    config["base_overrides"]["output.qc_prefix_steps"] = 125_000
+    config_path = tmp_path / "long_with_prefix.yaml"
+    config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+    run_dir = _write_long_run(tmp_path, raw_config=config)
+    for condition_dir in (run_dir / "conditions").iterdir():
+        summary = _summary()
+        summary["kind"] = "phase2_run_qc_prefix"
+        summary["all_step_metrics"]["motor_torque_balance_residual_ratio"]["max"] = 0.5
+        summary["window"] = {
+            "start_step": 0,
+            "end_step_exclusive": 125_000,
+            "observed_final_t_s": 0.5,
+        }
+        (condition_dir / "run_summary_prefix.json").write_text(json.dumps(summary))
+    outputs = build_evaluation(
+        config_path=config_path, run_dirs=[run_dir], output_dir=tmp_path / "evaluation"
+    )
+    with outputs["window_qc_csv"].open(newline="", encoding="utf-8") as handle:
+        assert {row["strict_status"] for row in csv.DictReader(handle)} == {"pass"}
+    with outputs["prefix_window_qc_csv"].open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 13
+    assert {row["window_end_s"] for row in rows} == {"0.5"}
+    assert {row["step_count"] for row in rows} == {"125000"}
+    assert {row["strict_status"] for row in rows} == {"fail"}
+
+
+def test_diagnostic_only_evaluation_does_not_emit_threshold_failures(
+    monkeypatch, tmp_path: Path
+) -> None:
+    import yaml
+
+    import sim_swim.analysis.attachment_slot_map as slot_map
+    import sim_swim.analysis.initial_geometry_plot as geometry_plot
+    from sim_swim.analysis.phase2_replay import _fail_label
+
+    monkeypatch.setattr(slot_map, "render_attachment_slot_map", lambda *_: {})
+    monkeypatch.setattr(geometry_plot, "render_initial_geometry", lambda *_, **__: {})
+    config = load_yaml(CONFIG)
+    config["development_evaluation"]["qc"] = {"mode": "diagnostic_only"}
+    config_path = tmp_path / "diagnostic.yaml"
+    config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+    run_dir = _write_long_run(tmp_path, raw_config=config)
+    condition = next((run_dir / "conditions").iterdir())
+    summary_path = condition / "run_summary.json"
+    summary = json.loads(summary_path.read_text())
+    summary["gates"]["shape_body"]["any_fail"] = True
+    summary["all_step_metrics"]["motor_torque_balance_residual_ratio"]["max"] = 1.0
+    summary_path.write_text(json.dumps(summary), encoding="utf-8")
+
+    outputs = build_evaluation(
+        config_path=config_path, run_dirs=[run_dir], output_dir=tmp_path / "evaluation"
+    )
+    with outputs["window_qc_csv"].open(newline="", encoding="utf-8") as handle:
+        assert {row["strict_status"] for row in csv.DictReader(handle)} == {
+            "diagnostic_only"
+        }
+    with (outputs["replay_input"] / "summary.csv").open() as handle:
+        assert {_fail_label(row) for row in csv.DictReader(handle)} == {
+            "DIAGNOSTIC ONLY"
+        }
+    manifest = json.loads(outputs["manifest"].read_text())
+    assert manifest["status_counts"] == {"diagnostic_only": 13}
+    assert manifest["motor_torque_qc_metric"] is None
 
 
 def test_attachment_slot_map_is_default_without_replay(

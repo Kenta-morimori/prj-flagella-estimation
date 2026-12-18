@@ -697,6 +697,16 @@ class Simulator:
         output_policy = output_policy or self.config.output.policy
         if output_policy not in {"debug", "compact"}:
             raise ValueError("output_policy must be 'debug' or 'compact'")
+        qc_prefix_steps = self.config.output.qc_prefix_steps
+        if qc_prefix_steps is not None and (
+            output_policy != "compact"
+            or step_summary_dir is None
+            or qc_prefix_steps >= total_steps
+        ):
+            raise ValueError(
+                "output.qc_prefix_steps requires compact diagnostics and a prefix "
+                "shorter than the run"
+            )
         checkpoint_interval_steps = (
             self.config.output.checkpoint_interval_steps
             if output_policy == "compact" and checkpoint_callback is not None
@@ -888,6 +898,10 @@ class Simulator:
                     )
                     if body_diag_recorder.last_row is not None:
                         online_summary.record_body(body_diag_recorder.last_row)
+                if qc_prefix_steps == completed and step_summary_dir is not None:
+                    online_summary.write_prefix(
+                        run_dir=step_summary_dir, expected_prefix_steps=qc_prefix_steps
+                    )
                 if body_local_diag_recorder is not None:
                     body_local_diag_recorder.record(
                         step=step,
