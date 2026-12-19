@@ -86,6 +86,35 @@ def test_replay_default_fixed_preserves_explicit_follow_and_does_not_recenter() 
     assert profile.render.follow_camera_3d is True
 
 
+def test_replay_displays_body_and_average_helix_axes() -> None:
+    cfg = SimulationConfig.from_dict(
+        __import__("yaml").safe_load(
+            Path("conf/sim_swim_2010_hex_long_flagella.yaml").read_text()
+        )
+    )
+    simulator = Simulator(cfg)
+    state = _state(simulator.model.positions_m * 1e6)
+    fig = plt.figure()
+    axis = fig.add_subplot(projection="3d")
+    _plot_cell(
+        axis,
+        st=state,
+        cfg=cfg,
+        rig=simulator.rig,
+        title="axes",
+        fail_label="",
+        show_body_axis=True,
+        show_mean_flagella_axis=True,
+    )
+    colors = [line.get_color() for line in axis.lines]
+    assert "#0072b2" in colors
+    assert "#c026d3" in colors
+    assert _parse_args(
+        ["--input-dir", "/tmp/in", "--show-body-axis-3d"]
+    ).show_body_axis_3d
+    plt.close(fig)
+
+
 def test_explicit_fixed_camera_is_static_and_validated() -> None:
     args = _parse_args(
         [

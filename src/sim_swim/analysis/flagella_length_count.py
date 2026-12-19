@@ -22,6 +22,11 @@ from sim_swim.analysis.multi_run_campaign import (
     normalize_campaign_config,
 )
 from sim_swim.model.builder import ModelBuilder
+from sim_swim.sim.helix_axis import (
+    aligned_mean_helix_axis,
+    estimate_body_axis,
+    estimate_flag_helix_axis,
+)
 from sim_swim.sim.params import SimulationConfig
 
 
@@ -82,6 +87,16 @@ def _geometry_row(
         _minimum_distance(a, b) for a, b in itertools.combinations(flags, 2)
     ]
     n_beads = cfg.flagella.n_beads_per_flagellum
+    body_axis = estimate_body_axis(positions, model.body_layer_indices).axis
+    axes = np.array(
+        [
+            estimate_flag_helix_axis(positions, ids, i).axis
+            for i, ids in enumerate(model.flagella_indices)
+        ]
+    )
+    mean_axis = aligned_mean_helix_axis(axes)
+    mean_angle = float(np.rad2deg(np.arccos(np.clip(abs(body_axis @ mean_axis), 0, 1))))
+    per_flag_angles = np.rad2deg(np.arccos(np.clip(np.abs(axes @ body_axis), 0, 1)))
     return {
         "condition_id": condition["condition_id"],
         "n_flagella": cfg.flagella.n_flagella,
@@ -90,6 +105,10 @@ def _geometry_row(
         "axis_length_target_over_b": (n_beads - 1) * 0.5,
         "axis_length_actual_over_b": float(np.mean(lengths)),
         "axis_lengths_over_b": json.dumps(lengths),
+        "initial_body_mean_flagella_pca_angle_deg": mean_angle,
+        "initial_body_each_flagella_pca_angle_deg": json.dumps(
+            per_flag_angles.tolist()
+        ),
         "contour_length_over_b": cfg.flagella.length_over_b,
         "attachment_slots": json.dumps(cfg.flagella.attachment_slots),
         "phase_seed": cfg.seed.phase_seed,
@@ -114,6 +133,7 @@ def prepare_conditions(
     reference_hashes: Path,
     campaign_config: Path,
     output: Path,
+    reference_job_manifest_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Audit the complete reference campaign, then the selected six archives.
 
@@ -126,6 +146,21 @@ def prepare_conditions(
     if len(provenance) != 1:
         raise ValueError("Expected one complete reference campaign")
     reference_commit = provenance[0]["git"]["commit"]
+    job_manifest = reference_run / "job_manifest.json"
+    job_hash = sha256(job_manifest)
+    if (
+        reference_job_manifest_sha256 is not None
+        and job_hash != reference_job_manifest_sha256
+    ):
+        raise ValueError(
+            "Reference job manifest checksum differs from its prior verification"
+        )
+    job = _json(job_manifest)
+    committed_job = subprocess.check_output(
+        ["git", "show", f"{reference_commit}:{job['job_config']}"]
+    )
+    if hashlib.sha256(committed_job).hexdigest() != job["job_config_sha256"]:
+        raise ValueError("Reference job config differs from its recorded fixed commit")
     for source in (reference_config, Path(reference_raw["base_config"])):
         committed = subprocess.check_output(
             ["git", "show", f"{reference_commit}:{source}"]
@@ -238,6 +273,8 @@ def prepare_conditions(
     result = {
         "reference_run_manifest": str((reference_run / "run_manifest.json").resolve()),
         "reference_run_manifest_sha256": sha256(reference_run / "run_manifest.json"),
+        "reference_job_manifest_sha256": job_hash,
+        "reference_job_config_sha256": job["job_config_sha256"],
         "reference_hashes": str(reference_hashes.resolve()),
         "reference_hashes_sha256": sha256(reference_hashes),
         "reference_commit": reference_commit,
@@ -278,6 +315,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--reference-config", type=Path, required=True)
     parser.add_argument("--reference-run", type=Path, required=True)
     parser.add_argument("--reference-hashes", type=Path, required=True)
+    parser.add_argument("--reference-job-manifest-sha256")
     parser.add_argument("--campaign-config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)

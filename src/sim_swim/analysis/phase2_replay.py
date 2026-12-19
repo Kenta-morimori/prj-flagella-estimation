@@ -478,6 +478,7 @@ def _plot_cell(
     view_range_um: float | None = None,
     show_axis_ticks: bool = True,
     show_mean_flagella_axis: bool = False,
+    show_body_axis: bool = False,
 ) -> None:
     from sim_swim.render.render3d import (
         _flagella_colors,
@@ -486,7 +487,10 @@ def _plot_cell(
         _plot_segments_3d,
         _resolve_view_range_um,
     )
-    from sim_swim.sim.helix_axis import estimate_flag_helix_axis
+    from sim_swim.sim.helix_axis import (
+        aligned_mean_helix_axis,
+        estimate_flag_helix_axis,
+    )
 
     ax.set_facecolor("white")
     beads = st.bead_positions_um
@@ -532,6 +536,21 @@ def _plot_cell(
         s=5,
         depthshade=False,
     )
+    missing_axes = []
+    if show_body_axis:
+        body_ends = np.array(
+            [
+                beads[rig.body_layer_indices[0]].mean(axis=0),
+                beads[rig.body_layer_indices[-1]].mean(axis=0),
+            ]
+        )
+        if (
+            np.isfinite(body_ends).all()
+            and np.linalg.norm(body_ends[1] - body_ends[0]) > 1e-12
+        ):
+            ax.plot(*body_ends.T, color="#0072b2", linewidth=3.0, linestyle="-")
+        else:
+            missing_axes.append("Body axis unavailable")
 
     colors = _flagella_colors(len(rig.flagella_indices))
     if cfg.render.render_flagella:
@@ -555,23 +574,11 @@ def _plot_cell(
             estimate_flag_helix_axis(beads, idxs, flag_id)
             for flag_id, idxs in enumerate(rig.flagella_indices)
         ]
-        estimates = [estimate for estimate in estimates if not estimate.degenerate]
-        if len(estimates) == len(rig.flagella_indices) and estimates:
-            reference = estimates[0].axis
-            aligned = np.asarray(
-                [
-                    (
-                        estimate.axis
-                        if float(np.dot(estimate.axis, reference)) >= 0.0
-                        else -estimate.axis
-                    )
-                    for estimate in estimates
-                ]
+        if estimates and not any(estimate.degenerate for estimate in estimates):
+            mean_axis = aligned_mean_helix_axis(
+                np.asarray([estimate.axis for estimate in estimates])
             )
-            mean_axis = np.mean(aligned, axis=0)
-            norm = float(np.linalg.norm(mean_axis))
-            if norm > 1.0e-12:
-                mean_axis /= norm
+            if np.isfinite(mean_axis).all():
                 origin = np.mean([estimate.origin for estimate in estimates], axis=0)
                 half_length = float(
                     np.mean(
@@ -593,6 +600,10 @@ def _plot_cell(
                     linewidth=3.0,
                     linestyle="--",
                 )
+            else:
+                missing_axes.append("Mean flagellar axis unavailable")
+        else:
+            missing_axes.append("Mean flagellar axis unavailable")
 
     if rig.hook_triplets.size > 0:
         _plot_segments_3d(
@@ -606,7 +617,7 @@ def _plot_cell(
     ax.text2D(
         0.02,
         0.96,
-        "\n".join(_replay_status_lines(st, cfg, fail_label)),
+        "\n".join(_replay_status_lines(st, cfg, fail_label) + missing_axes),
         transform=ax.transAxes,
         va="top",
         fontsize=8,
@@ -771,6 +782,7 @@ def _render_grid_movie(
     camera_envelopes: list[tuple[np.ndarray, float] | None] | None = None,
     show_axis_ticks: bool = True,
     show_mean_flagella_axis: bool = False,
+    show_body_axis: bool = False,
 ) -> Any:
     import cv2
 
@@ -871,6 +883,7 @@ def _render_grid_movie(
                     ),
                     show_axis_ticks=show_axis_ticks,
                     show_mean_flagella_axis=show_mean_flagella_axis,
+                    show_body_axis=show_body_axis,
                 )
                 if show_torque_weight_panels:
                     _plot_torque_weight_panels(
@@ -883,7 +896,41 @@ def _render_grid_movie(
                             for values in weights_by_condition[condition_idx]
                         ],
                     )
-            if figure_note:
+            if show_body_axis or show_mean_flagella_axis:
+                from matplotlib.lines import Line2D
+
+                handles = []
+                if show_body_axis:
+                    handles.append(
+                        Line2D(
+                            [0],
+                            [0],
+                            color="#0072b2",
+                            linewidth=3,
+                            label="Body long axis",
+                        )
+                    )
+                if show_mean_flagella_axis:
+                    handles.append(
+                        Line2D(
+                            [0],
+                            [0],
+                            color="#c026d3",
+                            linewidth=3,
+                            linestyle="--",
+                            label="Mean flagellar helix axis",
+                        )
+                    )
+                fig.tight_layout(rect=(0, 0.06, 1, 1))
+                fig.legend(
+                    handles=handles,
+                    loc="lower center",
+                    bbox_to_anchor=(0.5, 0.023),
+                    ncol=len(handles),
+                )
+                if figure_note:
+                    fig.text(0.5, 0.005, figure_note, ha="center", fontsize=9)
+            elif figure_note:
                 fig.tight_layout()
                 fig.subplots_adjust(bottom=0.06)
                 fig.text(0.5, 0.012, figure_note, ha="center", fontsize=9)
@@ -1497,6 +1544,11 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Overlay the aligned mean flagellar helix axis used for body--flagella comparison.",
     )
+    parser.add_argument(
+        "--show-body-axis-3d",
+        action="store_true",
+        help="Overlay the body long axis in 3D replay.",
+    )
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument(
         "--allow-partial",
@@ -1706,6 +1758,7 @@ def main(argv: list[str] | None = None) -> None:
                 camera_envelopes=envelopes_3d,
                 show_axis_ticks=args.axis_ticks,
                 show_mean_flagella_axis=args.show_mean_flagella_axis_3d,
+                show_body_axis=args.show_body_axis_3d,
             )
         if args.view in {"2d", "3d+2d"}:
             render_result["grid_projection2d"] = _render_grid_movie_2d(
@@ -1748,6 +1801,7 @@ def main(argv: list[str] | None = None) -> None:
             ),
             "axis_ticks": args.axis_ticks,
             "show_mean_flagella_axis_3d": args.show_mean_flagella_axis_3d,
+            "show_body_axis_3d": args.show_body_axis_3d,
             "allow_partial": args.allow_partial,
             "partial_input": partial_input,
         },
