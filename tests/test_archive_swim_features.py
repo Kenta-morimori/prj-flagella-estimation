@@ -14,6 +14,7 @@ from sim_swim.analysis.archive_swim_features import (
     motion_series,
     pair_shared_length,
     rigid_fit_sequence,
+    sampling_adjusted_lab_spin,
 )
 from sim_swim.sim.helix_axis import aligned_mean_helix_axis
 from sim_swim.sim.rotation_diagnostics import axial_spin_increment, rigid_fit
@@ -82,6 +83,17 @@ def test_mean_axis_uses_all_flagella_and_sign_alignment():
     np.testing.assert_allclose(means[0], [1, 0, 0])
     np.testing.assert_allclose(means[1], [2**-0.5, 2**-0.5, 0])
     assert np.isnan(means[2]).all()
+
+
+def test_sampling_adjustment_preserves_missing_intervals():
+    direct = np.array([0.1, 0.2, np.nan])
+    relative = np.array([0.12, np.nan, 0.25])
+    internal = np.array([0.15, 0.22, 0.28])
+    np.testing.assert_allclose(
+        sampling_adjusted_lab_spin(direct, relative, internal),
+        [0.13, np.nan, np.nan],
+        equal_nan=True,
+    )
 
 
 def test_short_pair_overlap_zero_distinct_from_undefined():

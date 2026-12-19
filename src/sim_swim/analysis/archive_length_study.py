@@ -18,6 +18,7 @@ from sim_swim.analysis.archive_swim_features import (
     load_uniform_archive,
     motion_series,
     read_internal_phase,
+    sampling_adjusted_lab_spin,
     window_summaries,
 )
 from sim_swim.analysis.flagella_length_count import sha256
@@ -313,7 +314,14 @@ def compare_archives(
             )
         )
         series_file = series_dir / f"{cid}.npz"
-        np.savez_compressed(series_file, **data, internal_relative_rev=internal)
+        np.savez_compressed(
+            series_file,
+            **data,
+            internal_relative_rev=internal,
+            flag_lab_sampling_adjusted_rev=sampling_adjusted_lab_spin(
+                data["flag_lab_rev"], data["flag_relative_rev"], internal
+            ),
+        )
         # Keep only series needed for plotting; the complete series are on disk.
         plotted.append(
             (
@@ -444,6 +452,10 @@ def compare_archives(
             (
                 "archive_relative_max_abs_fractional_error",
                 "Max fractional archive/internal difference",
+            ),
+            (
+                "flag_lab_sampling_adjusted_mean_speed_rev_s",
+                "Sampling-adjusted lab estimate (rev/s)",
             ),
         ],
         output / "rotation_precision.png",

@@ -1,0 +1,44 @@
+{
+  "status": "FAIL",
+  "summary": "初期幾何・再利用監査・特徴量/replay実装および短時間スクリーンは確認済み。本検証と結果採択の判断待ち。",
+  "blocking_issues": [
+    "短時間スクリーンのユーザー確認、本検証の実施、最終結果レビューが未完了。"
+  ],
+  "non_blocking_issues": [
+    "2.5b/nf6の従来非菌体形状閾値超過と菌体中心凸包への進入を診断として記録。",
+    "保存間隔に対する回転計測差および有限長PCA軸の初期推定差を記録。"
+  ],
+  "tests_reviewed": [
+    "初期条件・設定などtargeted 233件PASS。",
+    "全pytest 1,054件PASS（その後の変更についてtargeted test実施）。",
+    "解析関連targeted 106件・14件PASS、pre-commit light 388件PASS。",
+    "短時間スクリーン予約71の全12条件完走、161ファイルSHA-256照合。",
+    "18条件の短期比較と3×6の3D replay 81フレームをデコード確認。"
+  ],
+  "user_review_required": true,
+  "user_review_command": "python -m sim_swim.analysis.phase2_replay --input-dir outputs/2026-12-19/175643/issue290_screen/comparison/replay_input --view 3d --mode render-only --camera-3d fixed --view-range-mode campaign-envelope --max-panels-per-grid 18 --target-frame-count 81 --show-body-axis-3d --show-mean-flagella-axis-3d",
+  "user_review_outputs": [
+    "outputs/2026-12-19/175643/issue290_screen/screen_review.md",
+    "outputs/2026-12-19/175643/issue290_screen/replay/grid_swim3d.mp4",
+    "outputs/2026-12-19/175643/issue290_screen/comparison/condition_features.csv",
+    "outputs/2026-12-19/175643/issue290_screen/comparison/flagella_features.csv",
+    "outputs/2026-12-19/175643/issue290_screen/comparison/qc_summary.csv",
+    "outputs/2026-12-19/175643/issue290_screen/deliverables_verification.json",
+    "outputs/2026-12-19/175643/issue290_screen/main_runtime_estimate.json"
+  ],
+  "user_review_points": [
+    "2.5bの変形・進入・短期後退の確認と本検証継続判断。",
+    "実験室系直接回転、4 µs内部相対回転、補助的な感度推定の扱い。"
+  ],
+  "adr_required": false,
+  "adr_reason": "ADR 0021の汎用モデル評価と候補の診断方針に沿って限定的な設定・解析・replayを追加。",
+  "commit_type": "wip",
+  "commit_hash": "873d2861665920eba4ca35eaf54cb54af2e32c3d",
+  "push_status": "pushed",
+  "pull_request_url": null,
+  "next_actions": [
+    "ユーザーの短期結果レビュー",
+    "2秒本検証、成果物同期・解析、第2 seed判断",
+    "最終テスト・PR・Cloud review・merge"
+  ]
+}

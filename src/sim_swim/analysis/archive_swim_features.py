@@ -371,6 +371,17 @@ def read_internal_phase(
     return np.diff(phase, axis=0)
 
 
+def sampling_adjusted_lab_spin(
+    lab: np.ndarray, relative: np.ndarray, internal_relative: np.ndarray
+) -> np.ndarray:
+    """Sensitivity estimate using the recorded relative-spin sampling difference.
+
+    This is not an internal-step lab-frame measurement; a difference due to
+    frame rotation and deformation may remain. Missing increments propagate.
+    """
+    return lab + (internal_relative - relative)
+
+
 def window_summaries(
     series: dict[str, Any],
     *,
@@ -456,6 +467,15 @@ def window_summaries(
                 row[feature + "_p95"] = _stats(series[feature][step, i])["p95"]
             observed = series["flag_relative_rev"][step, i]
             reference = internal[step, i]
+            adjusted = sampling_adjusted_lab_spin(
+                series["flag_lab_rev"][step, i], observed, reference
+            )
+            row.update(
+                {
+                    f"flag_lab_sampling_adjusted_{k}": v
+                    for k, v in _spin_stats(adjusted, dt).items()
+                }
+            )
             common = np.isfinite(observed) & np.isfinite(reference)
             row["internal_common_valid_fraction"] = float(np.mean(common))
             row.update(
@@ -480,7 +500,13 @@ def window_summaries(
             )
             flag_rows.append(row)
             flags_this_window.append(row)
-        for prefix in ("flag_lab", "flag_relative", "distal_lab", "distal_relative"):
+        for prefix in (
+            "flag_lab",
+            "flag_lab_sampling_adjusted",
+            "flag_relative",
+            "distal_lab",
+            "distal_relative",
+        ):
             cell[prefix + "_mean_speed_rev_s"] = _stats(
                 np.array([row[prefix + "_speed_rev_s"] for row in flags_this_window])
             )["mean"]
