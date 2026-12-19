@@ -337,6 +337,8 @@ def compare_archives(
                         "posture_deg",
                         "lateral_um",
                         "forward_speed_um_s",
+                        "path_speed_um_s",
+                        "distal_relative_rev",
                         "pair_shared_um",
                     )
                 },
@@ -511,10 +513,13 @@ def compare_archives(
         output / "qc_diagnostics.png",
     )
     for field, label, spin in [
+        ("forward_speed_um_s", "Signed axial forward speed (µm/s)", False),
+        ("path_speed_um_s", "Path speed (µm/s)", False),
         ("body_flagella_angle_deg", "Body–mean flagellar axis angle (°)", False),
         ("body_roll_rev", "Body roll (rev)", True),
         ("flag_relative_rev", "Each flagellum relative spin (rev)", True),
         ("flag_lab_rev", "Each flagellum lab spin (rev)", True),
+        ("distal_relative_rev", "Each distal segment relative spin (rev)", True),
         ("posture_deg", "Body axis wobble (°)", False),
         ("lateral_um", "Centroid lateral displacement (µm)", False),
         ("pair_shared_um", "Pair shared length (µm)", False),
