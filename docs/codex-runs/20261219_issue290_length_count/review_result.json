@@ -21,7 +21,8 @@
     "2026-12-21 00:17:20 JST 予約72の12条件×500,000 steps完走、標準同期161ファイルの集合・SHA-256照合、旧6再利用archive/manifest/hash再照合。",
     "18条件×20,001時刻のseries NPZ、108条件window行、378べん毛行、630ペア行、QC18行、比較manifestの45ファイルSHA-256照合。",
     "回転累積診断の共通有効区間・QC超過ステップ割合のtargeted test 8件PASS、全pytest 1,057件PASS（197.30秒）。",
-    "2秒全体の3×6 replay 401フレーム（2880×1440）デコード成功、同一時刻・軸凡例・共通範囲を確認。"
+    "2秒全体の3×6 replay 401フレーム（2880×1440）デコード成功、同一時刻・軸凡例・共通範囲を確認。",
+    "回転観察用1 ms間隔2,001フレームの全2秒replayをclean commitで生成、全frameデコード、3×6と同一時刻表示確認。root manifest 239成果物のSHA-256再照合。"
   ],
   "user_review_required": true,
   "user_review_command": "python -m sim_swim.analysis.phase2_replay --input-dir outputs/2026-12-19/184534/issue290_validation/comparison/replay_input --view 3d --mode render-only --camera-3d fixed --view-range-mode campaign-envelope --max-panels-per-grid 18 --target-frame-count 401 --show-body-axis-3d --show-mean-flagella-axis-3d",
@@ -33,7 +34,10 @@
     "outputs/2026-12-19/184534/issue290_validation/comparison/axes_bundle.png",
     "outputs/2026-12-19/184534/issue290_validation/comparison/rotation_precision.png",
     "outputs/2026-12-19/184534/issue290_validation/reservation.json",
-    "outputs/2026-12-19/184534/issue290_validation/replay/grid_swim3d.mp4"
+    "outputs/2026-12-19/184534/issue290_validation/replay/grid_swim3d.mp4",
+    "outputs/2026-12-19/184534/issue290_validation/replay_rotation/grid_swim3d.mp4",
+    "outputs/2026-12-19/184534/issue290_validation/deliverables_verification.json",
+    "outputs/2026-12-19/184534/issue290_validation/manifest.json"
   ],
   "user_review_points": [
     "seed 24の18条件の推進・揺れ・回転・束化・軸間角比較の結果と、QC診断を含めた解釈。",
@@ -43,12 +47,11 @@
   "adr_required": false,
   "adr_reason": "ADR 0021の汎用モデル評価と候補の診断方針に沿って限定的な設定・解析・replayを追加。",
   "commit_type": "wip",
-  "commit_hash": "9525df7a0649652896651e8dda4187cae9d67dcb",
+  "commit_hash": "2983c65bfbbfc303b8d48a6516d6610bc4d7d093",
   "push_status": "pushed",
   "pull_request_url": null,
   "next_actions": [
-    "回転観察用1 ms間隔の全2秒3D replay作成・検証、18条件のユーザーレビュー",
-    "第2 seedの判断・必要な追加検証",
+    "seed 24の18条件のユーザーレビュー、第2 seedの要否・範囲判断、必要な追加検証",
     "最終セルフチェック・PR・承認後Cloud review・merge直前まで"
   ]
 }

@@ -43,7 +43,7 @@ remote output rootは `/net/fs01/volume1/work01/Ktakemori/prj-flagella-estimatio
 
 全18条件で有限性診断に問題はない。非菌体形状閾値超過は15条件、菌体形状超過は6条件。非菌体超過ステップ割合の最大は0.0646%（5b/nf6）。5b/nf3では約0.7688秒に結合長相対誤差452.60%、菌体ばね伸長比3.087、モータ横方向反作用残差比2,508の大きな逸脱が観測された。非菌体と菌体の閾値超過はそれぞれ100と12ステップ。菌体中心凸包進入深さは主窓内最大0.433 µm（2.5b/nf5）。最大値、超過回数、時刻、進入深さを比較する。診断結果と併せたseed 24の探索的な解釈は `validation_review.md` に示す。
 
-主要成果物は `comparison/condition_features.csv`（108行）、`flagella_features.csv`（378行）、`pair_features.csv`（630行）、`qc_summary.csv`（18行）、`comparison_differences.csv`、各特徴量図と18条件の時系列NPZ、`condition_table.csv`、再利用監査、汎用QC summary・manifest、2秒の比較replayである。2秒全体の3×6比較replay（401フレーム、5 msの物理時刻間隔、2880×1440、20 fps）を全フレームデコードし、0秒・1秒・2秒の条件ラベル、同一時刻、固定視点・共通スケール、菌体軸（青）と平均べん毛軸（紫）を確認した。overview MP4 SHA-256 `a69123945c29740c1183708f5311022b574fed2b8ae66fdccc92666b1fd17148`。2.5bの高速回転を視覚的にも比較するため、物理時刻1 ms間隔のreplayも同じ配置で生成する。第2 seedの要否・実行範囲はユーザーの結果確認を受けて確定する。
+主要成果物は `comparison/condition_features.csv`（108行）、`flagella_features.csv`（378行）、`pair_features.csv`（630行）、`qc_summary.csv`（18行）、`comparison_differences.csv`、各特徴量図と18条件の時系列NPZ、`condition_table.csv`、再利用監査、汎用QC summary・manifest、2秒の比較replayである。2秒全体の3×6比較replay（401フレーム、5 msの物理時刻間隔、2880×1440、20 fps）を全フレームデコードし、0秒・1秒・2秒の条件ラベル、同一時刻、固定視点・共通スケール、菌体軸（青）と平均べん毛軸（紫）を確認した。overview MP4 SHA-256 `a69123945c29740c1183708f5311022b574fed2b8ae66fdccc92666b1fd17148`。2.5bの高速回転を視覚的にも比較するため、物理時刻1 ms間隔・2,001フレーム・100.05秒再生の `replay_rotation/grid_swim3d.mp4` をcleanなcommit `2983c65bfbbfc303b8d48a6516d6610bc4d7d093` で生成し、全フレームのデコード、初期・中間・最終描画を確認した。SHA-256 `d6986cc17e1907b58062420bc033435825fae14f4fc40931d28e124fb65f9890`。overviewの5 ms間隔では短尺回転のエイリアシングが生じ得るため、1 ms版と定量回転計測を併読する。ローカルの `manifest.json` で239成果物をSHA-256照合済み。第2 seedの要否・実行範囲はユーザーの結果確認を受けて確定する。
 
 ## 解析定義
 
