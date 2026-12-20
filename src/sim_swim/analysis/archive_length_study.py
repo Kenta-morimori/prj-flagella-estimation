@@ -40,6 +40,41 @@ def _write_json(path: Path, data: dict[str, Any]) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+def _qc_diagnostic_details(source: Path) -> dict[str, Any]:
+    """Preserve all-step QC occurrence counts and the timing of large excursions."""
+    summary = json.loads((source / "run_summary.json").read_text(encoding="utf-8"))
+    row_count = summary["execution"]["row_count"]
+    all_steps = (
+        summary["sampling"].get("episode_definition")
+        == "every internal step aggregated online"
+    )
+    details: dict[str, Any] = {
+        "qc_internal_step_count": row_count if all_steps else None
+    }
+    for gate in ("finite", "shape_nonbody", "shape_body"):
+        record = summary["gates"][gate]
+        count = record.get("observed_fail_sample_count")
+        details.update(
+            {
+                f"{gate}_failed_observed_samples": count,
+                f"{gate}_failed_step_fraction": count / row_count
+                if all_steps and row_count and count is not None
+                else None,
+                f"{gate}_first_fail_s": record.get("first_observed_fail_t_s"),
+                f"{gate}_last_fail_s": record.get("last_observed_fail_t_s"),
+                f"{gate}_final_pass": record.get("final_pass"),
+            }
+        )
+    for metric in (
+        "flag_bond_rel_err_max",
+        "flag_torsion_err_max_deg",
+        "body_spring_max_stretch_ratio",
+        "motor_reaction_transverse_residual_ratio_max",
+    ):
+        details[f"{metric}_t_s"] = summary["extrema"].get(metric, {}).get("t_s")
+    return details
+
+
 def _sources(config_path: Path, run: Path, *, reference: bool):
     config = load_yaml(config_path)
     qc, provenance = collect_rows(config=config, run_dirs=[run])
@@ -141,6 +176,12 @@ def _flag_rotation_plot(
             "s-",
             label="Body relative",
         )
+        ax.plot(
+            x,
+            [row["internal_relative_on_common_speed_rev_s"] for row in flags],
+            "d--",
+            label="Internal relative (common valid time)",
+        )
         ax.axhline(
             cell["body_roll_speed_rev_s"],
             color="black",
@@ -151,7 +192,7 @@ def _flag_rotation_plot(
         ax.set_xticks(x)
         ax.grid(alpha=0.2)
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=3)
+    fig.legend(handles, labels, loc="lower center", ncol=4)
     fig.supxlabel("Flagellum ID", y=0.05)
     fig.supylabel("Signed rotation speed (rev/s, about each object's own axis)")
     fig.tight_layout(rect=(0, 0.06, 1, 1))
@@ -309,6 +350,7 @@ def compare_archives(
         qc_rows.append(
             dict(
                 qc,
+                **_qc_diagnostic_details(source),
                 **{k: v for k, v in key.items() if k != "condition_id"},
                 condition_id=cid,
             )
@@ -459,6 +501,10 @@ def compare_archives(
                 "flag_lab_sampling_adjusted_mean_speed_rev_s",
                 "Sampling-adjusted lab estimate (rev/s)",
             ),
+            (
+                "internal_common_valid_fraction_min",
+                "Min per-flag common-valid time fraction",
+            ),
         ],
         output / "rotation_precision.png",
     )
@@ -511,6 +557,17 @@ def compare_archives(
             ),
         ],
         output / "qc_diagnostics.png",
+    )
+    _comparison_plot(
+        qc_rows,
+        [
+            (
+                "shape_nonbody_failed_step_fraction",
+                "Nonbody shape threshold step fraction",
+            ),
+            ("shape_body_failed_step_fraction", "Body shape threshold step fraction"),
+        ],
+        output / "qc_excursion_frequency.png",
     )
     for field, label, spin in [
         ("forward_speed_um_s", "Signed axial forward speed (µm/s)", False),

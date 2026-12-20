@@ -478,6 +478,17 @@ def window_summaries(
             )
             common = np.isfinite(observed) & np.isfinite(reference)
             row["internal_common_valid_fraction"] = float(np.mean(common))
+            # The recorder's cumulative phase stays invalid after its first invalid fit.
+            unavailable = np.flatnonzero(~np.isfinite(internal[:, i]))
+            row["internal_relative_first_unavailable_end_s"] = (
+                float(times[unavailable[0] + 1]) if len(unavailable) else float("nan")
+            )
+            row["archive_relative_on_common_speed_rev_s"] = _spin_stats(
+                np.where(common, observed, np.nan), dt
+            )["speed_rev_s"]
+            row["internal_relative_on_common_speed_rev_s"] = _spin_stats(
+                np.where(common, reference, np.nan), dt
+            )["speed_rev_s"]
             row.update(
                 {
                     f"internal_relative_{k}": v
@@ -516,6 +527,33 @@ def window_summaries(
         cell["internal_relative_mean_speed_rev_s"] = _stats(
             np.array(
                 [row["internal_relative_speed_rev_s"] for row in flags_this_window]
+            )
+        )["mean"]
+        internal_coverage = np.array(
+            [row["internal_common_valid_fraction"] for row in flags_this_window]
+        )
+        cell["internal_common_valid_fraction_mean"] = float(np.mean(internal_coverage))
+        cell["internal_common_valid_fraction_min"] = float(np.min(internal_coverage))
+        cell["internal_common_flags_with_data"] = int(
+            np.count_nonzero(internal_coverage)
+        )
+        cell["internal_common_flags_full_window"] = int(
+            np.count_nonzero(internal_coverage == 1.0)
+        )
+        cell["archive_relative_on_common_mean_speed_rev_s"] = _stats(
+            np.array(
+                [
+                    row["archive_relative_on_common_speed_rev_s"]
+                    for row in flags_this_window
+                ]
+            )
+        )["mean"]
+        cell["internal_relative_on_common_mean_speed_rev_s"] = _stats(
+            np.array(
+                [
+                    row["internal_relative_on_common_speed_rev_s"]
+                    for row in flags_this_window
+                ]
             )
         )["mean"]
         cell["archive_relative_max_abs_fractional_error"] = _stats(

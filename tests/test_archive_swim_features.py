@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -7,6 +8,7 @@ import numpy as np
 import pytest
 from scipy.spatial.transform import Rotation
 
+from sim_swim.analysis.archive_length_study import _qc_diagnostic_details
 from sim_swim.analysis.archive_swim_features import (
     _longest_shared,
     axial_spin_sequence,
@@ -15,6 +17,7 @@ from sim_swim.analysis.archive_swim_features import (
     pair_shared_length,
     rigid_fit_sequence,
     sampling_adjusted_lab_spin,
+    window_summaries,
 )
 from sim_swim.sim.helix_axis import aligned_mean_helix_axis
 from sim_swim.sim.rotation_diagnostics import axial_spin_increment, rigid_fit
@@ -96,6 +99,29 @@ def test_sampling_adjustment_preserves_missing_intervals():
     )
 
 
+@pytest.mark.parametrize("all_steps", [True, False])
+def test_qc_failure_fraction_requires_all_internal_steps(tmp_path, all_steps):
+    gate = {"observed_fail_sample_count": 5, "first_observed_fail_t_s": 0.1}
+    summary = {
+        "execution": {"row_count": 1000},
+        "sampling": {
+            "episode_definition": "every internal step aggregated online"
+            if all_steps
+            else "saved coordinate samples"
+        },
+        "gates": {name: gate for name in ("finite", "shape_nonbody", "shape_body")},
+        "extrema": {"flag_bond_rel_err_max": {"t_s": 0.12}},
+    }
+    (tmp_path / "run_summary.json").write_text(json.dumps(summary))
+    details = _qc_diagnostic_details(tmp_path)
+    assert details["shape_nonbody_failed_observed_samples"] == 5
+    assert details["shape_nonbody_failed_step_fraction"] == (
+        0.005 if all_steps else None
+    )
+    assert details["shape_nonbody_first_fail_s"] == 0.1
+    assert details["flag_bond_rel_err_max_t_s"] == 0.12
+
+
 def test_short_pair_overlap_zero_distinct_from_undefined():
     x = np.arange(6) * 0.5
     first = np.column_stack((x, np.zeros((6, 2))))
@@ -159,3 +185,20 @@ def test_motion_series_known_translation_and_counterrotation():
     np.testing.assert_allclose(series["flag_lab_rev"], 0.01 / (2 * np.pi), atol=1e-10)
     np.testing.assert_allclose(series["body_flagella_angle_deg"], 0, atol=1e-6)
     assert series["pair_shared_um"].shape == (len(times), 0)
+
+    internal = series["flag_relative_rev"].copy()
+    internal[3:] = np.nan
+    cells, flags, _ = window_summaries(
+        series,
+        condition={"condition_id": "known_motion"},
+        duration=times[-1],
+        axis_length_um=2.5,
+        internal=internal,
+    )
+    assert flags[0]["internal_relative_first_unavailable_end_s"] == pytest.approx(0.004)
+    assert flags[0]["internal_common_valid_fraction"] == pytest.approx(0.3)
+    assert flags[0]["archive_relative_on_common_speed_rev_s"] == pytest.approx(
+        flags[0]["internal_relative_on_common_speed_rev_s"]
+    )
+    assert cells[0]["internal_common_valid_fraction_min"] == pytest.approx(0.3)
+    assert cells[0]["internal_common_flags_full_window"] == 0
