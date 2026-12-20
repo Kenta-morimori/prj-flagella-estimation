@@ -1,0 +1,21 @@
+schema_version: 1
+job_id: issue290_length_count_validation
+configs:
+- conf/phase2_multi_run/2010_hex_length_count_validation_issue290.yaml
+conditions:
+- l5p0__nf06
+- l5p0__nf05
+- l5p0__nf04
+- l2p5__nf06
+- l5p0__nf03
+- l2p5__nf05
+- l2p5__nf04
+- l5p0__nf02
+- l2p5__nf03
+- l2p5__nf02
+- l5p0__nf01
+- l2p5__nf01
+preflight: geometry_all_conditions
+execution:
+  max_workers: auto
+  worker_policy: cs10_qualified

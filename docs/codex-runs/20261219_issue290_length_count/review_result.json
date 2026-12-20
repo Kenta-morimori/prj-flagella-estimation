@@ -1,0 +1,57 @@
+{
+  "status": "FAIL",
+  "summary": "短時間スクリーンとseed 24本検証が全条件完走。18条件の定量比較を生成・検証し、ユーザーの結果レビューと第2 seedの範囲判断を待つ。",
+  "blocking_issues": [
+    "seed 24比較結果のユーザーレビュー、第2 seedの要否・範囲判断と必要な追加検証、PR最終候補の準備が未完了。"
+  ],
+  "non_blocking_issues": [
+    "全18条件の有限性診断に問題なし。非菌体形状閾値超過15条件、菌体形状閾値超過6条件。QCはdiagnostic_onlyとして記録。",
+    "5b/nf3の0.7688秒付近の大きな一時的形状変形、2.5b/nf5の大きな姿勢揺れ・後退を比較結果に併記。",
+    "2.5bの5べん毛において内部相対回転の累積phaseが途中で利用不能。保存座標の直接回転と共通有効区間での内部相対回転を比較し、感度推定の欠損・有効時間を記録。"
+  ],
+  "tests_reviewed": [
+    "初期条件・設定などtargeted 233件PASS。",
+    "全pytest 1,054件PASS（その後の変更についてtargeted test実施）。",
+    "解析関連targeted 106件・14件PASS、pre-commit light 388件PASS。",
+    "短時間スクリーン予約71の全12条件完走、161ファイルSHA-256照合。",
+    "18条件の短期比較と3×6の3D replay 81フレームをデコード確認。",
+    "固定commit fa16e7f4a252664c3c8e7fa4ad1e164fe745dffb のpre-commit light 389件PASS、本検証Mac/cs10 dry-run一致。",
+    "短時間18条件から推進・経路速度・遠位回転の時系列図を生成し、画像とmanifest SHA-256を確認。",
+    "2026-12-19、本検証の開始後に全pytest 1,055件PASS（206秒）。",
+    "2026-12-21 00:17:20 JST 予約72の12条件×500,000 steps完走、標準同期161ファイルの集合・SHA-256照合、旧6再利用archive/manifest/hash再照合。",
+    "18条件×20,001時刻のseries NPZ、108条件window行、378べん毛行、630ペア行、QC18行、比較manifestの45ファイルSHA-256照合。",
+    "回転累積診断の共通有効区間・QC超過ステップ割合のtargeted test 8件PASS、全pytest 1,057件PASS（197.30秒）。",
+    "2秒全体の3×6 replay 401フレーム（2880×1440）デコード成功、同一時刻・軸凡例・共通範囲を確認。",
+    "回転観察用1 ms間隔2,001フレームの全2秒replayをclean commitで生成、全frameデコード、3×6と同一時刻表示確認。root manifest 239成果物のSHA-256再照合。"
+  ],
+  "user_review_required": true,
+  "user_review_command": "python -m sim_swim.analysis.phase2_replay --input-dir outputs/2026-12-19/184534/issue290_validation/comparison/replay_input --view 3d --mode render-only --camera-3d fixed --view-range-mode campaign-envelope --max-panels-per-grid 18 --target-frame-count 401 --show-body-axis-3d --show-mean-flagella-axis-3d",
+  "user_review_outputs": [
+    "outputs/2026-12-19/184534/issue290_validation/validation_review.md",
+    "outputs/2026-12-19/184534/issue290_validation/comparison/condition_features.csv",
+    "outputs/2026-12-19/184534/issue290_validation/comparison/flagella_features.csv",
+    "outputs/2026-12-19/184534/issue290_validation/comparison/qc_summary.csv",
+    "outputs/2026-12-19/184534/issue290_validation/comparison/axes_bundle.png",
+    "outputs/2026-12-19/184534/issue290_validation/comparison/rotation_precision.png",
+    "outputs/2026-12-19/184534/issue290_validation/reservation.json",
+    "outputs/2026-12-19/184534/issue290_validation/replay/grid_swim3d.mp4",
+    "outputs/2026-12-19/184534/issue290_validation/replay_rotation/grid_swim3d.mp4",
+    "outputs/2026-12-19/184534/issue290_validation/deliverables_verification.json",
+    "outputs/2026-12-19/184534/issue290_validation/manifest.json"
+  ],
+  "user_review_points": [
+    "seed 24の18条件の推進・揺れ・回転・束化・軸間角比較の結果と、QC診断を含めた解釈。",
+    "短尺内部相対回転の利用不能区間および直接計測と感度推定の有効範囲。",
+    "第2 seedの要否、焦点条件または全18条件の範囲。"
+  ],
+  "adr_required": false,
+  "adr_reason": "ADR 0021の汎用モデル評価と候補の診断方針に沿って限定的な設定・解析・replayを追加。",
+  "commit_type": "wip",
+  "commit_hash": "2983c65bfbbfc303b8d48a6516d6610bc4d7d093",
+  "push_status": "pushed",
+  "pull_request_url": null,
+  "next_actions": [
+    "seed 24の18条件のユーザーレビュー、第2 seedの要否・範囲判断、必要な追加検証",
+    "最終セルフチェック・PR・承認後Cloud review・merge直前まで"
+  ]
+}

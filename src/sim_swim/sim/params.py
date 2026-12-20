@@ -386,12 +386,26 @@ class FlagellumParams:
         default_factory=FlagellaDiscretizationParams
     )
     n_beads_per_flagellum: int = 11
+    # When provided, place the full reference chain before truncating its tip.
+    initial_reference_beads: int | None = None
     bond_L_over_b: float = 0.58
     length_over_b: float = 5.8
     helix_init: FlagellaHelixInitParams = field(default_factory=FlagellaHelixInitParams)
     initial_helix_axis_from_rear_deg: float | None = None
     initial_hook_force_neutral: bool = False
     initial_hook_body_axis_perpendicular: bool = False
+
+    def __post_init__(self) -> None:
+        reference = self.initial_reference_beads
+        if reference is None:
+            return
+        if self.stub_mode != "full_flagella":
+            raise ValueError("flagella.initial_reference_beads requires full_flagella")
+        if type(reference) is not int or reference < max(2, self.n_beads_per_flagellum):
+            raise ValueError(
+                "flagella.initial_reference_beads must be an integer at least "
+                "as large as n_beads_per_flagellum"
+            )
 
 
 @dataclass(frozen=True)
@@ -1602,6 +1616,7 @@ class SimulationConfig:
             stub_mode=str(_get(flag_raw, "stub_mode", "full_flagella")),
             discretization=FlagellaDiscretizationParams(ds_over_b=float(ds_over_b)),
             n_beads_per_flagellum=max(2, int(n_beads_per_flagellum)),
+            initial_reference_beads=flag_raw.get("initial_reference_beads"),
             bond_L_over_b=float(bond_L_over_b),
             length_over_b=float(length_over_b),
             helix_init=FlagellaHelixInitParams(

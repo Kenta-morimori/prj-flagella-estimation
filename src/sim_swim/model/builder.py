@@ -657,6 +657,8 @@ class ModelBuilder:
         elif cfg.flagella.stub_mode == "extended_basal_stub_5":
             n_flag = 5
 
+        initial_reference_beads = cfg.flagella.initial_reference_beads or n_flag
+
         placement_mode = str(cfg.flagella.placement_mode)
         center_layer = body_layers[len(body_layers) // 2]
         if placement_mode == "uniform" and n_flagella <= 3:
@@ -847,7 +849,7 @@ class ModelBuilder:
                     pitch_um=pitch_um,
                     bond_len_um=bond_len_um,
                 )
-                s = dx_um * np.arange(n_flag, dtype=float)
+                s = dx_um * np.arange(initial_reference_beads, dtype=float)
                 theta = 2.0 * math.pi * s / pitch_um + shape_phase
 
                 x = s
@@ -858,7 +860,7 @@ class ModelBuilder:
                 theta0_normal = float(cfg.potentials.bend.theta0_deg["normal"])
                 phi0_normal = float(cfg.potentials.torsion.phi0_deg["normal"])
                 local_points = _generate_chain_from_bend_torsion(
-                    n_beads=n_flag,
+                    n_beads=initial_reference_beads,
                     bond_len_um=bond_len_um,
                     theta_deg=theta0_normal,
                     phi_deg=phi0_normal,
@@ -1010,6 +1012,10 @@ class ModelBuilder:
                 hook_length_um,
                 2.0 * cfg.bead_radius_m / UM_TO_M,
             )
+        # Complete the reference initialization, including optional hook placement,
+        # before truncation so the shared basal coordinates are length-independent.
+        if initial_reference_beads != n_flag:
+            points_all = [body_um] + [points[:n_flag] for points in points_all[1:]]
         positions_um = np.concatenate(points_all, axis=0)
         positions_m = positions_um * UM_TO_M
 

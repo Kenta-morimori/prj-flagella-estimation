@@ -340,6 +340,11 @@ def _row(
         "first_failure_category": first_failure_category,
         "first_failure_at": first_failure_at,
     }
+    if "n_beads_per_flagellum" in axes:
+        values["n_beads_per_flagellum"] = int(axes["n_beads_per_flagellum"])
+        values["flagellum_length_label"] = str(
+            (record.get("axis_labels", {}) or {}).get("flagellum_length", "")
+        )
     if stage == "short_screen":
         torque_Nm = axes.get("motor_torque")
         if torque_Nm is None:
@@ -624,7 +629,13 @@ def _plot_count(rows: list[dict[str, Any]], output_path: Path) -> None:
     plt.close(figure)
 
 
-def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> None:
+def _plot_attachment_patterns(
+    rows: list[dict[str, Any]],
+    output_path: Path,
+    *,
+    x_label: str = "canonical attachment slots (C6 rotations identified)",
+    figure_title: str = "Model-development attachment-pattern QC (masked = not applicable)",
+) -> None:
     """Render a sparse n-by-canonical-slot-pattern QC heatmap."""
 
     import matplotlib.pyplot as plt
@@ -684,7 +695,7 @@ def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> 
         axis.set_xticks(range(len(patterns)), [labels[pattern] for pattern in patterns])
         axis.set_yticks(range(len(counts)), [f"n={count}" for count in counts])
         axis.tick_params(axis="x", labelrotation=60, labelsize=7)
-        axis.set_xlabel("canonical attachment slots (C6 rotations identified)")
+        axis.set_xlabel(x_label)
         axis.set_ylabel("n_flagella")
         for (row_index, column_index), value in np.ndenumerate(matrix):
             if not math.isfinite(float(value)):
@@ -698,7 +709,7 @@ def _plot_attachment_patterns(rows: list[dict[str, Any]], output_path: Path) -> 
                 column_index, row_index, text, ha="center", va="center", fontsize=7
             )
     axes.flat[-1].axis("off")
-    figure.suptitle("Model-development attachment-pattern QC (masked = not applicable)")
+    figure.suptitle(figure_title)
     figure.savefig(output_path, dpi=220)
     plt.close(figure)
 
@@ -959,7 +970,35 @@ def build_evaluation(
     summary_path = output_dir / "summary.csv"
     _write_csv(summary_path, rows)
     outputs: dict[str, Path] = {"summary_csv": summary_path}
-    if rows and isinstance(rows[0].get("body_reaction_full_vector"), bool):
+    if rows and "n_beads_per_flagellum" in rows[0]:
+        heatmap_dir = output_dir / "heatmaps"
+        heatmap_dir.mkdir(exist_ok=True)
+        # Each count/length combination must have its own QC cell. Reuse the
+        # sparse-grid renderer with the declared length axis as the columns.
+        if len(
+            {(row["n_flagella"], row["n_beads_per_flagellum"]) for row in rows}
+        ) != len(rows):
+            raise ValueError(
+                "Length/count QC heatmap axes do not uniquely identify all conditions"
+            )
+        length_rows = [
+            dict(
+                row,
+                attachment_pattern=f"{row['n_beads_per_flagellum']:03d}",
+                attachment_pattern_label=row["flagellum_length_label"]
+                or f"{row['n_beads_per_flagellum']} beads",
+            )
+            for row in rows
+        ]
+        path = heatmap_dir / "length_count_qc.png"
+        _plot_attachment_patterns(
+            length_rows,
+            path,
+            x_label="flagellum length",
+            figure_title="Model-development flagellum length/count QC",
+        )
+        outputs["length_count_heatmap"] = path
+    elif rows and isinstance(rows[0].get("body_reaction_full_vector"), bool):
         heatmap_dir = output_dir / "heatmaps"
         heatmap_dir.mkdir(exist_ok=True)
         for n_flagella in sorted({int(row["n_flagella"]) for row in rows}):

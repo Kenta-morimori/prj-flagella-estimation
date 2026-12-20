@@ -216,6 +216,27 @@ def estimate_flag_helix_axis(
     )
 
 
+def aligned_mean_helix_axis(axes: np.ndarray) -> np.ndarray:
+    """Mean of unoriented helix axes, aligned to the first flagellum.
+
+    Accepts one frame or a stack of frames with shape (..., n_flagella, 3).
+    A frame with a missing axis has no valid mean rather than a partial mean.
+    """
+    axes = np.asarray(axes, dtype=float)
+    if axes.ndim < 2 or axes.shape[-1] != 3:
+        raise ValueError("helix axes must have shape (..., n_flagella, 3)")
+    if axes.shape[-2] == 0:
+        return np.full(axes.shape[:-2] + (3,), np.nan)
+    lengths = np.linalg.norm(axes, axis=-1, keepdims=True)
+    unit = np.divide(
+        axes, lengths, out=np.full_like(axes, np.nan), where=lengths > 1e-12
+    )
+    same_direction = np.sum(unit * unit[..., :1, :], axis=-1, keepdims=True) >= 0.0
+    mean = np.mean(np.where(same_direction, unit, -unit), axis=-2)
+    norm = np.linalg.norm(mean, axis=-1, keepdims=True)
+    return np.divide(mean, norm, out=np.full_like(mean, np.nan), where=norm > 1e-12)
+
+
 def angle_deg_between(a: np.ndarray, b: np.ndarray) -> float:
     """Return the unsigned angle between two 3D directions in degrees."""
 

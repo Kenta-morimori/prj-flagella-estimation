@@ -438,6 +438,10 @@ class Simulator:
             },
             "per_flagellum": [],
         }
+        if self.config.flagella.initial_reference_beads is not None:
+            summary["flagella"]["initial_reference_beads"] = (
+                self.config.flagella.initial_reference_beads
+            )
         tangent_target_deg = INITIAL_GEOMETRY_CONTRACT["tangent_vs_rear_target_deg"]
         enforce_base_tangent = (
             self.config.flagella.initial_helix_axis_from_rear_deg is None
